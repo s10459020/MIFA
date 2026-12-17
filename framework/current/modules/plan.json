@@ -1,6 +1,6 @@
 {
   "module": "Plan",
-  "parent": "Project",
+  "parent": "Feedback",
   "definition": {
     "elements": [
       {
@@ -19,6 +19,14 @@
           },
           "note": {
             "optional": "Text"
+          },
+          "type": {
+            "enum": [
+              "RESEARCH",
+              "IMPLEMENTATION",
+              "RECONCILIATION",
+              "REPLAN"
+            ]
           }
         }
       },
@@ -61,7 +69,15 @@
         "name": "add_task",
         "inputs": {
           "id": "ID",
-          "purpose": "Text"
+          "purpose": "Text",
+          "type": {
+            "enum": [
+              "RESEARCH",
+              "IMPLEMENTATION",
+              "RECONCILIATION",
+              "REPLAN"
+            ]
+          }
         },
         "effects": [
           {
@@ -71,7 +87,8 @@
                 "id": "$input.id",
                 "purpose": "$input.purpose",
                 "state": "PENDING",
-                "note": null
+                "note": null,
+                "type": "$input.type"
               },
               "as": "t"
             }
@@ -85,13 +102,27 @@
           "t": {
             "ref": "Plan.D.Task"
           },
-          "purpose": "Text"
+          "purpose": "Text",
+          "type": {
+            "enum": [
+              "RESEARCH",
+              "IMPLEMENTATION",
+              "RECONCILIATION",
+              "REPLAN"
+            ]
+          }
         },
         "effects": [
           {
             "set": [
               "$t.purpose",
               "$input.purpose"
+            ]
+          },
+          {
+            "set": [
+              "$t.type",
+              "$input.type"
             ]
           }
         ]
@@ -334,7 +365,8 @@
                 "Plan.D.Task",
                 "Plan.D.Check",
                 "Plan.R.depends_on",
-                "Plan.R.task_check"
+                "Plan.R.task_check",
+                "Feedback.D.Issue"
               ],
               "scope": "effective"
             },
@@ -389,7 +421,8 @@
                 "Plan.D.Task",
                 "Plan.D.Check",
                 "Plan.R.depends_on",
-                "Plan.R.task_check"
+                "Plan.R.task_check",
+                "Feedback.D.Issue"
               ],
               "scope": "effective"
             },
@@ -409,7 +442,8 @@
               "result": "UNKNOWN"
             }
           ]
-        }
+        },
+        "description": "REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。"
       }
     ]
   },
@@ -596,5 +630,47 @@
   },
   "modes": {
     "Standard": {}
+  },
+  "task_types": {
+    "RESEARCH": {
+      "purpose": "分析、研究、設計",
+      "steps": [
+        "取得目的與既有資訊",
+        "辨識未知及必要證據",
+        "分析、比較或實驗",
+        "形成有據結論",
+        "核對 Check 與交付"
+      ]
+    },
+    "IMPLEMENTATION": {
+      "purpose": "執行已確定變更",
+      "steps": [
+        "核對要求與現況",
+        "確認影響範圍",
+        "執行修改",
+        "驗證結果",
+        "核對 Check 與交付"
+      ]
+    },
+    "RECONCILIATION": {
+      "purpose": "蒐集意見與清點 Issue",
+      "steps": [
+        "讀取 Feedback 與 Issue",
+        "統整同題及差異",
+        "建立或補充 Issue",
+        "確認承接後清除對應 Feedback",
+        "交付清點結果"
+      ]
+    },
+    "REPLAN": {
+      "purpose": "視需要重新規劃",
+      "steps": [
+        "讀取計畫、成果、Check 與 Issue",
+        "比對現況",
+        "判斷維持或調整",
+        "依需要修訂 Task 與依賴",
+        "核對規劃結果"
+      ]
+    }
   }
 }
