@@ -4,23 +4,20 @@
 
 ## 現行規範
 
-`framework/current/` 為 **0.1.2 開發候選**。正式歷史保留於 `framework/history/`。
+`framework/current/` 為 **0.1.4 開發候選**。
 
-- `principles.json` 定義 L1、繼承、Mode 開關及運算規則。
+- `principles.json` 定義 L1、繼承、Mode 與運算規則。
 - `modules/project.json` 定義 Project。
-- `modules/plan.json` 定義 Plan、Task、Check 與 planning。
-- `modules/outcome.json` 定義 Outcome、Aspect、Target 與成果進度。
+- `modules/feedback.json` 定義 Feedback、Issue 與統整。
+- `modules/plan.json` 定義 Task、Check、四種 Type 與規劃流程。
+- `modules/outcome.json` 定義 Aspect、Target 與進度。
 
-## Plan 與 Outcome
-
-Outcome 繼承 Plan，重用 Check。Target 可透過 `registered_check` 關聯 Check，Task 透過 `task_check` 關聯 Check。兩種關係分別維護。
-
-Outcome 的 Basic 模式不要求關聯 Check；Verified 模式在認列 Target 時要求至少一個 Check 且全部為 DONE。Check 後續變更不會自動更新 Target。Task 與 Target 目前沒有直接關係，相關擴充仍在研究。
+繼承順序為 Project → Feedback → Plan → Outcome。Feedback 統整形成 Issue，僅 REPLAN 使用 Issue 規劃工作。Task 完成不自動認列 Target，亦不自動清除 Issue。
 
 ## 閱讀器
 
-[開啟 GitHub Pages 閱讀器](https://s10459020.github.io/MIFA/)。閱讀器直接載入現行規範，依結構、ID、流程與 Mode 對應生成視圖。
+[開啟 GitHub Pages 閱讀器](https://s10459020.github.io/MIFA/)。閱讀器載入現行規範。
 
-## 版本
+## 更新紀錄
 
-0.1.2 為開發候選，尚未建立發布包。先前正式版 [0.1.0 ZIP](https://github.com/s10459020/MIFA/releases/download/v0.1.0/MIFA-0.1.0.zip) 保留既有下載位置。
+`framework/history/CHANGELOG.md` 保存版本摘要。僅維護最新規範。
