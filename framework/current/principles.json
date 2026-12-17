@@ -1,8 +1,8 @@
 {
-  "version": "0.0.0.8",
+  "version": "0.1.0",
   "title": "MIFA｜模組規範整理",
-  "status": "探索版",
-  "description": "狀態：探索版。承接 0.0.0.7。本版整理規範呈現，維持 Aspect → Target 與 Task → Check 分離；暫不建立 Target ↔ Check 關係。歷史版本保留。",
+  "status": "正式版",
+  "description": "狀態：正式版。承接 0.0.0.8，沿用既有模組定義與行為。Aspect → Target 與 Task → Check 分離，暫不建立 Target ↔ Check 關係。",
   "principles": "三個構成為 Definition、Function、Constraint。Definition 包含 Element、屬性與 Relation；Function 定義目標、輸入與效果；Constraint 定義結構不變量及操作准入條件。每項定義可附 description，說明用途、用法與制定方向。description 不代替可判定的條件。\n\n沿用單一繼承、只增不刪與限制收緊。操作以 create、delete、link、unlink、set 組成，同一操作的效果具原子性。未宣告操作不允許。葉節點檢查單樹閉包、引用完備、狀態與基數健全、條件無矛盾、不變量相容。",
   "module_intro": "每個定義的 description 屬於 L2。L3 保存實例值。下列為結構化設計表示，文字中的條件及效果尚未經機械檢查器驗證。",
   "modules": [

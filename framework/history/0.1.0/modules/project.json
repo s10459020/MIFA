@@ -1,0 +1,53 @@
+{
+  "module": "Project",
+  "parent": "NONE",
+  "definition": {
+    "elements": [
+      {
+        "name": "Project",
+        "description": "代表單一專案的生命週期。每個 L3 僅有一個 Project。",
+        "attrs": {
+          "id": "ID",
+          "state": "State { initial: ACTIVE, middle: [], terminal: [CLOSED] }"
+        }
+      }
+    ],
+    "relations": []
+  },
+  "function": {
+    "operations": [
+      {
+        "name": "init_project",
+        "description": "建立 L3 時初始化 Project。",
+        "inputs": [
+          "id: ID"
+        ],
+        "effects": [
+          "create(p: Project { id: input.id, state: ACTIVE })"
+        ]
+      },
+      {
+        "name": "close_project",
+        "description": "結束專案。",
+        "target": "p: Project",
+        "effects": [
+          "set(p.state, CLOSED)"
+        ]
+      }
+    ]
+  },
+  "constraint": {
+    "always": [],
+    "allow_only_when": [
+      {
+        "op": "close_project",
+        "cond": "p.state == ACTIVE"
+      }
+    ],
+    "forbid_when": []
+  },
+  "notes": {
+    "before": "",
+    "after": "Project 唯一性由 L3 結構保證。init_project 僅在建立 L3 時執行一次。"
+  }
+}

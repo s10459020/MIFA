@@ -9,7 +9,9 @@
 - `framework/history/`：歷史版本原件
 - `docs/index.html`：GitHub Pages 閱讀器
 
-現行探索版為 **0.0.0.8**。閱讀器直接讀取 `framework/current/`，不進行版本搜尋。各專案的 L3 實例由各專案保存。
+現行正式版為 **0.1.0**。閱讀器直接讀取 `framework/current/`，不進行版本搜尋。各專案的 L3 實例由各專案保存。
+
+[下載 0.1.0 規範 ZIP](https://github.com/s10459020/MIFA/releases/download/v0.1.0/MIFA-0.1.0.zip)
 
 [開啟閱讀器](https://s10459020.github.io/MIFA/)
 
