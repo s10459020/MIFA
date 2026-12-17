@@ -1,37 +1,39 @@
-name: Publish MIFA reader
+name: Validate MIFA Pages
 on:
   push:
     branches: [main]
     paths:
-      - 'framework/current/**'
       - 'reader/**'
+      - 'framework/current/**'
+      - 'docs/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: github-pages
-  cancel-in-progress: true
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - name: Prepare site
+      - name: Verify reader bundle and current JSON
         run: |
-          mkdir -p _site/framework
-          cp -R reader _site/reader
-          cp -R framework/current _site/framework/current
-          printf '%s\n' '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./reader/"><title>MIFA</title><a href="./reader/">開啟 MIFA 閱讀器</a></html>' > _site/index.html
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('framework/current')
+          principles = json.loads((p / 'principles.json').read_text())
+          for name in principles['modules']:
+              json.loads((p / name).read_text())
+          app = Path('reader/app.js').read_text().replace(
+              "new URL('../framework/current/', location.href)",
+              "new URL('https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/')")
+          import re
+          app = re.sub(r'^import .*;\n', '', app, count=1, flags=re.M)
+          render = re.sub(r'^export ', '', Path('reader/render.js').read_text(), flags=re.M)
+          html = Path('reader/index.html').read_text().replace(
+              '<link rel="stylesheet" href="./style.css">',
+              '<style>\n' + Path('reader/style.css').read_text() + '\n</style>').replace(
+              '<script type="module" src="./app.js"></script>',
+              '<script type="module">\n' + render + '\n' + app + '\n</script>')
+          assert Path('docs/index.html').read_text() == html, 'Rebuild docs/index.html from reader files'
+          PY

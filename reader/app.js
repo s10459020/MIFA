@@ -1,5 +1,5 @@
 import { renderPrinciples, renderModule, renderSections, escapeHTML } from './render.js';
-const base = new URL('../framework/current/', location.href);
+const base = new URL('https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/');
 const nav = document.querySelector('#navigation');
 const content = document.querySelector('#content');
 const status = document.querySelector('#status');

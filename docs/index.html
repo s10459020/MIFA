@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIFA 規範閱讀器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#202c3b;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}header{display:flex;align-items:center;gap:14px;background:#142437;color:#fff;padding:15px 22px}header strong{font-size:24px;letter-spacing:2px}header small{margin-left:auto;color:#bde7df}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 64px)}aside{background:#fff;padding:18px;border-right:1px solid #d6dfe8}main{padding:clamp(15px,3vw,40px);min-width:0;max-width:1200px}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #07897c;outline-offset:2px}.navbtn,.tab{border:1px solid transparent;border-radius:8px;background:transparent;padding:8px 12px;text-align:left}.navbtn{display:block;width:100%;margin:3px 0}.active{background:#e0f3ef;border-color:#8bcac0;color:#08675e;font-weight:700}.navlabel,.muted{color:#607487;font-size:13px}.navlabel{margin:16px 10px 5px;font-weight:700}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}.tab{border-color:#d6dfe8;background:#fff}.tab.active{background:#e0f3ef;border-color:#8bcac0}h1{font-size:clamp(26px,4vw,38px);margin:6px 0}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}.panel{background:#fff;border:1px solid #d6dfe8;border-radius:12px;padding:18px 20px;margin:0 0 14px;overflow-wrap:anywhere}.row{padding:12px 0;border-top:1px solid #e0e7ee}.row:first-child{border-top:0}.kv{border-collapse:collapse;width:100%}.kv th,.kv td{padding:7px 8px;border-bottom:1px solid #e0e7ee;text-align:left;vertical-align:top}.kv th{font-size:12px;color:#607487}pre,code{font-family:ui-monospace,Consolas,monospace;font-size:13px}pre{background:#142437;color:#e2edf6;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}code{color:#175971}.relation{background:#f5f8fa;border:1px solid #d6dfe8;border-radius:8px;padding:12px;margin:8px 0}.source{margin-top:22px;color:#607487;font-size:13px}.source input{display:block;max-width:100%;margin-top:5px}#status:empty{display:none}#status{padding:10px;background:#fff4d9;border-radius:8px;margin-bottom:12px}.prose{white-space:pre-wrap;overflow-wrap:anywhere}.nested{padding-left:13px;border-left:2px solid #d6dfe8;margin:8px 0}.field{font-size:12px;font-weight:700;color:#607487;margin-top:8px}@media(max-width:720px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #d6dfe8;padding:8px}#navigation{display:flex;flex-wrap:wrap;align-items:center;gap:3px}.navbtn{width:auto}.navlabel{margin:4px}.panel{padding:14px}}
+.relationflow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}.relationflow span{border:1px solid #a7c4c1;background:white;border-radius:8px;padding:9px 14px;color:#08675e;font-weight:650}header{position:sticky;top:0;z-index:2}.panel h2{color:#17344b}.row h3{color:#08675e}
+
+</style>
+</head>
+<body>
+<header><strong>MIFA</strong><span>規範閱讀器</span><small id="version"></small></header>
+<div class="layout"><aside><nav id="navigation" aria-label="規範導覽"></nav></aside>
+<main><div id="status" role="status">載入現行規範中…</div><div id="content"></div></main></div>
+<script type="module">
+const escapeHTML = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const e=escapeHTML;
+const panel=(title,body)=>'<section class="panel"><h2>'+e(title)+'</h2>'+body+'</section>';
+const prose=v=>v?'<div class="prose">'+e(v)+'</div>':'';
+function tree(v) {
+  if(Array.isArray(v))return v.length?'<div class="nested">'+v.map(x=>'<div class="row">'+tree(x)+'</div>').join('')+'</div>':'<span class="muted">空清單</span>';
+  if(v&&typeof v==='object')return '<div class="nested">'+Object.entries(v).map(([k,x])=>'<div class="field">'+e(k)+'</div>'+tree(x)).join('')+'</div>';
+  return '<span>'+e(v===null?'null':v)+'</span>';
+}
+function renderPrinciples(p) {
+  return '<div class="muted">MIFA / L1</div><h1>'+e(p.title||'框架原則')+'</h1><p class="muted">'+e(p.status)+'</p>'+
+    panel('原則',prose(p.principles))+panel('模組說明',prose(p.module_intro));
+}
+function renderSections(sections) {
+  return '<h1>規範章節</h1>'+sections.map(s=>panel(s.title,prose(s.content))).join('');
+}
+function definition(d={}) {
+  let out=panel('元件', (d.elements||[]).map(x=>'<div class="row"><h3>'+e(x.name)+'</h3>'+prose(x.description)+
+    '<table class="kv"><thead><tr><th>屬性</th><th>型別</th></tr></thead><tbody>'+
+    Object.entries(x.attrs||{}).map(([k,v])=>'<tr><td><code>'+e(k)+'</code></td><td>'+e(v)+'</td></tr>').join('')+'</tbody></table></div>').join(''));
+  out+=panel('關係',(d.relations||[]).length?(d.relations||[]).map(r=>'<div class="relation"><h3>'+e(r.name)+'</h3><div class="relationflow"><span>'+e(r.from)+'</span><b>→</b><span>'+e(r.to)+'</span></div><div class="muted">基數 '+e(r.from_card)+' → '+e(r.to_card)+'</div>'+prose(r.description)+'</div>').join(''):'<p class="muted">未宣告關係</p>');
+  return out;
+}
+function functions(f={},c={}) {
+  return panel('操作', (f.operations||[]).map(op=>{
+    const allowed=(c.allow_only_when||[]).filter(x=>x.op===op.name).map(x=>x.cond);
+    const forbidden=(c.forbid_when||[]).filter(x=>x.op===op.name).map(x=>x.cond);
+    return '<div class="row"><h3>'+e(op.name)+'</h3>'+prose(op.description)+
+      ['target','inputs','effects'].filter(k=>op[k]!==undefined).map(k=>'<div class="field">'+e(k)+'</div><pre>'+e(Array.isArray(op[k])?op[k].join('\n'):op[k])+'</pre>').join('')+
+      (allowed.length?'<div class="field">准入條件</div>'+tree(allowed):'')+
+      (forbidden.length?'<div class="field">禁止條件</div>'+tree(forbidden):'')+'</div>';
+  }).join(''));
+}
+function renderModule(m,tab) {
+  const tabs=[['definition','Definition'],['function','Function'],['constraint','Constraint']];
+  return '<div class="muted">MIFA / L2</div><h1>'+e(m.module)+'</h1><p class="muted">父模組 · '+e(m.parent||'NONE')+'</p>'+
+    '<nav class="tabs">'+tabs.map(([k,n])=>'<button data-tab="'+k+'" class="tab '+(k===tab?'active':'')+'">'+n+'</button>').join('')+'</nav>'+
+    (tab==='definition'?definition(m.definition):tab==='function'?functions(m.function,m.constraint):
+      panel('限制',Object.entries(m.constraint||{}).map(([k,v])=>'<div class="field">'+e(k)+'</div>'+tree(v)).join('')))+
+    ((m.notes?.before||m.notes?.after)?panel('補充說明',prose([m.notes.before,m.notes.after].filter(Boolean).join('\n\n'))):'');
+}
+
+const base = new URL('https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/');
+const nav = document.querySelector('#navigation');
+const content = document.querySelector('#content');
+const status = document.querySelector('#status');
+let principles, modules = [], selected = 'principles', tab = 'definition';
+async function readJSON(path) {
+  const response = await fetch(new URL(path, base), {cache:'no-cache'});
+  if (!response.ok) throw Error(path + ' · HTTP ' + response.status);
+  return response.json();
+}
+function render() {
+  nav.innerHTML = '<div class="navlabel">框架</div><button class="navbtn" data-id="principles">原則</button><div class="navlabel">模組</div>' +
+    modules.map((m,i)=>'<button class="navbtn" data-id="'+i+'">'+escapeHTML(m.module)+'</button>').join('') +
+    '<div class="navlabel">其他</div><button class="navbtn" data-id="sections">規範章節</button>';
+  nav.querySelectorAll('button').forEach(b=>{
+    const id=b.dataset.id;
+    b.classList.toggle('active',id===String(selected));
+    b.onclick=()=>{selected=/^\d+$/.test(id)?Number(id):id;tab='definition';render()};
+  });
+  if(selected==='principles') content.innerHTML=renderPrinciples(principles);
+  else if(selected==='sections') content.innerHTML=renderSections(principles.sections||[]);
+  else {
+    content.innerHTML=renderModule(modules[selected],tab);
+    content.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+  }
+}
+async function start() {
+  try {
+    status.textContent='載入現行規範中…';
+    principles=await readJSON('principles.json');
+    modules=await Promise.all((principles.modules||[]).map(readJSON));
+    document.querySelector('#version').textContent=principles.version||'';
+    status.textContent=''; render();
+  } catch(error) {
+    status.textContent='載入失敗：'+error.message+' ';
+    const retry=document.createElement('button');retry.textContent='重試';retry.onclick=start;status.append(retry);
+  }
+}
+start();
+
+</script>
+</body>
+</html>
