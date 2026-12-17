@@ -4,7 +4,7 @@
   "definition": {
     "elements": [
       {
-        "id": "Outcome.D.Aspect",
+        "id": "D006",
         "name": "Aspect",
         "attrs": {
           "id": "ID",
@@ -12,7 +12,7 @@
         }
       },
       {
-        "id": "Outcome.D.Target",
+        "id": "D007",
         "name": "Target",
         "attrs": {
           "id": "ID",
@@ -29,16 +29,16 @@
     ],
     "relations": [
       {
-        "id": "Outcome.R.has_target",
-        "from": "Outcome.D.Aspect",
-        "to": "Outcome.D.Target",
+        "id": "R003",
+        "from": "D006",
+        "to": "D007",
         "from_card": "1..1",
         "to_card": "0..*"
       },
       {
-        "id": "Outcome.R.registered_check",
-        "from": "Outcome.D.Target",
-        "to": "Plan.D.Check",
+        "id": "R004",
+        "from": "D007",
+        "to": "D005",
         "from_card": "0..*",
         "to_card": "0..*"
       }
@@ -47,7 +47,7 @@
   "function": {
     "operations": [
       {
-        "id": "Outcome.F.add_aspect",
+        "id": "F025",
         "name": "add_aspect",
         "inputs": {
           "id": "ID",
@@ -56,7 +56,7 @@
         "effects": [
           {
             "create": {
-              "type": "Outcome.D.Aspect",
+              "type": "D006",
               "attrs": {
                 "id": "$input.id",
                 "title": "$input.title"
@@ -67,11 +67,11 @@
         ]
       },
       {
-        "id": "Outcome.F.add_target",
+        "id": "F026",
         "name": "add_target",
         "inputs": {
           "a": {
-            "ref": "Outcome.D.Aspect"
+            "ref": "D006"
           },
           "id": "ID",
           "criteria": "Text",
@@ -80,7 +80,7 @@
         "effects": [
           {
             "create": {
-              "type": "Outcome.D.Target",
+              "type": "D007",
               "attrs": {
                 "id": "$input.id",
                 "criteria": "$input.criteria",
@@ -92,7 +92,7 @@
           },
           {
             "link": [
-              "Outcome.R.has_target",
+              "R003",
               "$input.a",
               "$t"
             ]
@@ -100,20 +100,20 @@
         ]
       },
       {
-        "id": "Outcome.F.register_check",
+        "id": "F027",
         "name": "register_check",
         "inputs": {
           "t": {
-            "ref": "Outcome.D.Target"
+            "ref": "D007"
           },
           "c": {
-            "ref": "Plan.D.Check"
+            "ref": "D005"
           }
         },
         "effects": [
           {
             "link": [
-              "Outcome.R.registered_check",
+              "R004",
               "$t",
               "$input.c"
             ]
@@ -121,20 +121,20 @@
         ]
       },
       {
-        "id": "Outcome.F.unregister_check",
+        "id": "F028",
         "name": "unregister_check",
         "inputs": {
           "t": {
-            "ref": "Outcome.D.Target"
+            "ref": "D007"
           },
           "c": {
-            "ref": "Plan.D.Check"
+            "ref": "D005"
           }
         },
         "effects": [
           {
             "unlink": [
-              "Outcome.R.registered_check",
+              "R004",
               "$t",
               "$input.c"
             ]
@@ -142,11 +142,11 @@
         ]
       },
       {
-        "id": "Outcome.F.complete_target",
+        "id": "F029",
         "name": "complete_target",
         "inputs": {
           "t": {
-            "ref": "Outcome.D.Target"
+            "ref": "D007"
           }
         },
         "effects": [
@@ -159,11 +159,11 @@
         ]
       },
       {
-        "id": "Outcome.F.reopen_target",
+        "id": "F030",
         "name": "reopen_target",
         "inputs": {
           "t": {
-            "ref": "Outcome.D.Target"
+            "ref": "D007"
           }
         },
         "effects": [
@@ -176,18 +176,18 @@
         ]
       },
       {
-        "id": "Outcome.F.calculate_progress",
+        "id": "F031",
         "name": "calculate_progress",
         "inputs": {
           "a": {
-            "ref": "Outcome.D.Aspect"
+            "ref": "D006"
           }
         },
         "return": {
           "percent": {
             "part": {
               "sum": {
-                "relation": "Outcome.R.has_target",
+                "relation": "R003",
                 "from": "$input.a",
                 "attribute": "weight",
                 "where": {
@@ -200,7 +200,7 @@
             },
             "total": {
               "sum": {
-                "relation": "Outcome.R.has_target",
+                "relation": "R003",
                 "from": "$input.a",
                 "attribute": "weight"
               }
@@ -213,8 +213,8 @@
   "constraint": {
     "rules": [
       {
-        "id": "Outcome.C.complete",
-        "operation": "Outcome.F.complete_target",
+        "id": "C021",
+        "operation": "F029",
         "require": {
           "eq": [
             "$t.state",
@@ -223,8 +223,8 @@
         }
       },
       {
-        "id": "Outcome.C.reopen",
-        "operation": "Outcome.F.reopen_target",
+        "id": "C022",
+        "operation": "F030",
         "require": {
           "eq": [
             "$t.state",
@@ -233,13 +233,13 @@
         }
       },
       {
-        "id": "Outcome.C.has_check",
-        "operation": "Outcome.F.complete_target",
+        "id": "C023",
+        "operation": "F029",
         "require": {
           "gte": [
             {
               "count": {
-                "relation": "Outcome.R.registered_check",
+                "relation": "R004",
                 "from": "$t"
               }
             },
@@ -248,11 +248,11 @@
         }
       },
       {
-        "id": "Outcome.C.check_done",
-        "operation": "Outcome.F.complete_target",
+        "id": "C024",
+        "operation": "F029",
         "require": {
           "all": {
-            "relation": "Outcome.R.registered_check",
+            "relation": "R004",
             "from": "$t",
             "where": {
               "eq": [
@@ -264,8 +264,8 @@
         }
       },
       {
-        "id": "Outcome.C.register_check",
-        "operation": "Outcome.F.register_check",
+        "id": "C025",
+        "operation": "F027",
         "require": {
           "eq": [
             "$t.state",
@@ -274,8 +274,8 @@
         }
       },
       {
-        "id": "Outcome.C.unregister_check",
-        "operation": "Outcome.F.unregister_check",
+        "id": "C026",
+        "operation": "F028",
         "require": {
           "eq": [
             "$t.state",
@@ -287,12 +287,12 @@
   },
   "modes": {
     "Basic": {
-      "Outcome.C.has_check": false,
-      "Outcome.C.check_done": false
+      "C023": false,
+      "C024": false
     },
     "Verified": {
-      "Outcome.C.has_check": true,
-      "Outcome.C.check_done": true
+      "C023": true,
+      "C024": true
     }
   }
 }
