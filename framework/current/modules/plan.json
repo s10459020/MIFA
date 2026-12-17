@@ -4,7 +4,7 @@
   "definition": {
     "elements": [
       {
-        "id": "Plan.D.Task",
+        "id": "D004",
         "name": "Task",
         "attrs": {
           "id": "ID",
@@ -31,7 +31,7 @@
         }
       },
       {
-        "id": "Plan.D.Check",
+        "id": "D005",
         "name": "Check",
         "attrs": {
           "id": "ID",
@@ -47,16 +47,16 @@
     ],
     "relations": [
       {
-        "id": "Plan.R.depends_on",
-        "from": "Plan.D.Task",
-        "to": "Plan.D.Task",
+        "id": "R001",
+        "from": "D004",
+        "to": "D004",
         "from_card": "0..*",
         "to_card": "0..*"
       },
       {
-        "id": "Plan.R.task_check",
-        "from": "Plan.D.Task",
-        "to": "Plan.D.Check",
+        "id": "R002",
+        "from": "D004",
+        "to": "D005",
         "from_card": "0..*",
         "to_card": "0..*"
       }
@@ -65,7 +65,7 @@
   "function": {
     "operations": [
       {
-        "id": "Plan.F.add_task",
+        "id": "F010",
         "name": "add_task",
         "inputs": {
           "id": "ID",
@@ -82,7 +82,7 @@
         "effects": [
           {
             "create": {
-              "type": "Plan.D.Task",
+              "type": "D004",
               "attrs": {
                 "id": "$input.id",
                 "purpose": "$input.purpose",
@@ -96,11 +96,11 @@
         ]
       },
       {
-        "id": "Plan.F.revise_task",
+        "id": "F011",
         "name": "revise_task",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           },
           "purpose": "Text",
           "type": {
@@ -128,20 +128,20 @@
         ]
       },
       {
-        "id": "Plan.F.link_dep",
+        "id": "F012",
         "name": "link_dep",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           },
           "pre": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           }
         },
         "effects": [
           {
             "link": [
-              "Plan.R.depends_on",
+              "R001",
               "$t",
               "$input.pre"
             ]
@@ -149,20 +149,20 @@
         ]
       },
       {
-        "id": "Plan.F.unlink_dep",
+        "id": "F013",
         "name": "unlink_dep",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           },
           "pre": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           }
         },
         "effects": [
           {
             "unlink": [
-              "Plan.R.depends_on",
+              "R001",
               "$t",
               "$input.pre"
             ]
@@ -170,7 +170,7 @@
         ]
       },
       {
-        "id": "Plan.F.add_check",
+        "id": "F014",
         "name": "add_check",
         "inputs": {
           "id": "ID",
@@ -179,7 +179,7 @@
         "effects": [
           {
             "create": {
-              "type": "Plan.D.Check",
+              "type": "D005",
               "attrs": {
                 "id": "$input.id",
                 "title": "$input.title",
@@ -191,20 +191,20 @@
         ]
       },
       {
-        "id": "Plan.F.link_check",
+        "id": "F015",
         "name": "link_check",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           },
           "c": {
-            "ref": "Plan.D.Check"
+            "ref": "D005"
           }
         },
         "effects": [
           {
             "link": [
-              "Plan.R.task_check",
+              "R002",
               "$t",
               "$input.c"
             ]
@@ -212,20 +212,20 @@
         ]
       },
       {
-        "id": "Plan.F.unlink_check",
+        "id": "F016",
         "name": "unlink_check",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           },
           "c": {
-            "ref": "Plan.D.Check"
+            "ref": "D005"
           }
         },
         "effects": [
           {
             "unlink": [
-              "Plan.R.task_check",
+              "R002",
               "$t",
               "$input.c"
             ]
@@ -233,11 +233,11 @@
         ]
       },
       {
-        "id": "Plan.F.complete_check",
+        "id": "F017",
         "name": "complete_check",
         "inputs": {
           "c": {
-            "ref": "Plan.D.Check"
+            "ref": "D005"
           }
         },
         "effects": [
@@ -250,11 +250,11 @@
         ]
       },
       {
-        "id": "Plan.F.reopen_check",
+        "id": "F018",
         "name": "reopen_check",
         "inputs": {
           "c": {
-            "ref": "Plan.D.Check"
+            "ref": "D005"
           }
         },
         "effects": [
@@ -267,11 +267,11 @@
         ]
       },
       {
-        "id": "Plan.F.start_task",
+        "id": "F019",
         "name": "start_task",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           }
         },
         "effects": [
@@ -284,11 +284,11 @@
         ]
       },
       {
-        "id": "Plan.F.complete_task",
+        "id": "F020",
         "name": "complete_task",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           },
           "note": {
             "optional": "Text"
@@ -310,11 +310,11 @@
         ]
       },
       {
-        "id": "Plan.F.terminate_task",
+        "id": "F021",
         "name": "terminate_task",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           },
           "note": "Text"
         },
@@ -334,236 +334,255 @@
         ]
       },
       {
-        "id": "Plan.F.clear_tasks",
+        "id": "F022",
         "name": "clear_tasks",
         "inputs": {
           "p": {
-            "ref": "Project.D.Project"
+            "ref": "D001"
           }
         },
         "effects": [
           {
-            "delete_all": "Plan.D.Task"
+            "delete_all": "D004"
           }
         ]
       },
       {
-        "id": "Plan.F.planning",
+        "id": "F023",
         "name": "planning",
         "inputs": {
           "purpose": "Text"
         },
         "flow": {
-          "entry": "read",
+          "entry": "S008",
           "steps": [
             {
-              "id": "read",
+              "id": "S008",
               "kind": "read",
-              "next": "decide",
+              "next": "S009",
               "sources": [
-                "Project.D.Project",
-                "Plan.D.Task",
-                "Plan.D.Check",
-                "Plan.R.depends_on",
-                "Plan.R.task_check",
-                "Feedback.D.Issue"
+                "D001",
+                "D004",
+                "D005",
+                "R001",
+                "R002",
+                "D003"
               ],
-              "scope": "effective"
+              "scope": "effective",
+              "name": "read"
             },
             {
-              "id": "decide",
+              "id": "S009",
               "kind": "decision",
               "branches": {
-                "change": "apply",
-                "done": "done",
-                "blocked": "blocked"
-              }
+                "change": "S010",
+                "done": "S012",
+                "blocked": "S013"
+              },
+              "name": "decide"
             },
             {
-              "id": "apply",
+              "id": "S010",
               "kind": "call",
               "allowed": [
-                "Plan.F.add_task",
-                "Plan.F.revise_task",
-                "Plan.F.terminate_task",
-                "Plan.F.link_dep",
-                "Plan.F.unlink_dep",
-                "Plan.F.add_check",
-                "Plan.F.link_check",
-                "Plan.F.unlink_check"
+                "F010",
+                "F011",
+                "F021",
+                "F012",
+                "F013",
+                "F014",
+                "F015",
+                "F016"
               ],
-              "success": "read",
-              "failure": "refresh",
+              "success": "S008",
+              "failure": "S011",
               "conditions": {
-                "Plan.F.link_check": {
+                "F015": {
                   "eq": [
                     "$t.state",
                     "PENDING"
                   ]
                 },
-                "Plan.F.unlink_check": {
+                "F016": {
                   "eq": [
                     "$t.state",
                     "PENDING"
                   ]
                 }
-              }
+              },
+              "name": "apply"
             },
             {
-              "id": "refresh",
+              "id": "S011",
               "kind": "read",
               "branches": {
-                "known": "decide",
-                "unknown": "unknown"
+                "known": "S009",
+                "unknown": "S014"
               },
               "sources": [
-                "Project.D.Project",
-                "Plan.D.Task",
-                "Plan.D.Check",
-                "Plan.R.depends_on",
-                "Plan.R.task_check",
-                "Feedback.D.Issue"
+                "D001",
+                "D004",
+                "D005",
+                "R001",
+                "R002",
+                "D003"
               ],
-              "scope": "effective"
+              "scope": "effective",
+              "name": "refresh"
             },
             {
-              "id": "done",
+              "id": "S012",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "name": "done"
             },
             {
-              "id": "blocked",
+              "id": "S013",
               "kind": "end",
-              "result": "BLOCKED"
+              "result": "BLOCKED",
+              "name": "blocked"
             },
             {
-              "id": "unknown",
+              "id": "S014",
               "kind": "end",
-              "result": "UNKNOWN"
+              "result": "UNKNOWN",
+              "name": "unknown"
             }
           ]
         },
         "description": "REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。"
       },
       {
-        "id": "Plan.F.execute_task",
+        "id": "F024",
         "name": "execute_task",
         "description": "執行者依 Task 目的執行各 Type 方法。須先合法啟動 Task；阻塞保留現況，未知先核對效果。",
         "inputs": {
           "t": {
-            "ref": "Plan.D.Task"
+            "ref": "D004"
           }
         },
         "flow": {
-          "entry": "read",
+          "entry": "S015",
           "steps": [
             {
-              "id": "read",
+              "id": "S015",
               "kind": "read",
               "sources": [
-                "Plan.D.Task",
-                "Plan.D.Check",
-                "Plan.R.task_check",
-                "Plan.R.depends_on"
+                "D004",
+                "D005",
+                "R002",
+                "R001"
               ],
               "scope": "effective",
-              "next": "type"
+              "next": "S016",
+              "name": "read"
             },
             {
-              "id": "type",
+              "id": "S016",
               "kind": "decision",
               "description": "依 ACTIVE Task 的主要 Type 選擇工作方法。",
               "branches": {
-                "RESEARCH": "research",
-                "IMPLEMENTATION": "implementation",
-                "RECONCILIATION": "reconcile",
-                "REPLAN": "replan",
-                "blocked": "blocked"
-              }
+                "RESEARCH": "S017",
+                "IMPLEMENTATION": "S018",
+                "RECONCILIATION": "S019",
+                "REPLAN": "S020",
+                "blocked": "S025"
+              },
+              "name": "type"
             },
             {
-              "id": "research",
+              "id": "S017",
               "kind": "decision",
               "description": "依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。",
               "branches": {
-                "more": "research",
-                "ready": "verify",
-                "blocked": "blocked"
-              }
+                "more": "S017",
+                "ready": "S021",
+                "blocked": "S025"
+              },
+              "name": "research"
             },
             {
-              "id": "implementation",
+              "id": "S018",
               "kind": "decision",
               "description": "依 task_types.IMPLEMENTATION 執行合法修改及驗證。",
               "branches": {
-                "more": "implementation",
-                "ready": "verify",
-                "blocked": "blocked"
-              }
+                "more": "S018",
+                "ready": "S021",
+                "blocked": "S025"
+              },
+              "name": "implementation"
             },
             {
-              "id": "reconcile",
+              "id": "S019",
               "kind": "call",
               "allowed": [
-                "Feedback.F.integrate"
+                "F008"
               ],
-              "success": "verify",
-              "failure": "unknown"
+              "success": "S021",
+              "failure": "S026",
+              "name": "reconcile"
             },
             {
-              "id": "replan",
+              "id": "S020",
               "kind": "call",
               "allowed": [
-                "Plan.F.planning"
+                "F023"
               ],
-              "success": "verify",
-              "failure": "unknown"
+              "success": "S021",
+              "failure": "S026",
+              "name": "replan"
             },
             {
-              "id": "verify",
+              "id": "S021",
               "kind": "read",
               "sources": [
-                "Plan.D.Task",
-                "Plan.D.Check",
-                "Plan.R.task_check",
-                "Plan.R.depends_on"
+                "D004",
+                "D005",
+                "R002",
+                "R001"
               ],
               "scope": "effective",
-              "next": "assess"
+              "next": "S022",
+              "name": "verify"
             },
             {
-              "id": "assess",
+              "id": "S022",
               "kind": "decision",
               "description": "核對原 Task 交付與 Check。",
               "branches": {
-                "pass": "complete",
-                "more": "type",
-                "blocked": "blocked"
-              }
+                "pass": "S023",
+                "more": "S016",
+                "blocked": "S025"
+              },
+              "name": "assess"
             },
             {
-              "id": "complete",
+              "id": "S023",
               "kind": "call",
               "allowed": [
-                "Plan.F.complete_task"
+                "F020"
               ],
-              "success": "done",
-              "failure": "unknown"
+              "success": "S024",
+              "failure": "S026",
+              "name": "complete"
             },
             {
-              "id": "done",
+              "id": "S024",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "name": "done"
             },
             {
-              "id": "blocked",
+              "id": "S025",
               "kind": "end",
-              "result": "BLOCKED"
+              "result": "BLOCKED",
+              "name": "blocked"
             },
             {
-              "id": "unknown",
+              "id": "S026",
               "kind": "end",
-              "result": "UNKNOWN"
+              "result": "UNKNOWN",
+              "name": "unknown"
             }
           ]
         }
@@ -573,22 +592,22 @@
   "constraint": {
     "rules": [
       {
-        "id": "Plan.C.acyclic",
+        "id": "C008",
         "require": {
-          "acyclic": "Plan.R.depends_on"
+          "acyclic": "R001"
         },
         "scope": "all"
       },
       {
-        "id": "Plan.C.add",
-        "operation": "Plan.F.add_task",
+        "id": "C009",
+        "operation": "F010",
         "require": {
           "nonblank": "$input.purpose"
         }
       },
       {
-        "id": "Plan.C.revise",
-        "operation": "Plan.F.revise_task",
+        "id": "C010",
+        "operation": "F011",
         "require": {
           "and": [
             {
@@ -604,8 +623,8 @@
         }
       },
       {
-        "id": "Plan.C.link",
-        "operation": "Plan.F.link_dep",
+        "id": "C011",
+        "operation": "F012",
         "require": {
           "and": [
             {
@@ -624,8 +643,8 @@
         }
       },
       {
-        "id": "Plan.C.unlink",
-        "operation": "Plan.F.unlink_dep",
+        "id": "C012",
+        "operation": "F013",
         "require": {
           "eq": [
             "$t.state",
@@ -634,8 +653,8 @@
         }
       },
       {
-        "id": "Plan.C.start",
-        "operation": "Plan.F.start_task",
+        "id": "C013",
+        "operation": "F019",
         "require": {
           "and": [
             {
@@ -646,7 +665,7 @@
             },
             {
               "all": {
-                "relation": "Plan.R.depends_on",
+                "relation": "R001",
                 "from": "$t",
                 "where": {
                   "eq": [
@@ -660,8 +679,8 @@
         }
       },
       {
-        "id": "Plan.C.complete",
-        "operation": "Plan.F.complete_task",
+        "id": "C014",
+        "operation": "F020",
         "require": {
           "and": [
             {
@@ -672,7 +691,7 @@
             },
             {
               "all": {
-                "relation": "Plan.R.task_check",
+                "relation": "R002",
                 "from": "$t",
                 "where": {
                   "eq": [
@@ -686,8 +705,8 @@
         }
       },
       {
-        "id": "Plan.C.terminate",
-        "operation": "Plan.F.terminate_task",
+        "id": "C015",
+        "operation": "F021",
         "require": {
           "and": [
             {
@@ -713,8 +732,8 @@
         }
       },
       {
-        "id": "Plan.C.check_done",
-        "operation": "Plan.F.complete_check",
+        "id": "C016",
+        "operation": "F017",
         "require": {
           "eq": [
             "$c.state",
@@ -723,8 +742,8 @@
         }
       },
       {
-        "id": "Plan.C.check_open",
-        "operation": "Plan.F.reopen_check",
+        "id": "C017",
+        "operation": "F018",
         "require": {
           "eq": [
             "$c.state",
@@ -733,8 +752,8 @@
         }
       },
       {
-        "id": "Plan.C.clear",
-        "operation": "Plan.F.clear_tasks",
+        "id": "C018",
+        "operation": "F022",
         "require": {
           "eq": [
             "$p.state",
@@ -743,15 +762,15 @@
         }
       },
       {
-        "id": "Plan.C.plan",
-        "operation": "Plan.F.planning",
+        "id": "C019",
+        "operation": "F023",
         "require": {
           "nonblank": "$input.purpose"
         }
       },
       {
-        "id": "Plan.C.execute",
-        "operation": "Plan.F.execute_task",
+        "id": "C020",
+        "operation": "F024",
         "require": {
           "eq": [
             "$t.state",
