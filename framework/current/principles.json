@@ -47,6 +47,7 @@
   "definition_rules": {
     "element": "Element 是模組內具名的結構定義單位。每項定義具有全域唯一的 id、name 與 attrs；id 識別定義，name 為顯示名稱，attrs 定義該元件可承載的屬性。元件無內建行為種類。",
     "attribute": "Attribute 屬於一個 Element，以 attrs 的鍵表示名稱、值表示型別規格。實例依此保存屬性值。若宣告名為 id、型別為 ID 的屬性，該值識別該型別的實例，與 Element 定義的 id 分開。",
-    "relation": "Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID；基數限制每端實例可連結的對端數量。關係連結具體實例。"
+    "relation": "Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID；基數限制每端實例可連結的對端數量。關係連結具體實例。",
+    "identifier": "規範定義 ID 使用類別字母與三位流水號。D 為 Element，R 為 Relation，F 為 Function，C 為 Constraint；全域唯一，引用使用原 ID。實例 id 的 ID 型別維持非空字串。 流程節點使用 S 與三位流水號，僅在所屬流程內引用；節點名稱保留用途。"
   }
 }
