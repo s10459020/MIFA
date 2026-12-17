@@ -81,6 +81,9 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 .routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
 .routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .routewires .edge text{font-size:11px}
+.relation-key{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:14px}
+.relation-key h3{font-size:15px;margin:0}.relation-key .opcard{text-align:left}
+.relation-key small{margin-left:8px;color:#586e82}
 </style>
 </head>
 <body>
@@ -339,8 +342,12 @@ function dataDiagram(module=null){
  for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
  const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
  const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
- const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:(r.id||r.name||'Relation')+' '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
- return nodes.length?register('data-structure',nodes,edges):'<p class="muted">無元件</p>';
+ const numbered=rels.map((r,i)=>({r,code:'R'+String(i+1).padStart(2,'0')}));
+ const edges=numbered.map(({r,code})=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:code+' · '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
+ infoRegistry['relation-key']={nodes:numbered.map(({r,code})=>({name:code,description:endpointName(r.from,idx)+' → '+endpointName(r.to,idx),raw:JSON.stringify(r,null,2)}))};
+ const key=numbered.length?'<div class="relation-key"><h3>關係對照</h3>'+numbered.map(({r,code},i)=>
+  '<button class="opcard" data-relkey="'+i+'"><strong>'+esc(code)+'</strong> '+esc(idx.get(r.from)?.item.name||r.from)+' → '+esc(idx.get(r.to)?.item.name||r.to)+' <small>'+esc(r.from_card||'')+' : '+esc(r.to_card||'')+'</small></button>').join('')+'</div>':'';
+ return nodes.length?register('data-structure',nodes,edges)+key:'<p class="muted">無元件</p>';
 }
 function structuredStructure(m){
  return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
@@ -411,10 +418,14 @@ function structuredArchitecture(){
   if(m.parent)add(m.module,m.parent,'繼承');
   scan(m.definition,m.module);scan(m.function,m.module);scan(m.constraint,m.module);
  }
- const nodes=mods.map(m=>({name:m.module,description:'模組 · '+m.module,raw:JSON.stringify({module:m.module,parent:m.parent},null,2)}));
- const edges=[...deps.values()].map(d=>({a:moduleIds.get(d.from),b:moduleIds.get(d.to),label:d.why.has('繼承')&&d.why.size===1?'繼承':'依賴',raw:[...d.why].join('\n')}));
- return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭由使用者模組指向被引用模組。點選連線查看引用。</p>'+
-  register('architecture',nodes,edges)+'</section>';
+
+ let out='<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">每張卡片列出此模組引用的其他模組。</p><div class="specgrid">';
+ for(const m of mods){
+  const links=[...deps.values()].filter(d=>d.from===m.module);
+  out+='<article class="specnode"><button class="opcard" data-open-module="'+moduleIds.get(m.module)+'"><strong>'+esc(m.module)+'</strong></button>'+
+   (links.length?links.map(d=>'<div>'+esc(d.why.has('繼承')?'繼承':'依賴')+' → '+esc(d.to)+'</div>').join(''):'<span class="muted">無外部依賴</span>')+'</article>';
+ }
+ return out+'</div></section>';
 }
 function renderStructured(){
  observer.disconnect();infoRegistry={};
@@ -433,6 +444,7 @@ function renderStructured(){
  }
  main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
  main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+ main.querySelectorAll('[data-relkey]').forEach(b=>b.onclick=()=>showInfo('relation-key','node',Number(b.dataset.relkey)));
  main.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>showInfo('structured-operations','node',Number(b.dataset.sop)));
  main.querySelectorAll('[data-srule]').forEach(b=>b.onclick=()=>showInfo('structured-rules','node',Number(b.dataset.srule)));
  main.querySelectorAll('[data-open-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.openModule);view='structure';render()});
