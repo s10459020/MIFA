@@ -343,14 +343,7 @@ function dataDiagram(module=null){
  return nodes.length?register('data-structure',nodes,edges):'<p class="muted">無元件</p>';
 }
 function structuredStructure(m){
- const idx=structuredIndex(), local=safeArray(m.definition?.elements), rels=safeArray(m.definition?.relations);
- infoRegistry['structured-elements']={nodes:local.map(e=>({name:e.name,raw:JSON.stringify(e,null,2)}))};
- let out='<h1>'+esc(m.module)+'</h1>';
- if(local.length)out+='<section class="surface"><h2>元件</h2><div class="specgrid">'+local.map((e,i)=>
-  '<button class="specnode" data-snode="'+i+'"><strong>'+esc(e.name||e.id)+'</strong><span class="muted">'+esc(e.id)+'</span>'+
-  '<span class="gnattrs">'+Object.entries(e.attrs||{}).map(([k,v])=>'<span><b>'+esc(k)+'</b><em>'+esc(typeLabel(v))+'</em></span>').join('')+'</span></button>').join('')+'</div></section>';
- if(rels.length)out+='<section class="surface"><h2>資訊關係</h2>'+relationCards(rels,'structured-local-rel',idx)+'</section>';
- return out;
+ return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
 }
 function structuredFlow(op,opIndex){
  const steps=op.flow.steps, ids=steps.map(s=>s.id), prefix='flow-'+opIndex+'-';
@@ -402,19 +395,26 @@ function structuredBehavior(m){
  return out;
 }
 function structuredArchitecture(){
- const idx=structuredIndex();
- let out='<h1>模組架構</h1><section class="surface"><h2>整體資料結構圖</h2>'+dataDiagram()+'</section><section class="surface"><h2>模組</h2><div class="specgrid">'+
-  mods.map((m,i)=>'<button class="specnode" data-open-module="'+i+'"><strong>'+esc(m.module)+'</strong>'+
-   '<span class="muted">'+esc(Object.keys(m.modes||{}).join(' / '))+'</span></button>').join('')+'</div></section>';
- const inheritance=mods.filter(m=>m.parent).map(m=>({name:'繼承 · '+m.module,from:m.parent,to:m.module}));
- if(inheritance.length)out+='<section class="surface"><h2>模組繼承</h2>'+relationCards(inheritance,'structured-inheritance',idx)+'</section>';
- const cross=[];
- for(const m of mods)for(const r of safeArray(m.definition?.relations)){
-  const a=idx.get(r.from)?.module,b=idx.get(r.to)?.module;
-  if(a&&b&&a!==b)cross.push(r);
+ const idx=structuredIndex(), moduleIds=new Map(mods.map((m,i)=>[m.module,i]));
+ const deps=new Map();
+ function add(from,to,why){
+  if(from===to||!moduleIds.has(from)||!moduleIds.has(to))return;
+  const key=from+'|'+to;if(!deps.has(key))deps.set(key,{from,to,why:new Set()});
+  deps.get(key).why.add(why);
  }
- if(cross.length)out+='<section class="surface"><h2>跨模組資訊關係</h2>'+relationCards(cross,'structured-cross-rel',idx)+'</section>';
- return out;
+ function scan(v,owner){
+  if(typeof v==='string'){const target=idx.get(v);if(target)add(owner,target.module,v)}
+  else if(Array.isArray(v))v.forEach(x=>scan(x,owner));
+  else if(v&&typeof v==='object')Object.values(v).forEach(x=>scan(x,owner));
+ }
+ for(const m of mods){
+  if(m.parent)add(m.module,m.parent,'繼承');
+  scan(m.definition,m.module);scan(m.function,m.module);scan(m.constraint,m.module);
+ }
+ const nodes=mods.map(m=>({name:m.module,description:'模組 · '+m.module,raw:JSON.stringify({module:m.module,parent:m.parent},null,2)}));
+ const edges=[...deps.values()].map(d=>({a:moduleIds.get(d.from),b:moduleIds.get(d.to),label:d.why.has('繼承')&&d.why.size===1?'繼承':'依賴',raw:[...d.why].join('\n')}));
+ return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭由使用者模組指向被引用模組。點選連線查看引用。</p>'+
+  register('architecture',nodes,edges)+'</section>';
 }
 function renderStructured(){
  observer.disconnect();infoRegistry={};
