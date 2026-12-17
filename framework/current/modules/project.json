@@ -4,7 +4,7 @@
   "definition": {
     "elements": [
       {
-        "id": "Project.D.Project",
+        "id": "D001",
         "name": "Project",
         "attrs": {
           "id": "ID",
@@ -22,7 +22,7 @@
   "function": {
     "operations": [
       {
-        "id": "Project.F.init_project",
+        "id": "F001",
         "name": "init_project",
         "inputs": {
           "id": "ID"
@@ -30,7 +30,7 @@
         "effects": [
           {
             "create": {
-              "type": "Project.D.Project",
+              "type": "D001",
               "attrs": {
                 "id": "$input.id",
                 "state": "ACTIVE"
@@ -41,11 +41,11 @@
         ]
       },
       {
-        "id": "Project.F.close_project",
+        "id": "F002",
         "name": "close_project",
         "inputs": {
           "p": {
-            "ref": "Project.D.Project"
+            "ref": "D001"
           }
         },
         "effects": [
@@ -62,20 +62,20 @@
   "constraint": {
     "rules": [
       {
-        "id": "Project.C.init",
-        "operation": "Project.F.init_project",
+        "id": "C001",
+        "operation": "F001",
         "require": {
           "eq": [
             {
-              "size": "Project.D.Project"
+              "size": "D001"
             },
             0
           ]
         }
       },
       {
-        "id": "Project.C.close",
-        "operation": "Project.F.close_project",
+        "id": "C002",
+        "operation": "F002",
         "require": {
           "eq": [
             "$p.state",
