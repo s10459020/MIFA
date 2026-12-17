@@ -444,6 +444,129 @@
           ]
         },
         "description": "REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。"
+      },
+      {
+        "id": "Plan.F.execute_task",
+        "name": "execute_task",
+        "description": "執行者依 Task 目的執行各 Type 方法。須先合法啟動 Task；阻塞保留現況，未知先核對效果。",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          }
+        },
+        "flow": {
+          "entry": "read",
+          "steps": [
+            {
+              "id": "read",
+              "kind": "read",
+              "sources": [
+                "Plan.D.Task",
+                "Plan.D.Check",
+                "Plan.R.task_check",
+                "Plan.R.depends_on"
+              ],
+              "scope": "effective",
+              "next": "type"
+            },
+            {
+              "id": "type",
+              "kind": "decision",
+              "description": "依 ACTIVE Task 的主要 Type 選擇工作方法。",
+              "branches": {
+                "RESEARCH": "research",
+                "IMPLEMENTATION": "implementation",
+                "RECONCILIATION": "reconcile",
+                "REPLAN": "replan",
+                "blocked": "blocked"
+              }
+            },
+            {
+              "id": "research",
+              "kind": "decision",
+              "description": "依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。",
+              "branches": {
+                "more": "research",
+                "ready": "verify",
+                "blocked": "blocked"
+              }
+            },
+            {
+              "id": "implementation",
+              "kind": "decision",
+              "description": "依 task_types.IMPLEMENTATION 執行合法修改及驗證。",
+              "branches": {
+                "more": "implementation",
+                "ready": "verify",
+                "blocked": "blocked"
+              }
+            },
+            {
+              "id": "reconcile",
+              "kind": "call",
+              "allowed": [
+                "Feedback.F.integrate"
+              ],
+              "success": "verify",
+              "failure": "unknown"
+            },
+            {
+              "id": "replan",
+              "kind": "call",
+              "allowed": [
+                "Plan.F.planning"
+              ],
+              "success": "verify",
+              "failure": "unknown"
+            },
+            {
+              "id": "verify",
+              "kind": "read",
+              "sources": [
+                "Plan.D.Task",
+                "Plan.D.Check",
+                "Plan.R.task_check",
+                "Plan.R.depends_on"
+              ],
+              "scope": "effective",
+              "next": "assess"
+            },
+            {
+              "id": "assess",
+              "kind": "decision",
+              "description": "核對原 Task 交付與 Check。",
+              "branches": {
+                "pass": "complete",
+                "more": "type",
+                "blocked": "blocked"
+              }
+            },
+            {
+              "id": "complete",
+              "kind": "call",
+              "allowed": [
+                "Plan.F.complete_task"
+              ],
+              "success": "done",
+              "failure": "unknown"
+            },
+            {
+              "id": "done",
+              "kind": "end",
+              "result": "DONE"
+            },
+            {
+              "id": "blocked",
+              "kind": "end",
+              "result": "BLOCKED"
+            },
+            {
+              "id": "unknown",
+              "kind": "end",
+              "result": "UNKNOWN"
+            }
+          ]
+        }
       }
     ]
   },
@@ -624,6 +747,16 @@
         "operation": "Plan.F.planning",
         "require": {
           "nonblank": "$input.purpose"
+        }
+      },
+      {
+        "id": "Plan.C.execute",
+        "operation": "Plan.F.execute_task",
+        "require": {
+          "eq": [
+            "$t.state",
+            "ACTIVE"
+          ]
         }
       }
     ]
