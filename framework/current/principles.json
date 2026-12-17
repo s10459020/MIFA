@@ -1,8 +1,9 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.4",
   "status": "開發候選",
   "modules": [
     "modules/project.json",
+    "modules/feedback.json",
     "modules/plan.json",
     "modules/outcome.json"
   ],
@@ -38,9 +39,14 @@
     "percent": "100 × part / total；total 為 0 時回傳 null"
   },
   "values": "$input.x 為輸入；$變數.欄位為實例屬性；其餘字串為常值。create 的 as 綁定新實例；all 的 $item 為每個終點。",
-  "effects": "create 建立並綁定實例；set 更新屬性；link/unlink 新增／移除指定關係；delete_all 刪除指定型別實例與其關係。重複建立、缺失引用或移除不存在關係均拒絕。",
-  "types": "ID 為非空字串；Text 為字串；PositiveInt 為大於零整數；enum 為列舉值；optional 缺省為 null；ref 為指定型別的實例 ID。每型別 id 唯一。",
+  "effects": "create 建立並綁定實例；set 更新屬性；link/unlink 新增／移除指定關係；delete_all 刪除指定型別實例與其關係。重複建立、缺失引用或移除不存在關係均拒絕。 delete 刪除指定實例及其關係；有必要引用時須先解除或拒絕。",
+  "types": "ID 為非空字串；Text 為字串；PositiveInt 為大於零整數；enum 為列舉值；optional 缺省為 null；ref 為指定型別的實例 ID。每型別 id 唯一。 Bool 為布林值。",
   "progress": "Aspect 進度為其 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。計算不寫入 Target。",
   "scope": "候選規格。Check 與 Target 狀態分開；Verified 僅在認列 Target 時檢查關聯 Check。成果成立由呼叫者判定；後續 Check 重開不自動變更 Target。",
-  "query": "Function 的 return 求值並回傳，不更新資料。"
+  "query": "Function 的 return 求值並回傳，不更新資料。 read 流程讀取指定來源的有效集合；語意統整由執行者依流程提出並確認，查詢不寫入。 return.collection 指定 Element 時回傳其有效實例集合。effects.delete 指定已綁定實例，刪除該實例及其關係；必要資料完整性由操作前確認與提交後約束共同保護。",
+  "definition_rules": {
+    "element": "Element 是模組內具名的結構定義單位。每項定義具有全域唯一的 id、name 與 attrs；id 識別定義，name 為顯示名稱，attrs 定義該元件可承載的屬性。元件無內建行為種類。",
+    "attribute": "Attribute 屬於一個 Element，以 attrs 的鍵表示名稱、值表示型別規格。實例依此保存屬性值。若宣告名為 id、型別為 ID 的屬性，該值識別該型別的實例，與 Element 定義的 id 分開。",
+    "relation": "Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID；基數限制每端實例可連結的對端數量。關係連結具體實例。"
+  }
 }
