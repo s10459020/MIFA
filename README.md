@@ -1,29 +1,15 @@
 # MIFA
 
-模組定義與協同運作框架的探索版本。
+模組定義與協同運作框架。
 
-## 版本索引
+## 目錄
 
-| 版本 | 主要內容 |
-|---|---|
-| [0.0.0.1](specs/MIFA-0.0.0.1.md) | 基礎規範、三層架構與繼承 |
-| [0.0.0.2](specs/MIFA-0.0.0.2.md) | Project 根模組 |
-| [0.0.0.3](specs/MIFA-0.0.0.3.md) | Task 子模組 |
-| [0.0.0.4](specs/MIFA-0.0.0.4.md) | Check、完成與終止 |
-| [0.0.0.5](specs/MIFA-0.0.0.5.md) | 工作流與前置依賴 |
-| [0.0.0.6](specs/MIFA-0.0.0.6.md) | Project／Task 精簡與 Check 獨立更新 |
-| [0.0.0.7](specs/MIFA-0.0.0.7.md) | Aspect／Target 成果軌與 Task／Check 執行軌分離 |
+- `framework/current/principles.json`：現行原則與模組清單
+- `framework/current/modules/`：現行模組規範
+- `framework/history/`：歷史版本原件
+- `reader/`：規範閱讀器
+- `.github/workflows/pages.yml`：GitHub Pages 部署流程
 
-| [0.0.0.8](specs/MIFA-0.0.0.8.md) | 模組規範整理與閱讀器試用 |
+現行探索版為 **0.0.0.8**。閱讀器直接讀取 `framework/current/`，不進行版本搜尋。各專案的 L3 實例由各專案保存。
 
-目前最新探索版為 **0.0.0.8**。
-
-## 現行規範與閱讀器
-
-- [現行規範](current/MIFA.md) 保存在 `current/`。
-- [閱讀器](https://s10459020.github.io/MIFA/) 位於 `docs/`，直接讀取現行規範。
-- `specs/` 保存已出版版本快照。
-
-0.0.0.1–0.0.0.5 由原 TWINMOD 5.0.0.1–5.0.0.5 文件轉為 Markdown，保留原文中的歷史版號。0.0.0.6 起使用 MIFA 規格稿。歷史版本供追溯，現行設計以最新版本為準。
-
-版本完成出版後才更新此儲存庫。各專案的 L3 實例由各專案自行保存。
+Pages 的發佈來源需設為 GitHub Actions。

@@ -1,0 +1,31 @@
+{
+  "version": "0.0.0.8",
+  "title": "MIFA｜模組規範整理",
+  "status": "探索版",
+  "description": "狀態：探索版。承接 0.0.0.7。本版整理規範呈現，維持 Aspect → Target 與 Task → Check 分離；暫不建立 Target ↔ Check 關係。歷史版本保留。",
+  "principles": "三個構成為 Definition、Function、Constraint。Definition 包含 Element、屬性與 Relation；Function 定義目標、輸入與效果；Constraint 定義結構不變量及操作准入條件。每項定義可附 description，說明用途、用法與制定方向。description 不代替可判定的條件。\n\n沿用單一繼承、只增不刪與限制收緊。操作以 create、delete、link、unlink、set 組成，同一操作的效果具原子性。未宣告操作不允許。葉節點檢查單樹閉包、引用完備、狀態與基數健全、條件無矛盾、不變量相容。",
+  "module_intro": "每個定義的 description 屬於 L2。L3 保存實例值。下列為結構化設計表示，文字中的條件及效果尚未經機械檢查器驗證。",
+  "modules": [
+    "modules/project.json",
+    "modules/task.json",
+    "modules/outcome.json"
+  ],
+  "sections": [
+    {
+      "title": "L3 · 專案實例",
+      "content": "每個 L3 保存一個 Project、所採模組快照與其元件實例及關係。實際資料由各專案保存，交付原件以 Ref 引用。MIFA 定義各層儲存規格，亦可作為自己的 L3 專案。"
+    },
+    {
+      "title": "本版關係",
+      "content": "- Aspect → Target：成果清單。\n- Task → Check：工作檢核。\n- Task → Task：工作前置依賴。\n- Target 與 Check 的連動留至下一版研究。"
+    },
+    {
+      "title": "本版範圍",
+      "content": "本版為設計規格，尚無可執行的完整驗證器。模組擴充語法、儲存格式及成果認列行為仍需後續驗證。"
+    },
+    {
+      "title": "規範資源",
+      "content": "現行規範保存於 `current/MIFA.md`。版本快照保存於 `specs/`。閱讀器位於 `docs/`，直接讀取現行規範。各專案的 L3 實例由各專案保存。"
+    }
+  ]
+}

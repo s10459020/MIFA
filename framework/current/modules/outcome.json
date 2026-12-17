@@ -1,0 +1,74 @@
+{
+  "module": "Outcome",
+  "parent": "Task",
+  "definition": {
+    "elements": [
+      {
+        "name": "Aspect",
+        "description": "依成果內容分類面向，容納該面向的 Target 清單。",
+        "attrs": {
+          "id": "ID",
+          "title": "Text"
+        }
+      },
+      {
+        "name": "Target",
+        "description": "定義所屬 Aspect 下可獨立評估的預期成果及完整成立標準。",
+        "attrs": {
+          "id": "ID",
+          "criteria": "Text"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "name": "has_target",
+        "description": "表達每個 Target 所屬的 Aspect。",
+        "from": "Aspect (aspect)",
+        "to": "Target (target)",
+        "from_card": "1..1",
+        "to_card": "0..*"
+      }
+    ]
+  },
+  "function": {
+    "operations": [
+      {
+        "name": "add_aspect",
+        "description": "建立成果面向。",
+        "inputs": [
+          "id: ID",
+          "title: Text"
+        ],
+        "effects": [
+          "create(a: Aspect { id: input.id, title: input.title })"
+        ]
+      },
+      {
+        "name": "add_target",
+        "description": "建立成果清單項目並連結其面向。",
+        "target": "a: Aspect",
+        "inputs": [
+          "id: ID",
+          "criteria: Text"
+        ],
+        "effects": [
+          "create(t: Target { id: input.id, criteria: input.criteria })",
+          "link(has_target, a, t)"
+        ]
+      }
+    ]
+  },
+  "constraint": {
+    "always": [
+      "UNIQUE(Aspect.id)",
+      "UNIQUE(Target.id)"
+    ],
+    "allow_only_when": [],
+    "forbid_when": []
+  },
+  "notes": {
+    "before": "目前以 Task 為父模組形成單一繼承葉，供單一 L3 同時使用兩軌定義。此位置為本版的組合方式，仍可在後續研究繼承適切性。",
+    "after": "M2 透過 extend_op(close_project) 補入清除 has_target、Target 與 Aspect 的效果。兩軌間沒有 uses_check，不以 Task 或 Check 完成推定 Target 成立。成果判定與認列操作尚待定義。"
+  }
+}
