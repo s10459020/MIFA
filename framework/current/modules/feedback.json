@@ -4,7 +4,7 @@
   "definition": {
     "elements": [
       {
-        "id": "Feedback.D.Feedback",
+        "id": "D002",
         "name": "Feedback",
         "description": "快速保存自由描述的改善意見。",
         "attrs": {
@@ -16,7 +16,7 @@
         }
       },
       {
-        "id": "Feedback.D.Issue",
+        "id": "D003",
         "name": "Issue",
         "description": "保存統整後可持續取得的主題。",
         "attrs": {
@@ -31,7 +31,7 @@
   "function": {
     "operations": [
       {
-        "id": "Feedback.F.add_feedback",
+        "id": "F003",
         "name": "add_feedback",
         "description": "快速記錄，允許重複。",
         "inputs": {
@@ -44,7 +44,7 @@
         "effects": [
           {
             "create": {
-              "type": "Feedback.D.Feedback",
+              "type": "D002",
               "attrs": {
                 "id": "$input.id",
                 "content": "$input.content",
@@ -56,7 +56,7 @@
         ]
       },
       {
-        "id": "Feedback.F.add_issue",
+        "id": "F004",
         "name": "add_issue",
         "description": "建立統整後的主題。",
         "inputs": {
@@ -67,7 +67,7 @@
         "effects": [
           {
             "create": {
-              "type": "Feedback.D.Issue",
+              "type": "D003",
               "attrs": {
                 "id": "$input.id",
                 "title": "$input.title",
@@ -79,12 +79,12 @@
         ]
       },
       {
-        "id": "Feedback.F.revise_issue",
+        "id": "F005",
         "name": "revise_issue",
         "description": "補充既有主題，保留有意義的差異。",
         "inputs": {
           "i": {
-            "ref": "Feedback.D.Issue"
+            "ref": "D003"
           },
           "title": "Text",
           "content": "Text"
@@ -105,12 +105,12 @@
         ]
       },
       {
-        "id": "Feedback.F.remove_feedback",
+        "id": "F006",
         "name": "remove_feedback",
         "description": "僅在確認資訊已由 Issue 承接後清除。",
         "inputs": {
           "f": {
-            "ref": "Feedback.D.Feedback"
+            "ref": "D002"
           },
           "confirmed": "Bool"
         },
@@ -121,12 +121,12 @@
         ]
       },
       {
-        "id": "Feedback.F.remove_issue",
+        "id": "F007",
         "name": "remove_issue",
         "description": "確認處理完成且無須保留後移除。",
         "inputs": {
           "i": {
-            "ref": "Feedback.D.Issue"
+            "ref": "D003"
           },
           "confirmed": "Bool"
         },
@@ -137,88 +137,95 @@
         ]
       },
       {
-        "id": "Feedback.F.integrate",
+        "id": "F008",
         "name": "integrate",
         "inputs": {},
         "description": "由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。",
         "flow": {
-          "entry": "read",
+          "entry": "S001",
           "steps": [
             {
-              "id": "read",
+              "id": "S001",
               "kind": "read",
               "sources": [
-                "Feedback.D.Feedback",
-                "Feedback.D.Issue"
+                "D002",
+                "D003"
               ],
               "scope": "effective",
-              "next": "decide"
+              "next": "S002",
+              "name": "read"
             },
             {
-              "id": "decide",
+              "id": "S002",
               "kind": "decision",
               "branches": {
-                "change": "apply",
-                "done": "done",
-                "blocked": "blocked"
-              }
+                "change": "S003",
+                "done": "S005",
+                "blocked": "S006"
+              },
+              "name": "decide"
             },
             {
-              "id": "apply",
+              "id": "S003",
               "kind": "call",
               "allowed": [
-                "Feedback.F.add_issue",
-                "Feedback.F.revise_issue",
-                "Feedback.F.remove_feedback"
+                "F004",
+                "F005",
+                "F006"
               ],
               "conditions": {
-                "Feedback.F.remove_feedback": {
+                "F006": {
                   "eq": [
                     "$input.confirmed",
                     true
                   ]
                 }
               },
-              "success": "read",
-              "failure": "refresh"
+              "success": "S001",
+              "failure": "S004",
+              "name": "apply"
             },
             {
-              "id": "refresh",
+              "id": "S004",
               "kind": "read",
               "sources": [
-                "Feedback.D.Feedback",
-                "Feedback.D.Issue"
+                "D002",
+                "D003"
               ],
               "scope": "effective",
               "branches": {
-                "known": "decide",
-                "unknown": "unknown"
-              }
+                "known": "S002",
+                "unknown": "S007"
+              },
+              "name": "refresh"
             },
             {
-              "id": "done",
+              "id": "S005",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "name": "done"
             },
             {
-              "id": "blocked",
+              "id": "S006",
               "kind": "end",
-              "result": "BLOCKED"
+              "result": "BLOCKED",
+              "name": "blocked"
             },
             {
-              "id": "unknown",
+              "id": "S007",
               "kind": "end",
-              "result": "UNKNOWN"
+              "result": "UNKNOWN",
+              "name": "unknown"
             }
           ]
         }
       },
       {
-        "id": "Feedback.F.get_issues",
+        "id": "F009",
         "name": "get_issues",
         "inputs": {},
         "return": {
-          "collection": "Feedback.D.Issue"
+          "collection": "D003"
         },
         "description": "唯讀取得 Issue 集合，供 REPLAN 使用。"
       }
@@ -227,15 +234,15 @@
   "constraint": {
     "rules": [
       {
-        "id": "Feedback.C.feedback",
+        "id": "C003",
         "require": {
           "nonblank": "$input.content"
         },
-        "operation": "Feedback.F.add_feedback"
+        "operation": "F003"
       },
       {
-        "id": "Feedback.C.add_issue",
-        "operation": "Feedback.F.add_issue",
+        "id": "C004",
+        "operation": "F004",
         "require": {
           "and": [
             {
@@ -248,8 +255,8 @@
         }
       },
       {
-        "id": "Feedback.C.revise_issue",
-        "operation": "Feedback.F.revise_issue",
+        "id": "C005",
+        "operation": "F005",
         "require": {
           "and": [
             {
@@ -262,8 +269,8 @@
         }
       },
       {
-        "id": "Feedback.C.remove_feedback",
-        "operation": "Feedback.F.remove_feedback",
+        "id": "C006",
+        "operation": "F006",
         "require": {
           "eq": [
             "$input.confirmed",
@@ -272,8 +279,8 @@
         }
       },
       {
-        "id": "Feedback.C.remove_issue",
-        "operation": "Feedback.F.remove_issue",
+        "id": "C007",
+        "operation": "F007",
         "require": {
           "eq": [
             "$input.confirmed",
