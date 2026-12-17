@@ -72,6 +72,15 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 .flowcaption{margin:0 0 10px;color:var(--muted);font-size:13px}
 @media(max-width:600px){.flowstep{grid-template-columns:1fr;gap:8px}.specnode,.relcard,.flowstep{padding:10px}}
 
+.routed{overflow-x:auto;overflow-y:hidden;padding:0;min-height:0}
+.routecanvas{position:relative;width:100%;padding:18px 0;box-sizing:border-box}
+.routenodes{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-around;min-height:inherit;gap:40px;padding-left:16px;z-index:1;pointer-events:none}
+.routenodes .gn{width:204px;min-width:204px;max-width:204px;pointer-events:auto;overflow-wrap:anywhere;min-height:48px;box-sizing:border-box}
+.routenodes .gnattrs{display:flex;flex-direction:column;gap:5px;width:100%}
+.routenodes .gnattrs span{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
+.routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
+.routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.routewires .edge text{font-size:11px}
 </style>
 </head>
 <body>
@@ -154,54 +163,45 @@ function invariants(m,name){
  return safeArray(m.constraint?.always).filter(c=>word(c,name));
 }
 function graph(nodes,edges,id){
- // Nodes and edges are specified once. The SVG layer only draws connections.
- return '<div class="graph" data-graph="'+esc(id)+'"><svg class="wires" aria-label="關係連線"></svg><div class="graphnodes">'+
+ const width=490+Math.max(1,edges.length)*14;
+ return '<div class="graph routed" data-graph="'+esc(id)+'"><div class="routecanvas" style="min-width:'+width+'px;min-height:'+Math.max(100,edges.length*40+48)+'px">'+
+ '<svg class="routewires" aria-label="關係連線"></svg><div class="routenodes">'+
  nodes.map((n,i)=>'<button class="gn '+(n.kind||'')+'" data-node="'+i+'" aria-label="'+esc(n.name)+'"><span class="gnname">'+esc(n.name)+'</span>'+
  (n.attrs?.length?'<span class="gnattrs">'+n.attrs.map(([k,v])=>'<span><b>'+esc(k)+'</b><em>'+esc(v)+'</em></span>').join('')+'</span>':'')+'</button>').join('')+
- '</div></div>';
+ '</div></div></div>';
 }
 function wireGraphs(){
- document.querySelectorAll('.graph').forEach(g=>{
-  const svg=g.querySelector('svg'), buttons=[...g.querySelectorAll('.gn')],edges=infoRegistry[g.dataset.graph].edges;
+ document.querySelectorAll('.routed').forEach(g=>{
+  const canvas=g.querySelector('.routecanvas'),svg=g.querySelector('svg'),buttons=[...g.querySelectorAll('.gn')],edges=infoRegistry[g.dataset.graph].edges;
   function draw(){
-   const box=g.getBoundingClientRect();if(!box.width||!box.height)return;
+   const box=canvas.getBoundingClientRect();if(!box.width||!box.height)return;
    svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
    const marker='arr'+g.dataset.graph.replace(/\W/g,'');
-   let s='<defs><marker id="'+marker+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#648399"/></marker></defs>';
-   const bends=new Map();
-   edges.forEach((edge,i)=>{
-    const a=buttons[edge.a]?.getBoundingClientRect(),b=buttons[edge.b]?.getBoundingClientRect();if(!a||!b)return;
-    const ax=a.left-box.left+a.width/2,ay=a.top-box.top+a.height/2,bx=b.left-box.left+b.width/2,by=b.top-box.top+b.height/2;
-    let d,lx,ly;
-    const pair=[edge.a,edge.b].sort((x,y)=>x-y).join('-'),n=bends.get(pair)||0;bends.set(pair,n+1);
-    if(edge.a===edge.b){
-     const x=a.right-box.left,y=ay,loop=28+n*15;
-     d='M '+x+' '+(y-12)+' C '+(x+loop)+' '+(y-35)+', '+(x+loop)+' '+(y+35)+', '+x+' '+(y+12);
-     lx=x+loop/2;ly=y-25;
-    }else if(Math.abs(bx-ax)>Math.abs(by-ay)*0.75){
-     const sign=bx>ax?1:-1,x1=sign>0?a.right-box.left:a.left-box.left,x2=sign>0?b.left-box.left:b.right-box.left;
-     const off=(n%2?1:-1)*Math.ceil(n/2)*24;
-     d='M '+x1+' '+ay+' C '+((x1+x2)/2)+' '+(ay+off)+', '+((x1+x2)/2)+' '+(by+off)+', '+x2+' '+by;
-     lx=(x1+x2)/2;ly=(ay+by)/2+off*.75-7;
-    }else{
-     const down=by>ay,y1=down?a.bottom-box.top:a.top-box.top,y2=down?b.top-box.top:b.bottom-box.top;
-     const off=(n%2?1:-1)*Math.ceil(n/2)*28;
-     d='M '+ax+' '+y1+' C '+(ax+off)+' '+((y1+y2)/2)+', '+(bx+off)+' '+((y1+y2)/2)+', '+bx+' '+y2;
-     lx=(ax+bx)/2+off*.75;ly=(y1+y2)/2-7;
-    }
-    s+='<g class="edge" tabindex="0" role="button" data-edge="'+i+'" aria-label="'+esc(edge.label)+'"><path d="'+d+'" marker-end="url(#'+marker+')"/><text x="'+lx+'" y="'+ly+'" text-anchor="middle">'+esc(edge.label)+'</text></g>';
+   let markup='<defs><marker id="'+marker+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#648399"/></marker></defs>';
+   const laneStart=234, labelX=laneStart+Math.max(1,edges.length)*14+18;
+   edges.forEach((e,i)=>{
+    const a=buttons[e.a]?.getBoundingClientRect(),b=buttons[e.b]?.getBoundingClientRect();if(!a||!b)return;
+    const ax=a.right-box.left, bx=b.right-box.left, ay=a.top-box.top+a.height/2, by=b.top-box.top+b.height/2;
+    const lane=laneStart+i*14, labelY=28+(box.height-56)*(i+0.5)/Math.max(1,edges.length);
+    const y1=e.a===e.b?ay-12:ay,y2=e.a===e.b?by+12:by;
+    const path='M '+ax+' '+y1+' H '+lane+' V '+y2+' H '+bx;
+    markup+='<g class="edge" tabindex="0" role="button" data-edge="'+i+'" aria-label="'+esc(e.label)+'">'+
+     '<path d="'+path+'" marker-end="url(#'+marker+')"/>'+
+     '<path d="M '+lane+' '+labelY+' H '+labelX+'" style="stroke-dasharray:3 3"/>'+
+     '<rect x="'+labelX+'" y="'+(labelY-13)+'" width="'+Math.max(180,box.width-labelX-8)+'" height="26" rx="5" fill="#f7fafc"/>'+
+     '<text x="'+(labelX+5)+'" y="'+(labelY+4)+'" text-anchor="start">'+esc(e.label)+'</text></g>';
    });
-   svg.innerHTML=s;
+   svg.innerHTML=markup;
    svg.querySelectorAll('[data-edge]').forEach(b=>{
-    const activate=()=>showInfo(g.dataset.graph,'edge',Number(b.dataset.edge));
-    b.onclick=activate;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}};
+    const open=()=>showInfo(g.dataset.graph,'edge',Number(b.dataset.edge));
+    b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
    });
   }
   buttons.forEach((b,i)=>b.onclick=()=>{
    if(g.dataset.graph==='architecture'){selected=i;view='structure';render()}
    else showInfo(g.dataset.graph,'node',i);
   });
-  draw();observer.observe(g);g._draw=draw;
+  g._draw=draw;draw();observer.observe(canvas);
  });
 }
 const observer=new ResizeObserver(entries=>entries.forEach(x=>x.target._draw?.()));
@@ -339,7 +339,7 @@ function dataDiagram(module=null){
  for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
  const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
  const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
- const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:(r.name||r.id?.split('.').pop()||'關係')+' '+(r.from_card||'')+' / '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
+ const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:(r.id||r.name||'Relation')+' '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
  return nodes.length?register('data-structure',nodes,edges):'<p class="muted">無元件</p>';
 }
 function structuredStructure(m){
