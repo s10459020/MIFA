@@ -49,6 +49,29 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 
 @media(max-width:460px){.graphnodes{grid-template-columns:1fr}.graph{padding:30px 36px}.edge text{font-size:11px}}
 .modetable{width:100%;border-collapse:collapse;margin-top:12px}.modetable th,.modetable td{padding:9px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}.modetable .on{color:#14603e}.modetable .off{color:#94412c}
+
+.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px}
+.specnode,.relcard,.flowstep{min-width:0;border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:13px}
+.specnode{display:flex;flex-direction:column;gap:7px;text-align:left}
+.specnode strong,.flowname{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.specnode .gnattrs{width:100%}
+.rellist,.flowlist{display:grid;gap:10px}
+.relcard{display:flex;flex-direction:column;gap:8px;text-align:left;width:100%}
+.relroute{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.endpoint,.destination{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;border:1px solid #aac2cc;background:white;border-radius:8px;padding:5px 9px}
+.endpoint small,.destination small{color:var(--muted)}
+.relarrow{font-weight:750;color:var(--accent);overflow-wrap:anywhere}
+.flowstep{display:grid;grid-template-columns:minmax(115px,1fr) minmax(0,2fr);gap:12px;align-items:start;background:#f7fafc;scroll-margin:85px}
+.flowstep:focus{outline:2px solid var(--accent);outline-offset:2px}
+.flowstep.initial{border-color:#138e81;background:#e8f7f2}
+.flowstep.terminal{border-color:#8d82ae;background:#f4f1fa}
+.flowhead{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:transparent;border:0;padding:0;text-align:left;min-width:0}
+.flowout{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.destination{text-decoration:none;color:var(--ink);flex-wrap:wrap;font-size:13px}
+.destination:hover,.specnode:hover,.relcard:hover{border-color:var(--accent);background:#f0fbf7}
+.flowcaption{margin:0 0 10px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.flowstep{grid-template-columns:1fr;gap:8px}.specnode,.relcard,.flowstep{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -291,20 +314,47 @@ function typeLabel(t){
  if(t?.optional)return typeLabel(t.optional)+' ?';
  return JSON.stringify(t);
 }
+function endpointName(id,idx){
+ const v=idx.get(id);return v?v.module+' · '+(v.item.name||id.split('.').pop()):id;
+}
+function relationCards(rels,key,idx){
+ infoRegistry[key]={nodes:rels.map(r=>({name:r.id||r.name,raw:JSON.stringify(r,null,2)}))};
+ return '<div class="rellist">'+rels.map((r,i)=>'<button class="relcard" data-skey="'+esc(key)+'" data-srel="'+i+'">'+
+  '<strong>'+esc(r.id||r.name)+'</strong><span class="relroute">'+
+  '<span class="endpoint">'+esc(endpointName(r.from,idx))+(r.from_card?'<small>'+esc(r.from_card)+'</small>':'')+'</span>'+
+  '<span class="relarrow" aria-label="指向">→</span>'+
+  '<span class="endpoint">'+esc(endpointName(r.to,idx))+(r.to_card?'<small>'+esc(r.to_card)+'</small>':'')+'</span></span></button>').join('')+'</div>';
+}
 function structuredStructure(m){
  const idx=structuredIndex(), local=safeArray(m.definition?.elements), rels=safeArray(m.definition?.relations);
- const ids=[...new Set([...local.map(e=>e.id),...rels.flatMap(r=>[r.from,r.to])].filter(Boolean))];
- const nodes=ids.map(id=>{
-  const entry=idx.get(id), e=entry?.item||{};
-  return {name:e.name||id,kind:entry?.module===m.module?'':'inherited',
-   attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:id,
-   description:e.description||''};
- });
- const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),
-  label:r.id.split('.').pop()+' · '+r.from_card+' / '+r.to_card,
-  name:r.id,raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
- return '<h1>'+esc(m.module)+'</h1><section class="surface">'+
-  (nodes.length?register('structured-structure',nodes,edges):'<p class="muted">無資訊結構</p>')+'</section>';
+ infoRegistry['structured-elements']={nodes:local.map(e=>({name:e.name,raw:JSON.stringify(e,null,2)}))};
+ let out='<h1>'+esc(m.module)+'</h1>';
+ if(local.length)out+='<section class="surface"><h2>元件</h2><div class="specgrid">'+local.map((e,i)=>
+  '<button class="specnode" data-snode="'+i+'"><strong>'+esc(e.name||e.id)+'</strong><span class="muted">'+esc(e.id)+'</span>'+
+  '<span class="gnattrs">'+Object.entries(e.attrs||{}).map(([k,v])=>'<span><b>'+esc(k)+'</b><em>'+esc(typeLabel(v))+'</em></span>').join('')+'</span></button>').join('')+'</div></section>';
+ if(rels.length)out+='<section class="surface"><h2>資訊關係</h2>'+relationCards(rels,'structured-local-rel',idx)+'</section>';
+ return out;
+}
+function structuredFlow(op,opIndex){
+ const steps=op.flow.steps, ids=steps.map(s=>s.id), prefix='flow-'+opIndex+'-';
+ const key='structured-flow-steps-'+opIndex;
+ infoRegistry[key]={nodes:steps.map(s=>({name:s.id,raw:JSON.stringify(s,null,2)}))};
+ function outgoing(s){
+  return [...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
+ }
+ return '<section class="surface"><h2>'+esc(op.name)+' · 流程</h2>'+
+  '<p class="flowcaption">每列顯示步驟及其分支目的地。點選目的地可定位對應步驟。</p><div class="flowlist">'+
+  steps.map((s,i)=>{
+   const terminal=s.kind==='end';
+   return '<div class="flowstep '+(s.id===op.flow.entry?'initial':terminal?'terminal':'')+'" id="'+prefix+i+'" tabindex="-1">'+
+    '<button class="flowhead" data-skey="'+key+'" data-srel="'+i+'"><span class="muted">'+esc(String(i+1).padStart(2,'0'))+' · '+esc(s.kind)+'</span>'+
+    '<span class="flowname">'+esc(s.id)+'</span></button><div class="flowout">'+
+    outgoing(s).map(([label,to])=>{
+     const j=ids.indexOf(to);
+     return j<0?'<span class="rule">'+esc(label+' → '+to)+'</span>':
+      '<a class="destination" href="#'+prefix+j+'" data-fjump="'+prefix+j+'"><b>'+esc(label)+'</b><span class="relarrow">→</span>'+esc(String(j+1).padStart(2,'0')+' '+to)+'</a>';
+    }).join('')+(terminal?'<span class="muted">'+esc(s.result||'結束')+'</span>':'')+'</div></div>';
+  }).join('')+'</div></section>';
 }
 function structuredModes(m){
  const entries=Object.entries(m.modes||{}), ids=[...new Set(entries.flatMap(([,v])=>Object.keys(v||{})))];
@@ -322,16 +372,7 @@ function structuredModes(m){
 function structuredBehavior(m){
  const ops=safeArray(m.function?.operations), rules=safeArray(m.constraint?.rules);
  let out='<h1>'+esc(m.module)+' · 行為</h1>';
- for(const op of ops.filter(x=>x.flow?.steps)){
-  const steps=op.flow.steps, ids=steps.map(x=>x.id);
-  const nodes=steps.map(s=>({name:s.id,kind:s.id===op.flow.entry?'initial':s.kind==='end'?'terminal':'',
-   raw:JSON.stringify(s,null,2),description:op.id}));
-  const edges=steps.flatMap(s=>{
-   const branches=[...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
-   return branches.filter(([,to])=>ids.includes(to)).map(([label,to])=>({a:ids.indexOf(s.id),b:ids.indexOf(to),label,name:label}));
-  });
-  out+='<section class="surface"><h2>'+esc(op.name)+' · 流程</h2>'+register('structured-flow-'+ops.indexOf(op),nodes,edges)+'</section>';
- }
+ for(const op of ops.filter(x=>x.flow?.steps))out+=structuredFlow(op,ops.indexOf(op));
  infoRegistry['structured-operations']={nodes:ops.map(op=>({
   name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow:op.flow,
    rules:rules.filter(r=>r.operation===op.id)},null,2)
@@ -344,17 +385,18 @@ function structuredBehavior(m){
  return out;
 }
 function structuredArchitecture(){
- const nodes=mods.map(m=>({name:m.module,description:'父模組 · '+(m.parent||'NONE'),
-  attrs:[['Mode',Object.keys(m.modes||{}).join(' / ')]]}));
- const edges=mods.flatMap((m,i)=>{const p=mods.findIndex(x=>x.module===m.parent);return p<0?[]:[{a:p,b:i,label:'繼承'}]});
- let out='<h1>模組架構</h1><section class="surface">'+register('architecture',nodes,edges)+'</section>';
- const idx=structuredIndex(), cross=[];
+ const idx=structuredIndex();
+ let out='<h1>模組架構</h1><section class="surface"><h2>模組</h2><div class="specgrid">'+
+  mods.map((m,i)=>'<button class="specnode" data-open-module="'+i+'"><strong>'+esc(m.module)+'</strong>'+
+   '<span class="muted">'+esc(Object.keys(m.modes||{}).join(' / '))+'</span></button>').join('')+'</div></section>';
+ const inheritance=mods.filter(m=>m.parent).map(m=>({name:'繼承 · '+m.module,from:m.parent,to:m.module}));
+ if(inheritance.length)out+='<section class="surface"><h2>模組繼承</h2>'+relationCards(inheritance,'structured-inheritance',idx)+'</section>';
+ const cross=[];
  for(const m of mods)for(const r of safeArray(m.definition?.relations)){
   const a=idx.get(r.from)?.module,b=idx.get(r.to)?.module;
-  if(a&&b&&a!==b)cross.push({a:mods.findIndex(x=>x.module===a),b:mods.findIndex(x=>x.module===b),
-   label:r.id.split('.').pop(),name:r.id,raw:JSON.stringify(r,null,2)});
+  if(a&&b&&a!==b)cross.push(r);
  }
- if(cross.length)out+='<section class="surface"><h2>跨模組資訊關係</h2>'+register('structured-cross',nodes,cross)+'</section>';
+ if(cross.length)out+='<section class="surface"><h2>跨模組資訊關係</h2>'+relationCards(cross,'structured-cross-rel',idx)+'</section>';
  return out;
 }
 function renderStructured(){
@@ -376,6 +418,13 @@ function renderStructured(){
  main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
  main.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>showInfo('structured-operations','node',Number(b.dataset.sop)));
  main.querySelectorAll('[data-srule]').forEach(b=>b.onclick=()=>showInfo('structured-rules','node',Number(b.dataset.srule)));
+ main.querySelectorAll('[data-open-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.openModule);view='structure';render()});
+ main.querySelectorAll('[data-snode]').forEach(b=>b.onclick=()=>showInfo('structured-elements','node',Number(b.dataset.snode)));
+ main.querySelectorAll('[data-srel]').forEach(b=>b.onclick=()=>showInfo(b.dataset.skey,'node',Number(b.dataset.srel)));
+ main.querySelectorAll('[data-fjump]').forEach(b=>b.onclick=e=>{
+  e.preventDefault();const target=document.getElementById(b.dataset.fjump);
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true})}
+ });
  wireGraphs();
 }
 
