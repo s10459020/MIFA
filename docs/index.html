@@ -81,9 +81,15 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 .routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
 .routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .routewires .edge text{font-size:11px}
-.relation-key{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:14px}
-.relation-key h3{font-size:15px;margin:0}.relation-key .opcard{text-align:left}
-.relation-key small{margin-left:8px;color:#586e82}
+.routed{overflow-x:auto;overflow-y:hidden;padding:0;min-height:0}
+.routecanvas{position:relative;width:max-content;min-width:100%;box-sizing:border-box;padding-bottom:18px}
+.routenodes{position:relative;display:flex;flex-direction:row;align-items:center;gap:38px;padding:0 18px;z-index:1;pointer-events:none}
+.routenodes .gn{width:204px;min-width:204px;max-width:204px;pointer-events:auto;overflow-wrap:anywhere;box-sizing:border-box}
+.routenodes .gnattrs{display:flex;flex-direction:column;gap:5px;width:100%}
+.routenodes .gnattrs span{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
+.routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
+.routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.routewires .edge text{font-size:11px}
 </style>
 </head>
 <body>
@@ -166,8 +172,8 @@ function invariants(m,name){
  return safeArray(m.constraint?.always).filter(c=>word(c,name));
 }
 function graph(nodes,edges,id){
- const width=490+Math.max(1,edges.length)*14;
- return '<div class="graph routed" data-graph="'+esc(id)+'"><div class="routecanvas" style="min-width:'+width+'px;min-height:'+Math.max(100,edges.length*40+48)+'px">'+
+ const top=edges.length*36+30;
+ return '<div class="graph routed" data-graph="'+esc(id)+'"><div class="routecanvas" style="padding-top:'+top+'px">'+
  '<svg class="routewires" aria-label="關係連線"></svg><div class="routenodes">'+
  nodes.map((n,i)=>'<button class="gn '+(n.kind||'')+'" data-node="'+i+'" aria-label="'+esc(n.name)+'"><span class="gnname">'+esc(n.name)+'</span>'+
  (n.attrs?.length?'<span class="gnattrs">'+n.attrs.map(([k,v])=>'<span><b>'+esc(k)+'</b><em>'+esc(v)+'</em></span>').join('')+'</span>':'')+'</button>').join('')+
@@ -181,19 +187,20 @@ function wireGraphs(){
    svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
    const marker='arr'+g.dataset.graph.replace(/\W/g,'');
    let markup='<defs><marker id="'+marker+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#648399"/></marker></defs>';
-   const laneStart=234, labelX=laneStart+Math.max(1,edges.length)*14+18;
    edges.forEach((e,i)=>{
     const a=buttons[e.a]?.getBoundingClientRect(),b=buttons[e.b]?.getBoundingClientRect();if(!a||!b)return;
-    const ax=a.right-box.left, bx=b.right-box.left, ay=a.top-box.top+a.height/2, by=b.top-box.top+b.height/2;
-    const lane=laneStart+i*14, labelY=28+(box.height-56)*(i+0.5)/Math.max(1,edges.length);
-    const y1=e.a===e.b?ay-12:ay,y2=e.a===e.b?by+12:by;
-    const path='M '+ax+' '+y1+' H '+lane+' V '+y2+' H '+bx;
+    const offset=((i%5)-2)*12;
+    let ax=a.left-box.left+a.width/2+offset,bx=b.left-box.left+b.width/2+offset;
+    if(e.a===e.b){ax-=24;bx+=24}
+    const ay=a.top-box.top,by=b.top-box.top,y=topLane(i);
+    const path='M '+ax+' '+ay+' V '+y+' H '+bx+' V '+by;
+    const mid=(ax+bx)/2, labelWidth=Math.max(38,e.label.length*7+14);
     markup+='<g class="edge" tabindex="0" role="button" data-edge="'+i+'" aria-label="'+esc(e.label)+'">'+
      '<path d="'+path+'" marker-end="url(#'+marker+')"/>'+
-     '<path d="M '+lane+' '+labelY+' H '+labelX+'" style="stroke-dasharray:3 3"/>'+
-     '<rect x="'+labelX+'" y="'+(labelY-13)+'" width="'+Math.max(180,box.width-labelX-8)+'" height="26" rx="5" fill="#f7fafc"/>'+
-     '<text x="'+(labelX+5)+'" y="'+(labelY+4)+'" text-anchor="start">'+esc(e.label)+'</text></g>';
+     '<rect x="'+(mid-labelWidth/2)+'" y="'+(y-11)+'" width="'+labelWidth+'" height="22" rx="5" fill="#f7fafc"/>'+
+     '<text x="'+mid+'" y="'+(y+4)+'" text-anchor="middle">'+esc(e.label)+'</text></g>';
    });
+   function topLane(i){return 18+i*36}
    svg.innerHTML=markup;
    svg.querySelectorAll('[data-edge]').forEach(b=>{
     const open=()=>showInfo(g.dataset.graph,'edge',Number(b.dataset.edge));
@@ -342,12 +349,8 @@ function dataDiagram(module=null){
  for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
  const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
  const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
- const numbered=rels.map((r,i)=>({r,code:'R'+String(i+1).padStart(2,'0')}));
- const edges=numbered.map(({r,code})=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:code+' · '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
- infoRegistry['relation-key']={nodes:numbered.map(({r,code})=>({name:code,description:endpointName(r.from,idx)+' → '+endpointName(r.to,idx),raw:JSON.stringify(r,null,2)}))};
- const key=numbered.length?'<div class="relation-key"><h3>關係對照</h3>'+numbered.map(({r,code},i)=>
-  '<button class="opcard" data-relkey="'+i+'"><strong>'+esc(code)+'</strong> '+esc(idx.get(r.from)?.item.name||r.from)+' → '+esc(idx.get(r.to)?.item.name||r.to)+' <small>'+esc(r.from_card||'')+' : '+esc(r.to_card||'')+'</small></button>').join('')+'</div>':'';
- return nodes.length?register('data-structure',nodes,edges)+key:'<p class="muted">無元件</p>';
+ const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:(r.id||r.name||'Relation')+' '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
+ return nodes.length?register('data-structure',nodes,edges):'<p class="muted">無元件</p>';
 }
 function structuredStructure(m){
  return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
@@ -418,14 +421,10 @@ function structuredArchitecture(){
   if(m.parent)add(m.module,m.parent,'繼承');
   scan(m.definition,m.module);scan(m.function,m.module);scan(m.constraint,m.module);
  }
-
- let out='<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">每張卡片列出此模組引用的其他模組。</p><div class="specgrid">';
- for(const m of mods){
-  const links=[...deps.values()].filter(d=>d.from===m.module);
-  out+='<article class="specnode"><button class="opcard" data-open-module="'+moduleIds.get(m.module)+'"><strong>'+esc(m.module)+'</strong></button>'+
-   (links.length?links.map(d=>'<div>'+esc(d.why.has('繼承')?'繼承':'依賴')+' → '+esc(d.to)+'</div>').join(''):'<span class="muted">無外部依賴</span>')+'</article>';
- }
- return out+'</div></section>';
+ const nodes=mods.map(m=>({name:m.module,description:'模組 · '+m.module,raw:JSON.stringify({module:m.module,parent:m.parent},null,2)}));
+ const edges=[...deps.values()].map(d=>({a:moduleIds.get(d.from),b:moduleIds.get(d.to),label:d.why.has('繼承')&&d.why.size===1?'繼承':'依賴',raw:[...d.why].join('\n')}));
+ return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭由使用者模組指向被引用模組。點選連線查看引用。</p>'+
+  register('architecture',nodes,edges)+'</section>';
 }
 function renderStructured(){
  observer.disconnect();infoRegistry={};
@@ -444,7 +443,368 @@ function renderStructured(){
  }
  main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
  main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
- main.querySelectorAll('[data-relkey]').forEach(b=>b.onclick=()=>showInfo('relation-key','node',Number(b.dataset.relkey)));
+ main.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>showInfo('structured-operations','node',Number(b.dataset.sop)));
+ main.querySelectorAll('[data-srule]').forEach(b=>b.onclick=()=>showInfo('structured-rules','node',Number(b.dataset.srule)));
+ main.querySelectorAll('[data-open-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.openModule);view='structure';render()});
+ main.querySelectorAll('[data-snode]').forEach(b=>b.onclick=()=>showInfo('structured-elements','node',Number(b.dataset.snode)));
+ main.querySelectorAll('[data-srel]').forEach(b=>b.onclick=()=>showInfo(b.dataset.skey,'node',Number(b.dataset.srel)));
+ main.querySelectorAll('[data-fjump]').forEach(b=>b.onclick=e=>{
+  e.preventDefault();const target=document.getElementById(b.dataset.fjump);
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true})}
+ });
+ wireGraphs();
+}
+
+async function readJSON(path){let r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error(path+' · '+r.status);return r.json()}
+async function start(){
+ const status=$('#status');
+ try{
+  status.textContent='載入規範中…';principles=await readJSON('principles.json');
+  mods=await Promise.all(safeArray(principles.modules).map(readJSON));
+  $('#version').textContent=principles.version||'';selected=-1;view='architecture';status.textContent='';render();
+ }catch(e){status.textContent='載入失敗 · '+e.message;let b=document.createElement('button');b.textContent='重試';b.onclick=start;status.append(b)}
+}
+start();
+</script>
+</body>
+</html> const nodes=mods.map(m=>({name:m.module,description:'模組 · '+m.module,raw:JSON.stringify({module:m.module,parent:m.parent},null,2)}));
+ const edges=[...deps.values()].map(d=>({a:moduleIds.get(d.from),b:moduleIds.get(d.to),label:d.why.has('繼承')?'繼承':'依賴',raw:d.from+' → '+d.to+'\\n'+[...d.why].join('\\n')}));
+ return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭指向被依賴的模組。點選連線查看引用。</p>'+register('architecture',nodes,edges)+'</section>';
+}
+function splitArgs(s){
+ let out=[],start=0,depth=0,quote='',escape=false;
+ for(let i=0;i<s.length;i++){
+  let c=s[i];if(quote){if(escape)escape=false;else if(c==='\\')escape=true;else if(c===quote)quote='';continue}
+  if(c==='"'||c==="'"){quote=c;continue}
+  if('([{'.includes(c))depth++;else if(')]}'.includes(c))depth--;
+  else if(c===','&&depth===0){out.push(s.slice(start,i).trim());start=i+1}
+ }out.push(s.slice(start).trim());return out;
+}
+function parseEffect(raw){
+ const m=String(raw).match(/^\s*(create|delete|link|unlink|set)\s*\(([\s\S]*)\)\s*$/);
+ return m?{kind:m[1],args:splitArgs(m[2]),raw}:{kind:'unknown',args:[],raw};
+}
+function conditions(m,name){
+ const c=m.constraint||{};
+ return {allow:safeArray(c.allow_only_when).filter(x=>x.op===name).map(x=>x.cond),
+ forbid:safeArray(c.forbid_when).filter(x=>x.op===name).map(x=>x.cond)};
+}
+function opEffects(op){return safeArray(op.effects).map(parseEffect)}
+function targetType(op,variable){
+ const entries=[op.target,...safeArray(op.inputs)];
+ return entries.map(x=>String(x||'').match(/^\s*(\w+)\s*:\s*(\w+)/)).find(m=>m&&m[1]===variable)?.[2];
+}
+function stateModel(m,element){
+ const states=parseState(element.attrs?.state);if(!states)return null;
+ let edges=[];
+ for(const op of safeArray(m.function?.operations)){
+  const cond=conditions(m,op.name);
+  for(const fx of opEffects(op)){
+   if(fx.kind==='create'){
+    const match=fx.args[0]?.match(/^(\w+)\s*:\s*(\w+)\s*\{([\s\S]*)\}$/);
+    if(match&&match[2]===element.name){
+     const state=match[3].match(/(?:^|,)\s*state\s*:\s*([\w-]+)/)?.[1];
+     if(state&&[states.initial,...states.middle,...states.terminal].includes(state))edges.push({from:'@new',to:state,op,cond,fx});
+    }
+   }
+   if(fx.kind==='set'){
+    const match=fx.args[0]?.match(/^(\w+)\.state$/),to=fx.args[1];
+    if(!match||targetType(op,match[1])!==element.name||![states.initial,...states.middle,...states.terminal].includes(to))continue;
+    const v=match[1], sources=new Set();
+    for(const c of cond.allow){
+     // Only explicit equalities on the bound target are understood.
+     // Mixed expressions are retained in the inspector.
+     const parts=String(c).split(/\s+(?:AND|OR)\s+/);
+     for(const part of parts){const eq=part.trim().match(new RegExp('^'+v+'\\.state\\s*==\\s*([\\w-]+)$'));if(eq)sources.add(eq[1])}
+    }
+    if(!sources.size)sources.add('@unknown');
+    for(const from of sources)edges.push({from,to,op,cond,fx});
+   }
+  }
+ }
+ return {...states,edges};
+}
+function chainElements(m){
+ const seen=new Set(),result=new Map();let x=m;
+ while(x&&!seen.has(x.module)){seen.add(x.module);for(const el of safeArray(x.definition?.elements))if(!result.has(el.name))result.set(el.name,el);x=mods.find(a=>a.module===x.parent)}
+ return result;
+}
+function relationElement(s){return String(s||'').match(/^\s*(\w+)/)?.[1]||''}
+function invariants(m,name){
+ return safeArray(m.constraint?.always).filter(c=>word(c,name));
+}
+function graph(nodes,edges,id){
+ const top=edges.length*36+30;
+ return '<div class="graph routed" data-graph="'+esc(id)+'"><div class="routecanvas" style="padding-top:'+top+'px">'+
+ '<svg class="routewires" aria-label="關係連線"></svg><div class="routenodes">'+
+ nodes.map((n,i)=>'<button class="gn '+(n.kind||'')+'" data-node="'+i+'" aria-label="'+esc(n.name)+'"><span class="gnname">'+esc(n.name)+'</span>'+
+ (n.attrs?.length?'<span class="gnattrs">'+n.attrs.map(([k,v])=>'<span><b>'+esc(k)+'</b><em>'+esc(v)+'</em></span>').join('')+'</span>':'')+'</button>').join('')+
+ '</div></div></div>';
+}
+function wireGraphs(){
+ document.querySelectorAll('.routed').forEach(g=>{
+  const canvas=g.querySelector('.routecanvas'),svg=g.querySelector('svg'),buttons=[...g.querySelectorAll('.gn')],edges=infoRegistry[g.dataset.graph].edges;
+  function draw(){
+   const box=canvas.getBoundingClientRect();if(!box.width||!box.height)return;
+   svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
+   const marker='arr'+g.dataset.graph.replace(/\W/g,'');
+   let markup='<defs><marker id="'+marker+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#648399"/></marker></defs>';
+   edges.forEach((e,i)=>{
+    const a=buttons[e.a]?.getBoundingClientRect(),b=buttons[e.b]?.getBoundingClientRect();if(!a||!b)return;
+    const offset=((i%5)-2)*12;
+    let ax=a.left-box.left+a.width/2+offset,bx=b.left-box.left+b.width/2+offset;
+    if(e.a===e.b){ax-=24;bx+=24}
+    const ay=a.top-box.top,by=b.top-box.top,y=topLane(i);
+    const path='M '+ax+' '+ay+' V '+y+' H '+bx+' V '+by;
+    const mid=(ax+bx)/2, labelWidth=Math.max(38,e.label.length*7+14);
+    markup+='<g class="edge" tabindex="0" role="button" data-edge="'+i+'" aria-label="'+esc(e.label)+'">'+
+     '<path d="'+path+'" marker-end="url(#'+marker+')"/>'+
+     '<rect x="'+(mid-labelWidth/2)+'" y="'+(y-11)+'" width="'+labelWidth+'" height="22" rx="5" fill="#f7fafc"/>'+
+     '<text x="'+mid+'" y="'+(y+4)+'" text-anchor="middle">'+esc(e.label)+'</text></g>';
+   });
+   function topLane(i){return 18+i*36}
+   svg.innerHTML=markup;
+   svg.querySelectorAll('[data-edge]').forEach(b=>{
+    const open=()=>showInfo(g.dataset.graph,'edge',Number(b.dataset.edge));
+    b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+   });
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{
+   if(g.dataset.graph==='architecture'){selected=i;view='structure';render()}
+   else showInfo(g.dataset.graph,'node',i);
+  });
+  g._draw=draw;draw();observer.observe(canvas);
+ });
+}
+const observer=new ResizeObserver(entries=>entries.forEach(x=>x.target._draw?.()));
+let infoRegistry={};
+function register(id,nodes,edges){infoRegistry[id]={nodes,edges};return graph(nodes,edges,id)}
+function showInfo(id,kind,i){
+ const data=infoRegistry[id]?.[kind==='node'?'nodes':'edges']?.[i];if(!data)return;
+ const area=document.querySelector('#inspector');if(!area)return;
+ let lines=[];
+ if(data.description)lines.push(data.description);
+ if(data.raw)lines.push(data.raw);
+ if(data.rules?.length)lines.push(...data.rules);
+ if(data.cond?.allow?.length)lines.push('准入 · '+data.cond.allow.join('\n'));
+ if(data.cond?.forbid?.length)lines.push('禁止 · '+data.cond.forbid.join('\n'));
+ if(data.effects?.length)lines.push('原子效果 · '+data.effects.join('\n'));
+ if(data.target)lines.push('目標 · '+data.target);
+ if(data.inputs?.length)lines.push('輸入 · '+data.inputs.join(' / '));
+ area.innerHTML='<div class="inspecthead"><strong>'+esc(data.name||data.label||'細節')+'</strong><button id="closeInfo" aria-label="關閉">×</button></div>'+
+ (lines.length?lines.map(x=>'<div class="inspectline">'+esc(x)+'</div>').join(''):'<span class="muted">無額外資訊</span>');
+ if(data.refs?.length){
+  const idx=structuredIndex(), links=document.createElement('div');links.className='rellist';
+  for(const ref of data.refs){const b=document.createElement('button');b.className='opcard';b.textContent=ref;
+   b.onclick=()=>{const item=idx.get(ref)?.item;if(!item)return;infoRegistry['ref-detail']={nodes:[{name:ref,raw:JSON.stringify(item,null,2)}]};showInfo('ref-detail','node',0)};
+   links.appendChild(b);
+  }area.appendChild(links);
+ }
+ area.hidden=false;$('#closeInfo').onclick=()=>{area.hidden=true};
+}
+function architecture(){
+ const nodes=mods.map(m=>({name:m.module,description:'父模組 · '+(m.parent||'NONE')}));
+ const edges=mods.flatMap((m,i)=>{let p=mods.findIndex(x=>x.module===m.parent);return p<0?[]:[{a:p,b:i,label:'繼承'}]});
+ const html=register('architecture',nodes,edges);
+ // Module selection is available directly from the architecture view.
+ return '<h1>模組架構</h1><section class="surface">'+html+'</section>';
+}
+function structure(m){
+ const all=chainElements(m), local=safeArray(m.definition?.elements),rels=safeArray(m.definition?.relations);
+ let names=local.map(x=>x.name);
+ rels.forEach(r=>[relationElement(r.from),relationElement(r.to)].forEach(n=>{if(n&&!names.includes(n))names.push(n)}));
+ const nodes=names.map(n=>{
+  let el=all.get(n)||{}, attrs=Object.entries(el.attrs||{}).map(([k,v])=>[k,parseState(v)?'State':v]);
+  return {name:n,attrs,kind:local.some(x=>x.name===n)?'':'inherited',description:el.description,rules:invariants(m,n)};
+ });
+ const edges=rels.map(r=>({a:names.indexOf(relationElement(r.from)),b:names.indexOf(relationElement(r.to)),label:r.name+' · '+(r.from_card||'')+' / '+(r.to_card||''),description:r.description,rules:invariants(m,r.name),raw:r.from+' → '+r.to}));
+ return '<h1>'+esc(m.module)+'</h1><section class="surface">'+(nodes.length?register('structure',nodes,edges):'<p class="muted">未宣告元件</p>')+'</section>';
+}
+function effectView(op,m){
+ const fx=opEffects(op),cond=conditions(m,op.name);
+ return {name:op.name,description:op.description,cond,effects:fx.map(x=>x.raw),target:op.target,inputs:op.inputs};
+}
+function behavior(m){
+ let all=chainElements(m),stateEls=[...all.values()].filter(x=>parseState(x.attrs?.state));
+ let out='<h1>'+esc(m.module)+'</h1><section class="surface"><h2>資料結構圖</h2>'+dataDiagram(m)+'</section>';
+ let used=new Set();
+ for(const el of stateEls){
+  const model=stateModel(m,el);if(!model?.edges.length)continue;
+  const names=[...new Set([...(model.edges.some(x=>x.from==='@new')?['@new']:[]),model.initial,...model.middle,...model.terminal,...model.edges.flatMap(x=>[x.from,x.to])])];
+  const nodes=names.map(n=>({name:n==='@new'?'建立':n==='@unknown'?'來源未宣告':n,kind:model.terminal.includes(n)?'terminal':n===model.initial?'initial':'',rules:invariants(m,el.name)}));
+  const edges=model.edges.map(x=>{used.add(x.op.name);return {a:names.indexOf(x.from),b:names.indexOf(x.to),label:x.op.name+(x.cond.allow.length||x.cond.forbid.length?' ◇':''),name:x.op.name,description:x.op.description,cond:x.cond,effects:safeArray(x.op.effects)}});
+  out+='<section class="surface"><h2>'+esc(el.name)+' · state</h2>'+register('state'+out.length,nodes,edges)+'</section>';
+ }
+ const other=safeArray(m.function?.operations).filter(x=>!used.has(x.name));
+ if(other.length){
+  out+='<section class="surface"><h2>其他操作</h2><div class="operationgrid">'+other.map(op=>{
+   let fx=opEffects(op);
+   return '<button class="opcard" data-operation="'+esc(op.name)+'"><strong>'+esc(op.name)+'</strong>'+
+    '<span class="effectrow">'+fx.map(f=>'<span class="effect '+esc(f.kind)+'">'+esc(f.kind)+'</span>').join('')+'</span>'+
+    (op.target?'<small>'+esc(op.target)+'</small>':'')+'</button>';
+  }).join('')+'</div></section>';
+ }
+ const always=safeArray(m.constraint?.always);
+ if(always.length)out+='<section class="surface"><h2>結構限制</h2><div class="rulegrid">'+always.map(r=>'<span class="rule">'+esc(r)+'</span>').join('')+'</div></section>';
+ return out;
+}
+function render(){
+ if(isStructured())return renderStructured();
+ observer.disconnect();infoRegistry={};
+ const nav=$('#navigation'),main=$('#content');
+ nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><div class="navlabel">模組</div>'+
+  mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
+ nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
+ nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
+ let html;
+ if(selected===-1)html=architecture();
+ else {
+  const m=mods[selected];
+  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為']].map(([k,n])=>'<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
+   (view==='structure'?structure(m):behavior(m));
+ }
+ main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
+ main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.open);view='structure';render()});
+ main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+ main.querySelectorAll('[data-operation]').forEach(b=>b.onclick=()=>{
+  let op=safeArray(mods[selected].function?.operations).find(x=>x.name===b.dataset.operation);
+  let d=effectView(op,mods[selected]),area=$('#inspector');
+  area.innerHTML='<div class="inspecthead"><strong>'+esc(d.name)+'</strong><button id="closeInfo" aria-label="關閉">×</button></div>'+
+   [d.description,d.target,...safeArray(d.inputs),...d.effects,...d.cond.allow.map(x=>'准入 · '+x),...d.cond.forbid.map(x=>'禁止 · '+x)].filter(Boolean).map(x=>'<div class="inspectline">'+esc(x)+'</div>').join('');
+  area.hidden=false;$('#closeInfo').onclick=()=>area.hidden=true;
+ });
+ wireGraphs();
+}
+// Structured schemas are rendered from IDs, references, effects and mode maps.
+function isStructured(){
+ return mods.some(m=>safeArray(m.definition?.elements).some(e=>typeof e.id==='string') ||
+  safeArray(m.function?.operations).some(o=>typeof o.id==='string'));
+}
+function structuredIndex(){
+ const index=new Map();
+ for(const m of mods)for(const group of [m.definition?.elements,m.definition?.relations,m.function?.operations,m.constraint?.rules])
+  for(const item of safeArray(group))if(item.id)index.set(item.id,{item,module:m.module});
+ return index;
+}
+function typeLabel(t){
+ if(typeof t==='string')return t;
+ if(t?.enum)return t.enum.join(' | ');
+ if(t?.ref)return '→ '+t.ref;
+ if(t?.optional)return typeLabel(t.optional)+' ?';
+ return JSON.stringify(t);
+}
+function endpointName(id,idx){
+ const v=idx.get(id);return v?v.module+' · '+(v.item.name||id.split('.').pop()):id;
+}
+function relationCards(rels,key,idx){
+ infoRegistry[key]={nodes:rels.map(r=>({name:r.id||r.name,raw:JSON.stringify(r,null,2)}))};
+ return '<div class="rellist">'+rels.map((r,i)=>'<button class="relcard" data-skey="'+esc(key)+'" data-srel="'+i+'">'+
+  '<strong>'+esc(r.id||r.name)+'</strong><span class="relroute">'+
+  '<span class="endpoint">'+esc(endpointName(r.from,idx))+(r.from_card?'<small>'+esc(r.from_card)+'</small>':'')+'</span>'+
+  '<span class="relarrow" aria-label="指向">→</span>'+
+  '<span class="endpoint">'+esc(endpointName(r.to,idx))+(r.to_card?'<small>'+esc(r.to_card)+'</small>':'')+'</span></span></button>').join('')+'</div>';
+}
+function dataDiagram(module=null){
+ const idx=structuredIndex(), all=mods.flatMap(m=>safeArray(m.definition?.elements).map(e=>({...e,owner:m.module})));
+ const rels=(module?[module]:mods).flatMap(m=>safeArray(m.definition?.relations));
+ const localIds=new Set((module?safeArray(module.definition?.elements):all).map(e=>e.id));
+ for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
+ const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
+ const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
+ const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:(r.id||r.name||'Relation')+' '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
+ return nodes.length?register('data-structure',nodes,edges):'<p class="muted">無元件</p>';
+}
+function structuredStructure(m){
+ return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
+}
+function structuredFlow(op,opIndex){
+ const steps=op.flow.steps, ids=steps.map(s=>s.id), prefix='flow-'+opIndex+'-';
+ const key='structured-flow-steps-'+opIndex;
+ infoRegistry[key]={nodes:steps.map(s=>({name:s.id,raw:JSON.stringify(s,null,2)}))};
+ function outgoing(s){
+  return [...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
+ }
+ return '<section class="surface"><h2>'+esc(op.name)+' · 流程</h2>'+
+  '<p class="flowcaption">每列顯示步驟及其分支目的地。點選目的地可定位對應步驟。</p><div class="flowlist">'+
+  steps.map((s,i)=>{
+   const terminal=s.kind==='end';
+   return '<div class="flowstep '+(s.id===op.flow.entry?'initial':terminal?'terminal':'')+'" id="'+prefix+i+'" tabindex="-1">'+
+    '<button class="flowhead" data-skey="'+key+'" data-srel="'+i+'"><span class="muted">'+esc(String(i+1).padStart(2,'0'))+' · '+esc(s.kind)+'</span>'+
+    '<span class="flowname">'+esc(s.id)+'</span></button><div class="flowout">'+
+    outgoing(s).map(([label,to])=>{
+     const j=ids.indexOf(to);
+     return j<0?'<span class="rule">'+esc(label+' → '+to)+'</span>':
+      '<a class="destination" href="#'+prefix+j+'" data-fjump="'+prefix+j+'"><b>'+esc(label)+'</b><span class="relarrow">→</span>'+esc(String(j+1).padStart(2,'0')+' '+to)+'</a>';
+    }).join('')+(terminal?'<span class="muted">'+esc(s.result||'結束')+'</span>':'')+'</div></div>';
+  }).join('')+'</div></section>';
+}
+function structuredModes(m){
+ const entries=Object.entries(m.modes||{}), ids=[...new Set(entries.flatMap(([,v])=>Object.keys(v||{})))];
+ let out='<h1>'+esc(m.module)+' · Mode</h1><section class="surface">';
+ if(!entries.length)return out+'<p class="muted">未宣告模式</p></section>';
+ out+='<div class="muted">未指定的 ID 沿用上層設定，新增 ID 預設開啟。</div><div style="overflow:auto"><table class="modetable"><thead><tr><th>ID</th>'+
+ entries.map(([name])=>'<th>'+esc(name)+'</th>').join('')+'</tr></thead><tbody>';
+ if(!ids.length)out+='<tr><td>無開關差異</td>'+entries.map(()=>'<td>沿用</td>').join('')+'</tr>';
+ for(const id of ids)out+='<tr><th>'+esc(id)+'</th>'+entries.map(([,v])=>{
+  const b=v[id];return '<td><span class="'+(b===true?'on':b===false?'off':'muted')+'">'+
+   (b===true?'ON':b===false?'OFF':'沿用')+'</span></td>';
+ }).join('')+'</tr>';
+ return out+'</tbody></table></div></section>';
+}
+function structuredBehavior(m){
+ const ops=safeArray(m.function?.operations), rules=safeArray(m.constraint?.rules);
+ let out='<h1>'+esc(m.module)+' · 行為</h1>';
+ for(const op of ops.filter(x=>x.flow?.steps))out+=structuredFlow(op,ops.indexOf(op));
+ infoRegistry['structured-operations']={nodes:ops.map(op=>({
+  name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow:op.flow,
+   constraint_refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)},null,2), refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)
+ }))};
+ out+='<section class="surface"><h2>功能</h2><div class="operationgrid">'+ops.map((op,i)=>
+  '<button class="opcard" data-sop="'+i+'"><strong>'+esc(op.name||op.id)+'</strong><small>'+esc(op.id)+'</small></button>').join('')+'</div></section>';
+ infoRegistry['structured-rules']={nodes:rules.map(r=>({name:r.id,raw:JSON.stringify(r,null,2)}))};
+ out+='<section class="surface"><h2>限制</h2><div class="operationgrid">'+rules.map((r,i)=>
+  '<button class="opcard" data-srule="'+i+'"><strong>'+esc(r.id)+'</strong><small>'+esc(r.operation||'結構不變量')+'</small></button>').join('')+'</div></section>';
+ return out;
+}
+function structuredArchitecture(){
+ const idx=structuredIndex(), moduleIds=new Map(mods.map((m,i)=>[m.module,i]));
+ const deps=new Map();
+ function add(from,to,why){
+  if(from===to||!moduleIds.has(from)||!moduleIds.has(to))return;
+  const key=from+'|'+to;if(!deps.has(key))deps.set(key,{from,to,why:new Set()});
+  deps.get(key).why.add(why);
+ }
+ function scan(v,owner){
+  if(typeof v==='string'){const target=idx.get(v);if(target)add(owner,target.module,v)}
+  else if(Array.isArray(v))v.forEach(x=>scan(x,owner));
+  else if(v&&typeof v==='object')Object.values(v).forEach(x=>scan(x,owner));
+ }
+ for(const m of mods){
+  if(m.parent)add(m.module,m.parent,'繼承');
+  scan(m.definition,m.module);scan(m.function,m.module);scan(m.constraint,m.module);
+ }
+ const nodes=mods.map(m=>({name:m.module,description:'模組 · '+m.module,raw:JSON.stringify({module:m.module,parent:m.parent},null,2)}));
+ const edges=[...deps.values()].map(d=>({a:moduleIds.get(d.from),b:moduleIds.get(d.to),label:d.why.has('繼承')&&d.why.size===1?'繼承':'依賴',raw:[...d.why].join('\n')}));
+ return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭由使用者模組指向被引用模組。點選連線查看引用。</p>'+
+  register('architecture',nodes,edges)+'</section>';
+}
+function renderStructured(){
+ observer.disconnect();infoRegistry={};
+ const nav=$('#navigation'), main=$('#content');
+ nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><div class="navlabel">模組</div>'+
+  mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
+ nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
+ nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
+ let html;
+ if(selected===-1)html=structuredArchitecture();
+ else{
+  const m=mods[selected];
+  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為'],['modes','Mode']].map(([k,n])=>
+   '<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
+   (view==='modes'?structuredModes(m):view==='behavior'?structuredBehavior(m):structuredStructure(m));
+ }
+ main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
+ main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
  main.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>showInfo('structured-operations','node',Number(b.dataset.sop)));
  main.querySelectorAll('[data-srule]').forEach(b=>b.onclick=()=>showInfo('structured-rules','node',Number(b.dataset.srule)));
  main.querySelectorAll('[data-open-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.openModule);view='structure';render()});
