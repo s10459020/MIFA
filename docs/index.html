@@ -221,6 +221,13 @@ function showInfo(id,kind,i){
  if(data.inputs?.length)lines.push('輸入 · '+data.inputs.join(' / '));
  area.innerHTML='<div class="inspecthead"><strong>'+esc(data.name||data.label||'細節')+'</strong><button id="closeInfo" aria-label="關閉">×</button></div>'+
  (lines.length?lines.map(x=>'<div class="inspectline">'+esc(x)+'</div>').join(''):'<span class="muted">無額外資訊</span>');
+ if(data.refs?.length){
+  const idx=structuredIndex(), links=document.createElement('div');links.className='rellist';
+  for(const ref of data.refs){const b=document.createElement('button');b.className='opcard';b.textContent=ref;
+   b.onclick=()=>{const item=idx.get(ref)?.item;if(!item)return;infoRegistry['ref-detail']={nodes:[{name:ref,raw:JSON.stringify(item,null,2)}]};showInfo('ref-detail','node',0)};
+   links.appendChild(b);
+  }area.appendChild(links);
+ }
  area.hidden=false;$('#closeInfo').onclick=()=>{area.hidden=true};
 }
 function architecture(){
@@ -247,7 +254,7 @@ function effectView(op,m){
 }
 function behavior(m){
  let all=chainElements(m),stateEls=[...all.values()].filter(x=>parseState(x.attrs?.state));
- let out='<h1>'+esc(m.module)+'</h1>';
+ let out='<h1>'+esc(m.module)+'</h1><section class="surface"><h2>資料結構圖</h2>'+dataDiagram(m)+'</section>';
  let used=new Set();
  for(const el of stateEls){
   const model=stateModel(m,el);if(!model?.edges.length)continue;
@@ -325,6 +332,16 @@ function relationCards(rels,key,idx){
   '<span class="relarrow" aria-label="指向">→</span>'+
   '<span class="endpoint">'+esc(endpointName(r.to,idx))+(r.to_card?'<small>'+esc(r.to_card)+'</small>':'')+'</span></span></button>').join('')+'</div>';
 }
+function dataDiagram(module=null){
+ const idx=structuredIndex(), all=mods.flatMap(m=>safeArray(m.definition?.elements).map(e=>({...e,owner:m.module})));
+ const rels=(module?[module]:mods).flatMap(m=>safeArray(m.definition?.relations));
+ const localIds=new Set((module?safeArray(module.definition?.elements):all).map(e=>e.id));
+ for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
+ const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
+ const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
+ const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:(r.name||r.id?.split('.').pop()||'關係')+' '+(r.from_card||'')+' / '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
+ return nodes.length?register('data-structure',nodes,edges):'<p class="muted">無元件</p>';
+}
 function structuredStructure(m){
  const idx=structuredIndex(), local=safeArray(m.definition?.elements), rels=safeArray(m.definition?.relations);
  infoRegistry['structured-elements']={nodes:local.map(e=>({name:e.name,raw:JSON.stringify(e,null,2)}))};
@@ -375,7 +392,7 @@ function structuredBehavior(m){
  for(const op of ops.filter(x=>x.flow?.steps))out+=structuredFlow(op,ops.indexOf(op));
  infoRegistry['structured-operations']={nodes:ops.map(op=>({
   name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow:op.flow,
-   rules:rules.filter(r=>r.operation===op.id)},null,2)
+   constraint_refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)},null,2), refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)
  }))};
  out+='<section class="surface"><h2>功能</h2><div class="operationgrid">'+ops.map((op,i)=>
   '<button class="opcard" data-sop="'+i+'"><strong>'+esc(op.name||op.id)+'</strong><small>'+esc(op.id)+'</small></button>').join('')+'</div></section>';
@@ -386,7 +403,7 @@ function structuredBehavior(m){
 }
 function structuredArchitecture(){
  const idx=structuredIndex();
- let out='<h1>模組架構</h1><section class="surface"><h2>模組</h2><div class="specgrid">'+
+ let out='<h1>模組架構</h1><section class="surface"><h2>整體資料結構圖</h2>'+dataDiagram()+'</section><section class="surface"><h2>模組</h2><div class="specgrid">'+
   mods.map((m,i)=>'<button class="specnode" data-open-module="'+i+'"><strong>'+esc(m.module)+'</strong>'+
    '<span class="muted">'+esc(Object.keys(m.modes||{}).join(' / '))+'</span></button>').join('')+'</div></section>';
  const inheritance=mods.filter(m=>m.parent).map(m=>({name:'繼承 · '+m.module,from:m.parent,to:m.module}));
