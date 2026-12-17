@@ -1,0 +1,289 @@
+{
+  "module": "Feedback",
+  "parent": "Project",
+  "definition": {
+    "elements": [
+      {
+        "id": "Feedback.D.Feedback",
+        "name": "Feedback",
+        "description": "快速保存自由描述的改善意見。",
+        "attrs": {
+          "id": "ID",
+          "content": "Text",
+          "context": {
+            "optional": "Text"
+          }
+        }
+      },
+      {
+        "id": "Feedback.D.Issue",
+        "name": "Issue",
+        "description": "保存統整後可持續取得的主題。",
+        "attrs": {
+          "id": "ID",
+          "title": "Text",
+          "content": "Text"
+        }
+      }
+    ],
+    "relations": []
+  },
+  "function": {
+    "operations": [
+      {
+        "id": "Feedback.F.add_feedback",
+        "name": "add_feedback",
+        "description": "快速記錄，允許重複。",
+        "inputs": {
+          "id": "ID",
+          "content": "Text",
+          "context": {
+            "optional": "Text"
+          }
+        },
+        "effects": [
+          {
+            "create": {
+              "type": "Feedback.D.Feedback",
+              "attrs": {
+                "id": "$input.id",
+                "content": "$input.content",
+                "context": "$input.context"
+              },
+              "as": "f"
+            }
+          }
+        ]
+      },
+      {
+        "id": "Feedback.F.add_issue",
+        "name": "add_issue",
+        "description": "建立統整後的主題。",
+        "inputs": {
+          "id": "ID",
+          "title": "Text",
+          "content": "Text"
+        },
+        "effects": [
+          {
+            "create": {
+              "type": "Feedback.D.Issue",
+              "attrs": {
+                "id": "$input.id",
+                "title": "$input.title",
+                "content": "$input.content"
+              },
+              "as": "i"
+            }
+          }
+        ]
+      },
+      {
+        "id": "Feedback.F.revise_issue",
+        "name": "revise_issue",
+        "description": "補充既有主題，保留有意義的差異。",
+        "inputs": {
+          "i": {
+            "ref": "Feedback.D.Issue"
+          },
+          "title": "Text",
+          "content": "Text"
+        },
+        "effects": [
+          {
+            "set": [
+              "$i.title",
+              "$input.title"
+            ]
+          },
+          {
+            "set": [
+              "$i.content",
+              "$input.content"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Feedback.F.remove_feedback",
+        "name": "remove_feedback",
+        "description": "僅在確認資訊已由 Issue 承接後清除。",
+        "inputs": {
+          "f": {
+            "ref": "Feedback.D.Feedback"
+          },
+          "confirmed": "Bool"
+        },
+        "effects": [
+          {
+            "delete": "$f"
+          }
+        ]
+      },
+      {
+        "id": "Feedback.F.remove_issue",
+        "name": "remove_issue",
+        "description": "確認處理完成且無須保留後移除。",
+        "inputs": {
+          "i": {
+            "ref": "Feedback.D.Issue"
+          },
+          "confirmed": "Bool"
+        },
+        "effects": [
+          {
+            "delete": "$i"
+          }
+        ]
+      },
+      {
+        "id": "Feedback.F.integrate",
+        "name": "integrate",
+        "inputs": {},
+        "description": "由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。",
+        "flow": {
+          "entry": "read",
+          "steps": [
+            {
+              "id": "read",
+              "kind": "read",
+              "sources": [
+                "Feedback.D.Feedback",
+                "Feedback.D.Issue"
+              ],
+              "scope": "effective",
+              "next": "decide"
+            },
+            {
+              "id": "decide",
+              "kind": "decision",
+              "branches": {
+                "change": "apply",
+                "done": "done",
+                "blocked": "blocked"
+              }
+            },
+            {
+              "id": "apply",
+              "kind": "call",
+              "allowed": [
+                "Feedback.F.add_issue",
+                "Feedback.F.revise_issue",
+                "Feedback.F.remove_feedback"
+              ],
+              "conditions": {
+                "Feedback.F.remove_feedback": {
+                  "eq": [
+                    "$input.confirmed",
+                    true
+                  ]
+                }
+              },
+              "success": "read",
+              "failure": "refresh"
+            },
+            {
+              "id": "refresh",
+              "kind": "read",
+              "sources": [
+                "Feedback.D.Feedback",
+                "Feedback.D.Issue"
+              ],
+              "scope": "effective",
+              "branches": {
+                "known": "decide",
+                "unknown": "unknown"
+              }
+            },
+            {
+              "id": "done",
+              "kind": "end",
+              "result": "DONE"
+            },
+            {
+              "id": "blocked",
+              "kind": "end",
+              "result": "BLOCKED"
+            },
+            {
+              "id": "unknown",
+              "kind": "end",
+              "result": "UNKNOWN"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Feedback.F.get_issues",
+        "name": "get_issues",
+        "inputs": {},
+        "return": {
+          "collection": "Feedback.D.Issue"
+        },
+        "description": "唯讀取得 Issue 集合，供 REPLAN 使用。"
+      }
+    ]
+  },
+  "constraint": {
+    "rules": [
+      {
+        "id": "Feedback.C.feedback",
+        "require": {
+          "nonblank": "$input.content"
+        },
+        "operation": "Feedback.F.add_feedback"
+      },
+      {
+        "id": "Feedback.C.add_issue",
+        "operation": "Feedback.F.add_issue",
+        "require": {
+          "and": [
+            {
+              "nonblank": "$input.title"
+            },
+            {
+              "nonblank": "$input.content"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Feedback.C.revise_issue",
+        "operation": "Feedback.F.revise_issue",
+        "require": {
+          "and": [
+            {
+              "nonblank": "$input.title"
+            },
+            {
+              "nonblank": "$input.content"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Feedback.C.remove_feedback",
+        "operation": "Feedback.F.remove_feedback",
+        "require": {
+          "eq": [
+            "$input.confirmed",
+            true
+          ]
+        }
+      },
+      {
+        "id": "Feedback.C.remove_issue",
+        "operation": "Feedback.F.remove_issue",
+        "require": {
+          "eq": [
+            "$input.confirmed",
+            true
+          ]
+        }
+      }
+    ]
+  },
+  "modes": {
+    "Standard": {}
+  }
+}
