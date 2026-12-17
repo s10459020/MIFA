@@ -1,5 +1,81 @@
 # MIFA 更新紀錄
 
+## 0.1.4｜ID 精簡
+
+定義 ID 改用 D、R、F、C 加三位流水號，流程節點使用 S 流水號。同步更新所有現行引用；實例 ID 維持原型別。舊定義 ID 對照如下。
+
+```text
+Project.D.Project → D001
+Project.F.init_project → F001
+Project.F.close_project → F002
+Project.C.init → C001
+Project.C.close → C002
+Feedback.D.Feedback → D002
+Feedback.D.Issue → D003
+Feedback.F.add_feedback → F003
+Feedback.F.add_issue → F004
+Feedback.F.revise_issue → F005
+Feedback.F.remove_feedback → F006
+Feedback.F.remove_issue → F007
+Feedback.F.integrate → F008
+Feedback.F.get_issues → F009
+Feedback.C.feedback → C003
+Feedback.C.add_issue → C004
+Feedback.C.revise_issue → C005
+Feedback.C.remove_feedback → C006
+Feedback.C.remove_issue → C007
+Plan.D.Task → D004
+Plan.D.Check → D005
+Plan.R.depends_on → R001
+Plan.R.task_check → R002
+Plan.F.add_task → F010
+Plan.F.revise_task → F011
+Plan.F.link_dep → F012
+Plan.F.unlink_dep → F013
+Plan.F.add_check → F014
+Plan.F.link_check → F015
+Plan.F.unlink_check → F016
+Plan.F.complete_check → F017
+Plan.F.reopen_check → F018
+Plan.F.start_task → F019
+Plan.F.complete_task → F020
+Plan.F.terminate_task → F021
+Plan.F.clear_tasks → F022
+Plan.F.planning → F023
+Plan.F.execute_task → F024
+Plan.C.acyclic → C008
+Plan.C.add → C009
+Plan.C.revise → C010
+Plan.C.link → C011
+Plan.C.unlink → C012
+Plan.C.start → C013
+Plan.C.complete → C014
+Plan.C.terminate → C015
+Plan.C.check_done → C016
+Plan.C.check_open → C017
+Plan.C.clear → C018
+Plan.C.plan → C019
+Plan.C.execute → C020
+Outcome.D.Aspect → D006
+Outcome.D.Target → D007
+Outcome.R.has_target → R003
+Outcome.R.registered_check → R004
+Outcome.F.add_aspect → F025
+Outcome.F.add_target → F026
+Outcome.F.register_check → F027
+Outcome.F.unregister_check → F028
+Outcome.F.complete_target → F029
+Outcome.F.reopen_target → F030
+Outcome.F.calculate_progress → F031
+Outcome.C.complete → C021
+Outcome.C.reopen → C022
+Outcome.C.has_check → C023
+Outcome.C.check_done → C024
+Outcome.C.register_check → C025
+Outcome.C.unregister_check → C026
+```
+
+
 ## 0.1.4｜開發候選｜2026-12-17
 
 - 新增 Feedback 與 Issue，統整後安全清除原始紀錄。
