@@ -1,14 +1,19 @@
 {
   "module": "Project",
-  "parent": "NONE",
+  "parent": null,
   "definition": {
     "elements": [
       {
+        "id": "Project.D.Project",
         "name": "Project",
-        "description": "代表單一專案的生命週期。每個 L3 僅有一個 Project。",
         "attrs": {
           "id": "ID",
-          "state": "State { initial: ACTIVE, middle: [], terminal: [CLOSED] }"
+          "state": {
+            "enum": [
+              "ACTIVE",
+              "CLOSED"
+            ]
+          }
         }
       }
     ],
@@ -17,37 +22,70 @@
   "function": {
     "operations": [
       {
+        "id": "Project.F.init_project",
         "name": "init_project",
-        "description": "建立 L3 時初始化 Project。",
-        "inputs": [
-          "id: ID"
-        ],
+        "inputs": {
+          "id": "ID"
+        },
         "effects": [
-          "create(p: Project { id: input.id, state: ACTIVE })"
+          {
+            "create": {
+              "type": "Project.D.Project",
+              "attrs": {
+                "id": "$input.id",
+                "state": "ACTIVE"
+              },
+              "as": "p"
+            }
+          }
         ]
       },
       {
+        "id": "Project.F.close_project",
         "name": "close_project",
-        "description": "結束專案。",
-        "target": "p: Project",
+        "inputs": {
+          "p": {
+            "ref": "Project.D.Project"
+          }
+        },
         "effects": [
-          "set(p.state, CLOSED)"
+          {
+            "set": [
+              "$p.state",
+              "CLOSED"
+            ]
+          }
         ]
       }
     ]
   },
   "constraint": {
-    "always": [],
-    "allow_only_when": [
+    "rules": [
       {
-        "op": "close_project",
-        "cond": "p.state == ACTIVE"
+        "id": "Project.C.init",
+        "operation": "Project.F.init_project",
+        "require": {
+          "eq": [
+            {
+              "size": "Project.D.Project"
+            },
+            0
+          ]
+        }
+      },
+      {
+        "id": "Project.C.close",
+        "operation": "Project.F.close_project",
+        "require": {
+          "eq": [
+            "$p.state",
+            "ACTIVE"
+          ]
+        }
       }
-    ],
-    "forbid_when": []
+    ]
   },
-  "notes": {
-    "before": "",
-    "after": "Project 唯一性由 L3 結構保證。init_project 僅在建立 L3 時執行一次。"
+  "modes": {
+    "Standard": {}
   }
 }

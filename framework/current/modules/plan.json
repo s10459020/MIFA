@@ -1,0 +1,600 @@
+{
+  "module": "Plan",
+  "parent": "Project",
+  "definition": {
+    "elements": [
+      {
+        "id": "Plan.D.Task",
+        "name": "Task",
+        "attrs": {
+          "id": "ID",
+          "purpose": "Text",
+          "state": {
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "DONE",
+              "TERMINATED"
+            ]
+          },
+          "note": {
+            "optional": "Text"
+          }
+        }
+      },
+      {
+        "id": "Plan.D.Check",
+        "name": "Check",
+        "attrs": {
+          "id": "ID",
+          "title": "Text",
+          "state": {
+            "enum": [
+              "OPEN",
+              "DONE"
+            ]
+          }
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "Plan.R.depends_on",
+        "from": "Plan.D.Task",
+        "to": "Plan.D.Task",
+        "from_card": "0..*",
+        "to_card": "0..*"
+      },
+      {
+        "id": "Plan.R.task_check",
+        "from": "Plan.D.Task",
+        "to": "Plan.D.Check",
+        "from_card": "0..*",
+        "to_card": "0..*"
+      }
+    ]
+  },
+  "function": {
+    "operations": [
+      {
+        "id": "Plan.F.add_task",
+        "name": "add_task",
+        "inputs": {
+          "id": "ID",
+          "purpose": "Text"
+        },
+        "effects": [
+          {
+            "create": {
+              "type": "Plan.D.Task",
+              "attrs": {
+                "id": "$input.id",
+                "purpose": "$input.purpose",
+                "state": "PENDING",
+                "note": null
+              },
+              "as": "t"
+            }
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.revise_task",
+        "name": "revise_task",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          },
+          "purpose": "Text"
+        },
+        "effects": [
+          {
+            "set": [
+              "$t.purpose",
+              "$input.purpose"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.link_dep",
+        "name": "link_dep",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          },
+          "pre": {
+            "ref": "Plan.D.Task"
+          }
+        },
+        "effects": [
+          {
+            "link": [
+              "Plan.R.depends_on",
+              "$t",
+              "$input.pre"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.unlink_dep",
+        "name": "unlink_dep",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          },
+          "pre": {
+            "ref": "Plan.D.Task"
+          }
+        },
+        "effects": [
+          {
+            "unlink": [
+              "Plan.R.depends_on",
+              "$t",
+              "$input.pre"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.add_check",
+        "name": "add_check",
+        "inputs": {
+          "id": "ID",
+          "title": "Text"
+        },
+        "effects": [
+          {
+            "create": {
+              "type": "Plan.D.Check",
+              "attrs": {
+                "id": "$input.id",
+                "title": "$input.title",
+                "state": "OPEN"
+              },
+              "as": "c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.link_check",
+        "name": "link_check",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          },
+          "c": {
+            "ref": "Plan.D.Check"
+          }
+        },
+        "effects": [
+          {
+            "link": [
+              "Plan.R.task_check",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.unlink_check",
+        "name": "unlink_check",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          },
+          "c": {
+            "ref": "Plan.D.Check"
+          }
+        },
+        "effects": [
+          {
+            "unlink": [
+              "Plan.R.task_check",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.complete_check",
+        "name": "complete_check",
+        "inputs": {
+          "c": {
+            "ref": "Plan.D.Check"
+          }
+        },
+        "effects": [
+          {
+            "set": [
+              "$c.state",
+              "DONE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.reopen_check",
+        "name": "reopen_check",
+        "inputs": {
+          "c": {
+            "ref": "Plan.D.Check"
+          }
+        },
+        "effects": [
+          {
+            "set": [
+              "$c.state",
+              "OPEN"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.start_task",
+        "name": "start_task",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          }
+        },
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "ACTIVE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.complete_task",
+        "name": "complete_task",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          },
+          "note": {
+            "optional": "Text"
+          }
+        },
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "DONE"
+            ]
+          },
+          {
+            "set": [
+              "$t.note",
+              "$input.note"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.terminate_task",
+        "name": "terminate_task",
+        "inputs": {
+          "t": {
+            "ref": "Plan.D.Task"
+          },
+          "note": "Text"
+        },
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "TERMINATED"
+            ]
+          },
+          {
+            "set": [
+              "$t.note",
+              "$input.note"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.clear_tasks",
+        "name": "clear_tasks",
+        "inputs": {
+          "p": {
+            "ref": "Project.D.Project"
+          }
+        },
+        "effects": [
+          {
+            "delete_all": "Plan.D.Task"
+          }
+        ]
+      },
+      {
+        "id": "Plan.F.planning",
+        "name": "planning",
+        "inputs": {
+          "purpose": "Text"
+        },
+        "flow": {
+          "entry": "read",
+          "steps": [
+            {
+              "id": "read",
+              "kind": "read",
+              "next": "decide",
+              "sources": [
+                "Project.D.Project",
+                "Plan.D.Task",
+                "Plan.D.Check",
+                "Plan.R.depends_on",
+                "Plan.R.task_check"
+              ],
+              "scope": "effective"
+            },
+            {
+              "id": "decide",
+              "kind": "decision",
+              "branches": {
+                "change": "apply",
+                "done": "done",
+                "blocked": "blocked"
+              }
+            },
+            {
+              "id": "apply",
+              "kind": "call",
+              "allowed": [
+                "Plan.F.add_task",
+                "Plan.F.revise_task",
+                "Plan.F.terminate_task",
+                "Plan.F.link_dep",
+                "Plan.F.unlink_dep",
+                "Plan.F.add_check",
+                "Plan.F.link_check",
+                "Plan.F.unlink_check"
+              ],
+              "success": "read",
+              "failure": "refresh",
+              "conditions": {
+                "Plan.F.link_check": {
+                  "eq": [
+                    "$t.state",
+                    "PENDING"
+                  ]
+                },
+                "Plan.F.unlink_check": {
+                  "eq": [
+                    "$t.state",
+                    "PENDING"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refresh",
+              "kind": "read",
+              "branches": {
+                "known": "decide",
+                "unknown": "unknown"
+              },
+              "sources": [
+                "Project.D.Project",
+                "Plan.D.Task",
+                "Plan.D.Check",
+                "Plan.R.depends_on",
+                "Plan.R.task_check"
+              ],
+              "scope": "effective"
+            },
+            {
+              "id": "done",
+              "kind": "end",
+              "result": "DONE"
+            },
+            {
+              "id": "blocked",
+              "kind": "end",
+              "result": "BLOCKED"
+            },
+            {
+              "id": "unknown",
+              "kind": "end",
+              "result": "UNKNOWN"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "constraint": {
+    "rules": [
+      {
+        "id": "Plan.C.acyclic",
+        "require": {
+          "acyclic": "Plan.R.depends_on"
+        },
+        "scope": "all"
+      },
+      {
+        "id": "Plan.C.add",
+        "operation": "Plan.F.add_task",
+        "require": {
+          "nonblank": "$input.purpose"
+        }
+      },
+      {
+        "id": "Plan.C.revise",
+        "operation": "Plan.F.revise_task",
+        "require": {
+          "and": [
+            {
+              "eq": [
+                "$t.state",
+                "PENDING"
+              ]
+            },
+            {
+              "nonblank": "$input.purpose"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.link",
+        "operation": "Plan.F.link_dep",
+        "require": {
+          "and": [
+            {
+              "eq": [
+                "$t.state",
+                "PENDING"
+              ]
+            },
+            {
+              "ne": [
+                "$t",
+                "$input.pre"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.unlink",
+        "operation": "Plan.F.unlink_dep",
+        "require": {
+          "eq": [
+            "$t.state",
+            "PENDING"
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.start",
+        "operation": "Plan.F.start_task",
+        "require": {
+          "and": [
+            {
+              "eq": [
+                "$t.state",
+                "PENDING"
+              ]
+            },
+            {
+              "all": {
+                "relation": "Plan.R.depends_on",
+                "from": "$t",
+                "where": {
+                  "eq": [
+                    "$item.state",
+                    "DONE"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.complete",
+        "operation": "Plan.F.complete_task",
+        "require": {
+          "and": [
+            {
+              "eq": [
+                "$t.state",
+                "ACTIVE"
+              ]
+            },
+            {
+              "all": {
+                "relation": "Plan.R.task_check",
+                "from": "$t",
+                "where": {
+                  "eq": [
+                    "$item.state",
+                    "DONE"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.terminate",
+        "operation": "Plan.F.terminate_task",
+        "require": {
+          "and": [
+            {
+              "or": [
+                {
+                  "eq": [
+                    "$t.state",
+                    "PENDING"
+                  ]
+                },
+                {
+                  "eq": [
+                    "$t.state",
+                    "ACTIVE"
+                  ]
+                }
+              ]
+            },
+            {
+              "nonblank": "$input.note"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.check_done",
+        "operation": "Plan.F.complete_check",
+        "require": {
+          "eq": [
+            "$c.state",
+            "OPEN"
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.check_open",
+        "operation": "Plan.F.reopen_check",
+        "require": {
+          "eq": [
+            "$c.state",
+            "DONE"
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.clear",
+        "operation": "Plan.F.clear_tasks",
+        "require": {
+          "eq": [
+            "$p.state",
+            "CLOSED"
+          ]
+        }
+      },
+      {
+        "id": "Plan.C.plan",
+        "operation": "Plan.F.planning",
+        "require": {
+          "nonblank": "$input.purpose"
+        }
+      }
+    ]
+  },
+  "modes": {
+    "Standard": {}
+  }
+}

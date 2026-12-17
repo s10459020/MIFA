@@ -1,31 +1,46 @@
 {
-  "version": "0.1.0",
-  "title": "MIFA｜模組規範整理",
-  "status": "正式版",
-  "description": "狀態：正式版。承接 0.0.0.8，沿用既有模組定義與行為。Aspect → Target 與 Task → Check 分離，暫不建立 Target ↔ Check 關係。",
-  "principles": "三個構成為 Definition、Function、Constraint。Definition 包含 Element、屬性與 Relation；Function 定義目標、輸入與效果；Constraint 定義結構不變量及操作准入條件。每項定義可附 description，說明用途、用法與制定方向。description 不代替可判定的條件。\n\n沿用單一繼承、只增不刪與限制收緊。操作以 create、delete、link、unlink、set 組成，同一操作的效果具原子性。未宣告操作不允許。葉節點檢查單樹閉包、引用完備、狀態與基數健全、條件無矛盾、不變量相容。",
-  "module_intro": "每個定義的 description 屬於 L2。L3 保存實例值。下列為結構化設計表示，文字中的條件及效果尚未經機械檢查器驗證。",
+  "version": "0.1.2",
+  "status": "開發候選",
   "modules": [
     "modules/project.json",
-    "modules/task.json",
+    "modules/plan.json",
     "modules/outcome.json"
   ],
-  "sections": [
-    {
-      "title": "L3 · 專案實例",
-      "content": "每個 L3 保存一個 Project、所採模組快照與其元件實例及關係。實際資料由各專案保存，交付原件以 Ref 引用。MIFA 定義各層儲存規格，亦可作為自己的 L3 專案。"
-    },
-    {
-      "title": "本版關係",
-      "content": "- Aspect → Target：成果清單。\n- Task → Check：工作檢核。\n- Task → Task：工作前置依賴。\n- Target 與 Check 的連動留至下一版研究。"
-    },
-    {
-      "title": "本版範圍",
-      "content": "本版為設計規格，尚無可執行的完整驗證器。模組擴充語法、儲存格式及成果認列行為仍需後續驗證。"
-    },
-    {
-      "title": "規範資源",
-      "content": "現行規範保存於 framework/current/。版本快照保存於 framework/history/。閱讀器位於 docs/index.html，直接讀取現行規範。各專案的 L3 實例由各專案保存。"
-    }
-  ]
+  "structure": [
+    "Definition",
+    "Function",
+    "Constraint"
+  ],
+  "mode_rules": {
+    "default_enabled": true,
+    "values": [
+      true,
+      false
+    ],
+    "resolution": "由根至葉，套用各層所選模式的 ID 布林值；未指定沿用，最近的明確設定生效。",
+    "content_override": false,
+    "selection": "每個採用的模組各選一個本層已宣告模式。",
+    "references": "有效規範只能引用有效 ID；結構與引用不完整的組合不可使用。"
+  },
+  "inheritance": "沿 parent 單一路徑繼承；ID 全域唯一。子模組只新增定義，不重定義已有 ID。",
+  "execution": "操作先檢查輸入及啟用的准入規則，於暫存資料套用效果，驗證啟用的不變量及型別、引用、基數後提交。失敗不提交該操作。流程中的各次操作獨立提交。",
+  "expressions": {
+    "eq/ne": "兩值等於／不等於",
+    "and/or": "布林合取／析取",
+    "gte": "數值大於等於",
+    "all": "沿關係 from 到 to 列舉，逐項求 where；空集合為真",
+    "count": "沿關係 from 到 to 的連結數",
+    "size": "指定型別的實例數",
+    "unique": "指定型別的 id 互異",
+    "acyclic": "指定有向關係無循環",
+    "nonblank": "文字去除首尾空白後長度大於零",
+    "sum": "沿指定關係列舉終點，加總 attribute；有 where 時只加總符合者，空集合為 0",
+    "percent": "100 × part / total；total 為 0 時回傳 null"
+  },
+  "values": "$input.x 為輸入；$變數.欄位為實例屬性；其餘字串為常值。create 的 as 綁定新實例；all 的 $item 為每個終點。",
+  "effects": "create 建立並綁定實例；set 更新屬性；link/unlink 新增／移除指定關係；delete_all 刪除指定型別實例與其關係。重複建立、缺失引用或移除不存在關係均拒絕。",
+  "types": "ID 為非空字串；Text 為字串；PositiveInt 為大於零整數；enum 為列舉值；optional 缺省為 null；ref 為指定型別的實例 ID。每型別 id 唯一。",
+  "progress": "Aspect 進度為其 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。計算不寫入 Target。",
+  "scope": "候選規格。Check 與 Target 狀態分開；Verified 僅在認列 Target 時檢查關聯 Check。成果成立由呼叫者判定；後續 Check 重開不自動變更 Target。",
+  "query": "Function 的 return 求值並回傳，不更新資料。"
 }

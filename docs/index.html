@@ -48,6 +48,7 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 @media(max-width:720px){.layout{grid-template-columns:1fr}.layout>aside{border-right:0;border-bottom:1px solid var(--line);padding:8px}#navigation{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.navbtn{width:auto;margin:0;padding:6px 9px}.navlabel{margin:4px}.surface{padding:10px}.graph{padding:34px 36px}.graphnodes{grid-template-columns:repeat(2,minmax(0,1fr))}.graphnodes{gap:54px 45px}header{padding:0 14px}.gnname{font-size:15px}}
 
 @media(max-width:460px){.graphnodes{grid-template-columns:1fr}.graph{padding:30px 36px}.edge text{font-size:11px}}
+.modetable{width:100%;border-collapse:collapse;margin-top:12px}.modetable th,.modetable td{padding:9px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}.modetable .on{color:#14603e}.modetable .off{color:#94412c}
 </style>
 </head>
 <body>
@@ -246,6 +247,7 @@ function behavior(m){
  return out;
 }
 function render(){
+ if(isStructured())return renderStructured();
  observer.disconnect();infoRegistry={};
  const nav=$('#navigation'),main=$('#content');
  nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><div class="navlabel">模組</div>'+
@@ -271,6 +273,112 @@ function render(){
  });
  wireGraphs();
 }
+// Structured schemas are rendered from IDs, references, effects and mode maps.
+function isStructured(){
+ return mods.some(m=>safeArray(m.definition?.elements).some(e=>typeof e.id==='string') ||
+  safeArray(m.function?.operations).some(o=>typeof o.id==='string'));
+}
+function structuredIndex(){
+ const index=new Map();
+ for(const m of mods)for(const group of [m.definition?.elements,m.definition?.relations,m.function?.operations,m.constraint?.rules])
+  for(const item of safeArray(group))if(item.id)index.set(item.id,{item,module:m.module});
+ return index;
+}
+function typeLabel(t){
+ if(typeof t==='string')return t;
+ if(t?.enum)return t.enum.join(' | ');
+ if(t?.ref)return '→ '+t.ref;
+ if(t?.optional)return typeLabel(t.optional)+' ?';
+ return JSON.stringify(t);
+}
+function structuredStructure(m){
+ const idx=structuredIndex(), local=safeArray(m.definition?.elements), rels=safeArray(m.definition?.relations);
+ const ids=[...new Set([...local.map(e=>e.id),...rels.flatMap(r=>[r.from,r.to])].filter(Boolean))];
+ const nodes=ids.map(id=>{
+  const entry=idx.get(id), e=entry?.item||{};
+  return {name:e.name||id,kind:entry?.module===m.module?'':'inherited',
+   attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:id,
+   description:e.description||''};
+ });
+ const edges=rels.map(r=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),
+  label:r.id.split('.').pop()+' · '+r.from_card+' / '+r.to_card,
+  name:r.id,raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
+ return '<h1>'+esc(m.module)+'</h1><section class="surface">'+
+  (nodes.length?register('structured-structure',nodes,edges):'<p class="muted">無資訊結構</p>')+'</section>';
+}
+function structuredModes(m){
+ const entries=Object.entries(m.modes||{}), ids=[...new Set(entries.flatMap(([,v])=>Object.keys(v||{})))];
+ let out='<h1>'+esc(m.module)+' · Mode</h1><section class="surface">';
+ if(!entries.length)return out+'<p class="muted">未宣告模式</p></section>';
+ out+='<div class="muted">未指定的 ID 沿用上層設定，新增 ID 預設開啟。</div><div style="overflow:auto"><table class="modetable"><thead><tr><th>ID</th>'+
+ entries.map(([name])=>'<th>'+esc(name)+'</th>').join('')+'</tr></thead><tbody>';
+ if(!ids.length)out+='<tr><td>無開關差異</td>'+entries.map(()=>'<td>沿用</td>').join('')+'</tr>';
+ for(const id of ids)out+='<tr><th>'+esc(id)+'</th>'+entries.map(([,v])=>{
+  const b=v[id];return '<td><span class="'+(b===true?'on':b===false?'off':'muted')+'">'+
+   (b===true?'ON':b===false?'OFF':'沿用')+'</span></td>';
+ }).join('')+'</tr>';
+ return out+'</tbody></table></div></section>';
+}
+function structuredBehavior(m){
+ const ops=safeArray(m.function?.operations), rules=safeArray(m.constraint?.rules);
+ let out='<h1>'+esc(m.module)+' · 行為</h1>';
+ for(const op of ops.filter(x=>x.flow?.steps)){
+  const steps=op.flow.steps, ids=steps.map(x=>x.id);
+  const nodes=steps.map(s=>({name:s.id,kind:s.id===op.flow.entry?'initial':s.kind==='end'?'terminal':'',
+   raw:JSON.stringify(s,null,2),description:op.id}));
+  const edges=steps.flatMap(s=>{
+   const branches=[...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
+   return branches.filter(([,to])=>ids.includes(to)).map(([label,to])=>({a:ids.indexOf(s.id),b:ids.indexOf(to),label,name:label}));
+  });
+  out+='<section class="surface"><h2>'+esc(op.name)+' · 流程</h2>'+register('structured-flow-'+ops.indexOf(op),nodes,edges)+'</section>';
+ }
+ infoRegistry['structured-operations']={nodes:ops.map(op=>({
+  name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow:op.flow,
+   rules:rules.filter(r=>r.operation===op.id)},null,2)
+ }))};
+ out+='<section class="surface"><h2>功能</h2><div class="operationgrid">'+ops.map((op,i)=>
+  '<button class="opcard" data-sop="'+i+'"><strong>'+esc(op.name||op.id)+'</strong><small>'+esc(op.id)+'</small></button>').join('')+'</div></section>';
+ infoRegistry['structured-rules']={nodes:rules.map(r=>({name:r.id,raw:JSON.stringify(r,null,2)}))};
+ out+='<section class="surface"><h2>限制</h2><div class="operationgrid">'+rules.map((r,i)=>
+  '<button class="opcard" data-srule="'+i+'"><strong>'+esc(r.id)+'</strong><small>'+esc(r.operation||'結構不變量')+'</small></button>').join('')+'</div></section>';
+ return out;
+}
+function structuredArchitecture(){
+ const nodes=mods.map(m=>({name:m.module,description:'父模組 · '+(m.parent||'NONE'),
+  attrs:[['Mode',Object.keys(m.modes||{}).join(' / ')]]}));
+ const edges=mods.flatMap((m,i)=>{const p=mods.findIndex(x=>x.module===m.parent);return p<0?[]:[{a:p,b:i,label:'繼承'}]});
+ let out='<h1>模組架構</h1><section class="surface">'+register('architecture',nodes,edges)+'</section>';
+ const idx=structuredIndex(), cross=[];
+ for(const m of mods)for(const r of safeArray(m.definition?.relations)){
+  const a=idx.get(r.from)?.module,b=idx.get(r.to)?.module;
+  if(a&&b&&a!==b)cross.push({a:mods.findIndex(x=>x.module===a),b:mods.findIndex(x=>x.module===b),
+   label:r.id.split('.').pop(),name:r.id,raw:JSON.stringify(r,null,2)});
+ }
+ if(cross.length)out+='<section class="surface"><h2>跨模組資訊關係</h2>'+register('structured-cross',nodes,cross)+'</section>';
+ return out;
+}
+function renderStructured(){
+ observer.disconnect();infoRegistry={};
+ const nav=$('#navigation'), main=$('#content');
+ nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><div class="navlabel">模組</div>'+
+  mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
+ nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
+ nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
+ let html;
+ if(selected===-1)html=structuredArchitecture();
+ else{
+  const m=mods[selected];
+  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為'],['modes','Mode']].map(([k,n])=>
+   '<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
+   (view==='modes'?structuredModes(m):view==='behavior'?structuredBehavior(m):structuredStructure(m));
+ }
+ main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
+ main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+ main.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>showInfo('structured-operations','node',Number(b.dataset.sop)));
+ main.querySelectorAll('[data-srule]').forEach(b=>b.onclick=()=>showInfo('structured-rules','node',Number(b.dataset.srule)));
+ wireGraphs();
+}
+
 async function readJSON(path){let r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error(path+' · '+r.status);return r.json()}
 async function start(){
  const status=$('#status');

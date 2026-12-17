@@ -1,32 +1,45 @@
 {
   "module": "Outcome",
-  "parent": "Task",
+  "parent": "Plan",
   "definition": {
     "elements": [
       {
+        "id": "Outcome.D.Aspect",
         "name": "Aspect",
-        "description": "依成果內容分類面向，容納該面向的 Target 清單。",
         "attrs": {
           "id": "ID",
           "title": "Text"
         }
       },
       {
+        "id": "Outcome.D.Target",
         "name": "Target",
-        "description": "定義所屬 Aspect 下可獨立評估的預期成果及完整成立標準。",
         "attrs": {
           "id": "ID",
-          "criteria": "Text"
+          "criteria": "Text",
+          "weight": "PositiveInt",
+          "state": {
+            "enum": [
+              "OPEN",
+              "DONE"
+            ]
+          }
         }
       }
     ],
     "relations": [
       {
-        "name": "has_target",
-        "description": "表達每個 Target 所屬的 Aspect。",
-        "from": "Aspect (aspect)",
-        "to": "Target (target)",
+        "id": "Outcome.R.has_target",
+        "from": "Outcome.D.Aspect",
+        "to": "Outcome.D.Target",
         "from_card": "1..1",
+        "to_card": "0..*"
+      },
+      {
+        "id": "Outcome.R.registered_check",
+        "from": "Outcome.D.Target",
+        "to": "Plan.D.Check",
+        "from_card": "0..*",
         "to_card": "0..*"
       }
     ]
@@ -34,41 +47,252 @@
   "function": {
     "operations": [
       {
+        "id": "Outcome.F.add_aspect",
         "name": "add_aspect",
-        "description": "建立成果面向。",
-        "inputs": [
-          "id: ID",
-          "title: Text"
-        ],
+        "inputs": {
+          "id": "ID",
+          "title": "Text"
+        },
         "effects": [
-          "create(a: Aspect { id: input.id, title: input.title })"
+          {
+            "create": {
+              "type": "Outcome.D.Aspect",
+              "attrs": {
+                "id": "$input.id",
+                "title": "$input.title"
+              },
+              "as": "a"
+            }
+          }
         ]
       },
       {
+        "id": "Outcome.F.add_target",
         "name": "add_target",
-        "description": "建立成果清單項目並連結其面向。",
-        "target": "a: Aspect",
-        "inputs": [
-          "id: ID",
-          "criteria: Text"
-        ],
+        "inputs": {
+          "a": {
+            "ref": "Outcome.D.Aspect"
+          },
+          "id": "ID",
+          "criteria": "Text",
+          "weight": "PositiveInt"
+        },
         "effects": [
-          "create(t: Target { id: input.id, criteria: input.criteria })",
-          "link(has_target, a, t)"
+          {
+            "create": {
+              "type": "Outcome.D.Target",
+              "attrs": {
+                "id": "$input.id",
+                "criteria": "$input.criteria",
+                "weight": "$input.weight",
+                "state": "OPEN"
+              },
+              "as": "t"
+            }
+          },
+          {
+            "link": [
+              "Outcome.R.has_target",
+              "$input.a",
+              "$t"
+            ]
+          }
         ]
+      },
+      {
+        "id": "Outcome.F.register_check",
+        "name": "register_check",
+        "inputs": {
+          "t": {
+            "ref": "Outcome.D.Target"
+          },
+          "c": {
+            "ref": "Plan.D.Check"
+          }
+        },
+        "effects": [
+          {
+            "link": [
+              "Outcome.R.registered_check",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Outcome.F.unregister_check",
+        "name": "unregister_check",
+        "inputs": {
+          "t": {
+            "ref": "Outcome.D.Target"
+          },
+          "c": {
+            "ref": "Plan.D.Check"
+          }
+        },
+        "effects": [
+          {
+            "unlink": [
+              "Outcome.R.registered_check",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Outcome.F.complete_target",
+        "name": "complete_target",
+        "inputs": {
+          "t": {
+            "ref": "Outcome.D.Target"
+          }
+        },
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "DONE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Outcome.F.reopen_target",
+        "name": "reopen_target",
+        "inputs": {
+          "t": {
+            "ref": "Outcome.D.Target"
+          }
+        },
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "OPEN"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Outcome.F.calculate_progress",
+        "name": "calculate_progress",
+        "inputs": {
+          "a": {
+            "ref": "Outcome.D.Aspect"
+          }
+        },
+        "return": {
+          "percent": {
+            "part": {
+              "sum": {
+                "relation": "Outcome.R.has_target",
+                "from": "$input.a",
+                "attribute": "weight",
+                "where": {
+                  "eq": [
+                    "$item.state",
+                    "DONE"
+                  ]
+                }
+              }
+            },
+            "total": {
+              "sum": {
+                "relation": "Outcome.R.has_target",
+                "from": "$input.a",
+                "attribute": "weight"
+              }
+            }
+          }
+        }
       }
     ]
   },
   "constraint": {
-    "always": [
-      "UNIQUE(Aspect.id)",
-      "UNIQUE(Target.id)"
-    ],
-    "allow_only_when": [],
-    "forbid_when": []
+    "rules": [
+      {
+        "id": "Outcome.C.complete",
+        "operation": "Outcome.F.complete_target",
+        "require": {
+          "eq": [
+            "$t.state",
+            "OPEN"
+          ]
+        }
+      },
+      {
+        "id": "Outcome.C.reopen",
+        "operation": "Outcome.F.reopen_target",
+        "require": {
+          "eq": [
+            "$t.state",
+            "DONE"
+          ]
+        }
+      },
+      {
+        "id": "Outcome.C.has_check",
+        "operation": "Outcome.F.complete_target",
+        "require": {
+          "gte": [
+            {
+              "count": {
+                "relation": "Outcome.R.registered_check",
+                "from": "$t"
+              }
+            },
+            1
+          ]
+        }
+      },
+      {
+        "id": "Outcome.C.check_done",
+        "operation": "Outcome.F.complete_target",
+        "require": {
+          "all": {
+            "relation": "Outcome.R.registered_check",
+            "from": "$t",
+            "where": {
+              "eq": [
+                "$item.state",
+                "DONE"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "Outcome.C.register_check",
+        "operation": "Outcome.F.register_check",
+        "require": {
+          "eq": [
+            "$t.state",
+            "OPEN"
+          ]
+        }
+      },
+      {
+        "id": "Outcome.C.unregister_check",
+        "operation": "Outcome.F.unregister_check",
+        "require": {
+          "eq": [
+            "$t.state",
+            "OPEN"
+          ]
+        }
+      }
+    ]
   },
-  "notes": {
-    "before": "目前以 Task 為父模組形成單一繼承葉，供單一 L3 同時使用兩軌定義。此位置為本版的組合方式，仍可在後續研究繼承適切性。",
-    "after": "M2 透過 extend_op(close_project) 補入清除 has_target、Target 與 Aspect 的效果。兩軌間沒有 uses_check，不以 Task 或 Check 完成推定 Target 成立。成果判定與認列操作尚待定義。"
+  "modes": {
+    "Basic": {
+      "Outcome.C.has_check": false,
+      "Outcome.C.check_done": false
+    },
+    "Verified": {
+      "Outcome.C.has_check": true,
+      "Outcome.C.check_done": true
+    }
   }
 }
