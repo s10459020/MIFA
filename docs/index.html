@@ -353,7 +353,7 @@ function dataDiagram(module=null){
  const rels=(module?[module]:mods).flatMap(m=>safeArray(m.definition?.relations));
  const localIds=new Set((module?safeArray(module.definition?.elements):all).map(e=>e.id));
  for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
- const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.id+' · '+(e.name||e.id),kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k==='id'?'id（實例）':k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
+ const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
  const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
  const numbered=rels.map(r=>({r,code:r.id}));
  const edges=numbered.map(({r,code})=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:code+' · '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
@@ -363,7 +363,7 @@ function dataDiagram(module=null){
  return nodes.length?register('data-structure',nodes,edges)+key:'<p class="muted">無元件</p>';
 }
 function structuredStructure(m){
- return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2><p class="muted">卡片標題為定義 ID；屬性 id（實例）為資料的實例識別碼。</p>'+dataDiagram(m)+'</section>';
+ return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
 }
 function structuredFlow(op,opIndex){
  const steps=op.flow.steps, ids=steps.map(s=>s.id), prefix='flow-'+opIndex+'-';
