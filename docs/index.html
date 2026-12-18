@@ -88,14 +88,30 @@ async function draw(host,model){
   cards.set(n.id,card);canvas.append(card);
  }
  host.append(...panels);
- const valid=model.edges.filter(e=>cards.has(e.from)&&cards.has(e.to));
+ const all=model.edges.filter(e=>cards.has(e.from)&&cards.has(e.to));
+ const back=new Set(),color=new Map(),out=new Map();
+ if(model.routeCycles){
+  for(const e of all){if(!out.has(e.from))out.set(e.from,[]);out.get(e.from).push(e)}
+  function visit(id){
+   color.set(id,1);
+   for(const e of out.get(id)||[]){
+    if(color.get(e.to)===1)back.add(e);
+    else if(!color.has(e.to))visit(e.to);
+   }
+   color.set(id,2);
+  }
+  for(const n of model.nodes)if(!color.has(n.id))visit(n.id);
+ }
+ const valid=all.filter(e=>!back.has(e));
  const input={id,layoutOptions:{'elk.algorithm':'layered','elk.direction':'DOWN','elk.edgeRouting':'ORTHOGONAL','elk.spacing.nodeNode':'36','elk.layered.spacing.nodeNodeBetweenLayers':'56'},children:[...cards].map(([key,c])=>({id:key,width:c.offsetWidth,height:c.offsetHeight})),edges:valid.map((e,i)=>({id:id+'e'+i,sources:[e.from],targets:[e.to],...(e.label?{labels:[{text:e.label,width:Math.max(30,[...e.label].length*12+12),height:20}]}:{})}))};
  try{
   const layout=await new window.ELK().layout(input);
-  canvas.style.width=layout.width+'px';canvas.style.height=layout.height+'px';
+  const returns=[...back],gutter=returns.reduce((n,e)=>n+Math.max(56,(e.label||'').length*9+24),0);
+  const width=layout.width+(returns.length?gutter+20:0);
+  canvas.style.width=width+'px';canvas.style.height=layout.height+'px';
   for(const n of layout.children){const c=cards.get(n.id);c.classList.add('placed');c.style.left=n.x+'px';c.style.top=n.y+'px'}
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
-  svg.classList.add('wires');svg.setAttribute('viewBox','0 0 '+layout.width+' '+layout.height);
+  svg.classList.add('wires');svg.setAttribute('viewBox','0 0 '+width+' '+layout.height);
   function shape(tag,attrs){const s=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);return s}
   const defs=shape('defs',{}),marker=shape('marker',{id:id+'arrow',markerWidth:7,markerHeight:7,refX:6,refY:3.5,orient:'auto'});
   marker.append(shape('path',{d:'M0 0 L7 3.5 L0 7 Z',fill:'#648399'}));defs.append(marker);svg.append(defs);
@@ -109,6 +125,21 @@ async function draw(host,model){
     svg.append(shape('rect',{x:l.x,y:l.y,width:l.width,height:l.height,rx:4,fill:'#f7fafb'}));
     const t=shape('text',{x:l.x+l.width/2,y:l.y+14,'text-anchor':'middle'});t.textContent=l.text;if(operations.has(valid[i].id)){t.style.pointerEvents='auto';t.style.cursor='pointer';t.onclick=()=>openFlow(valid[i].id,[])}svg.append(t);
    }
+  }
+  let lane=layout.width+10;
+  const placed=new Map(layout.children.map(n=>[n.id,n]));
+  for(const e of returns){
+   const a=placed.get(e.from),b=placed.get(e.to);if(!a||!b)continue;
+   const x1=a.x+a.width,y1=a.y+a.height/2,x2=b.x+b.width,y2=b.y+b.height/2;
+   const same=e.from===e.to,sy=same?y1-8:y1,ty=same?y2+8:y2;
+   const path=shape('path',{d:'M'+x1+' '+sy+' H'+lane+' V'+ty+' H'+x2,fill:'none',stroke:'#648399','stroke-width':1.5,'marker-end':'url(#'+id+'arrow)',class:'edge'});
+   path.onclick=()=>operations.has(e.id)?openFlow(e.id,[]):inspect(e.id||e.label,e.raw||e);svg.append(path);
+   if(e.label){
+    const t=shape('text',{x:lane+5,y:(sy+ty)/2-4});t.textContent=e.label;
+    if(operations.has(e.id)){t.style.pointerEvents='auto';t.style.cursor='pointer';t.onclick=()=>openFlow(e.id,[])}
+    svg.append(t);
+   }
+   lane+=Math.max(56,(e.label||'').length*9+24);
   }
   canvas.prepend(svg);
  }catch(e){host.append(el('p','error','排版失敗：'+e.message))}
@@ -265,12 +296,13 @@ function lifecycleModel(lc){
    if(calls.size){node.calls=[...calls];for(const id of calls)used.add(id)}
   }
  }
- return {nodes,edges,used};
+ return {nodes,edges,used,routeCycles:true};
 }
 function renderLifecycle(host,m){
  for(const lc of arr(m.lifecycle)){
   const e=elements.get(lc.element)?.value,s=section(e?.name||lc.element);host.append(s);
   const model=lifecycleModel(lc);draw(s,model);
+  if(!arr(lc.end).length)s.append(el('p','muted','尚未定義生命終點。'));
   s.append(raw('完整 Lifecycle',lc));
  }
  if(!arr(m.lifecycle).length)host.append(el('p','muted','無 Lifecycle 定義。'));
