@@ -495,9 +495,11 @@ function structuredArchitecture(){
 function renderStructured(){
  observer.disconnect();infoRegistry={};flowSerial=0;
  const nav=$('#navigation'), main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><div class="navlabel">模組</div>'+
+ nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-2?'active':'')+'" data-flows>流程總覽</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
   mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
  nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
+ nav.querySelector('[data-flows]').onclick=()=>{selected=-2;view='flows';render()};
+ nav.querySelector('[data-full]').onclick=()=>{selected=-3;view='complete';render()};
  nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
  let html;
  if(selected===-1)html=structuredArchitecture();
