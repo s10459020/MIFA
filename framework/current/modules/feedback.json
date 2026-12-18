@@ -76,7 +76,8 @@
               "as": "i"
             }
           }
-        ]
+        ],
+        "flow_only": true
       },
       {
         "id": "F005",
@@ -102,7 +103,8 @@
               "$input.content"
             ]
           }
-        ]
+        ],
+        "flow_only": true
       },
       {
         "id": "F006",
@@ -118,7 +120,8 @@
           {
             "delete": "$f"
           }
-        ]
+        ],
+        "flow_only": true
       },
       {
         "id": "F007",
@@ -218,7 +221,8 @@
               "name": "unknown"
             }
           ]
-        }
+        },
+        "flow_only": true
       },
       {
         "id": "F009",
@@ -227,7 +231,8 @@
         "return": {
           "collection": "D003"
         },
-        "description": "唯讀取得 Issue 集合，供 REPLAN 使用。"
+        "description": "唯讀取得 Issue 集合，供 REPLAN 使用。",
+        "flow_only": true
       }
     ]
   },

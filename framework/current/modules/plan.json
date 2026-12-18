@@ -247,7 +247,8 @@
               "DONE"
             ]
           }
-        ]
+        ],
+        "description": "依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。"
       },
       {
         "id": "F018",
@@ -307,7 +308,8 @@
               "$input.note"
             ]
           }
-        ]
+        ],
+        "flow_only": true
       },
       {
         "id": "F021",
@@ -369,7 +371,10 @@
                 "D003"
               ],
               "scope": "effective",
-              "name": "read"
+              "name": "read",
+              "allowed": [
+                "F009"
+              ]
             },
             {
               "id": "S009",
@@ -450,12 +455,13 @@
             }
           ]
         },
-        "description": "REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。"
+        "description": "REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。",
+        "flow_only": true
       },
       {
         "id": "F024",
         "name": "execute_task",
-        "description": "執行者依 Task 目的執行各 Type 方法。須先合法啟動 Task；阻塞保留現況，未知先核對效果。",
+        "description": "依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。",
         "inputs": {
           "t": {
             "ref": "D004"
@@ -548,13 +554,44 @@
             {
               "id": "S022",
               "kind": "decision",
-              "description": "核對原 Task 交付與 Check。",
+              "description": "核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。",
               "branches": {
                 "pass": "S023",
                 "more": "S016",
-                "blocked": "S025"
+                "blocked": "S025",
+                "check": "S027"
               },
               "name": "assess"
+            },
+            {
+              "id": "S027",
+              "kind": "call",
+              "name": "check",
+              "description": "呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。",
+              "allowed": [
+                "F017"
+              ],
+              "conditions": {
+                "F017": {
+                  "eq": [
+                    {
+                      "all": {
+                        "relation": "R002",
+                        "from": "$t",
+                        "where": {
+                          "ne": [
+                            "$item",
+                            "$input.c"
+                          ]
+                        }
+                      }
+                    },
+                    false
+                  ]
+                }
+              },
+              "success": "S021",
+              "failure": "S026"
             },
             {
               "id": "S023",
@@ -564,7 +601,15 @@
               ],
               "success": "S024",
               "failure": "S026",
-              "name": "complete"
+              "name": "complete",
+              "conditions": {
+                "F020": {
+                  "eq": [
+                    "$input.t",
+                    "$t"
+                  ]
+                }
+              }
             },
             {
               "id": "S024",
@@ -584,6 +629,22 @@
               "result": "UNKNOWN",
               "name": "unknown"
             }
+          ]
+        }
+      }
+    ],
+    "entry": [
+      {
+        "element": "D004",
+        "attribute": "state",
+        "input": "t",
+        "cases": {
+          "PENDING": [
+            "F019",
+            "F024"
+          ],
+          "ACTIVE": [
+            "F024"
           ]
         }
       }

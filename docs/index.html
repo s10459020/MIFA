@@ -399,9 +399,12 @@ function structuredModes(m){
 function structuredBehavior(m){
  const ops=safeArray(m.function?.operations), rules=safeArray(m.constraint?.rules);
  let out='<h1>'+esc(m.module)+' · 行為</h1>';
+ for(const entry of safeArray(m.function?.entry)){
+  out+='<section class="surface"><h2>ID 指令入口 · '+esc(entry.element)+'</h2><div class="rulegrid">'+Object.entries(entry.cases||{}).map(([state, calls])=>'<span class="rule">'+esc(state)+' → '+esc(calls.join(' → '))+'</span>').join('')+'</div></section>';
+ }
  for(const op of ops.filter(x=>x.flow?.steps))out+=structuredFlow(op,ops.indexOf(op));
  infoRegistry['structured-operations']={nodes:ops.map(op=>({
-  name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow:op.flow,
+  name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow_only:op.flow_only,flow:op.flow,
    constraint_refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)},null,2), refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)
  }))};
  out+='<section class="surface"><h2>功能</h2><div class="operationgrid">'+ops.map((op,i)=>

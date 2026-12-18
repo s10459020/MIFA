@@ -1,5 +1,5 @@
 {
-  "version": "0.1.4",
+  "version": "0.1.5",
   "status": "開發候選",
   "modules": [
     "modules/project.json",
@@ -49,5 +49,14 @@
     "attribute": "Attribute 屬於一個 Element，以 attrs 的鍵表示名稱、值表示型別規格。實例依此保存屬性值。若宣告名為 id、型別為 ID 的屬性，該值識別該型別的實例，與 Element 定義的 id 分開。",
     "relation": "Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID；基數限制每端實例可連結的對端數量。關係連結具體實例。",
     "identifier": "規範定義 ID 使用類別字母與三位流水號。D 為 Element，R 為 Relation，F 為 Function，C 為 Constraint；全域唯一，引用使用原 ID。實例 id 的 ID 型別維持非空字串。 流程節點使用 S 與三位流水號，僅在所屬流程內引用；節點名稱保留用途。"
+  },
+  "input_control": {
+    "command": "使用一行最小指令：單一實例 ID，或 Function ID 加必要參數。參數依 inputs 的宣告順序及型別解析；含空白字串使用 JSON 雙引號，尾端 optional 可省略。不得附加其他指令或敘述。",
+    "resolve": "先讀取現行 L3 與有效規範，再唯一解析 ID。單一實例 ID 僅在 function.entry 宣告的 Element 上分派；Function ID 必須有效，實例參數必須符合 ref 型別。歧義、未知 ID 或不合法參數不得寫入；僅提示合法 ID 或詢問缺項。自由討論不是操作指令，不隱含准入。",
+    "entry": "function.entry 的每項指定 element、attribute、input 與 cases；以實例 attribute 值選擇對應的 Function ID 序列，input 綁定同一實例。未宣告的值拒絕。每次呼叫均重新核對有效 ID、輸入與 Constraint；失敗或效果未知立即停止序列。",
+    "scope": "進入流程後，使用者及執行者均只能在實際到達的節點執行其 allowed 所列操作；read 節點僅允許列出的唯讀 Function。明確 Function ID 不得跳過節點、分支判定或呼叫限制。flow_only:true 的 Function 必須由合法流程節點呼叫。其他 Function 可在流程外依明確指令及 Constraint 執行；不得為規避目前流程切換至流程外。",
+    "conditions": "flow.conditions 以目前流程的已綁定變數及待呼叫 Function 的 $input 評估。被呼叫 Function 再使用自身輸入綁定評估 Constraint；兩者均須成立。已證實的 Check 才可判定通過。",
+    "resume": "中斷後由流程 read 入口重新取得有效狀態，不依對話記憶假定節點或已提交效果。依證據重新判定分支；未知效果先核對，不能確認則停止，不重送寫入。",
+    "guidance": "回覆結尾只提供可用的最小 ID 指令，或以相同指令為內容的互動按鈕。按鈕與文字走相同准入；點擊後重新驗證，不因顯示按鈕而提前授權或寫入。"
   }
 }
