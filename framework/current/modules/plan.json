@@ -67,297 +67,562 @@
       {
         "id": "F010",
         "name": "add_task",
-        "inputs": {
-          "id": "ID",
-          "purpose": "Text",
-          "type": {
-            "enum": [
-              "RESEARCH",
-              "IMPLEMENTATION",
-              "RECONCILIATION",
-              "REPLAN"
-            ]
-          }
-        },
-        "effects": [
-          {
-            "create": {
-              "type": "D004",
-              "attrs": {
-                "id": "$input.id",
-                "purpose": "$input.purpose",
-                "state": "PENDING",
-                "note": null,
-                "type": "$input.type"
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "id": "ID",
+                "purpose": "Text",
+                "type": {
+                  "enum": [
+                    "RESEARCH",
+                    "IMPLEMENTATION",
+                    "RECONCILIATION",
+                    "REPLAN"
+                  ]
+                }
               },
-              "as": "t"
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "create": {
+                    "type": "D004",
+                    "attrs": {
+                      "id": "$input.id",
+                      "purpose": "$input.purpose",
+                      "state": "PENDING",
+                      "note": null,
+                      "type": "$input.type"
+                    },
+                    "as": "t"
+                  }
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
             }
-          }
-        ]
+          ]
+        }
       },
       {
         "id": "F011",
         "name": "revise_task",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          },
-          "purpose": "Text",
-          "type": {
-            "enum": [
-              "RESEARCH",
-              "IMPLEMENTATION",
-              "RECONCILIATION",
-              "REPLAN"
-            ]
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$t.purpose",
-              "$input.purpose"
-            ]
-          },
-          {
-            "set": [
-              "$t.type",
-              "$input.type"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                },
+                "purpose": "Text",
+                "type": {
+                  "enum": [
+                    "RESEARCH",
+                    "IMPLEMENTATION",
+                    "RECONCILIATION",
+                    "REPLAN"
+                  ]
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$t.purpose",
+                    "$input.purpose"
+                  ]
+                },
+                {
+                  "set": [
+                    "$t.type",
+                    "$input.type"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F012",
         "name": "link_dep",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          },
-          "pre": {
-            "ref": "D004"
-          }
-        },
-        "effects": [
-          {
-            "link": [
-              "R001",
-              "$t",
-              "$input.pre"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                },
+                "pre": {
+                  "ref": "D004"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "link": [
+                    "R001",
+                    "$t",
+                    "$input.pre"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F013",
         "name": "unlink_dep",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          },
-          "pre": {
-            "ref": "D004"
-          }
-        },
-        "effects": [
-          {
-            "unlink": [
-              "R001",
-              "$t",
-              "$input.pre"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                },
+                "pre": {
+                  "ref": "D004"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "unlink": [
+                    "R001",
+                    "$t",
+                    "$input.pre"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F014",
         "name": "add_check",
-        "inputs": {
-          "id": "ID",
-          "title": "Text"
-        },
-        "effects": [
-          {
-            "create": {
-              "type": "D005",
-              "attrs": {
-                "id": "$input.id",
-                "title": "$input.title",
-                "state": "OPEN"
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "id": "ID",
+                "title": "Text"
               },
-              "as": "c"
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "create": {
+                    "type": "D005",
+                    "attrs": {
+                      "id": "$input.id",
+                      "title": "$input.title",
+                      "state": "OPEN"
+                    },
+                    "as": "c"
+                  }
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
             }
-          }
-        ]
+          ]
+        }
       },
       {
         "id": "F015",
         "name": "link_check",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          },
-          "c": {
-            "ref": "D005"
-          }
-        },
-        "effects": [
-          {
-            "link": [
-              "R002",
-              "$t",
-              "$input.c"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                },
+                "c": {
+                  "ref": "D005"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "link": [
+                    "R002",
+                    "$t",
+                    "$input.c"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F016",
         "name": "unlink_check",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          },
-          "c": {
-            "ref": "D005"
-          }
-        },
-        "effects": [
-          {
-            "unlink": [
-              "R002",
-              "$t",
-              "$input.c"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                },
+                "c": {
+                  "ref": "D005"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "unlink": [
+                    "R002",
+                    "$t",
+                    "$input.c"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F017",
         "name": "complete_check",
-        "inputs": {
-          "c": {
-            "ref": "D005"
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$c.state",
-              "DONE"
-            ]
-          }
-        ],
-        "description": "依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。"
+        "description": "依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。",
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "c": {
+                  "ref": "D005"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$c.state",
+                    "DONE"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F018",
         "name": "reopen_check",
-        "inputs": {
-          "c": {
-            "ref": "D005"
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$c.state",
-              "OPEN"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "c": {
+                  "ref": "D005"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$c.state",
+                    "OPEN"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F019",
         "name": "start_task",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$t.state",
-              "ACTIVE"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$t.state",
+                    "ACTIVE"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F020",
         "name": "complete_task",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          },
-          "note": {
-            "optional": "Text"
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$t.state",
-              "DONE"
-            ]
-          },
-          {
-            "set": [
-              "$t.note",
-              "$input.note"
-            ]
-          }
-        ],
-        "flow_only": true
+        "flow_only": true,
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                },
+                "note": {
+                  "optional": "Text"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$t.state",
+                    "DONE"
+                  ]
+                },
+                {
+                  "set": [
+                    "$t.note",
+                    "$input.note"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F021",
         "name": "terminate_task",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          },
-          "note": "Text"
-        },
-        "effects": [
-          {
-            "set": [
-              "$t.state",
-              "TERMINATED"
-            ]
-          },
-          {
-            "set": [
-              "$t.note",
-              "$input.note"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                },
+                "note": "Text"
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$t.state",
+                    "TERMINATED"
+                  ]
+                },
+                {
+                  "set": [
+                    "$t.note",
+                    "$input.note"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F022",
         "name": "clear_tasks",
-        "inputs": {
-          "p": {
-            "ref": "D001"
-          }
-        },
-        "effects": [
-          {
-            "delete_all": "D004"
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "p": {
+                  "ref": "D001"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "delete_all": "D004"
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F023",
         "name": "planning",
-        "inputs": {
-          "purpose": "Text"
-        },
         "flow": {
-          "entry": "S008",
+          "entry": "S000",
           "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "purpose": "Text"
+              },
+              "next": "S008"
+            },
             {
               "id": "S008",
               "kind": "read",
@@ -462,14 +727,19 @@
         "id": "F024",
         "name": "execute_task",
         "description": "依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。",
-        "inputs": {
-          "t": {
-            "ref": "D004"
-          }
-        },
         "flow": {
-          "entry": "S015",
+          "entry": "S000",
           "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D004"
+                }
+              },
+              "next": "S015"
+            },
             {
               "id": "S015",
               "kind": "read",

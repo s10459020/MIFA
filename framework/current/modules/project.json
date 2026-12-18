@@ -24,38 +24,78 @@
       {
         "id": "F001",
         "name": "init_project",
-        "inputs": {
-          "id": "ID"
-        },
-        "effects": [
-          {
-            "create": {
-              "type": "D001",
-              "attrs": {
-                "id": "$input.id",
-                "state": "ACTIVE"
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "id": "ID"
               },
-              "as": "p"
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "create": {
+                    "type": "D001",
+                    "attrs": {
+                      "id": "$input.id",
+                      "state": "ACTIVE"
+                    },
+                    "as": "p"
+                  }
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
             }
-          }
-        ]
+          ]
+        }
       },
       {
         "id": "F002",
         "name": "close_project",
-        "inputs": {
-          "p": {
-            "ref": "D001"
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$p.state",
-              "CLOSED"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "p": {
+                  "ref": "D001"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$p.state",
+                    "CLOSED"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       }
     ]
   },

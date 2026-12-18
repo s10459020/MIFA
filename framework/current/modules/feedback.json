@@ -34,119 +34,224 @@
         "id": "F003",
         "name": "add_feedback",
         "description": "快速記錄，允許重複。",
-        "inputs": {
-          "id": "ID",
-          "content": "Text",
-          "context": {
-            "optional": "Text"
-          }
-        },
-        "effects": [
-          {
-            "create": {
-              "type": "D002",
-              "attrs": {
-                "id": "$input.id",
-                "content": "$input.content",
-                "context": "$input.context"
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "id": "ID",
+                "content": "Text",
+                "context": {
+                  "optional": "Text"
+                }
               },
-              "as": "f"
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "create": {
+                    "type": "D002",
+                    "attrs": {
+                      "id": "$input.id",
+                      "content": "$input.content",
+                      "context": "$input.context"
+                    },
+                    "as": "f"
+                  }
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
             }
-          }
-        ]
+          ]
+        }
       },
       {
         "id": "F004",
         "name": "add_issue",
         "description": "建立統整後的主題。",
-        "inputs": {
-          "id": "ID",
-          "title": "Text",
-          "content": "Text"
-        },
-        "effects": [
-          {
-            "create": {
-              "type": "D003",
-              "attrs": {
-                "id": "$input.id",
-                "title": "$input.title",
-                "content": "$input.content"
+        "flow_only": true,
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "id": "ID",
+                "title": "Text",
+                "content": "Text"
               },
-              "as": "i"
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "create": {
+                    "type": "D003",
+                    "attrs": {
+                      "id": "$input.id",
+                      "title": "$input.title",
+                      "content": "$input.content"
+                    },
+                    "as": "i"
+                  }
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
             }
-          }
-        ],
-        "flow_only": true
+          ]
+        }
       },
       {
         "id": "F005",
         "name": "revise_issue",
         "description": "補充既有主題，保留有意義的差異。",
-        "inputs": {
-          "i": {
-            "ref": "D003"
-          },
-          "title": "Text",
-          "content": "Text"
-        },
-        "effects": [
-          {
-            "set": [
-              "$i.title",
-              "$input.title"
-            ]
-          },
-          {
-            "set": [
-              "$i.content",
-              "$input.content"
-            ]
-          }
-        ],
-        "flow_only": true
+        "flow_only": true,
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "i": {
+                  "ref": "D003"
+                },
+                "title": "Text",
+                "content": "Text"
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$i.title",
+                    "$input.title"
+                  ]
+                },
+                {
+                  "set": [
+                    "$i.content",
+                    "$input.content"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F006",
         "name": "remove_feedback",
         "description": "僅在確認資訊已由 Issue 承接後清除。",
-        "inputs": {
-          "f": {
-            "ref": "D002"
-          },
-          "confirmed": "Bool"
-        },
-        "effects": [
-          {
-            "delete": "$f"
-          }
-        ],
-        "flow_only": true
+        "flow_only": true,
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "f": {
+                  "ref": "D002"
+                },
+                "confirmed": "Bool"
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "delete": "$f"
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F007",
         "name": "remove_issue",
         "description": "確認處理完成且無須保留後移除。",
-        "inputs": {
-          "i": {
-            "ref": "D003"
-          },
-          "confirmed": "Bool"
-        },
-        "effects": [
-          {
-            "delete": "$i"
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "i": {
+                  "ref": "D003"
+                },
+                "confirmed": "Bool"
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "delete": "$i"
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F008",
         "name": "integrate",
-        "inputs": {},
         "description": "由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。",
         "flow": {
-          "entry": "S001",
+          "entry": "S000",
           "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {},
+              "next": "S001"
+            },
             {
               "id": "S001",
               "kind": "read",
@@ -227,12 +332,27 @@
       {
         "id": "F009",
         "name": "get_issues",
-        "inputs": {},
-        "return": {
-          "collection": "D003"
-        },
         "description": "唯讀取得 Issue 集合，供 REPLAN 使用。",
-        "flow_only": true
+        "flow_only": true,
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {},
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "end",
+              "result": "DONE",
+              "value": {
+                "collection": "D003"
+              }
+            }
+          ]
+        }
       }
     ]
   },

@@ -110,18 +110,18 @@ function structureModel(m){
  edges:rels.map(r=>({id:r.id,from:r.from,to:r.to,label:r.id+' · '+r.from_card+' : '+r.to_card,raw:r}))};
 }
 function flowModel(f,trail){
- if(f.flow?.steps){
-  const steps=arr(f.flow.steps),edges=[];
-  const nodes=steps.map(s=>{
-   for(const k of ['next','success','failure'])if(s[k])edges.push({id:s.id+' '+k,from:s.id,to:s[k],label:k});
-   for(const [label,to] of Object.entries(s.branches||{}))edges.push({id:s.id+' '+label,from:s.id,to,label});
-   return {id:s.id,label:s.id+' · '+(s.name||''),kind:s.kind,raw:s,calls:arr(s.allowed)};
-  });
-  return {nodes,edges,trail};
- }
- const nodes=[{id:f.id,label:f.id+' · '+f.name,kind:'Function',raw:f,attrs:Object.entries(f.inputs||{}).map(([k,v])=>[k,typeText(v)])}];
- const edges=[];
- for(const k of ['effects','return'])if(f[k]!==undefined){const id=f.id+'-'+k;nodes.push({id,label:k,raw:f[k]});edges.push({from:f.id,to:id,label:k,raw:f[k]})}
+ const steps=arr(f.flow?.steps),edges=[];
+ const nodes=steps.map(s=>{
+  for(const k of ['next','success','failure'])if(s[k])edges.push({id:s.id+' '+k,from:s.id,to:s[k],label:k});
+  for(const [label,to] of Object.entries(s.branches||{}))edges.push({id:s.id+' '+label,from:s.id,to,label});
+  const attrs=[];
+  for(const [key,value] of Object.entries(s.inputs||{}))attrs.push([key,typeText(value)]);
+  for(const effect of arr(s.effects))for(const [key,value] of Object.entries(effect))attrs.push([key,JSON.stringify(value)]);
+  if(s.result!==undefined)attrs.push(['result',String(s.result)]);
+  if(s.value!==undefined)attrs.push(['value',JSON.stringify(s.value)]);
+  if(s.sources?.length)attrs.push(['sources',s.sources.join(', ')]);
+  return {id:s.id,label:s.id+' · '+(s.name||s.kind),kind:s.kind,raw:s,attrs,calls:arr(s.allowed)};
+ });
  return {nodes,edges,trail};
 }
 function renderOperation(host,f,m,trail=[f.id]){

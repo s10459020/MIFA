@@ -49,163 +49,298 @@
       {
         "id": "F025",
         "name": "add_aspect",
-        "inputs": {
-          "id": "ID",
-          "title": "Text"
-        },
-        "effects": [
-          {
-            "create": {
-              "type": "D006",
-              "attrs": {
-                "id": "$input.id",
-                "title": "$input.title"
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "id": "ID",
+                "title": "Text"
               },
-              "as": "a"
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "create": {
+                    "type": "D006",
+                    "attrs": {
+                      "id": "$input.id",
+                      "title": "$input.title"
+                    },
+                    "as": "a"
+                  }
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
             }
-          }
-        ]
+          ]
+        }
       },
       {
         "id": "F026",
         "name": "add_target",
-        "inputs": {
-          "a": {
-            "ref": "D006"
-          },
-          "id": "ID",
-          "criteria": "Text",
-          "weight": "PositiveInt"
-        },
-        "effects": [
-          {
-            "create": {
-              "type": "D007",
-              "attrs": {
-                "id": "$input.id",
-                "criteria": "$input.criteria",
-                "weight": "$input.weight",
-                "state": "OPEN"
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "a": {
+                  "ref": "D006"
+                },
+                "id": "ID",
+                "criteria": "Text",
+                "weight": "PositiveInt"
               },
-              "as": "t"
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "create": {
+                    "type": "D007",
+                    "attrs": {
+                      "id": "$input.id",
+                      "criteria": "$input.criteria",
+                      "weight": "$input.weight",
+                      "state": "OPEN"
+                    },
+                    "as": "t"
+                  }
+                },
+                {
+                  "link": [
+                    "R003",
+                    "$input.a",
+                    "$t"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
             }
-          },
-          {
-            "link": [
-              "R003",
-              "$input.a",
-              "$t"
-            ]
-          }
-        ]
+          ]
+        }
       },
       {
         "id": "F027",
         "name": "register_check",
-        "inputs": {
-          "t": {
-            "ref": "D007"
-          },
-          "c": {
-            "ref": "D005"
-          }
-        },
-        "effects": [
-          {
-            "link": [
-              "R004",
-              "$t",
-              "$input.c"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D007"
+                },
+                "c": {
+                  "ref": "D005"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "link": [
+                    "R004",
+                    "$t",
+                    "$input.c"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F028",
         "name": "unregister_check",
-        "inputs": {
-          "t": {
-            "ref": "D007"
-          },
-          "c": {
-            "ref": "D005"
-          }
-        },
-        "effects": [
-          {
-            "unlink": [
-              "R004",
-              "$t",
-              "$input.c"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D007"
+                },
+                "c": {
+                  "ref": "D005"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "unlink": [
+                    "R004",
+                    "$t",
+                    "$input.c"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F029",
         "name": "complete_target",
-        "inputs": {
-          "t": {
-            "ref": "D007"
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$t.state",
-              "DONE"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D007"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$t.state",
+                    "DONE"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F030",
         "name": "reopen_target",
-        "inputs": {
-          "t": {
-            "ref": "D007"
-          }
-        },
-        "effects": [
-          {
-            "set": [
-              "$t.state",
-              "OPEN"
-            ]
-          }
-        ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "t": {
+                  "ref": "D007"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "effect",
+              "effects": [
+                {
+                  "set": [
+                    "$t.state",
+                    "OPEN"
+                  ]
+                }
+              ],
+              "next": "S002"
+            },
+            {
+              "id": "S002",
+              "kind": "end",
+              "result": "DONE"
+            }
+          ]
+        }
       },
       {
         "id": "F031",
         "name": "calculate_progress",
-        "inputs": {
-          "a": {
-            "ref": "D006"
-          }
-        },
-        "return": {
-          "percent": {
-            "part": {
-              "sum": {
-                "relation": "R003",
-                "from": "$input.a",
-                "attribute": "weight",
-                "where": {
-                  "eq": [
-                    "$item.state",
-                    "DONE"
-                  ]
+        "flow": {
+          "entry": "S000",
+          "steps": [
+            {
+              "id": "S000",
+              "kind": "entry",
+              "inputs": {
+                "a": {
+                  "ref": "D006"
+                }
+              },
+              "next": "S001"
+            },
+            {
+              "id": "S001",
+              "kind": "end",
+              "result": "DONE",
+              "value": {
+                "percent": {
+                  "part": {
+                    "sum": {
+                      "relation": "R003",
+                      "from": "$input.a",
+                      "attribute": "weight",
+                      "where": {
+                        "eq": [
+                          "$item.state",
+                          "DONE"
+                        ]
+                      }
+                    }
+                  },
+                  "total": {
+                    "sum": {
+                      "relation": "R003",
+                      "from": "$input.a",
+                      "attribute": "weight"
+                    }
+                  }
                 }
               }
-            },
-            "total": {
-              "sum": {
-                "relation": "R003",
-                "from": "$input.a",
-                "attribute": "weight"
-              }
             }
-          }
+          ]
         }
       }
     ]

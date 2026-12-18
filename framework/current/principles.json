@@ -24,7 +24,7 @@
     "references": "有效規範只能引用有效 ID；結構與引用不完整的組合不可使用。"
   },
   "inheritance": "沿 parent 單一路徑繼承；ID 全域唯一。子模組只新增定義，不重定義已有 ID。",
-  "execution": "操作先檢查輸入及啟用的准入規則，於暫存資料套用效果，驗證啟用的不變量及型別、引用、基數後提交。失敗不提交該操作。流程中的各次操作獨立提交。",
+  "execution": "每次呼叫依 Function 流程執行。入口檢查輸入與准入 Constraint，effect 暫存並驗證後提交。流程中的呼叫各自依其規則提交。",
   "expressions": {
     "eq/ne": "兩值等於／不等於",
     "and/or": "布林合取／析取",
@@ -39,11 +39,11 @@
     "percent": "100 × part / total；total 為 0 時回傳 null"
   },
   "values": "$input.x 為輸入；$變數.欄位為實例屬性；其餘字串為常值。create 的 as 綁定新實例；all 的 $item 為每個終點。",
-  "effects": "create 建立並綁定實例；set 更新屬性；link/unlink 新增／移除指定關係；delete_all 刪除指定型別實例與其關係。重複建立、缺失引用或移除不存在關係均拒絕。 delete 刪除指定實例及其關係；有必要引用時須先解除或拒絕。",
+  "effects": "effect.effects 依序套用 create、set、link、unlink、delete_all 或 delete。create 以 as 綁定新實例。重複建立、缺失引用或移除不存在的關係均拒絕。",
   "types": "ID 為非空字串；Text 為字串；PositiveInt 為大於零整數；enum 為列舉值；optional 缺省為 null；ref 為指定型別的實例 ID。每型別 id 唯一。 Bool 為布林值。",
   "progress": "Aspect 進度為其 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。計算不寫入 Target。",
   "scope": "候選規格。Check 與 Target 狀態分開；Verified 僅在認列 Target 時檢查關聯 Check。成果成立由呼叫者判定；後續 Check 重開不自動變更 Target。",
-  "query": "Function 的 return 求值並回傳，不更新資料。 read 流程讀取指定來源的有效集合；語意統整由執行者依流程提出並確認，查詢不寫入。 return.collection 指定 Element 時回傳其有效實例集合。effects.delete 指定已綁定實例，刪除該實例及其關係；必要資料完整性由操作前確認與提交後約束共同保護。",
+  "query": "end.value 求值並回傳，不更新資料。value.collection 指定 Element 時回傳其有效實例集合。read 讀取指定來源的有效集合。語意統整由執行者依流程提出並確認。delete 效果刪除已綁定實例及其關係，必要引用由驗證保護。",
   "definition_rules": {
     "element": "Element 是模組內具名的結構定義單位。每項定義具有全域唯一的 id、name 與 attrs；id 識別定義，name 為顯示名稱，attrs 定義該元件可承載的屬性。元件無內建行為種類。",
     "attribute": "Attribute 屬於一個 Element，以 attrs 的鍵表示名稱、值表示型別規格。實例依此保存屬性值。若宣告名為 id、型別為 ID 的屬性，該值識別該型別的實例，與 Element 定義的 id 分開。",
@@ -51,18 +51,19 @@
     "identifier": "規範定義 ID 使用類別字母與三位流水號。D 為 Element，R 為 Relation，F 為 Function，C 為 Constraint；全域唯一，引用使用原 ID。實例 id 的 ID 型別維持非空字串。 流程節點使用 S 與三位流水號，僅在所屬流程內引用；節點名稱保留用途。"
   },
   "input_control": {
-    "command": "使用一行最小指令：單一實例 ID，或 Function ID 加必要參數。參數依 inputs 的宣告順序及型別解析；含空白字串使用 JSON 雙引號，尾端 optional 可省略。不得附加其他指令或敘述。",
+    "command": "使用一行最小指令：單一實例 ID，或 Function ID 加必要參數。參數依 flow.entry 節點 inputs 的宣告順序及型別解析；含空白字串使用 JSON 雙引號，尾端 optional 可省略。不得附加其他指令或敘述。",
     "resolve": "先讀取現行 L3 與有效規範，再唯一解析 ID。單一實例 ID 僅在 function.entry 宣告的 Element 上分派；Function ID 必須有效，實例參數必須符合 ref 型別。歧義、未知 ID 或不合法參數不得寫入；僅提示合法 ID 或詢問缺項。自由討論不是操作指令，不隱含准入。",
-    "entry": "function.entry 的每項指定 element、attribute、input 與 cases；以實例 attribute 值選擇對應的 Function ID 序列，input 綁定同一實例。未宣告的值拒絕。每次呼叫均重新核對有效 ID、輸入與 Constraint；失敗或效果未知立即停止序列。",
-    "scope": "進入流程後，使用者及執行者均只能在實際到達的節點執行其 allowed 所列操作；read 節點僅允許列出的唯讀 Function。明確 Function ID 不得跳過節點、分支判定或呼叫限制。flow_only:true 的 Function 必須由合法流程節點呼叫。其他 Function 可在流程外依明確指令及 Constraint 執行；不得為規避目前流程切換至流程外。",
+    "entry": "function.entry 依 element、attribute、input、cases 選擇 Function ID 序列，將同一實例綁定至各 Function 的入口參數。未宣告的值拒絕。每次呼叫重新核對有效 ID、輸入與 Constraint，失敗或效果未知立即停止序列。",
+    "scope": "在 read 或 call 節點只能呼叫 allowed 所列 Function，並滿足節點條件及被呼叫 Function 的 Constraint。明確 Function ID 不得跳過流程限制。flow_only:true 的 Function 必須由合法節點呼叫。其他 Function 可在流程外依明確指令及 Constraint 執行。",
     "conditions": "flow.conditions 以目前流程的已綁定變數及待呼叫 Function 的 $input 評估。被呼叫 Function 再使用自身輸入綁定評估 Constraint；兩者均須成立。已證實的 Check 才可判定通過。",
     "resume": "中斷後由流程 read 入口重新取得有效狀態，不依對話記憶假定節點或已提交效果。依證據重新判定分支；未知效果先核對，不能確認則停止，不重送寫入。",
     "guidance": "回覆結尾只提供可用的最小 ID 指令，或以相同指令為內容的互動按鈕。按鈕與文字走相同准入；點擊後重新驗證，不因顯示按鈕而提前授權或寫入。"
   },
   "function_rules": {
-    "operation": "effects 定義資料變更；inputs 定義輸入。Constraint 透過 operation 引用 Function。",
-    "query": "return 定義回傳值；純查詢不寫入資料。可與其他 Function 內容並存，閱讀器完整顯示已宣告內容。",
-    "flow": "flow.entry 指定入口，steps 定義流程節點。next、branches、success、failure 指向本流程節點；allowed 列出節點允許呼叫的 Function，實際呼叫須符合流程條件與 Constraint。",
-    "presentation": "依 effects、return、flow 的存在顯示操作、查詢及流程內容。多種內容可並存，不新增 Function 類型欄位。Plan 的 task_types 為工作方法說明；F024 的分支選擇對應方法，呼叫與順序以 flow 為準。"
+    "definition": "Function 以 id、name 與 flow 定義行為。flow.entry 指向入口節點，flow.steps 定義節點。每個 Function 使用相同格式。",
+    "nodes": "entry 以 inputs 宣告參數並以 next 轉移。effect 以 effects 宣告資料變更並以 next 轉移。read 讀取 sources 的有效資料，以 next 或 branches 轉移。decision 依 branches 選擇路徑。call 以 allowed 限定可呼叫的 Function，conditions 限定呼叫條件，success 與 failure 指定結果路徑。end 以 result 表示結束狀態，可用 value 求值回傳。",
+    "execution": "呼叫前依入口 inputs 檢查型別與 Function 的准入 Constraint。effect 先在暫存資料套用效果，驗證有效不變量、型別、引用及基數後提交。失敗不提交該次效果。call 呼叫的 Function 獨立檢查與提交。end.value 求值不寫入資料。",
+    "control": "next、branches、success、failure 引用本流程節點。allowed 是可呼叫範圍，實際呼叫須符合節點條件與被呼叫 Function 的 Constraint。flow_only 為 true 時僅能從合法呼叫節點進入。",
+    "presentation": "所有 Function 依 flow 節點與轉移繪圖。行為涵蓋依可呼叫引用推導，展開時沿用相同呈現方式。"
   }
 }
