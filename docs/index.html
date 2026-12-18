@@ -5,589 +5,184 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MIFA 規範閱讀器</title>
 <style>
-*{box-sizing:border-box}
-:root{--ink:#183047;--muted:#586e82;--line:#d3dfe7;--accent:#087a70;--soft:#e2f4ef;--paper:#fff;--bg:#f1f5f8}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[role=button]:focus-visible{outline:3px solid #168c83;outline-offset:3px}
-header{height:62px;display:flex;align-items:center;gap:14px;background:#14283b;color:white;padding:0 22px;position:sticky;top:0;z-index:4}
-header strong{font-size:24px;letter-spacing:2px}header small{margin-left:auto;color:#b9e6df;border:1px solid #577486;border-radius:18px;padding:3px 12px}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr);min-height:calc(100vh - 62px)}
-aside{background:var(--paper);border-right:1px solid var(--line);padding:18px 12px}
-main{padding:clamp(16px,3vw,38px);min-width:0;max-width:1350px}
-.navbtn,.tab{border:1px solid transparent;background:transparent;border-radius:9px;padding:9px 12px;text-align:left}
-.navbtn{display:block;width:100%;margin:3px 0}
-.active{background:var(--soft);border-color:#8bcac0;color:#075e56;font-weight:700}
-.navlabel,.muted{color:var(--muted);font-size:13px}.navlabel{margin:17px 10px 5px;font-weight:700}
-h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 12px}
-.tabs{display:flex;gap:8px;margin:0 0 16px}.tab{background:white;border-color:var(--line)}.tab.active{background:var(--soft);border-color:#8bcac0}
-.surface{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 7px #213c5310}
-.graph{position:relative;isolation:isolate;padding:42px 46px;min-height:130px;border-radius:10px;overflow:hidden;background-color:#f7fafc;background-image:radial-gradient(#cad7e2 1px,transparent 1px);background-size:18px 18px}
-.graphnodes{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:65px 80px;pointer-events:none}
-.gn{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-height:55px;border:1.5px solid #91aab9;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 3px 8px #20384b12;pointer-events:auto}
-.gn:hover,.gn:focus-visible{border-color:var(--accent);background:#f0fbf7}
-.gnname{font-weight:750;font-size:17px;color:#153b50}
-.gn.initial{border-color:#138e81;background:#e8f7f2}.gn.terminal{border-color:#8d82ae;background:#f4f1fa}.gn.inherited{border-style:dashed}
-.gnattrs{margin-top:9px;border-top:1px solid var(--line);padding-top:5px;display:grid;gap:4px}
-.gnattrs>span{display:flex;justify-content:space-between;gap:8px;font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.gnattrs b{font-weight:600}.gnattrs em{font-style:normal;color:var(--muted);text-align:right}
-.wires{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
-.edge{pointer-events:auto;cursor:pointer}.edge path{stroke:#648399;stroke-width:1.8;fill:none;pointer-events:stroke}
-.edge text{font:600 12px system-ui;fill:#294c61;stroke:#f7fafc;stroke-width:5;paint-order:stroke;stroke-linejoin:round;pointer-events:auto}
-.edge:hover path,.edge:focus path{stroke:var(--accent);stroke-width:3}
-.edge:focus text,.edge:hover text{fill:var(--accent)}
-.operationgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:10px}
-.opcard{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px}
-.opcard:hover{border-color:var(--accent)}.opcard strong{font:650 13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.effectrow,.rulegrid{display:flex;gap:6px;flex-wrap:wrap}.effect,.rule{border-radius:6px;padding:3px 8px;font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.effect{background:#e4edf5;color:#27536b}.effect.create,.effect.link{background:#dff4e8;color:#14603e}.effect.delete,.effect.unlink{background:#fce8e3;color:#94412c}.effect.set{background:#e7e3f8;color:#514180}
-.rule{background:#fff2d7;color:#805712;border:1px solid #e5c68a}
-.inspector[hidden]{display:none}.inspector{position:fixed;bottom:16px;right:16px;z-index:6;border:1px solid #9bb8c6;border-radius:14px;box-shadow:0 8px 35px #102b4240;max-width:min(430px,calc(100vw - 32px));max-height:65vh;overflow:auto;padding:15px 18px}
-.inspecthead{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--accent)}.inspecthead button{border:0;background:#e6eef2;border-radius:7px;padding:2px 9px;font-size:20px}
-.inspectline{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:8px 0;font-size:13px;font-family:ui-monospace,Consolas,system-ui,monospace}
-.prose{white-space:pre-wrap;overflow-wrap:anywhere}#status:empty{display:none}#status{padding:10px;background:#fff4d9;border-radius:8px;margin-bottom:12px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.layout>aside{border-right:0;border-bottom:1px solid var(--line);padding:8px}#navigation{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.navbtn{width:auto;margin:0;padding:6px 9px}.navlabel{margin:4px}.surface{padding:10px}.graph{padding:34px 36px}.graphnodes{grid-template-columns:repeat(2,minmax(0,1fr))}.graphnodes{gap:54px 45px}header{padding:0 14px}.gnname{font-size:15px}}
-
-@media(max-width:460px){.graphnodes{grid-template-columns:1fr}.graph{padding:30px 36px}.edge text{font-size:11px}}
-.modetable{width:100%;border-collapse:collapse;margin-top:12px}.modetable th,.modetable td{padding:9px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}.modetable .on{color:#14603e}.modetable .off{color:#94412c}
-
-.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px}
-.specnode,.relcard,.flowstep{min-width:0;border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:13px}
-.specnode{display:flex;flex-direction:column;gap:7px;text-align:left}
-.specnode strong,.flowname{font-size:16px;font-weight:700;overflow-wrap:anywhere}
-.specnode .gnattrs{width:100%}
-.rellist,.flowlist{display:grid;gap:10px}
-.relcard{display:flex;flex-direction:column;gap:8px;text-align:left;width:100%}
-.relroute{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.endpoint,.destination{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;border:1px solid #aac2cc;background:white;border-radius:8px;padding:5px 9px}
-.endpoint small,.destination small{color:var(--muted)}
-.relarrow{font-weight:750;color:var(--accent);overflow-wrap:anywhere}
-.flowstep{display:grid;grid-template-columns:minmax(115px,1fr) minmax(0,2fr);gap:12px;align-items:start;background:#f7fafc;scroll-margin:85px}
-.flowstep:focus{outline:2px solid var(--accent);outline-offset:2px}
-.flowstep.initial{border-color:#138e81;background:#e8f7f2}
-.flowstep.terminal{border-color:#8d82ae;background:#f4f1fa}
-.flowhead{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:transparent;border:0;padding:0;text-align:left;min-width:0}
-.flowout{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
-.destination{text-decoration:none;color:var(--ink);flex-wrap:wrap;font-size:13px}
-.destination:hover,.specnode:hover,.relcard:hover{border-color:var(--accent);background:#f0fbf7}
-.flowcaption{margin:0 0 10px;color:var(--muted);font-size:13px}
-@media(max-width:600px){.flowstep{grid-template-columns:1fr;gap:8px}.specnode,.relcard,.flowstep{padding:10px}}
-
-.routed{overflow-x:auto;overflow-y:hidden;padding:0;min-height:0}
-.routecanvas{position:relative;width:100%;padding:18px 0;box-sizing:border-box}
-.routenodes{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-around;min-height:inherit;gap:40px;padding-left:16px;z-index:1;pointer-events:none}
-.routenodes .gn{width:204px;min-width:204px;max-width:204px;pointer-events:auto;overflow-wrap:anywhere;min-height:48px;box-sizing:border-box}
-.routenodes .gnattrs{display:flex;flex-direction:column;gap:5px;width:100%}
-.routenodes .gnattrs span{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
-.routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
-.routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.routewires .edge text{font-size:11px}
-.relation-key{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:14px}
-.relation-key h3{font-size:15px;margin:0}.relation-key .opcard{text-align:left}
-.relation-key small{margin-left:8px;color:#586e82}
-.routed{overflow-x:auto;overflow-y:hidden;padding:0;min-height:0}
-.routecanvas{position:relative;width:max-content;min-width:100%;box-sizing:border-box;padding-bottom:18px}
-.routenodes{position:relative;display:flex;flex-direction:row;align-items:center;gap:38px;padding:0 18px;z-index:1;pointer-events:none}
-.routenodes .gn{width:204px;min-width:204px;max-width:204px;pointer-events:auto;overflow-wrap:anywhere;box-sizing:border-box}
-.routenodes .gnattrs{display:flex;flex-direction:column;gap:5px;width:100%}
-.routenodes .gnattrs span{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
-.routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
-.routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.routewires .edge text{font-size:11px}
-.subflow{margin:8px 0}.subflow summary,details.surface>summary{cursor:pointer;color:var(--accent)}.subflowbody{margin-top:8px;border-left:2px solid var(--line);padding-left:10px}details.surface>summary{font-weight:700}
-.fullsource{margin:10px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#f7fafc;padding:14px;font:12px/1.55 ui-monospace,Consolas,monospace}
-.fullsource:focus{outline:2px solid var(--accent)}
-.fullsummary{font-size:13px;color:var(--muted);margin:0 0 12px}
-.behavior-diagram{position:relative;padding-right:calc(15px + var(--lanes,0)*4px)}.behavior-diagram>.flowlist{position:relative;z-index:1}.behavior-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.behavior-diagram .subflowbody{min-width:0}.basicflow{display:flex;flex-direction:column;align-items:center;gap:5px}.basic-node{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}.basicflow .destination{min-width:120px;justify-content:center}.behavior-card{margin-bottom:12px}
-.elk-scroll{overflow:auto;max-width:100%;background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:8px}.elk-graph{position:relative;min-width:210px;min-height:40px;margin:0 auto}.elk-edges{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.elk-graph.laid .elk-edges{display:block}.elk-node{width:190px;box-sizing:border-box;border:1px solid #aac2cc;border-radius:10px;background:white;padding:10px;margin:8px auto;overflow-wrap:anywhere}.elk-node.positioned{position:absolute;margin:0}.elk-node.initial{border-color:#138e81;background:#e8f7f2}.elk-node.terminal{border-color:#8d82ae;background:#f4f1fa}.elk-calls{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.elk-panels{margin-top:8px}.elk-node .flowhead strong{font-size:14px}.elk-node details{font-size:12px}
+:root{color-scheme:light;--ink:#193342;--muted:#506778;--line:#c5d5dc;--accent:#12695f;--bg:#f1f5f7;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,summary{cursor:pointer;font:inherit}button{color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 11px}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:14px 20px;background:#183644;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px}nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px;background:white;border-bottom:1px solid var(--line)}button.active{background:var(--accent);color:white;border-color:var(--accent)}main{max-width:1400px;margin:auto;padding:16px}h1{font-size:24px;margin:12px 0}h2{font-size:18px;margin:0 0 12px}.tabs{padding:0 0 12px;background:transparent;border:0}.surface{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;min-width:0}.scroll{overflow:auto;max-width:100%;background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:10px}.diagram{position:relative;margin:auto;min-width:1px;min-height:1px}.node{width:190px;background:white;border:1px solid #9eb7c3;border-radius:9px;padding:9px;overflow-wrap:anywhere;box-shadow:0 1px 2px #18364412}.node.placed{position:absolute}.node button{padding:0;border:0;background:transparent;text-align:left;width:100%;font-weight:650}.node .kind,.muted{color:var(--muted);font-size:12px}.attrs{border-top:1px solid var(--line);margin-top:7px;padding-top:5px;font-size:12px}.attrs div{display:flex;justify-content:space-between;gap:6px}.node .expand{border:1px solid var(--line);padding:3px 7px;width:auto;margin-top:5px;font-weight:400}.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.wires .edge{pointer-events:stroke;cursor:pointer}.wires text{font:12px system-ui;fill:#284657}.subflow{margin:10px 0;border-left:3px solid var(--line);padding:8px 12px}.subflow summary{color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;background:#f4f7f9;padding:12px;border-radius:8px}dialog{border:1px solid var(--line);border-radius:12px;width:min(620px,94vw);max-height:85vh;color:var(--ink)}dialog::backdrop{background:#18364466}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px}.error{color:#9b3325}.legend{font-size:12px;color:var(--muted)}@media(max-width:500px){main{padding:8px}.surface{padding:9px}header{padding:10px}nav{padding:8px}}
 </style>
+<script src="./vendor/elk-0.10.0.js"></script>
 </head>
 <body>
-<header><strong>MIFA</strong><span>規範閱讀器</span><small id="version"></small></header>
-<div class="layout"><aside><nav id="navigation" aria-label="規範導覽"></nav></aside>
-<main><div id="status" role="status">載入現行規範中…</div><div id="content"></div></main></div>
-<script src="./vendor/elk-0.10.0.js"></script>
+<header><strong>MIFA 規範閱讀器</strong><span id="version"></span></header>
+<nav id="modules" aria-label="模組導覽"></nav>
+<main id="main">載入規範中…</main>
+<dialog id="detail"><div class="dialoghead"><strong id="detail-title"></strong><button id="close">關閉</button></div><pre id="detail-body"></pre></dialog>
 <script type="module">
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const base=new URL('https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/');
 const $=s=>document.querySelector(s);
-let principles,mods=[],selected=-1,view='architecture',detail=null;
-const safeArray=v=>Array.isArray(v)?v:[];
-const word=(s,n)=>new RegExp('(^|[^\\w])'+String(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^\\w]|$)').test(String(s));
-function parseState(v){
- if(typeof v!=='string'||!/^State\s*\{/.test(v))return null;
- const initial=v.match(/initial\s*:\s*([\w-]+)/)?.[1];
- const list=k=>(v.match(new RegExp(k+'\\s*:\\s*\\[([^\\]]*)\\]'))?.[1]||'').split(',').map(s=>s.trim()).filter(Boolean);
- return initial?{initial,middle:list('middle'),terminal:list('terminal')}:null;
+const arr=v=>Array.isArray(v)?v:[];
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const pretty=v=>JSON.stringify(v,null,2);
+let modules=[],principles,selected=-1,tab='structure',serial=0;
+const operations=new Map(),elements=new Map(),definitions=new Map();
+function inspect(id,value){
+ $('#detail-title').textContent=id;
+ $('#detail-body').textContent=pretty(value)??String(value);
+ $('#detail').showModal();
 }
-function splitArgs(s){
- let out=[],start=0,depth=0,quote='',escape=false;
- for(let i=0;i<s.length;i++){
-  let c=s[i];if(quote){if(escape)escape=false;else if(c==='\\')escape=true;else if(c===quote)quote='';continue}
-  if(c==='"'||c==="'"){quote=c;continue}
-  if('([{'.includes(c))depth++;else if(')]}'.includes(c))depth--;
-  else if(c===','&&depth===0){out.push(s.slice(start,i).trim());start=i+1}
- }out.push(s.slice(start).trim());return out;
-}
-function parseEffect(raw){
- const m=String(raw).match(/^\s*(create|delete|link|unlink|set)\s*\(([\s\S]*)\)\s*$/);
- return m?{kind:m[1],args:splitArgs(m[2]),raw}:{kind:'unknown',args:[],raw};
-}
-function conditions(m,name){
- const c=m.constraint||{};
- return {allow:safeArray(c.allow_only_when).filter(x=>x.op===name).map(x=>x.cond),
- forbid:safeArray(c.forbid_when).filter(x=>x.op===name).map(x=>x.cond)};
-}
-function opEffects(op){return safeArray(op.effects).map(parseEffect)}
-function targetType(op,variable){
- const entries=[op.target,...safeArray(op.inputs)];
- return entries.map(x=>String(x||'').match(/^\s*(\w+)\s*:\s*(\w+)/)).find(m=>m&&m[1]===variable)?.[2];
-}
-function stateModel(m,element){
- const states=parseState(element.attrs?.state);if(!states)return null;
- let edges=[];
- for(const op of safeArray(m.function?.operations)){
-  const cond=conditions(m,op.name);
-  for(const fx of opEffects(op)){
-   if(fx.kind==='create'){
-    const match=fx.args[0]?.match(/^(\w+)\s*:\s*(\w+)\s*\{([\s\S]*)\}$/);
-    if(match&&match[2]===element.name){
-     const state=match[3].match(/(?:^|,)\s*state\s*:\s*([\w-]+)/)?.[1];
-     if(state&&[states.initial,...states.middle,...states.terminal].includes(state))edges.push({from:'@new',to:state,op,cond,fx});
-    }
-   }
-   if(fx.kind==='set'){
-    const match=fx.args[0]?.match(/^(\w+)\.state$/),to=fx.args[1];
-    if(!match||targetType(op,match[1])!==element.name||![states.initial,...states.middle,...states.terminal].includes(to))continue;
-    const v=match[1], sources=new Set();
-    for(const c of cond.allow){
-     // Only explicit equalities on the bound target are understood.
-     // Mixed expressions are retained in the inspector.
-     const parts=String(c).split(/\s+(?:AND|OR)\s+/);
-     for(const part of parts){const eq=part.trim().match(new RegExp('^'+v+'\\.state\\s*==\\s*([\\w-]+)$'));if(eq)sources.add(eq[1])}
-    }
-    if(!sources.size)sources.add('@unknown');
-    for(const from of sources)edges.push({from,to,op,cond,fx});
-   }
-  }
+$('#close').onclick=()=>$('#detail').close();
+function button(label,action,cls){const b=el('button',cls,label);b.onclick=action;return b}
+function section(title){const s=el('section','surface');s.append(el('h2','',title));return s}
+function raw(title,value){const d=el('details','subflow');d.append(el('summary','',title),el('pre','',pretty(value)));return d}
+function register(){
+ operations.clear();elements.clear();definitions.clear();
+ for(const m of modules){
+  for(const e of arr(m.definition?.elements)){elements.set(e.id,{value:e,module:m});definitions.set(e.id,e)}
+  for(const r of arr(m.definition?.relations))definitions.set(r.id,r);
+  for(const f of arr(m.function?.operations)){operations.set(f.id,{value:f,module:m});definitions.set(f.id,f)}
+  for(const c of arr(m.constraint?.rules))definitions.set(c.id,c);
  }
- return {...states,edges};
 }
-function chainElements(m){
- const seen=new Set(),result=new Map();let x=m;
- while(x&&!seen.has(x.module)){seen.add(x.module);for(const el of safeArray(x.definition?.elements))if(!result.has(el.name))result.set(el.name,el);x=mods.find(a=>a.module===x.parent)}
- return result;
-}
-function relationElement(s){return String(s||'').match(/^\s*(\w+)/)?.[1]||''}
-function invariants(m,name){
- return safeArray(m.constraint?.always).filter(c=>word(c,name));
-}
-function graph(nodes,edges,id){
- const top=edges.length*36+30;
- return '<div class="graph routed" data-graph="'+esc(id)+'"><div class="routecanvas" style="padding-top:'+top+'px">'+
- '<svg class="routewires" aria-label="關係連線"></svg><div class="routenodes">'+
- nodes.map((n,i)=>'<button class="gn '+(n.kind||'')+'" data-node="'+i+'" aria-label="'+esc(n.name)+'"><span class="gnname">'+esc(n.name)+'</span>'+
- (n.attrs?.length?'<span class="gnattrs">'+n.attrs.map(([k,v])=>'<span><b>'+esc(k)+'</b><em>'+esc(v)+'</em></span>').join('')+'</span>':'')+'</button>').join('')+
- '</div></div></div>';
-}
-function wireGraphs(){
- document.querySelectorAll('.routed').forEach(g=>{
-  const canvas=g.querySelector('.routecanvas'),svg=g.querySelector('svg'),buttons=[...g.querySelectorAll('.gn')],edges=infoRegistry[g.dataset.graph].edges;
-  function draw(){
-   const box=canvas.getBoundingClientRect();if(!box.width||!box.height)return;
-   svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
-   const marker='arr'+g.dataset.graph.replace(/\W/g,'');
-   let markup='<defs><marker id="'+marker+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#648399"/></marker></defs>';
-   edges.forEach((e,i)=>{
-    const a=buttons[e.a]?.getBoundingClientRect(),b=buttons[e.b]?.getBoundingClientRect();if(!a||!b)return;
-    const offset=((i%5)-2)*12;
-    let ax=a.left-box.left+a.width/2+offset,bx=b.left-box.left+b.width/2+offset;
-    if(e.a===e.b){ax-=24;bx+=24}
-    const ay=a.top-box.top,by=b.top-box.top,y=topLane(i);
-    const path='M '+ax+' '+ay+' V '+y+' H '+bx+' V '+by;
-    const mid=(ax+bx)/2, labelWidth=Math.max(38,e.label.length*7+14);
-    markup+='<g class="edge" tabindex="0" role="button" data-edge="'+i+'" aria-label="'+esc(e.label)+'">'+
-     '<path d="'+path+'" marker-end="url(#'+marker+')"/>'+
-     '<rect x="'+(mid-labelWidth/2)+'" y="'+(y-11)+'" width="'+labelWidth+'" height="22" rx="5" fill="#f7fafc"/>'+
-     '<text x="'+mid+'" y="'+(y+4)+'" text-anchor="middle">'+esc(e.label)+'</text></g>';
-   });
-   function topLane(i){return 18+i*36}
-   svg.innerHTML=markup;
-   svg.querySelectorAll('[data-edge]').forEach(b=>{
-    const open=()=>showInfo(g.dataset.graph,'edge',Number(b.dataset.edge));
-    b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
-   });
-  }
-  buttons.forEach((b,i)=>b.onclick=()=>{
-   if(g.dataset.graph==='architecture'){selected=i;view='structure';render()}
-   else showInfo(g.dataset.graph,'node',i);
-  });
-  g._draw=draw;draw();observer.observe(canvas);
- });
-}
-const observer=new ResizeObserver(entries=>entries.forEach(x=>x.target._draw?.()));
-let infoRegistry={};
-function register(id,nodes,edges){infoRegistry[id]={nodes,edges};return graph(nodes,edges,id)}
-function showInfo(id,kind,i){
- const data=infoRegistry[id]?.[kind==='node'?'nodes':'edges']?.[i];if(!data)return;
- const area=document.querySelector('#inspector');if(!area)return;
- let lines=[];
- if(data.description)lines.push(data.description);
- if(data.raw)lines.push(data.raw);
- if(data.rules?.length)lines.push(...data.rules);
- if(data.cond?.allow?.length)lines.push('准入 · '+data.cond.allow.join('\n'));
- if(data.cond?.forbid?.length)lines.push('禁止 · '+data.cond.forbid.join('\n'));
- if(data.effects?.length)lines.push('原子效果 · '+data.effects.join('\n'));
- if(data.target)lines.push('目標 · '+data.target);
- if(data.inputs?.length)lines.push('輸入 · '+data.inputs.join(' / '));
- area.innerHTML='<div class="inspecthead"><strong>'+esc(data.name||data.label||'細節')+'</strong><button id="closeInfo" aria-label="關閉">×</button></div>'+
- (lines.length?lines.map(x=>'<div class="inspectline">'+esc(x)+'</div>').join(''):'<span class="muted">無額外資訊</span>');
- if(data.refs?.length){
-  const idx=structuredIndex(), links=document.createElement('div');links.className='rellist';
-  for(const ref of data.refs){const b=document.createElement('button');b.className='opcard';b.textContent=ref;
-   b.onclick=()=>{const item=idx.get(ref)?.item;if(!item)return;infoRegistry['ref-detail']={nodes:[{name:ref,raw:JSON.stringify(item,null,2)}]};showInfo('ref-detail','node',0)};
-   links.appendChild(b);
-  }area.appendChild(links);
- }
- area.hidden=false;$('#closeInfo').onclick=()=>{area.hidden=true};
-}
-function architecture(){
- const nodes=mods.map(m=>({name:m.module,description:'父模組 · '+(m.parent||'NONE')}));
- const edges=mods.flatMap((m,i)=>{let p=mods.findIndex(x=>x.module===m.parent);return p<0?[]:[{a:p,b:i,label:'繼承'}]});
- const html=register('architecture',nodes,edges);
- // Module selection is available directly from the architecture view.
- return '<h1>模組架構</h1><section class="surface">'+html+'</section>';
-}
-function structure(m){
- const all=chainElements(m), local=safeArray(m.definition?.elements),rels=safeArray(m.definition?.relations);
- let names=local.map(x=>x.name);
- rels.forEach(r=>[relationElement(r.from),relationElement(r.to)].forEach(n=>{if(n&&!names.includes(n))names.push(n)}));
- const nodes=names.map(n=>{
-  let el=all.get(n)||{}, attrs=Object.entries(el.attrs||{}).map(([k,v])=>[k,parseState(v)?'State':v]);
-  return {name:n,attrs,kind:local.some(x=>x.name===n)?'':'inherited',description:el.description,rules:invariants(m,n)};
- });
- const edges=rels.map(r=>({a:names.indexOf(relationElement(r.from)),b:names.indexOf(relationElement(r.to)),label:r.name+' · '+(r.from_card||'')+' / '+(r.to_card||''),description:r.description,rules:invariants(m,r.name),raw:r.from+' → '+r.to}));
- return '<h1>'+esc(m.module)+'</h1><section class="surface">'+(nodes.length?register('structure',nodes,edges):'<p class="muted">未宣告元件</p>')+'</section>';
-}
-function effectView(op,m){
- const fx=opEffects(op),cond=conditions(m,op.name);
- return {name:op.name,description:op.description,cond,effects:fx.map(x=>x.raw),target:op.target,inputs:op.inputs};
-}
-function behavior(m){
- let all=chainElements(m),stateEls=[...all.values()].filter(x=>parseState(x.attrs?.state));
- let out='<h1>'+esc(m.module)+'</h1><section class="surface"><h2>資料結構圖</h2>'+dataDiagram(m)+'</section>';
- let used=new Set();
- for(const el of stateEls){
-  const model=stateModel(m,el);if(!model?.edges.length)continue;
-  const names=[...new Set([...(model.edges.some(x=>x.from==='@new')?['@new']:[]),model.initial,...model.middle,...model.terminal,...model.edges.flatMap(x=>[x.from,x.to])])];
-  const nodes=names.map(n=>({name:n==='@new'?'建立':n==='@unknown'?'來源未宣告':n,kind:model.terminal.includes(n)?'terminal':n===model.initial?'initial':'',rules:invariants(m,el.name)}));
-  const edges=model.edges.map(x=>{used.add(x.op.name);return {a:names.indexOf(x.from),b:names.indexOf(x.to),label:x.op.name+(x.cond.allow.length||x.cond.forbid.length?' ◇':''),name:x.op.name,description:x.op.description,cond:x.cond,effects:safeArray(x.op.effects)}});
-  out+='<section class="surface"><h2>'+esc(el.name)+' · state</h2>'+register('state'+out.length,nodes,edges)+'</section>';
- }
- const other=safeArray(m.function?.operations).filter(x=>!used.has(x.name));
- if(other.length){
-  out+='<section class="surface"><h2>其他操作</h2><div class="operationgrid">'+other.map(op=>{
-   let fx=opEffects(op);
-   return '<button class="opcard" data-operation="'+esc(op.name)+'"><strong>'+esc(op.name)+'</strong>'+
-    '<span class="effectrow">'+fx.map(f=>'<span class="effect '+esc(f.kind)+'">'+esc(f.kind)+'</span>').join('')+'</span>'+
-    (op.target?'<small>'+esc(op.target)+'</small>':'')+'</button>';
-  }).join('')+'</div></section>';
- }
- const always=safeArray(m.constraint?.always);
- if(always.length)out+='<section class="surface"><h2>結構限制</h2><div class="rulegrid">'+always.map(r=>'<span class="rule">'+esc(r)+'</span>').join('')+'</div></section>';
- return out;
-}
-function render(){
- if(isStructured())return renderStructured();
- observer.disconnect();infoRegistry={};flowSerial=0;flowGraphs.clear();
- const nav=$('#navigation'),main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
-  mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
- nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
- nav.querySelector('[data-full]').onclick=()=>{selected=-3;view='complete';render()};
- nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
- let html;
- if(selected===-1)html=architecture();
- else {
-  const m=mods[selected];
-  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為']].map(([k,n])=>'<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
-   (view==='structure'?structure(m):behavior(m));
- }
- main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
- main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.open);view='structure';render()});
- main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
- main.querySelectorAll('[data-operation]').forEach(b=>b.onclick=()=>{
-  let op=safeArray(mods[selected].function?.operations).find(x=>x.name===b.dataset.operation);
-  let d=effectView(op,mods[selected]),area=$('#inspector');
-  area.innerHTML='<div class="inspecthead"><strong>'+esc(d.name)+'</strong><button id="closeInfo" aria-label="關閉">×</button></div>'+
-   [d.description,d.target,...safeArray(d.inputs),...d.effects,...d.cond.allow.map(x=>'准入 · '+x),...d.cond.forbid.map(x=>'禁止 · '+x)].filter(Boolean).map(x=>'<div class="inspectline">'+esc(x)+'</div>').join('');
-  area.hidden=false;$('#closeInfo').onclick=()=>area.hidden=true;
- });
- wireGraphs();
-}
-// Structured schemas are rendered from IDs, references, effects and mode maps.
-function isStructured(){
- return mods.some(m=>safeArray(m.definition?.elements).some(e=>typeof e.id==='string') ||
-  safeArray(m.function?.operations).some(o=>typeof o.id==='string'));
-}
-function structuredIndex(){
- const index=new Map();
- for(const m of mods)for(const group of [m.definition?.elements,m.definition?.relations,m.function?.operations,m.constraint?.rules])
-  for(const item of safeArray(group))if(item.id)index.set(item.id,{item,module:m.module});
- return index;
-}
-function typeLabel(t){
+function typeText(t){
  if(typeof t==='string')return t;
- if(t?.enum)return t.enum.join(' | ');
- if(t?.ref)return '→ '+t.ref;
- if(t?.optional)return typeLabel(t.optional)+' ?';
+ if(!t)return '';
+ if(t.enum)return t.enum.join(' | ');
+ if(t.optional!==undefined)return typeText(t.optional)+' ?';
+ if(t.ref)return t.ref;
  return JSON.stringify(t);
 }
-function endpointName(id,idx){
- const v=idx.get(id);return v?v.module+' · '+(v.item.name||id.split('.').pop()):id;
-}
-function relationCards(rels,key,idx){
- infoRegistry[key]={nodes:rels.map(r=>({name:r.id||r.name,raw:JSON.stringify(r,null,2)}))};
- return '<div class="rellist">'+rels.map((r,i)=>'<button class="relcard" data-skey="'+esc(key)+'" data-srel="'+i+'">'+
-  '<strong>'+esc(r.id||r.name)+'</strong><span class="relroute">'+
-  '<span class="endpoint">'+esc(endpointName(r.from,idx))+(r.from_card?'<small>'+esc(r.from_card)+'</small>':'')+'</span>'+
-  '<span class="relarrow" aria-label="指向">→</span>'+
-  '<span class="endpoint">'+esc(endpointName(r.to,idx))+(r.to_card?'<small>'+esc(r.to_card)+'</small>':'')+'</span></span></button>').join('')+'</div>';
-}
-function dataDiagram(module=null){
- const idx=structuredIndex(), all=mods.flatMap(m=>safeArray(m.definition?.elements).map(e=>({...e,owner:m.module})));
- const rels=(module?[module]:mods).flatMap(m=>safeArray(m.definition?.relations));
- const localIds=new Set((module?safeArray(module.definition?.elements):all).map(e=>e.id));
- for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
- const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
- const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
- const numbered=rels.map(r=>({r,code:r.id}));
- const edges=numbered.map(({r,code})=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:code+' · '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
- infoRegistry['relation-key']={nodes:numbered.map(({r,code})=>({name:code,description:endpointName(r.from,idx)+' → '+endpointName(r.to,idx),raw:JSON.stringify(r,null,2)}))};
- const key=numbered.length?'<div class="relation-key"><h3>關係對照</h3>'+numbered.map(({r,code},i)=>
-  '<button class="opcard" data-relkey="'+i+'"><strong>'+esc(code)+'</strong> '+esc(idx.get(r.from)?.item.name||r.from)+' → '+esc(idx.get(r.to)?.item.name||r.to)+' <small>'+esc(r.from_card||'')+' : '+esc(r.to_card||'')+'</small></button>').join('')+'</div>':'';
- return nodes.length?register('data-structure',nodes,edges)+key:'<p class="muted">無元件</p>';
-}
-function structuredStructure(m){
- return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
-}
-let flowSerial=0;
-function flowCatalog(module){
- const all=new Map();
- mods.forEach((m,mi)=>safeArray(m.function?.operations).forEach((op,oi)=>{
-  all.set(op.id,{op,mi,oi});
- }));
- const reach=new Map();
- function visit(id,seen){
-  if(seen.has(id)||!all.has(id))return;
-  seen.add(id);
-  for(const s of safeArray(all.get(id).op.flow?.steps))for(const target of safeArray(s.allowed))visit(target,seen);
- }
- for(const id of all.keys()){const seen=new Set();visit(id,seen);reach.set(id,seen)}
- const local=safeArray(module.function?.operations).map(op=>op.id), roots=[];
- for(const id of local){
-  // A mutually reachable group is represented once, with its cycle visible on expansion.
-  const incoming=local.some(other=>other!==id&&reach.get(other).has(id)&&!reach.get(id).has(other));
-  const represented=roots.some(other=>reach.get(other).has(id)&&reach.get(id).has(other));
-  if(!incoming&&!represented)roots.push(id);
- }
- return {all,roots};
-}
-const flowGraphs=new Map();
-function structuredFlow(op,trail=[]){
- const owner=mods.find(m=>safeArray(m.function?.operations).some(f=>f.id===op.id));
- const steps=op.flow.steps, prefix='flow-'+(++flowSerial)+'-', key=prefix+'steps';
- infoRegistry[key]={nodes:steps.map(s=>({name:s.id,raw:JSON.stringify(s,null,2)}))};
- const edges=[], panels=[];
- const cards=steps.map((s,i)=>{
-  const outgoing=[...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
-  for(const [label,to] of outgoing)if(steps.some(t=>t.id===to))edges.push({id:prefix+'e'+edges.length,from:s.id,to,label});
-  const calls=safeArray(s.allowed).map(id=>{
-   const mi=mods.findIndex(m=>safeArray(m.function?.operations).some(f=>f.id===id));
-   if(mi<0)return '<span>'+esc(id)+'</span>';
-   const oi=mods[mi].function.operations.findIndex(f=>f.id===id), f=mods[mi].function.operations[oi];
-   const target=prefix+'sub-'+i+'-'+oi+'-'+mi, path=[...trail,op.id];
-   let html='<button class="destination" data-flow-module="'+mi+'" data-flow-operation="'+oi+'">'+esc(id)+'</button>';
-   if(!path.includes(id)){
-    html+='<button class="destination" data-expand-target="'+target+'">展開</button>';
-    panels.push('<details class="subflow" id="'+target+'" data-subflow="'+esc(id)+'" data-trail="'+esc(JSON.stringify(path))+'"><summary>'+esc(id+' · '+f.name)+'</summary><div class="subflowbody"></div></details>');
-   }else html+='<span class="muted">循環引用</span>';
-   return html;
-  }).join('');
-  const typeKey=steps.flatMap(n=>Object.entries(n.branches||{})).find(([label,to])=>to===s.id&&Object.hasOwn(owner?.task_types||{},label))?.[0];
-  const method=typeKey?owner.task_types[typeKey]:null;
-  const guidance=method?'<details><summary>工作方法</summary><p>'+esc(method.purpose||'')+'</p><ol>'+safeArray(method.steps).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></details>':'';
-  return '<div class="elk-node '+(s.id===op.flow.entry?'initial ':'')+(s.kind==='end'?'terminal':'')+'" data-node-id="'+esc(s.id)+'"><button class="flowhead" data-skey="'+key+'" data-srel="'+i+'"><span class="muted">'+esc(s.kind)+'</span><strong>'+esc(s.id+' · '+(s.name||''))+'</strong></button>'+(s.result?'<div>'+esc(s.result)+'</div>':'')+(calls?'<div class="elk-calls">'+calls+'</div>':'')+guidance+'</div>';
- }).join('');
- flowGraphs.set(prefix,{steps:steps.map(s=>s.id),edges});
- return '<section class="surface"><h2>'+esc(op.id+' · '+op.name)+' · 流程</h2><div class="elk-scroll"><div class="elk-graph" data-elk="'+prefix+'"><svg class="elk-edges" aria-hidden="true"></svg>'+cards+'</div></div><div class="elk-panels">'+panels.join('')+'</div></section>';
-}
-function functionInfo(op){
- const rules=mods.flatMap(m=>safeArray(m.constraint?.rules)).filter(r=>r.operation===op.id);
- return {name:op.name||op.id,description:op.id,raw:JSON.stringify(op,null,2),refs:rules.map(r=>r.id)};
-}
-function basicBehavior(op){
- const nodes=[];
- const rules=mods.flatMap(m=>safeArray(m.constraint?.rules)).filter(r=>r.operation===op.id);
- nodes.push({name:'輸入',raw:JSON.stringify(op.inputs??{},null,2)});
- if(rules.length)nodes.push({name:'准入檢查',raw:rules.map(r=>r.id).join(' · '),refs:rules.map(r=>r.id)});
- if(op.effects?.length){nodes.push({name:'暫存效果',raw:JSON.stringify(op.effects,null,2)});nodes.push({name:'驗證與提交',raw:'依 L1 驗證有效不變量、型別、引用及基數；通過後提交，失敗不提交。'});}
- if(op.return!==undefined)nodes.push({name:'回傳',raw:JSON.stringify(op.return,null,2)});
- nodes.push({name:'完成',raw:'依現行 L1 執行及驗證規則處理。'});
- const key='basic-'+(++flowSerial);
- infoRegistry[key]={nodes};
- return '<section class="surface behavior-card"><h2>'+esc(op.id+' · '+op.name)+'</h2><div class="basicflow">'+nodes.map((n,i)=>'<div class="basic-node"><button class="destination" data-skey="'+key+'" data-srel="'+i+'">'+esc(n.name)+'</button>'+(['准入檢查','驗證與提交'].includes(n.name)?'<span class="muted">未通過 → 拒絕</span>':'')+'</div>'+(i<nodes.length-1?'<span class="relarrow" aria-hidden="true">↓</span>':'')).join('')+'</div></section>';
-}
-function behaviorDiagram(op,trail=[]){return op.flow?.steps?structuredFlow(op,trail):basicBehavior(op)}
-function fullSource(title,value){
- return '<section class="surface"><h2>'+esc(title)+'</h2><pre class="fullsource" tabindex="0">'+esc(JSON.stringify(value,null,2))+'</pre></section>';
-}
-function completeSpecification(){
- let out='<h1>完整規範 · '+esc(principles.version||'')+'</h1><p class="fullsummary">此處完整呈現目前載入的 L1 與所有 L2 模組原始欄位；不省略 ID、屬性、流程條件、操作效果或 Mode。可用文字搜尋核對。</p>';
- out+=fullSource('L1 · principles.json',principles);
- for(const m of mods)out+=fullSource('L2 · '+m.module+' · 完整定義',m);
- return out;
-}
-function structuredModes(m){
- const entries=Object.entries(m.modes||{}), ids=[...new Set(entries.flatMap(([,v])=>Object.keys(v||{})))];
- let out='<h1>'+esc(m.module)+' · Mode</h1><section class="surface">';
- if(!entries.length)return out+'<p class="muted">未宣告模式</p></section>';
- out+='<div class="muted">未指定的 ID 沿用上層設定，新增 ID 預設開啟。</div><div style="overflow:auto"><table class="modetable"><thead><tr><th>ID</th>'+
- entries.map(([name])=>'<th>'+esc(name)+'</th>').join('')+'</tr></thead><tbody>';
- if(!ids.length)out+='<tr><td>無開關差異</td>'+entries.map(()=>'<td>沿用</td>').join('')+'</tr>';
- for(const id of ids)out+='<tr><th>'+esc(id)+'</th>'+entries.map(([,v])=>{
-  const b=v[id];return '<td><span class="'+(b===true?'on':b===false?'off':'muted')+'">'+
-   (b===true?'ON':b===false?'OFF':'沿用')+'</span></td>';
- }).join('')+'</tr>';
- return out+'</tbody></table></div></section>';
-}
-function structuredBehavior(m){
- const ops=safeArray(m.function?.operations), rules=safeArray(m.constraint?.rules);
- let out='<h1>'+esc(m.module)+' · 行為</h1>'; if(m.task_types)out+='<details class="surface"><summary>Task Type · 完整工作方法</summary>'+fullSource('Task Type',m.task_types)+'</details>';
- for(const entry of safeArray(m.function?.entry)){
-  out+='<section class="surface"><h2>ID 指令入口 · '+esc(entry.element)+'</h2><div class="rulegrid">'+Object.entries(entry.cases||{}).map(([state, calls])=>'<span class="rule">'+esc(state)+' → '+esc(calls.join(' → '))+'</span>').join('')+'</div></section>';
- }
- const {all,roots}=flowCatalog(m);
- for(const id of roots)out+=behaviorDiagram(all.get(id).op);
- infoRegistry['structured-operations']={nodes:ops.map(functionInfo)};
- infoRegistry['structured-rules']={nodes:rules.map(r=>({name:r.id,raw:JSON.stringify(r,null,2)}))};
- out+='<section class="surface"><h2>限制</h2><div class="operationgrid">'+rules.map((r,i)=>
-  '<button class="opcard" data-srule="'+i+'"><strong>'+esc(r.id)+'</strong><small>'+esc(r.operation||'結構不變量')+'</small></button>').join('')+'</div></section>';
- return out;
-}
-function structuredArchitecture(){
- const idx=structuredIndex(), moduleIds=new Map(mods.map((m,i)=>[m.module,i]));
- const deps=new Map();
- function add(from,to,why){
-  if(from===to||!moduleIds.has(from)||!moduleIds.has(to))return;
-  const key=from+'|'+to;if(!deps.has(key))deps.set(key,{from,to,why:new Set()});
-  deps.get(key).why.add(why);
- }
- function scan(v,owner){
-  if(typeof v==='string'){const target=idx.get(v);if(target)add(owner,target.module,v)}
-  else if(Array.isArray(v))v.forEach(x=>scan(x,owner));
-  else if(v&&typeof v==='object')Object.values(v).forEach(x=>scan(x,owner));
- }
- for(const m of mods){
-  if(m.parent)add(m.module,m.parent,'繼承');
-  scan(m.definition,m.module);scan(m.function,m.module);scan(m.constraint,m.module);
- }
- const nodes=mods.map(m=>({name:m.module,description:'模組 · '+m.module,raw:JSON.stringify({module:m.module,parent:m.parent},null,2)}));
- const edges=[...deps.values()].map(d=>({a:moduleIds.get(d.from),b:moduleIds.get(d.to),label:d.why.has('繼承')&&d.why.size===1?'繼承':'依賴',raw:[...d.why].join('\n')}));
- return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭由使用者模組指向被引用模組。點選連線查看引用。</p>'+
-  register('architecture',nodes,edges)+'</section>';
-}
-function wireBehaviorDiagrams(root){
- root.querySelectorAll('[data-elk]').forEach(async diagram=>{
-  if(diagram._laid)return;
-  diagram._laid=true;
-  const key=diagram.dataset.elk, model=flowGraphs.get(key);
-  if(!model)return;
-  const cards=[...diagram.querySelectorAll(':scope > .elk-node')], svg=diagram.querySelector('svg');
-  const graph={id:key,layoutOptions:{'elk.algorithm':'layered','elk.direction':'DOWN','elk.edgeRouting':'ORTHOGONAL','elk.spacing.nodeNode':'36','elk.layered.spacing.nodeNodeBetweenLayers':'58','elk.layered.spacing.edgeNodeBetweenLayers':'22'},children:cards.map(n=>({id:n.dataset.nodeId,width:n.offsetWidth,height:n.offsetHeight})),edges:model.edges.map(e=>({id:e.id,sources:[e.from],targets:[e.to],labels:[{text:e.label,width:Math.max(30,e.label.length*8+12),height:20}]}))};
-  try{
-   const layout=await new window.ELK().layout(graph);
-   diagram.style.width=layout.width+'px';diagram.style.height=layout.height+'px';
-   for(const child of layout.children){
-    const card=cards.find(n=>n.dataset.nodeId===child.id);
-    card.style.left=child.x+'px';card.style.top=child.y+'px';card.classList.add('positioned');
-   }
-   svg.setAttribute('viewBox','0 0 '+layout.width+' '+layout.height);
-   const marker=key+'arrow';
-   let markup='<defs><marker id="'+marker+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#648399"/></marker></defs>';
-   for(const edge of layout.edges||[]){
-    for(const section of edge.sections||[]){
-     const pts=[section.startPoint,...(section.bendPoints||[]),section.endPoint];
-     markup+='<path d="'+pts.map((p,i)=>(i?'L ':'M ')+p.x+' '+p.y).join(' ')+'" fill="none" stroke="#648399" stroke-width="1.5" marker-end="url(#'+marker+')"/>';
-    }
-    for(const label of edge.labels||[])if(Number.isFinite(label.x)){
-     markup+='<rect x="'+label.x+'" y="'+label.y+'" width="'+label.width+'" height="'+label.height+'" rx="4" fill="#f7fafc"/><text x="'+(label.x+label.width/2)+'" y="'+(label.y+14)+'" text-anchor="middle" font-size="12" fill="#314e60">'+esc(label.text)+'</text>';
-    }
-   }
-   svg.innerHTML=markup;diagram.classList.add('laid');
-  }catch(error){
-   diagram._laid=false;diagram.classList.add('layout-error');
-   const note=document.createElement('p');note.textContent='流程排版失敗，請查看節點定義。';diagram.prepend(note);
+// All diagrams use this renderer. Adapters supply nodes and edges only.
+async function draw(host,model){
+ const id='g'+(++serial),scroll=el('div','scroll'),canvas=el('div','diagram');
+ scroll.append(canvas);host.append(scroll);
+ const cards=new Map(),panels=[];
+ for(const n of model.nodes){
+  const card=el('div','node');
+  if(n.kind)card.append(el('div','kind',n.kind));
+  card.append(button(n.label,()=>inspect(n.id,n.raw??n)));
+  if(n.attrs?.length){
+   const attrs=el('div','attrs');
+   for(const [k,v] of n.attrs){const row=el('div');row.append(el('span','',k),el('span','',v));attrs.append(row)}
+   card.append(attrs);
   }
- });
-}
-function renderStructured(){
- observer.disconnect();infoRegistry={};flowSerial=0;
- const nav=$('#navigation'), main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
-  mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
- nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
- nav.querySelector('[data-full]').onclick=()=>{selected=-3;view='complete';render()};
- nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
- let html;
- if(selected===-1)html=structuredArchitecture();
- else if(selected===-3)html=completeSpecification();
- else{
-  const m=mods[selected];
-  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為'],['modes','Mode'],['complete','完整原文']].map(([k,n])=>
-   '<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
-   (view==='complete'?fullSource(m.module+' · 完整定義',m):view==='modes'?structuredModes(m):view==='behavior'?structuredBehavior(m):structuredStructure(m));
- }
- main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
- main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
- main.querySelectorAll('[data-relkey]').forEach(b=>b.onclick=()=>showInfo('relation-key','node',Number(b.dataset.relkey)));
- main.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>showInfo('structured-operations','node',Number(b.dataset.sop)));
- main.querySelectorAll('[data-srule]').forEach(b=>b.onclick=()=>showInfo('structured-rules','node',Number(b.dataset.srule)));
- main.querySelectorAll('[data-open-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.openModule);view='structure';render()});
- main.querySelectorAll('[data-snode]').forEach(b=>b.onclick=()=>showInfo('structured-elements','node',Number(b.dataset.snode)));
- main.onclick=e=>{
-  const expand=e.target.closest('[data-expand-target]');
-  if(expand){const panel=document.getElementById(expand.dataset.expandTarget);if(panel){panel.open=!panel.open;if(panel.open)panel.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
-  const b=e.target.closest('[data-srel],[data-flow-module],[data-fjump]');
-  if(!b||!main.contains(b))return;
-  if(b.hasAttribute('data-srel'))showInfo(b.dataset.skey,'node',Number(b.dataset.srel));
-  else if(b.hasAttribute('data-flow-module')){
-   const op=mods[Number(b.dataset.flowModule)]?.function?.operations?.[Number(b.dataset.flowOperation)]; if(op){infoRegistry['function-detail']={nodes:[functionInfo(op)]};showInfo('function-detail','node',0)}
-  }else{
-   e.preventDefault();const target=document.getElementById(b.dataset.fjump);
-   if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true})}
+  for(const call of n.calls||[]){
+   const entry=operations.get(call);
+   if(!entry){card.append(el('div','muted',call));continue}
+   card.append(button(call,()=>inspect(call,entry.value),'expand'));
+   if(!model.trail?.includes(call)){
+    const panel=el('details','subflow');panel.append(el('summary','',call+' · '+entry.value.name));
+    let loaded=false;
+    panel.ontoggle=()=>{if(panel.open&&!loaded){loaded=true;renderOperation(panel,entry.value,entry.module,[...(model.trail||[]),call])}};
+    panels.push(panel);
+    card.append(button('展開',()=>{panel.open=!panel.open;if(panel.open)panel.scrollIntoView({block:'nearest'})},'expand'));
+   }
   }
- };
- if(main._flowToggle)main.removeEventListener('toggle',main._flowToggle,true);
- main._flowToggle=e=>{
-  const d=e.target;
-  const graph=d.closest?.('[data-elk]');
-  if(graph){graph._laid=false;wireBehaviorDiagrams(main)}
-  if(!d.matches('details[data-subflow]')||!d.open||d.dataset.loaded)return;
-  const target=mods.flatMap(m=>safeArray(m.function?.operations)).find(f=>f.id===d.dataset.subflow);
-  if(target){d.querySelector('.subflowbody').innerHTML=behaviorDiagram(target,JSON.parse(d.dataset.trail));d.dataset.loaded='1';wireBehaviorDiagrams(d)}
- };
- main.addEventListener('toggle',main._flowToggle,true);
- wireBehaviorDiagrams(main);wireGraphs();
-}
-
-async function readJSON(path){let r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error(path+' · '+r.status);return r.json()}
-async function start(){
- const status=$('#status');
+  cards.set(n.id,card);canvas.append(card);
+ }
+ host.append(...panels);
+ const valid=model.edges.filter(e=>cards.has(e.from)&&cards.has(e.to));
+ const input={id,layoutOptions:{'elk.algorithm':'layered','elk.direction':'DOWN','elk.edgeRouting':'ORTHOGONAL','elk.spacing.nodeNode':'36','elk.layered.spacing.nodeNodeBetweenLayers':'56'},children:[...cards].map(([key,c])=>({id:key,width:c.offsetWidth,height:c.offsetHeight})),edges:valid.map((e,i)=>({id:id+'e'+i,sources:[e.from],targets:[e.to],...(e.label?{labels:[{text:e.label,width:Math.max(30,[...e.label].length*12+12),height:20}]}:{})}))};
  try{
-  status.textContent='載入規範中…';principles=await readJSON('principles.json');
-  mods=await Promise.all(safeArray(principles.modules).map(readJSON));
-  $('#version').textContent=principles.version||'';selected=-1;view='architecture';status.textContent='';render();
- }catch(e){status.textContent='載入失敗 · '+e.message;let b=document.createElement('button');b.textContent='重試';b.onclick=start;status.append(b)}
+  const layout=await new window.ELK().layout(input);
+  canvas.style.width=layout.width+'px';canvas.style.height=layout.height+'px';
+  for(const n of layout.children){const c=cards.get(n.id);c.classList.add('placed');c.style.left=n.x+'px';c.style.top=n.y+'px'}
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.classList.add('wires');svg.setAttribute('viewBox','0 0 '+layout.width+' '+layout.height);
+  function shape(tag,attrs){const s=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);return s}
+  const defs=shape('defs',{}),marker=shape('marker',{id:id+'arrow',markerWidth:7,markerHeight:7,refX:6,refY:3.5,orient:'auto'});
+  marker.append(shape('path',{d:'M0 0 L7 3.5 L0 7 Z',fill:'#648399'}));defs.append(marker);svg.append(defs);
+  for(const [i,e] of (layout.edges||[]).entries()){
+   for(const s of e.sections||[]){
+    const points=[s.startPoint,...(s.bendPoints||[]),s.endPoint];
+    const path=shape('path',{d:points.map((p,j)=>(j?'L':'M')+p.x+' '+p.y).join(' '),fill:'none',stroke:'#648399','stroke-width':1.5,'marker-end':'url(#'+id+'arrow)',class:'edge'});
+    path.onclick=()=>inspect(valid[i].id||valid[i].label,valid[i].raw||valid[i]);svg.append(path);
+   }
+   for(const l of e.labels||[]){if(!Number.isFinite(l.x))continue;
+    svg.append(shape('rect',{x:l.x,y:l.y,width:l.width,height:l.height,rx:4,fill:'#f7fafb'}));
+    const t=shape('text',{x:l.x+l.width/2,y:l.y+14,'text-anchor':'middle'});t.textContent=l.text;svg.append(t);
+   }
+  }
+  canvas.prepend(svg);
+ }catch(e){host.append(el('p','error','排版失敗：'+e.message))}
+}
+function structureModel(m){
+ const local=m?arr(m.definition?.elements):[...elements.values()].map(x=>x.value);
+ const rels=m?arr(m.definition?.relations):modules.flatMap(x=>arr(x.definition?.relations));
+ const ids=new Set(local.map(e=>e.id));for(const r of rels){ids.add(r.from);ids.add(r.to)}
+ return {nodes:[...ids].filter(id=>elements.has(id)).map(id=>{const e=elements.get(id).value;return {id,label:e.name||id,kind:id,attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeText(v)]),raw:e}}),
+ edges:rels.map(r=>({id:r.id,from:r.from,to:r.to,label:r.id+' · '+r.from_card+' : '+r.to_card,raw:r}))};
+}
+function flowModel(f,trail){
+ if(f.flow?.steps){
+  const steps=arr(f.flow.steps),edges=[];
+  const nodes=steps.map(s=>{
+   for(const k of ['next','success','failure'])if(s[k])edges.push({id:s.id+' '+k,from:s.id,to:s[k],label:k});
+   for(const [label,to] of Object.entries(s.branches||{}))edges.push({id:s.id+' '+label,from:s.id,to,label});
+   return {id:s.id,label:s.id+' · '+(s.name||''),kind:s.kind,raw:s,calls:arr(s.allowed)};
+  });
+  return {nodes,edges,trail};
+ }
+ const nodes=[{id:f.id,label:f.id+' · '+f.name,kind:'Function',raw:f,attrs:Object.entries(f.inputs||{}).map(([k,v])=>[k,typeText(v)])}];
+ const edges=[];
+ for(const k of ['effects','return'])if(f[k]!==undefined){const id=f.id+'-'+k;nodes.push({id,label:k,raw:f[k]});edges.push({from:f.id,to:id,label:k,raw:f[k]})}
+ return {nodes,edges,trail};
+}
+function renderOperation(host,f,m,trail=[f.id]){
+ const s=section(f.id+' · '+f.name);host.append(s);
+ draw(s,flowModel(f,trail));
+ s.append(raw('完整定義',f));
+ const rules=modules.flatMap(x=>arr(x.constraint?.rules)).filter(r=>r.operation===f.id);
+ if(rules.length)s.append(raw('Constraint',rules));
+}
+function rootsFor(m){
+ const local=arr(m.function?.operations).map(f=>f.id),reach=new Map();
+ function visit(id,seen){if(seen.has(id)||!operations.has(id))return;seen.add(id);for(const s of arr(operations.get(id).value.flow?.steps))for(const c of arr(s.allowed))visit(c,seen)}
+ for(const id of local){const seen=new Set();visit(id,seen);reach.set(id,seen)}
+ const roots=[];
+ for(const id of local){
+  if(local.some(x=>x!==id&&reach.get(x).has(id)&&!reach.get(id).has(x)))continue;
+  if(roots.some(x=>reach.get(x).has(id)&&reach.get(id).has(x)))continue;
+  roots.push(id);
+ }
+ return roots;
+}
+function architectureModel(){
+ const ids=new Set(modules.map(m=>m.module)),edges=[];
+ function scan(v,found){if(typeof v==='string'){if(elements.has(v))found.add(elements.get(v).module.module);if(operations.has(v))found.add(operations.get(v).module.module)}
+ else if(Array.isArray(v))v.forEach(x=>scan(x,found));else if(v&&typeof v==='object')Object.values(v).forEach(x=>scan(x,found))}
+ for(const m of modules){
+  const found=new Set();scan([m.definition,m.function,m.constraint],found);
+  if(m.parent&&ids.has(m.parent))found.add(m.parent);
+  for(const to of found)if(to!==m.module)edges.push({from:m.module,to,label:to===m.parent?'繼承':'依賴'});
+ }
+ return {nodes:modules.map(m=>({id:m.module,label:m.module,raw:m})),edges};
+}
+function render(){
+ const nav=$('#modules'),main=$('#main');nav.replaceChildren();main.replaceChildren();
+ nav.append(button('模組架構',()=>{selected=-1;render()},selected===-1?'active':''));
+ modules.forEach((m,i)=>nav.append(button(m.module,()=>{selected=i;tab='structure';render()},selected===i?'active':'')));
+ nav.append(button('完整規範',()=>{selected=-2;render()},selected===-2?'active':''),button('L1',()=>{selected=-3;render()},selected===-3?'active':''));
+ if(selected===-1){main.append(el('h1','','模組架構'));const s=section('外部依賴');main.append(s);draw(s,architectureModel());return}
+ if(selected===-2){main.append(el('h1','','完整規範'),el('pre','',pretty({principles,modules})));return}
+ if(selected===-3){main.append(el('h1','','L1'),el('pre','',pretty(principles)));return}
+ const m=modules[selected];main.append(el('h1','',m.module));
+ const tabs=el('div','tabs');
+ for(const [key,label] of [['structure','結構'],['behavior','行為'],['modes','Mode'],['raw','完整原文']])tabs.append(button(label,()=>{tab=key;render()},tab===key?'active':''));
+ main.append(tabs);
+ if(tab==='structure'){const s=section('資料結構');main.append(s);draw(s,structureModel(m))}
+ else if(tab==='behavior'){
+  if(m.function?.entry){const s=section('指令入口');s.append(el('pre','',pretty(m.function.entry)));main.append(s)}
+  const roots=rootsFor(m);for(const id of roots)renderOperation(main,operations.get(id).value,m);
+  if(!roots.length)main.append(el('p','muted','沒有 Function'));
+  main.append(raw('限制',m.constraint||{}));
+  const extra=Object.fromEntries(Object.entries(m).filter(([k])=>!['module','parent','definition','function','constraint','modes'].includes(k)));
+  if(Object.keys(extra).length)main.append(raw('其他定義',extra));
+ }else main.append(el('pre','',pretty(tab==='modes'?m.modes:m)));
+}
+async function start(){
+ try{
+  const base=new URL('https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/');
+  async function read(path){const r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error(path+' '+r.status);return r.json()}
+  principles=await read('principles.json');modules=await Promise.all(arr(principles.modules).map(read));
+  register();$('#version').textContent=principles.version||'';render();
+ }catch(e){$('#main').textContent='載入失敗 · '+e.message}
 }
 start();
 </script>
