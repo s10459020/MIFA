@@ -7,6 +7,7 @@
 <style>
 :root{color-scheme:light;--ink:#193342;--muted:#506778;--line:#c5d5dc;--accent:#12695f;--bg:#f1f5f7;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,summary{cursor:pointer;font:inherit}button{color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 11px}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:14px 20px;background:#183644;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px}nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px;background:white;border-bottom:1px solid var(--line)}button.active{background:var(--accent);color:white;border-color:var(--accent)}main{max-width:1400px;margin:auto;padding:16px}h1{font-size:24px;margin:12px 0}h2{font-size:18px;margin:0 0 12px}.tabs{padding:0 0 12px;background:transparent;border:0}.surface{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;min-width:0}.scroll{overflow:auto;max-width:100%;background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:10px}.diagram{position:relative;margin:auto;min-width:1px;min-height:1px}.node{width:190px;background:white;border:1px solid #9eb7c3;border-radius:9px;padding:9px;overflow-wrap:anywhere;box-shadow:0 1px 2px #18364412}.node.placed{position:absolute}.node button{padding:0;border:0;background:transparent;text-align:left;width:100%;font-weight:650}.node .kind,.muted{color:var(--muted);font-size:12px}.attrs{border-top:1px solid var(--line);margin-top:7px;padding-top:5px;font-size:12px}.attrs div{display:flex;justify-content:space-between;gap:6px}.node .expand{border:1px solid var(--line);padding:3px 7px;width:auto;margin-top:5px;font-weight:400}.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.wires .edge{pointer-events:stroke;cursor:pointer}.wires text{font:12px system-ui;fill:#284657}.subflow{margin:10px 0;border-left:3px solid var(--line);padding:8px 12px}.subflow summary{color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;background:#f4f7f9;padding:12px;border-radius:8px}dialog{border:1px solid var(--line);border-radius:12px;width:min(620px,94vw);max-height:85vh;color:var(--ink)}dialog::backdrop{background:#18364466}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px}.error{color:#9b3325}.legend{font-size:12px;color:var(--muted)}@media(max-width:500px){main{padding:8px}.surface{padding:9px}header{padding:10px}nav{padding:8px}}
+.flow-dialog{width:min(1050px,96vw);max-width:96vw;max-height:92vh;padding:14px}.flow-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-14px;background:white;z-index:2;padding:8px 0;border-bottom:1px solid var(--line)}.flow-path{flex:1;overflow-wrap:anywhere;font-size:13px}.flow-dialog .surface{margin:10px 0}
 </style>
 <script src="./vendor/elk-0.10.0.js"></script>
 </head>
@@ -15,6 +16,7 @@
 <nav id="modules" aria-label="模組導覽"></nav>
 <main id="main">載入規範中…</main>
 <dialog id="detail"><div class="dialoghead"><strong id="detail-title"></strong><button id="close">關閉</button></div><pre id="detail-body"></pre></dialog>
+<dialog id="flow-dialog" class="flow-dialog"><div class="flow-nav"><button id="flow-back">返回</button><span id="flow-path" class="flow-path"></span><button id="flow-close">關閉</button></div><div id="flow-body"></div></dialog>
 <script type="module">
 const $=s=>document.querySelector(s);
 const arr=v=>Array.isArray(v)?v:[];
@@ -65,13 +67,10 @@ async function draw(host,model){
   for(const call of n.calls||[]){
    const entry=operations.get(call);
    if(!entry){card.append(el('div','muted',call));continue}
-   card.append(button(call,()=>inspect(call,entry.value),'expand'));
-   if(!model.trail?.includes(call)){
-    const panel=el('details','subflow');panel.append(el('summary','',call+' · '+entry.value.name));
-    let loaded=false;
-    panel.ontoggle=()=>{if(panel.open&&!loaded){loaded=true;renderOperation(panel,entry.value,entry.module,[...(model.trail||[]),call])}};
-    panels.push(panel);
-    card.append(button('展開',()=>{panel.open=!panel.open;if(panel.open)panel.scrollIntoView({block:'nearest'})},'expand'));
+   if(model.trail?.includes(call)){
+    card.append(button(call+' · 循環引用',()=>inspect(call,entry.value),'expand'));
+   }else{
+    card.append(button(call+' · '+entry.value.name,()=>openFlow(call,model.trail||[]),'expand'));
    }
   }
   cards.set(n.id,card);canvas.append(card);
@@ -131,6 +130,28 @@ function renderOperation(host,f,m,trail=[f.id]){
  const rules=modules.flatMap(x=>arr(x.constraint?.rules)).filter(r=>r.operation===f.id);
  if(rules.length)s.append(raw('Constraint',rules));
 }
+let flowStack=[],flowBase=0;
+function showFlow(){
+ const id=flowStack[flowStack.length-1],entry=operations.get(id);
+ if(!entry)return;
+ $('#flow-path').textContent=flowStack.join(' → ');
+ const body=$('#flow-body');body.replaceChildren();
+ renderOperation(body,entry.value,entry.module,[...flowStack]);
+ $('#flow-back').textContent=flowStack.length>flowBase+1?'上一層':'返回外層';
+ $('#flow-dialog').scrollTop=0;
+}
+function openFlow(id,trail){
+ if(!operations.has(id))return;
+ const dialog=$('#flow-dialog');
+ if(!dialog.open){flowStack=[...trail,id];flowBase=trail.length;dialog.showModal();showFlow()}
+ else{flowStack.push(id);showFlow()}
+}
+$('#flow-back').onclick=()=>{
+ if(flowStack.length>flowBase+1){flowStack.pop();showFlow()}
+ else $('#flow-dialog').close();
+};
+$('#flow-close').onclick=()=>$('#flow-dialog').close();
+$('#flow-dialog').addEventListener('close',()=>{flowStack=[];flowBase=0;$('#flow-body').replaceChildren()});
 function rootsFor(m){
  const local=arr(m.function?.operations).map(f=>f.id),reach=new Map();
  function visit(id,seen){if(seen.has(id)||!operations.has(id))return;seen.add(id);for(const s of arr(operations.get(id).value.flow?.steps))for(const c of arr(s.allowed))visit(c,seen)}
