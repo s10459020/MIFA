@@ -63,6 +63,9 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 .relarrow{font-weight:750;color:var(--accent);overflow-wrap:anywhere}
 .flowstep{display:grid;grid-template-columns:minmax(115px,1fr) minmax(0,2fr);gap:12px;align-items:start;background:#f7fafc;scroll-margin:85px}
 .flowstep:focus{outline:2px solid var(--accent);outline-offset:2px}
+.fullsource{margin:10px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#f7fafc;padding:14px;font:12px/1.55 ui-monospace,Consolas,monospace}
+.fullsource:focus{outline:2px solid var(--accent)}
+.fullsummary{font-size:13px;color:var(--muted);margin:0 0 12px}
 .flowstep.initial{border-color:#138e81;background:#e8f7f2}
 .flowstep.terminal{border-color:#8d82ae;background:#f4f1fa}
 .flowhead{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:transparent;border:0;padding:0;text-align:left;min-width:0}
@@ -350,7 +353,7 @@ function dataDiagram(module=null){
  const rels=(module?[module]:mods).flatMap(m=>safeArray(m.definition?.relations));
  const localIds=new Set((module?safeArray(module.definition?.elements):all).map(e=>e.id));
  for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
- const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.id+' · '+(e.name||e.id),kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).filter(([k])=>k!=='id').map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
+ const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.id+' · '+(e.name||e.id),kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k==='id'?'id（實例）':k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
  const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
  const numbered=rels.map(r=>({r,code:r.id}));
  const edges=numbered.map(({r,code})=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:code+' · '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
@@ -360,7 +363,7 @@ function dataDiagram(module=null){
  return nodes.length?register('data-structure',nodes,edges)+key:'<p class="muted">無元件</p>';
 }
 function structuredStructure(m){
- return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2><p class="muted">卡片標示定義 ID；實例皆具有 id: ID，不重複列示。</p>'+dataDiagram(m)+'</section>';
+ return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2><p class="muted">卡片標題為定義 ID；屬性 id（實例）為資料的實例識別碼。</p>'+dataDiagram(m)+'</section>';
 }
 function structuredFlow(op,opIndex){
  const steps=op.flow.steps, ids=steps.map(s=>s.id), prefix='flow-'+opIndex+'-';
@@ -383,6 +386,15 @@ function structuredFlow(op,opIndex){
     }).join('')+(terminal?'<span class="muted">'+esc(s.result||'結束')+'</span>':'')+'</div></div>';
   }).join('')+'</div></section>';
 }
+function fullSource(title,value){
+ return '<section class="surface"><h2>'+esc(title)+'</h2><pre class="fullsource" tabindex="0">'+esc(JSON.stringify(value,null,2))+'</pre></section>';
+}
+function completeSpecification(){
+ let out='<h1>完整規範 · '+esc(principles.version||'')+'</h1><p class="fullsummary">此處完整呈現目前載入的 L1 與所有 L2 模組原始欄位；不省略 ID、屬性、流程條件、操作效果或 Mode。可用文字搜尋核對。</p>';
+ out+=fullSource('L1 · principles.json',principles);
+ for(const m of mods)out+=fullSource('L2 · '+m.module+' · 完整定義',m);
+ return out;
+}
 function structuredModes(m){
  const entries=Object.entries(m.modes||{}), ids=[...new Set(entries.flatMap(([,v])=>Object.keys(v||{})))];
  let out='<h1>'+esc(m.module)+' · Mode</h1><section class="surface">';
@@ -398,7 +410,7 @@ function structuredModes(m){
 }
 function structuredBehavior(m){
  const ops=safeArray(m.function?.operations), rules=safeArray(m.constraint?.rules);
- let out='<h1>'+esc(m.module)+' · 行為</h1>';
+ let out='<h1>'+esc(m.module)+' · 行為</h1>'; if(m.task_types)out+=fullSource('Task Type · 完整流程步驟',m.task_types);
  for(const entry of safeArray(m.function?.entry)){
   out+='<section class="surface"><h2>ID 指令入口 · '+esc(entry.element)+'</h2><div class="rulegrid">'+Object.entries(entry.cases||{}).map(([state, calls])=>'<span class="rule">'+esc(state)+' → '+esc(calls.join(' → '))+'</span>').join('')+'</div></section>';
  }
@@ -439,17 +451,19 @@ function structuredArchitecture(){
 function renderStructured(){
  observer.disconnect();infoRegistry={};
  const nav=$('#navigation'), main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><div class="navlabel">模組</div>'+
+ nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-2?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
   mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
  nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
+ nav.querySelector('[data-full]').onclick=()=>{selected=-2;view='complete';render()};
  nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
  let html;
- if(selected===-1)html=structuredArchitecture();
+ if(selected===-2)html=completeSpecification();
+ else if(selected===-1)html=structuredArchitecture();
  else{
   const m=mods[selected];
-  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為'],['modes','Mode']].map(([k,n])=>
+  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為'],['modes','Mode'],['complete','完整原文']].map(([k,n])=>
    '<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
-   (view==='modes'?structuredModes(m):view==='behavior'?structuredBehavior(m):structuredStructure(m));
+   (view==='complete'?fullSource(m.module+' · 完整定義',m):view==='modes'?structuredModes(m):view==='behavior'?structuredBehavior(m):structuredStructure(m));
  }
  main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
  main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
