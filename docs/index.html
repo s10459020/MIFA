@@ -22,7 +22,7 @@ const $=s=>document.querySelector(s);
 const arr=v=>Array.isArray(v)?v:[];
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const pretty=v=>JSON.stringify(v,null,2);
-let modules=[],principles,selected=-1,tab='structure',serial=0;
+let modules=[],principles,selected=-1,tab='definition',serial=0;
 const operations=new Map(),elements=new Map(),definitions=new Map();
 function inspect(id,value){
  $('#detail-title').textContent=id;
@@ -178,24 +178,33 @@ function architectureModel(){
 function render(){
  const nav=$('#modules'),main=$('#main');nav.replaceChildren();main.replaceChildren();
  nav.append(button('模組架構',()=>{selected=-1;render()},selected===-1?'active':''));
- modules.forEach((m,i)=>nav.append(button(m.module,()=>{selected=i;tab='structure';render()},selected===i?'active':'')));
+ modules.forEach((m,i)=>nav.append(button(m.module,()=>{selected=i;tab='definition';render()},selected===i?'active':'')));
  nav.append(button('完整規範',()=>{selected=-2;render()},selected===-2?'active':''),button('L1',()=>{selected=-3;render()},selected===-3?'active':''));
  if(selected===-1){main.append(el('h1','','模組架構'));const s=section('外部依賴');main.append(s);draw(s,architectureModel());return}
  if(selected===-2){main.append(el('h1','','完整規範'),el('pre','',pretty({principles,modules})));return}
  if(selected===-3){main.append(el('h1','','L1'),el('pre','',pretty(principles)));return}
  const m=modules[selected];main.append(el('h1','',m.module));
  const tabs=el('div','tabs');
- for(const [key,label] of [['structure','結構'],['behavior','行為'],['modes','Mode'],['raw','完整原文']])tabs.append(button(label,()=>{tab=key;render()},tab===key?'active':''));
+ for(const [key,label] of [['definition','Definition'],['lifecycle','Lifecycle'],['function','Function'],['constraint','Constraint'],['mode','Mode']])tabs.append(button(label,()=>{tab=key;render()},tab===key?'active':''));
  main.append(tabs);
- if(tab==='structure'){const s=section('資料結構');main.append(s);draw(s,structureModel(m))}
- else if(tab==='behavior'){
+ if(tab==='definition'){
+  const s=section('Definition');main.append(s);draw(s,structureModel(m));
+  s.append(raw('完整 Definition',m.definition||{}));
+ }else if(tab==='lifecycle'){
+  const s=section('Lifecycle');main.append(s);
+  if(m.lifecycle) s.append(el('pre','',pretty(m.lifecycle)));
+  else s.append(el('p','muted','此模組尚未明確定義 Lifecycle。'));
+ }else if(tab==='function'){
   if(m.function?.entry){const s=section('指令入口');s.append(el('pre','',pretty(m.function.entry)));main.append(s)}
   const roots=rootsFor(m);for(const id of roots)renderOperation(main,operations.get(id).value,m);
   if(!roots.length)main.append(el('p','muted','沒有 Function'));
-  main.append(raw('限制',m.constraint||{}));
-  const extra=Object.fromEntries(Object.entries(m).filter(([k])=>!['module','parent','definition','function','constraint','modes'].includes(k)));
-  if(Object.keys(extra).length)main.append(raw('其他定義',extra));
- }else main.append(el('pre','',pretty(tab==='modes'?m.modes:m)));
+  main.append(raw('完整 Function',m.function||{}));
+ }else if(tab==='constraint'){
+  main.append(el('pre','',pretty(m.constraint||{})));
+ }else if(tab==='mode'){
+  main.append(el('pre','',pretty(m.modes||{})));
+ }
+ main.append(raw('完整模組原文',m));
 }
 async function start(){
  try{
