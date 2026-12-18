@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,summary{cursor:pointer;font:inherit}button{color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 11px}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:14px 20px;background:#183644;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px}nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px;background:white;border-bottom:1px solid var(--line)}button.active{background:var(--accent);color:white;border-color:var(--accent)}main{max-width:1400px;margin:auto;padding:16px}h1{font-size:24px;margin:12px 0}h2{font-size:18px;margin:0 0 12px}.tabs{padding:0 0 12px;background:transparent;border:0}.surface{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;min-width:0}.scroll{overflow:auto;max-width:100%;background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:10px}.diagram{position:relative;margin:auto;min-width:1px;min-height:1px}.node{width:190px;background:white;border:1px solid #9eb7c3;border-radius:9px;padding:9px;overflow-wrap:anywhere;box-shadow:0 1px 2px #18364412}.node.placed{position:absolute}.node button{padding:0;border:0;background:transparent;text-align:left;width:100%;font-weight:650}.node .kind,.muted{color:var(--muted);font-size:12px}.attrs{border-top:1px solid var(--line);margin-top:7px;padding-top:5px;font-size:12px}.attrs div{display:flex;justify-content:space-between;gap:6px}.node .expand{border:1px solid var(--line);padding:3px 7px;width:auto;margin-top:5px;font-weight:400}.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.wires .edge{pointer-events:stroke;cursor:pointer}.wires text{font:12px system-ui;fill:#284657}.subflow{margin:10px 0;border-left:3px solid var(--line);padding:8px 12px}.subflow summary{color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;background:#f4f7f9;padding:12px;border-radius:8px}dialog{border:1px solid var(--line);border-radius:12px;width:min(620px,94vw);max-height:85vh;color:var(--ink)}dialog::backdrop{background:#18364466}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px}.error{color:#9b3325}.legend{font-size:12px;color:var(--muted)}@media(max-width:500px){main{padding:8px}.surface{padding:9px}header{padding:10px}nav{padding:8px}}
 .flow-dialog{width:min(1050px,96vw);max-width:96vw;max-height:92vh;padding:14px}.flow-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-14px;background:white;z-index:2;padding:8px 0;border-bottom:1px solid var(--line)}.flow-path{flex:1;overflow-wrap:anywhere;font-size:13px}.flow-dialog .surface{margin:10px 0}
 .node.marker{width:20px;height:20px;padding:0;border:2px solid #284657;border-radius:50%;box-shadow:none}.node.marker.start{background:#284657}.node.marker.end{background:white}
-.node.flow-node{width:238px;overflow-wrap:normal}.flow-group{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.flow-group-title{font-size:12px;font-weight:650;color:var(--accent);margin-bottom:4px}.flow-row{display:grid;grid-template-columns:minmax(42px,auto) minmax(0,1fr);gap:6px;align-items:baseline;margin:3px 0;font-size:12px}.flow-row:has(.flow-value:only-child){grid-template-columns:minmax(0,1fr)}.flow-key{color:var(--muted);overflow-wrap:anywhere}.flow-value{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;min-width:0}.node.flow-node .expand{font-family:inherit}
+.node.flow-node{width:238px;overflow-wrap:normal}
 .description{font-size:14px;line-height:1.55;color:var(--muted);margin:6px 0 10px;overflow-wrap:anywhere}.node .description{font-size:12px;margin:5px 0}.description-list{padding-left:22px}.description-list li{margin:8px 0}.subflow li p{margin:4px 0 10px}
 </style>
 <script src="./vendor/elk-0.10.0.js"></script>
@@ -73,21 +73,12 @@ async function draw(host,model){
   const card=el('div',n.marker?'node marker '+n.marker:n.flow?'node flow-node':'node');
   if(n.marker)card.setAttribute('aria-label',n.marker==='start'?'起點':'終點');
   if(n.kind&&(!n.flow||n.kind!==n.label))card.append(el('div','kind',n.kind));
-  if(!n.marker)card.append(button(n.label,()=>inspect(n.id,n.raw??n)));
-  if(!n.flow&&!n.marker)describe(card,n.raw);
+  if(!n.marker)card.append(button(n.label,()=>inspect(n.flow?n.label:n.id,n.raw??n)));
+  if(!n.marker)describe(card,n.raw);
   if(n.attrs?.length){
    const attrs=el('div','attrs');
    for(const [k,v] of n.attrs){const row=el('div');row.append(el('span','',k),el('span','',v));attrs.append(row)}
    card.append(attrs);
-  }
-  for(const group of n.groups||[]){
-   const box=el('div','flow-group');box.append(el('div','flow-group-title',group.title));
-   for(const [key,value] of group.rows){
-    const row=el('div','flow-row');
-    if(key)row.append(el('span','flow-key',key));
-    row.append(el('span','flow-value',value));box.append(row);
-   }
-   card.append(box);
   }
   for(const call of n.calls||[]){
    const entry=operations.get(call);
@@ -164,52 +155,19 @@ function structureModel(m){
  return {nodes:[...ids].filter(id=>elements.has(id)).map(id=>{const e=elements.get(id).value;return {id,label:e.name||id,kind:id,attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeText(v)]),raw:e}}),
  edges:rels.map(r=>({id:r.id,from:r.from,to:r.to,label:r.id+' · '+r.from_card+' : '+r.to_card,raw:r}))};
 }
-function flowValue(v){
- if(v===null)return 'null';
- if(typeof v==='string')return v;
- if(typeof v!=='object')return String(v);
- if(Array.isArray(v))return v.map(flowValue).join(' · ');
- return JSON.stringify(v,null,2);
-}
-function effectGroup(key,value){
- if(key==='create'&&value&&typeof value==='object'){
-  const name=definitions.get(value.type)?.name||value.type;
-  const rows=Object.entries(value.attrs||{}).map(([k,v])=>[k,flowValue(v)]);
-  if(value.as)rows.push(['as',value.as]);
-  return {title:'create · '+name,rows};
- }
- if(key==='set'&&Array.isArray(value))return {title:'set',rows:[[flowValue(value[0]),flowValue(value[1])]]};
- if((key==='link'||key==='unlink')&&Array.isArray(value)){
-  const relation=definitions.get(value[0]);
-  return {title:key,rows:[[relation?.name||value[0],value.slice(1).map(flowValue).join(' → ')]]};
- }
- return {title:key,rows:[['',flowValue(value)]]};
-}
 function flowModel(f,trail){
  const steps=arr(f.flow?.steps),edges=[];
  const nodes=steps.map(s=>{
   for(const k of ['next','success','failure'])if(s[k])edges.push({id:s.id+' '+k,from:s.id,to:s[k],...(k==='next'?{}:{label:k})});
   for(const [label,to] of Object.entries(s.branches||{}))edges.push({id:s.id+' '+label,from:s.id,to,label});
-  const groups=[];
-  if(s.inputs&&Object.keys(s.inputs).length)groups.push({title:'inputs',rows:Object.entries(s.inputs).map(([k,v])=>[k,typeText(v)])});
-  for(const effect of arr(s.effects))for(const [key,value] of Object.entries(effect))groups.push(effectGroup(key,value));
-  if(s.result!==undefined)groups.push({title:'result',rows:[['',flowValue(s.result)]]});
-  if(s.value!==undefined)groups.push({title:'value',rows:[['',flowValue(s.value)]]});
-  if(s.sources?.length)groups.push({title:'sources',rows:[['',s.sources.map(id=>definitions.get(id)?.name||id).join(' · ')]]});
-  return {id:s.id,label:s.name||s.kind,kind:s.kind,flow:true,raw:s,groups,calls:arr(s.allowed)};
+  return {id:s.id,label:s.name||s.kind,kind:s.kind,flow:true,raw:s,calls:arr(s.allowed)};
  });
  return {nodes,edges,trail};
 }
 function renderOperation(host,f,m,trail=[f.id]){
  const s=section(f.name);host.append(s);
- if(f.description)s.append(el('p','',f.description));
+ describe(s,f);
  draw(s,flowModel(f,trail));
- const notes=el('details','subflow');notes.open=true;notes.append(el('summary','','步驟說明'));
- const list=el('ol');
- for(const step of arr(f.flow?.steps)){
-  const item=el('li');item.append(el('strong','',step.name||step.kind));describe(item,step);list.append(item);
- }
- notes.append(list);s.append(notes);
  s.append(raw('完整定義',f));
  const rules=modules.flatMap(x=>arr(x.constraint?.rules)).filter(r=>r.operation===f.id);
  if(rules.length)s.append(raw('Constraint',rules));
