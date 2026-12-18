@@ -46,7 +46,7 @@
     "operations": [
       {
         "id": "F003",
-        "name": "add_feedback",
+        "name": "add",
         "description": "快速記錄，允許重複。",
         "flow": {
           "entry": "S001",
@@ -91,7 +91,7 @@
       },
       {
         "id": "F004",
-        "name": "add_issue",
+        "name": "add",
         "description": "建立統整後的主題。",
         "flow_only": true,
         "flow": {
@@ -135,7 +135,7 @@
       },
       {
         "id": "F005",
-        "name": "revise_issue",
+        "name": "revise",
         "description": "補充既有主題，保留有意義的差異。",
         "flow_only": true,
         "flow": {
@@ -182,7 +182,7 @@
       },
       {
         "id": "F006",
-        "name": "remove_feedback",
+        "name": "remove",
         "description": "僅在確認資訊已由 Issue 承接後清除。",
         "flow_only": true,
         "flow": {
@@ -219,7 +219,7 @@
       },
       {
         "id": "F007",
-        "name": "remove_issue",
+        "name": "remove",
         "description": "確認處理完成且無須保留後移除。",
         "flow": {
           "entry": "S001",
@@ -345,7 +345,7 @@
       },
       {
         "id": "F009",
-        "name": "get_issues",
+        "name": "list",
         "description": "唯讀取得 Issue 集合，供 REPLAN 使用。",
         "flow_only": true,
         "flow": {

@@ -81,7 +81,7 @@
     "operations": [
       {
         "id": "F010",
-        "name": "add_task",
+        "name": "add",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -132,7 +132,7 @@
       },
       {
         "id": "F011",
-        "name": "revise_task",
+        "name": "revise",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -184,7 +184,7 @@
       },
       {
         "id": "F012",
-        "name": "link_dep",
+        "name": "link",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -225,7 +225,7 @@
       },
       {
         "id": "F013",
-        "name": "unlink_dep",
+        "name": "unlink",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -266,7 +266,7 @@
       },
       {
         "id": "F014",
-        "name": "add_check",
+        "name": "add",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -307,7 +307,7 @@
       },
       {
         "id": "F015",
-        "name": "link_check",
+        "name": "link",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -348,7 +348,7 @@
       },
       {
         "id": "F016",
-        "name": "unlink_check",
+        "name": "unlink",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -389,7 +389,7 @@
       },
       {
         "id": "F017",
-        "name": "complete_check",
+        "name": "complete",
         "description": "依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。",
         "flow": {
           "entry": "S001",
@@ -427,7 +427,7 @@
       },
       {
         "id": "F018",
-        "name": "reopen_check",
+        "name": "reopen",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -464,7 +464,7 @@
       },
       {
         "id": "F019",
-        "name": "start_task",
+        "name": "start",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -501,7 +501,7 @@
       },
       {
         "id": "F020",
-        "name": "complete_task",
+        "name": "complete",
         "flow_only": true,
         "flow": {
           "entry": "S001",
@@ -548,7 +548,7 @@
       },
       {
         "id": "F021",
-        "name": "terminate_task",
+        "name": "terminate",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -592,7 +592,7 @@
       },
       {
         "id": "F022",
-        "name": "clear_tasks",
+        "name": "clear",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -626,7 +626,7 @@
       },
       {
         "id": "F023",
-        "name": "planning",
+        "name": "plan",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -740,7 +740,7 @@
       },
       {
         "id": "F024",
-        "name": "execute_task",
+        "name": "execute",
         "description": "依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。",
         "flow": {
           "entry": "S001",

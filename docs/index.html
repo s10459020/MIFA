@@ -70,9 +70,9 @@ async function draw(host,model){
    const entry=operations.get(call);
    if(!entry){card.append(el('div','muted',call));continue}
    if(model.trail?.includes(call)){
-    card.append(button(call+' · 循環引用',()=>inspect(call,entry.value),'expand'));
+    card.append(button(entry.value.name+' · 循環引用',()=>inspect(entry.value.name,entry.value),'expand'));
    }else{
-    card.append(button(call+' · '+entry.value.name,()=>openFlow(call,model.trail||[]),'expand'));
+    card.append(button(entry.value.name,()=>openFlow(call,model.trail||[]),'expand'));
    }
   }
   cards.set(n.id,card);canvas.append(card);
@@ -121,12 +121,12 @@ function flowModel(f,trail){
   if(s.result!==undefined)attrs.push(['result',String(s.result)]);
   if(s.value!==undefined)attrs.push(['value',JSON.stringify(s.value)]);
   if(s.sources?.length)attrs.push(['sources',s.sources.join(', ')]);
-  return {id:s.id,label:s.id+' · '+(s.name||s.kind),kind:s.kind,raw:s,attrs,calls:arr(s.allowed)};
+  return {id:s.id,label:s.name||s.kind,kind:s.kind,raw:s,attrs,calls:arr(s.allowed)};
  });
  return {nodes,edges,trail};
 }
 function renderOperation(host,f,m,trail=[f.id]){
- const s=section(f.id+' · '+f.name);host.append(s);
+ const s=section(f.name);host.append(s);
  draw(s,flowModel(f,trail));
  s.append(raw('完整定義',f));
  const rules=modules.flatMap(x=>arr(x.constraint?.rules)).filter(r=>r.operation===f.id);
@@ -136,7 +136,7 @@ let flowStack=[],flowBase=0;
 function showFlow(){
  const id=flowStack[flowStack.length-1],entry=operations.get(id);
  if(!entry)return;
- $('#flow-path').textContent=flowStack.join(' → ');
+ $('#flow-path').textContent=flowStack.map(id=>operations.get(id)?.value.name||id).join(' → ');
  const body=$('#flow-body');body.replaceChildren();
  renderOperation(body,entry.value,entry.module,[...flowStack]);
  $('#flow-back').textContent=flowStack.length>flowBase+1?'上一層':'返回外層';
@@ -195,7 +195,7 @@ function lifecycleModel(lc){
   const vars=Object.keys(inputs).filter(k=>inputs[k]?.ref===lc.element).map(k=>String.fromCharCode(36)+k);
   const rules=modules.flatMap(m=>arr(m.constraint?.rules)).filter(r=>r.operation===id);
   function sources(v){return state?present.filter(value=>!rules.some(r=>guard(r.require,v+'.'+state,value)===false)):present}
-  function edge(from,to,label=id){if(from!==to){edges.push({id,from,to,label,raw:f});used.add(id)}}
+  function edge(from,to,label=id){if(from!==to){edges.push({id,from,to,label:label?f.name:'',raw:f});used.add(id)}}
   for(const s of steps)for(const e of arr(s.effects)){
    if(e.create?.type===lc.element){
     const dest=state?e.create.attrs?.[state]:present[0];
@@ -215,10 +215,10 @@ function lifecycleModel(lc){
 }
 function renderLifecycle(host,m){
  for(const lc of arr(m.lifecycle)){
-  const e=elements.get(lc.element)?.value,s=section(lc.element+' · '+(e?.name||lc.element));host.append(s);
+  const e=elements.get(lc.element)?.value,s=section(e?.name||lc.element);host.append(s);
   const model=lifecycleModel(lc);draw(s,model);
   const links=el('div','tabs');
-  for(const id of model.used){const f=operations.get(id)?.value;if(f)links.append(button(id+' · '+f.name,()=>openFlow(id,[])))}
+  for(const id of model.used){const f=operations.get(id)?.value;if(f)links.append(button(f.name,()=>openFlow(id,[])))}
   s.append(links,raw('完整 Lifecycle',lc));
  }
  if(!arr(m.lifecycle).length)host.append(el('p','muted','無 Lifecycle 定義。'));

@@ -59,7 +59,7 @@
     "operations": [
       {
         "id": "F025",
-        "name": "add_aspect",
+        "name": "add",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -99,7 +99,7 @@
       },
       {
         "id": "F026",
-        "name": "add_target",
+        "name": "add",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -152,7 +152,7 @@
       },
       {
         "id": "F027",
-        "name": "register_check",
+        "name": "register",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -193,7 +193,7 @@
       },
       {
         "id": "F028",
-        "name": "unregister_check",
+        "name": "unregister",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -234,7 +234,7 @@
       },
       {
         "id": "F029",
-        "name": "complete_target",
+        "name": "complete",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -271,7 +271,7 @@
       },
       {
         "id": "F030",
-        "name": "reopen_target",
+        "name": "reopen",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -308,7 +308,7 @@
       },
       {
         "id": "F031",
-        "name": "calculate_progress",
+        "name": "progress",
         "flow": {
           "entry": "S001",
           "steps": [

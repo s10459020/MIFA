@@ -62,7 +62,7 @@
     "guidance": "回覆結尾只提供可用的最小 ID 指令，或以相同指令為內容的互動按鈕。按鈕與文字走相同准入；點擊後重新驗證，不因顯示按鈕而提前授權或寫入。"
   },
   "function_rules": {
-    "definition": "Function 以 id、name 與 flow 定義行為。flow.entry 指向入口節點，flow.steps 定義節點。每個 Function 使用相同格式。",
+    "definition": "Function 以唯一 id、簡潔 name 與 flow 定義行為。name 可重複，引用一律使用 id。flow.entry 指向入口節點，flow.steps 定義節點。每個 Function 使用相同格式。",
     "nodes": "entry 以 inputs 宣告參數並以 next 轉移。effect 以 effects 宣告資料變更並以 next 轉移。read 讀取 sources 的有效資料，以 next 或 branches 轉移。decision 依 branches 選擇路徑。call 以 allowed 限定可呼叫的 Function，conditions 限定呼叫條件，success 與 failure 指定結果路徑。end 以 result 表示結束狀態，可用 value 求值回傳。",
     "execution": "呼叫前依入口 inputs 檢查型別與 Function 的准入 Constraint。effect 先在暫存資料套用效果，驗證有效不變量、型別、引用及基數後提交。失敗不提交該次效果。call 呼叫的 Function 獨立檢查與提交。end.value 求值不寫入資料。",
     "control": "next、branches、success、failure 引用本流程節點。allowed 是可呼叫範圍，實際呼叫須符合節點條件與被呼叫 Function 的 Constraint。flow_only 為 true 時僅能從合法呼叫節點進入。",

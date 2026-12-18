@@ -32,7 +32,7 @@
     "operations": [
       {
         "id": "F001",
-        "name": "init_project",
+        "name": "init",
         "flow": {
           "entry": "S001",
           "steps": [
@@ -71,7 +71,7 @@
       },
       {
         "id": "F002",
-        "name": "close_project",
+        "name": "close",
         "flow": {
           "entry": "S001",
           "steps": [
