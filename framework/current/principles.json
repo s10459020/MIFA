@@ -69,8 +69,8 @@
     "presentation": "所有 Function 依 flow 節點與轉移繪圖。行為涵蓋依可呼叫引用推導，展開時沿用相同呈現方式。"
   },
   "lifecycle_rules": {
-    "definition": "Lifecycle 以 element 引用 Element，functions 列出直接建立、刪除或變更其生命狀態的 Function ID。具有狀態屬性時，以 state 指定該屬性名稱。每個 Element 至多一項 Lifecycle。",
-    "source": "狀態值來自 Definition；轉移與條件由所引用 Function 的效果及 Constraint 決定。批次刪除以 Function 的作用範圍為準。Lifecycle 不重複保存狀態或條件。",
-    "scope": "無狀態屬性時仍可記錄建立與刪除。未定義的轉移不自行推導；一般查詢與非生命狀態變更不列入。"
+    "definition": "每個 Element 的 Lifecycle 引用起點 start、終點 end 與其他行為 other 的 Function ID。具有生命狀態屬性時以 state 指定屬性名稱。各欄為 ID 清單。",
+    "boundary": "start 以建立物件的 Function 為準。end 表示該物件生命流程的終點，可由終止狀態或刪除形成；終點後資料可保留。未定義終點時 end 為空。可重開的狀態轉移列於 other。",
+    "source": "other 包含中間狀態變更及清除等其他生命相關行為。清除不自動視為生命終點。狀態值來自 Definition，效果與條件由引用的 Function 與 Constraint 決定。Lifecycle 不重複保存狀態或條件。"
   }
 }

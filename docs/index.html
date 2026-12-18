@@ -175,6 +175,7 @@ function architectureModel(){
  }
  return {nodes:modules.map(m=>({id:m.module,label:m.module,raw:m})),edges};
 }
+function lifecycleFunctions(lc){return [...arr(lc.start),...arr(lc.end),...arr(lc.other)]}
 function lifecycleModel(lc){
  const element=elements.get(lc.element)?.value,state=lc.state;
  const present=state?arr(element?.attrs?.[state]?.enum):['存在'];
@@ -186,7 +187,7 @@ function lifecycleModel(lc){
   if(expr.or){const a=expr.or.map(e=>guard(e,path,value));return a.includes(true)?true:a.every(x=>x===false)?false:null}
   return null;
  }
- for(const id of arr(lc.functions)){
+ for(const id of lifecycleFunctions(lc)){
   const f=operations.get(id)?.value;if(!f)continue;
   const steps=arr(f.flow?.steps),inputs=steps.find(s=>s.kind==='entry')?.inputs||{};
   const vars=Object.keys(inputs).filter(k=>inputs[k]?.ref===lc.element).map(k=>String.fromCharCode(36)+k);
@@ -206,9 +207,13 @@ function renderLifecycle(host,m){
  for(const lc of arr(m.lifecycle)){
   const e=elements.get(lc.element)?.value,s=section(lc.element+' · '+(e?.name||lc.element));host.append(s);
   draw(s,lifecycleModel(lc));
-  const links=el('div','tabs');
-  for(const id of arr(lc.functions)){const f=operations.get(id)?.value;if(f)links.append(button(id+' · '+f.name,()=>openFlow(id,[])))}
-  s.append(links,raw('完整 Lifecycle',lc));
+  for(const [key,label] of [['start','起點'],['end','終點'],['other','其他行為']]){
+   const links=el('div','tabs');links.append(el('span','muted',label+' '));
+   for(const id of arr(lc[key])){const f=operations.get(id)?.value;if(f)links.append(button(id+' · '+f.name,()=>openFlow(id,[])))}
+   if(!arr(lc[key]).length)links.append(el('span','muted','尚未定義'));
+   s.append(links);
+  }
+  s.append(raw('完整 Lifecycle',lc));
  }
  if(!arr(m.lifecycle).length)host.append(el('p','muted','無 Lifecycle 定義。'));
 }

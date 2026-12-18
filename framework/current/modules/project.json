@@ -23,10 +23,13 @@
     {
       "element": "D001",
       "state": "state",
-      "functions": [
-        "F001",
+      "start": [
+        "F001"
+      ],
+      "end": [
         "F002"
-      ]
+      ],
+      "other": []
     }
   ],
   "function": {

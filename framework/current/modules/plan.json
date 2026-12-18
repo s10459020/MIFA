@@ -66,19 +66,26 @@
     {
       "element": "D004",
       "state": "state",
-      "functions": [
-        "F010",
-        "F019",
+      "start": [
+        "F010"
+      ],
+      "end": [
         "F020",
-        "F021",
+        "F021"
+      ],
+      "other": [
+        "F019",
         "F022"
       ]
     },
     {
       "element": "D005",
       "state": "state",
-      "functions": [
-        "F014",
+      "start": [
+        "F014"
+      ],
+      "end": [],
+      "other": [
         "F017",
         "F018"
       ]
