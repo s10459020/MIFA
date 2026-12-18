@@ -58,5 +58,11 @@
     "conditions": "flow.conditions 以目前流程的已綁定變數及待呼叫 Function 的 $input 評估。被呼叫 Function 再使用自身輸入綁定評估 Constraint；兩者均須成立。已證實的 Check 才可判定通過。",
     "resume": "中斷後由流程 read 入口重新取得有效狀態，不依對話記憶假定節點或已提交效果。依證據重新判定分支；未知效果先核對，不能確認則停止，不重送寫入。",
     "guidance": "回覆結尾只提供可用的最小 ID 指令，或以相同指令為內容的互動按鈕。按鈕與文字走相同准入；點擊後重新驗證，不因顯示按鈕而提前授權或寫入。"
+  },
+  "function_rules": {
+    "operation": "effects 定義資料變更；inputs 定義輸入。Constraint 透過 operation 引用 Function。",
+    "query": "return 定義回傳值；純查詢不寫入資料。可與其他 Function 內容並存，閱讀器完整顯示已宣告內容。",
+    "flow": "flow.entry 指定入口，steps 定義流程節點。next、branches、success、failure 指向本流程節點；allowed 列出節點允許呼叫的 Function，實際呼叫須符合流程條件與 Constraint。",
+    "presentation": "依 effects、return、flow 的存在顯示操作、查詢及流程內容。多種內容可並存，不新增 Function 類型欄位。Plan 的 task_types 為工作方法說明；F024 的分支選擇對應方法，呼叫與順序以 flow 為準。"
   }
 }
