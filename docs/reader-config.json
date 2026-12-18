@@ -1,0 +1,5 @@
+{
+  "title": "MIFA 規範閱讀器",
+  "baseUrl": "https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/",
+  "entry": "principles.json"
+}

@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MIFA 規範閱讀器</title>
+<title>規範閱讀器</title>
 <style>
 :root{color-scheme:light;--ink:#193342;--muted:#506778;--line:#c5d5dc;--accent:#12695f;--bg:#f1f5f7;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,summary{cursor:pointer;font:inherit}button{color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 11px}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:14px 20px;background:#183644;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px}nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px;background:white;border-bottom:1px solid var(--line)}button.active{background:var(--accent);color:white;border-color:var(--accent)}main{max-width:1400px;margin:auto;padding:16px}h1{font-size:24px;margin:12px 0}h2{font-size:18px;margin:0 0 12px}.tabs{padding:0 0 12px;background:transparent;border:0}.surface{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;min-width:0}.scroll{overflow:auto;max-width:100%;background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:10px}.diagram{position:relative;margin:auto;min-width:1px;min-height:1px}.node{width:190px;background:white;border:1px solid #9eb7c3;border-radius:9px;padding:9px;overflow-wrap:anywhere;box-shadow:0 1px 2px #18364412}.node.placed{position:absolute}.node button{padding:0;border:0;background:transparent;text-align:left;width:100%;font-weight:650}.node .kind,.muted{color:var(--muted);font-size:12px}.attrs{border-top:1px solid var(--line);margin-top:7px;padding-top:5px;font-size:12px}.attrs div{display:flex;justify-content:space-between;gap:6px}.node .expand{border:1px solid var(--line);padding:3px 7px;width:auto;margin-top:5px;font-weight:400}.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.wires .edge{pointer-events:stroke;cursor:pointer}.wires text{font:12px system-ui;fill:#284657}.subflow{margin:10px 0;border-left:3px solid var(--line);padding:8px 12px}.subflow summary{color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;background:#f4f7f9;padding:12px;border-radius:8px}dialog{border:1px solid var(--line);border-radius:12px;width:min(620px,94vw);max-height:85vh;color:var(--ink)}dialog::backdrop{background:#18364466}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px}.error{color:#9b3325}.legend{font-size:12px;color:var(--muted)}@media(max-width:500px){main{padding:8px}.surface{padding:9px}header{padding:10px}nav{padding:8px}}
 .flow-dialog{width:min(1050px,96vw);max-width:96vw;max-height:92vh;padding:14px}.flow-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-14px;background:white;z-index:2;padding:8px 0;border-bottom:1px solid var(--line)}.flow-path{flex:1;overflow-wrap:anywhere;font-size:13px}.flow-dialog .surface{margin:10px 0}
 .node.marker{width:20px;height:20px;padding:0;border:2px solid #284657;border-radius:50%;box-shadow:none}.node.marker.start{background:#284657}.node.marker.end{background:white}
 .node.flow-node{width:238px;overflow-wrap:normal}.flow-group{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.flow-group-title{font-size:12px;font-weight:650;color:var(--accent);margin-bottom:4px}.flow-row{display:grid;grid-template-columns:minmax(42px,auto) minmax(0,1fr);gap:6px;align-items:baseline;margin:3px 0;font-size:12px}.flow-row:has(.flow-value:only-child){grid-template-columns:minmax(0,1fr)}.flow-key{color:var(--muted);overflow-wrap:anywhere}.flow-value{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;min-width:0}.node.flow-node .expand{font-family:inherit}
+.description{font-size:14px;line-height:1.55;color:var(--muted);margin:6px 0 10px;overflow-wrap:anywhere}.node .description{font-size:12px;margin:5px 0}.description-list{padding-left:22px}.description-list li{margin:8px 0}.subflow li p{margin:4px 0 10px}
 </style>
 <script src="./vendor/elk-0.10.0.js"></script>
 </head>
 <body>
-<header><strong>MIFA 規範閱讀器</strong><span id="version"></span></header>
+<header><strong id="reader-title">規範閱讀器</strong><span id="version"></span></header>
 <nav id="modules" aria-label="模組導覽"></nav>
 <main id="main">載入規範中…</main>
 <dialog id="detail"><div class="dialoghead"><strong id="detail-title"></strong><button id="close">關閉</button></div><p id="detail-description" hidden></p><pre id="detail-body"></pre></dialog>
@@ -35,6 +36,16 @@ function inspect(id,value){
 $('#close').onclick=()=>$('#detail').close();
 function button(label,action,cls){const b=el('button',cls,label);b.onclick=action;return b}
 function section(title){const s=el('section','surface');s.append(el('h2','',title));return s}
+function describe(host,value){
+ if(typeof value?.description==='string'&&value.description.trim())host.append(el('p','description',value.description));
+}
+function describedList(host,items,label){
+ const described=items.filter(x=>typeof x?.description==='string'&&x.description.trim());
+ if(!described.length)return;
+ const list=el('ul','description-list');
+ for(const item of described){const row=el('li');row.append(el('strong','',label(item)));describe(row,item);list.append(row)}
+ host.append(list);
+}
 function raw(title,value){const d=el('details','subflow');d.append(el('summary','',title),el('pre','',pretty(value)));return d}
 function register(){
  operations.clear();elements.clear();definitions.clear();
@@ -63,6 +74,7 @@ async function draw(host,model){
   if(n.marker)card.setAttribute('aria-label',n.marker==='start'?'起點':'終點');
   if(n.kind&&(!n.flow||n.kind!==n.label))card.append(el('div','kind',n.kind));
   if(!n.marker)card.append(button(n.label,()=>inspect(n.id,n.raw??n)));
+  if(!n.flow&&!n.marker)describe(card,n.raw);
   if(n.attrs?.length){
    const attrs=el('div','attrs');
    for(const [k,v] of n.attrs){const row=el('div');row.append(el('span','',k),el('span','',v));attrs.append(row)}
@@ -192,10 +204,10 @@ function renderOperation(host,f,m,trail=[f.id]){
  const s=section(f.name);host.append(s);
  if(f.description)s.append(el('p','',f.description));
  draw(s,flowModel(f,trail));
- const notes=el('details','subflow');notes.append(el('summary','','步驟說明'));
+ const notes=el('details','subflow');notes.open=true;notes.append(el('summary','','步驟說明'));
  const list=el('ol');
  for(const step of arr(f.flow?.steps)){
-  const item=el('li');item.append(el('strong','',step.name||step.kind),el('p','',step.description||'尚無說明。'));list.append(item);
+  const item=el('li');item.append(el('strong','',step.name||step.kind));describe(item,step);list.append(item);
  }
  notes.append(list);s.append(notes);
  s.append(raw('完整定義',f));
@@ -309,6 +321,7 @@ function lifecycleModel(lc){
 function renderLifecycle(host,m){
  for(const lc of arr(m.lifecycle)){
   const e=elements.get(lc.element)?.value,s=section(e?.name||lc.element);host.append(s);
+  describe(s,lc);
   const model=lifecycleModel(lc);draw(s,model);
   if(!arr(lc.end).length)s.append(el('p','muted','尚未定義生命終點。'));
   s.append(raw('完整 Lifecycle',lc));
@@ -323,12 +336,13 @@ function render(){
  if(selected===-1){main.append(el('h1','','模組架構'));const s=section('外部依賴');main.append(s);draw(s,architectureModel());return}
  if(selected===-2){main.append(el('h1','','完整規範'),el('pre','',pretty({principles,modules})));return}
  if(selected===-3){main.append(el('h1','','L1'),el('pre','',pretty(principles)));return}
- const m=modules[selected];main.append(el('h1','',m.module));
+ const m=modules[selected];main.append(el('h1','',m.module));describe(main,m);
  const tabs=el('div','tabs');
  for(const [key,label] of [['definition','Definition'],['lifecycle','Lifecycle'],['function','Function'],['constraint','Constraint'],['mode','Mode']])tabs.append(button(label,()=>{tab=key;render()},tab===key?'active':''));
  main.append(tabs);
  if(tab==='definition'){
   const s=section('Definition');main.append(s);draw(s,structureModel(m));
+  describedList(s,arr(m.definition?.relations),r=>[elements.get(r.from)?.value.name||r.from,elements.get(r.to)?.value.name||r.to].join(' → '));
   s.append(raw('完整 Definition',m.definition||{}));
  }else if(tab==='lifecycle'){
   const s=section('Lifecycle');main.append(s);
@@ -339,17 +353,28 @@ function render(){
   if(!roots.length)main.append(el('p','muted',arr(m.function?.operations).length?'Function 已收合至 Lifecycle。':'沒有 Function。'));
   main.append(raw('完整 Function',m.function||{}));
  }else if(tab==='constraint'){
-  main.append(el('pre','',pretty(m.constraint||{})));
+  const s=section('Constraint');main.append(s);
+  describedList(s,arr(m.constraint?.rules),r=>operations.get(r.operation)?.value.name||r.id);
+  s.append(raw('完整 Constraint',m.constraint||{}));
  }else if(tab==='mode'){
-  main.append(el('pre','',pretty(m.modes||{})));
+  for(const [name,mode] of Object.entries(m.modes||{})){
+   const s=section(name);main.append(s);describe(s,mode);
+   const {description,...values}=mode&&typeof mode==='object'?mode:{value:mode};
+   s.append(el('pre','',pretty(values)));
+  }
  }
  main.append(raw('完整模組原文',m));
 }
 async function start(){
  try{
-  const base=new URL('https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/');
+  const configUrl=new URL('./reader-config.json',location.href);
+  const response=await fetch(configUrl,{cache:'no-cache'});if(!response.ok)throw Error('設定 '+response.status);
+  const config=await response.json();
+  if(!config.baseUrl||!config.entry)throw Error('缺少 baseUrl 或 entry');
+  const base=new URL(config.baseUrl,configUrl);
+  if(config.title){document.title=config.title;$('#reader-title').textContent=config.title}
   async function read(path){const r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error(path+' '+r.status);return r.json()}
-  principles=await read('principles.json');modules=await Promise.all(arr(principles.modules).map(read));
+  principles=await read(config.entry);modules=await Promise.all(arr(principles.modules).map(read));
   register();$('#version').textContent=principles.version||'';render();
  }catch(e){$('#main').textContent='載入失敗 · '+e.message}
 }
