@@ -98,12 +98,14 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 .fullsource:focus{outline:2px solid var(--accent)}
 .fullsummary{font-size:13px;color:var(--muted);margin:0 0 12px}
 .behavior-diagram{position:relative;padding-right:calc(15px + var(--lanes,0)*4px)}.behavior-diagram>.flowlist{position:relative;z-index:1}.behavior-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.behavior-diagram .subflowbody{min-width:0}.basicflow{display:flex;flex-direction:column;align-items:center;gap:5px}.basic-node{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}.basicflow .destination{min-width:120px;justify-content:center}.behavior-card{margin-bottom:12px}
+.elk-scroll{overflow:auto;max-width:100%;background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:8px}.elk-graph{position:relative;min-width:210px;min-height:40px;margin:0 auto}.elk-edges{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.elk-graph.laid .elk-edges{display:block}.elk-node{width:190px;box-sizing:border-box;border:1px solid #aac2cc;border-radius:10px;background:white;padding:10px;margin:8px auto;overflow-wrap:anywhere}.elk-node.positioned{position:absolute;margin:0}.elk-node.initial{border-color:#138e81;background:#e8f7f2}.elk-node.terminal{border-color:#8d82ae;background:#f4f1fa}.elk-calls{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.elk-panels{margin-top:8px}.elk-node .flowhead strong{font-size:14px}.elk-node details{font-size:12px}
 </style>
 </head>
 <body>
 <header><strong>MIFA</strong><span>規範閱讀器</span><small id="version"></small></header>
 <div class="layout"><aside><nav id="navigation" aria-label="規範導覽"></nav></aside>
 <main><div id="status" role="status">載入現行規範中…</div><div id="content"></div></main></div>
+<script src="./vendor/elk-0.10.0.js"></script>
 <script type="module">
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=new URL('https://raw.githubusercontent.com/s10459020/MIFA/main/framework/current/');
@@ -296,7 +298,7 @@ function behavior(m){
 }
 function render(){
  if(isStructured())return renderStructured();
- observer.disconnect();infoRegistry={};flowSerial=0;
+ observer.disconnect();infoRegistry={};flowSerial=0;flowGraphs.clear();
  const nav=$('#navigation'),main=$('#content');
  nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
   mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
@@ -390,39 +392,34 @@ function flowCatalog(module){
  }
  return {all,roots};
 }
+const flowGraphs=new Map();
 function structuredFlow(op,trail=[]){
  const owner=mods.find(m=>safeArray(m.function?.operations).some(f=>f.id===op.id));
- const steps=op.flow.steps, ids=steps.map(s=>s.id), prefix='flow-'+(++flowSerial)+'-';
- const key=prefix+'steps';
+ const steps=op.flow.steps, prefix='flow-'+(++flowSerial)+'-', key=prefix+'steps';
  infoRegistry[key]={nodes:steps.map(s=>({name:s.id,raw:JSON.stringify(s,null,2)}))};
- function outgoing(s){
-  return [...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
- }
- function callLink(id){
-  const mi=mods.findIndex(m=>safeArray(m.function?.operations).some(f=>f.id===id));
-  if(mi<0)return '<span class="rule">'+esc(id)+'</span>';
-  const oi=mods[mi].function.operations.findIndex(f=>f.id===id), f=mods[mi].function.operations[oi];
-  const link='<button class="destination" data-flow-module="'+mi+'" data-flow-operation="'+oi+'">'+esc(id+' · '+(f.name||''))+'</button>';
-  const path=[...trail,op.id];
-  if(path.includes(id))return link+'<span class="muted">循環引用</span>';
-  return link+'<details class="subflow" data-subflow="'+esc(id)+'" data-trail="'+esc(JSON.stringify(path))+'"><summary>展開行為</summary><div class="subflowbody"></div></details>';
- }
- return '<section class="surface"><h2>'+esc(op.id+' · '+op.name)+' · 流程</h2>'+
-  '<p class="flowcaption">箭頭表示流程轉移。允許呼叫的行為可展開查看。</p><div class="behavior-diagram"><svg class="behavior-wires" aria-hidden="true"></svg><div class="flowlist">'+
-  steps.map((s,i)=>{
-   const terminal=s.kind==='end', calls=safeArray(s.allowed).map(callLink).join('');
-   const typeKey=steps.flatMap(n=>Object.entries(n.branches||{})).find(([label,to])=>to===s.id&&Object.hasOwn(owner?.task_types||{},label))?.[0];
-   const method=typeKey?owner.task_types[typeKey]:null;
-   const guidance=method?'<details><summary>工作方法</summary><p>'+esc(method.purpose||'')+'</p><ol>'+safeArray(method.steps).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></details>':'';
-   return '<div class="flowstep '+(s.id===op.flow.entry?'initial':terminal?'terminal':'')+'" id="'+prefix+i+'" tabindex="-1">'+
-    '<button class="flowhead" data-skey="'+key+'" data-srel="'+i+'"><span class="muted">'+esc(s.kind)+'</span><span class="flowname">'+esc(s.id+' · '+(s.name||''))+'</span></button><div><div class="flowout">'+
-    outgoing(s).map(([label,to])=>{
-     const j=ids.indexOf(to);
-     return j<0?'<span class="rule">'+esc(label+' → '+to)+'</span>':
-      '<a class="destination" href="#'+prefix+j+'" data-fjump="'+prefix+j+'"><b>'+esc(label)+'</b> → '+esc(to)+'</a>';
-    }).join('')+(terminal?'<span class="muted">'+esc(s.result||'結束')+'</span>':'')+'</div>'+
-    (calls?'<div class="flowout"><span class="muted">允許呼叫</span>'+calls+'</div>':'')+guidance+'</div></div>';
-  }).join('')+'</div></div></section>';
+ const edges=[], panels=[];
+ const cards=steps.map((s,i)=>{
+  const outgoing=[...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
+  for(const [label,to] of outgoing)if(steps.some(t=>t.id===to))edges.push({id:prefix+'e'+edges.length,from:s.id,to,label});
+  const calls=safeArray(s.allowed).map(id=>{
+   const mi=mods.findIndex(m=>safeArray(m.function?.operations).some(f=>f.id===id));
+   if(mi<0)return '<span>'+esc(id)+'</span>';
+   const oi=mods[mi].function.operations.findIndex(f=>f.id===id), f=mods[mi].function.operations[oi];
+   const target=prefix+'sub-'+i+'-'+oi+'-'+mi, path=[...trail,op.id];
+   let html='<button class="destination" data-flow-module="'+mi+'" data-flow-operation="'+oi+'">'+esc(id)+'</button>';
+   if(!path.includes(id)){
+    html+='<button class="destination" data-expand-target="'+target+'">展開</button>';
+    panels.push('<details class="subflow" id="'+target+'" data-subflow="'+esc(id)+'" data-trail="'+esc(JSON.stringify(path))+'"><summary>'+esc(id+' · '+f.name)+'</summary><div class="subflowbody"></div></details>');
+   }else html+='<span class="muted">循環引用</span>';
+   return html;
+  }).join('');
+  const typeKey=steps.flatMap(n=>Object.entries(n.branches||{})).find(([label,to])=>to===s.id&&Object.hasOwn(owner?.task_types||{},label))?.[0];
+  const method=typeKey?owner.task_types[typeKey]:null;
+  const guidance=method?'<details><summary>工作方法</summary><p>'+esc(method.purpose||'')+'</p><ol>'+safeArray(method.steps).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></details>':'';
+  return '<div class="elk-node '+(s.id===op.flow.entry?'initial ':'')+(s.kind==='end'?'terminal':'')+'" data-node-id="'+esc(s.id)+'"><button class="flowhead" data-skey="'+key+'" data-srel="'+i+'"><span class="muted">'+esc(s.kind)+'</span><strong>'+esc(s.id+' · '+(s.name||''))+'</strong></button>'+(s.result?'<div>'+esc(s.result)+'</div>':'')+(calls?'<div class="elk-calls">'+calls+'</div>':'')+guidance+'</div>';
+ }).join('');
+ flowGraphs.set(prefix,{steps:steps.map(s=>s.id),edges});
+ return '<section class="surface"><h2>'+esc(op.id+' · '+op.name)+' · 流程</h2><div class="elk-scroll"><div class="elk-graph" data-elk="'+prefix+'"><svg class="elk-edges" aria-hidden="true"></svg>'+cards+'</div></div><div class="elk-panels">'+panels.join('')+'</div></section>';
 }
 function functionInfo(op){
  const rules=mods.flatMap(m=>safeArray(m.constraint?.rules)).filter(r=>r.operation===op.id);
@@ -500,31 +497,37 @@ function structuredArchitecture(){
   register('architecture',nodes,edges)+'</section>';
 }
 function wireBehaviorDiagrams(root){
- root.querySelectorAll('.behavior-diagram').forEach(diagram=>{
-  if(diagram._wired)return;diagram._wired=true;
-  const list=diagram.querySelector(':scope > .flowlist'), svg=diagram.querySelector(':scope > svg');
-  if(!list||!svg)return;
-  const rows=[...list.children], edges=[];
-  for(const row of rows)for(const link of row.querySelectorAll(':scope > div > .flowout > [data-fjump]')){
-   const to=rows.find(x=>x.id===link.dataset.fjump);
-   if(to)edges.push({from:row,to,link});
+ root.querySelectorAll('[data-elk]').forEach(async diagram=>{
+  if(diagram._laid)return;
+  diagram._laid=true;
+  const key=diagram.dataset.elk, model=flowGraphs.get(key);
+  if(!model)return;
+  const cards=[...diagram.querySelectorAll(':scope > .elk-node')], svg=diagram.querySelector('svg');
+  const graph={id:key,layoutOptions:{'elk.algorithm':'layered','elk.direction':'DOWN','elk.edgeRouting':'ORTHOGONAL','elk.spacing.nodeNode':'36','elk.layered.spacing.nodeNodeBetweenLayers':'58','elk.layered.spacing.edgeNodeBetweenLayers':'22'},children:cards.map(n=>({id:n.dataset.nodeId,width:n.offsetWidth,height:n.offsetHeight})),edges:model.edges.map(e=>({id:e.id,sources:[e.from],targets:[e.to],labels:[{text:e.label,width:Math.max(30,e.label.length*8+12),height:20}]}))};
+  try{
+   const layout=await new window.ELK().layout(graph);
+   diagram.style.width=layout.width+'px';diagram.style.height=layout.height+'px';
+   for(const child of layout.children){
+    const card=cards.find(n=>n.dataset.nodeId===child.id);
+    card.style.left=child.x+'px';card.style.top=child.y+'px';card.classList.add('positioned');
+   }
+   svg.setAttribute('viewBox','0 0 '+layout.width+' '+layout.height);
+   const marker=key+'arrow';
+   let markup='<defs><marker id="'+marker+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#648399"/></marker></defs>';
+   for(const edge of layout.edges||[]){
+    for(const section of edge.sections||[]){
+     const pts=[section.startPoint,...(section.bendPoints||[]),section.endPoint];
+     markup+='<path d="'+pts.map((p,i)=>(i?'L ':'M ')+p.x+' '+p.y).join(' ')+'" fill="none" stroke="#648399" stroke-width="1.5" marker-end="url(#'+marker+')"/>';
+    }
+    for(const label of edge.labels||[])if(Number.isFinite(label.x)){
+     markup+='<rect x="'+label.x+'" y="'+label.y+'" width="'+label.width+'" height="'+label.height+'" rx="4" fill="#f7fafc"/><text x="'+(label.x+label.width/2)+'" y="'+(label.y+14)+'" text-anchor="middle" font-size="12" fill="#314e60">'+esc(label.text)+'</text>';
+    }
+   }
+   svg.innerHTML=markup;diagram.classList.add('laid');
+  }catch(error){
+   diagram._laid=false;diagram.classList.add('layout-error');
+   const note=document.createElement('p');note.textContent='流程排版失敗，請查看節點定義。';diagram.prepend(note);
   }
-  diagram.style.setProperty('--lanes',Math.min(edges.length,18));
-  const draw=()=>{
-   const rect=diagram.getBoundingClientRect();if(!rect.width||!rect.height)return;
-   svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
-   const marker='arrow-'+rows[0]?.id;
-   let html='<defs><marker id="'+marker+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#648399"/></marker></defs>';
-   edges.forEach((e,i)=>{
-    const a=e.from.getBoundingClientRect(), b=e.to.getBoundingClientRect(), l=e.link.getBoundingClientRect();
-    const x=a.right-rect.left, tx=b.right-rect.left, y=Math.min(a.bottom-rect.top-5,Math.max(a.top-rect.top+5,l.top-rect.top+l.height/2)), ty=b.top-rect.top+Math.min(22,b.height/2);
-    const lane=Math.min(rect.width-5,Math.max(x,tx)+9+(i%18)*4);
-    const ey=Math.abs(y-ty)<4?ty+12:ty;
-    html+='<path d="M '+x+' '+y+' H '+lane+' V '+ey+' H '+tx+'" fill="none" stroke="#648399" stroke-width="1.15" marker-end="url(#'+marker+')"/>';
-   });
-   svg.innerHTML=html;
-  };
-  diagram._draw=draw;observer.observe(diagram);draw();
  });
 }
 function renderStructured(){
@@ -552,6 +555,8 @@ function renderStructured(){
  main.querySelectorAll('[data-open-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.openModule);view='structure';render()});
  main.querySelectorAll('[data-snode]').forEach(b=>b.onclick=()=>showInfo('structured-elements','node',Number(b.dataset.snode)));
  main.onclick=e=>{
+  const expand=e.target.closest('[data-expand-target]');
+  if(expand){const panel=document.getElementById(expand.dataset.expandTarget);if(panel){panel.open=!panel.open;if(panel.open)panel.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
   const b=e.target.closest('[data-srel],[data-flow-module],[data-fjump]');
   if(!b||!main.contains(b))return;
   if(b.hasAttribute('data-srel'))showInfo(b.dataset.skey,'node',Number(b.dataset.srel));
@@ -565,6 +570,8 @@ function renderStructured(){
  if(main._flowToggle)main.removeEventListener('toggle',main._flowToggle,true);
  main._flowToggle=e=>{
   const d=e.target;
+  const graph=d.closest?.('[data-elk]');
+  if(graph){graph._laid=false;wireBehaviorDiagrams(main)}
   if(!d.matches('details[data-subflow]')||!d.open||d.dataset.loaded)return;
   const target=mods.flatMap(m=>safeArray(m.function?.operations)).find(f=>f.id===d.dataset.subflow);
   if(target){d.querySelector('.subflowbody').innerHTML=behaviorDiagram(target,JSON.parse(d.dataset.trail));d.dataset.loaded='1';wireBehaviorDiagrams(d)}
