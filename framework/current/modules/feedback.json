@@ -28,6 +28,22 @@
     ],
     "relations": []
   },
+  "lifecycle": [
+    {
+      "element": "D002",
+      "functions": [
+        "F003",
+        "F006"
+      ]
+    },
+    {
+      "element": "D003",
+      "functions": [
+        "F004",
+        "F007"
+      ]
+    }
+  ],
   "function": {
     "operations": [
       {

@@ -44,6 +44,23 @@
       }
     ]
   },
+  "lifecycle": [
+    {
+      "element": "D006",
+      "functions": [
+        "F025"
+      ]
+    },
+    {
+      "element": "D007",
+      "state": "state",
+      "functions": [
+        "F026",
+        "F029",
+        "F030"
+      ]
+    }
+  ],
   "function": {
     "operations": [
       {

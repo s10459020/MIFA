@@ -19,6 +19,16 @@
     ],
     "relations": []
   },
+  "lifecycle": [
+    {
+      "element": "D001",
+      "state": "state",
+      "functions": [
+        "F001",
+        "F002"
+      ]
+    }
+  ],
   "function": {
     "operations": [
       {

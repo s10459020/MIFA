@@ -175,6 +175,43 @@ function architectureModel(){
  }
  return {nodes:modules.map(m=>({id:m.module,label:m.module,raw:m})),edges};
 }
+function lifecycleModel(lc){
+ const element=elements.get(lc.element)?.value,state=lc.state;
+ const present=state?arr(element?.attrs?.[state]?.enum):['存在'];
+ const nodes=[{id:'absent',label:'不存在'},...present.map(v=>({id:'v:'+v,label:v}))],edges=[];
+ function guard(expr,path,value){
+  if(!expr||typeof expr!=='object')return null;
+  if(Array.isArray(expr.eq)){const [a,b]=expr.eq;if(a===path&&typeof b==='string')return value===b;if(b===path&&typeof a==='string')return value===a}
+  if(expr.and){const a=expr.and.map(e=>guard(e,path,value));return a.includes(false)?false:a.every(x=>x===true)?true:null}
+  if(expr.or){const a=expr.or.map(e=>guard(e,path,value));return a.includes(true)?true:a.every(x=>x===false)?false:null}
+  return null;
+ }
+ for(const id of arr(lc.functions)){
+  const f=operations.get(id)?.value;if(!f)continue;
+  const steps=arr(f.flow?.steps),inputs=steps.find(s=>s.kind==='entry')?.inputs||{};
+  const vars=Object.keys(inputs).filter(k=>inputs[k]?.ref===lc.element).map(k=>String.fromCharCode(36)+k);
+  const rules=modules.flatMap(m=>arr(m.constraint?.rules)).filter(r=>r.operation===id);
+  function sources(v){return state?present.filter(value=>!rules.some(r=>guard(r.require,v+'.'+state,value)===false)):present}
+  function edge(from,to){if(from!==to)edges.push({id,from,to,label:id,raw:f})}
+  for(const s of steps)for(const e of arr(s.effects)){
+   if(e.create?.type===lc.element){const dest=state?e.create.attrs?.[state]:'存在';if(present.includes(dest))edge('absent','v:'+dest)}
+   if(e.delete_all===lc.element)for(const v of present)edge('v:'+v,'absent');
+   if(vars.includes(e.delete))for(const v of sources(e.delete))edge('v:'+v,'absent');
+   if(state&&Array.isArray(e.set)){const [path,dest]=e.set,variable=vars.find(v=>path===v+'.'+state);if(variable&&present.includes(dest))for(const v of sources(variable))edge('v:'+v,'v:'+dest)}
+  }
+ }
+ return {nodes,edges};
+}
+function renderLifecycle(host,m){
+ for(const lc of arr(m.lifecycle)){
+  const e=elements.get(lc.element)?.value,s=section(lc.element+' · '+(e?.name||lc.element));host.append(s);
+  draw(s,lifecycleModel(lc));
+  const links=el('div','tabs');
+  for(const id of arr(lc.functions)){const f=operations.get(id)?.value;if(f)links.append(button(id+' · '+f.name,()=>openFlow(id,[])))}
+  s.append(links,raw('完整 Lifecycle',lc));
+ }
+ if(!arr(m.lifecycle).length)host.append(el('p','muted','無 Lifecycle 定義。'));
+}
 function render(){
  const nav=$('#modules'),main=$('#main');nav.replaceChildren();main.replaceChildren();
  nav.append(button('模組架構',()=>{selected=-1;render()},selected===-1?'active':''));
@@ -192,8 +229,7 @@ function render(){
   s.append(raw('完整 Definition',m.definition||{}));
  }else if(tab==='lifecycle'){
   const s=section('Lifecycle');main.append(s);
-  if(m.lifecycle) s.append(el('pre','',pretty(m.lifecycle)));
-  else s.append(el('p','muted','此模組尚未明確定義 Lifecycle。'));
+  renderLifecycle(s,m);
  }else if(tab==='function'){
   if(m.function?.entry){const s=section('指令入口');s.append(el('pre','',pretty(m.function.entry)));main.append(s)}
   const roots=rootsFor(m);for(const id of roots)renderOperation(main,operations.get(id).value,m);

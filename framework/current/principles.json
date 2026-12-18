@@ -9,8 +9,10 @@
   ],
   "structure": [
     "Definition",
+    "Lifecycle",
     "Function",
-    "Constraint"
+    "Constraint",
+    "Mode"
   ],
   "mode_rules": {
     "default_enabled": true,
@@ -65,5 +67,10 @@
     "execution": "呼叫前依入口 inputs 檢查型別與 Function 的准入 Constraint。effect 先在暫存資料套用效果，驗證有效不變量、型別、引用及基數後提交。失敗不提交該次效果。call 呼叫的 Function 獨立檢查與提交。end.value 求值不寫入資料。",
     "control": "next、branches、success、failure 引用本流程節點。allowed 是可呼叫範圍，實際呼叫須符合節點條件與被呼叫 Function 的 Constraint。flow_only 為 true 時僅能從合法呼叫節點進入。",
     "presentation": "所有 Function 依 flow 節點與轉移繪圖。行為涵蓋依可呼叫引用推導，展開時沿用相同呈現方式。"
+  },
+  "lifecycle_rules": {
+    "definition": "Lifecycle 以 element 引用 Element，functions 列出直接建立、刪除或變更其生命狀態的 Function ID。具有狀態屬性時，以 state 指定該屬性名稱。每個 Element 至多一項 Lifecycle。",
+    "source": "狀態值來自 Definition；轉移與條件由所引用 Function 的效果及 Constraint 決定。批次刪除以 Function 的作用範圍為準。Lifecycle 不重複保存狀態或條件。",
+    "scope": "無狀態屬性時仍可記錄建立與刪除。未定義的轉移不自行推導；一般查詢與非生命狀態變更不列入。"
   }
 }
