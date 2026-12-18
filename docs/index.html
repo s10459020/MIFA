@@ -93,11 +93,11 @@ async function draw(host,model){
    for(const s of e.sections||[]){
     const points=[s.startPoint,...(s.bendPoints||[]),s.endPoint];
     const path=shape('path',{d:points.map((p,j)=>(j?'L':'M')+p.x+' '+p.y).join(' '),fill:'none',stroke:'#648399','stroke-width':1.5,'marker-end':'url(#'+id+'arrow)',class:'edge'});
-    path.onclick=()=>inspect(valid[i].id||valid[i].label,valid[i].raw||valid[i]);svg.append(path);
+    path.onclick=()=>operations.has(valid[i].id)?openFlow(valid[i].id,[]):inspect(valid[i].id||valid[i].label,valid[i].raw||valid[i]);svg.append(path);
    }
    for(const l of e.labels||[]){if(!Number.isFinite(l.x))continue;
     svg.append(shape('rect',{x:l.x,y:l.y,width:l.width,height:l.height,rx:4,fill:'#f7fafb'}));
-    const t=shape('text',{x:l.x+l.width/2,y:l.y+14,'text-anchor':'middle'});t.textContent=l.text;svg.append(t);
+    const t=shape('text',{x:l.x+l.width/2,y:l.y+14,'text-anchor':'middle'});t.textContent=l.text;if(operations.has(valid[i].id)){t.style.pointerEvents='auto';t.style.cursor='pointer';t.onclick=()=>openFlow(valid[i].id,[])}svg.append(t);
    }
   }
   canvas.prepend(svg);
@@ -164,7 +164,10 @@ function rootsFor(m){
   if(roots.some(x=>reach.get(x).has(id)&&reach.get(id).has(x)))continue;
   roots.push(id);
  }
- return roots;
+ const covered=new Set();
+ function cover(id){if(covered.has(id)||!operations.has(id))return;covered.add(id);for(const s of arr(operations.get(id).value.flow?.steps))for(const child of arr(s.allowed))cover(child)}
+ for(const lc of arr(m.lifecycle))for(const id of lifecycleModel(lc).used)cover(id);
+ return roots.filter(id=>!covered.has(id));
 }
 function architectureModel(){
  const ids=new Set(modules.map(m=>m.module)),edges=[];
@@ -211,15 +214,33 @@ function lifecycleModel(lc){
    }
   }
  }
+ const transitionUsed=new Set(used);
+ if(state){
+  for(const node of nodes){
+   if(!node.id.startsWith('v:'))continue;
+   const value=node.label,calls=new Set();
+   for(const m of modules)for(const entry of arr(m.function?.entry)){
+    if(entry.element!==lc.element||entry.attribute!==state)continue;
+    for(const id of arr(entry.cases?.[value])){
+     const f=operations.get(id)?.value;if(!f||transitionUsed.has(id))continue;
+     const input=arr(f.flow?.steps).find(s=>s.kind==='entry')?.inputs?.[entry.input];
+     if(input?.ref!==lc.element)continue;
+     const rules=modules.flatMap(x=>arr(x.constraint?.rules)).filter(r=>r.operation===id);
+     const path=String.fromCharCode(36)+entry.input+'.'+state;
+     if(rules.some(r=>guard(r.require,path,value)===false))continue;
+     calls.add(id);
+    }
+   }
+   if(calls.size){node.calls=[...calls];for(const id of calls)used.add(id)}
+  }
+ }
  return {nodes,edges,used};
 }
 function renderLifecycle(host,m){
  for(const lc of arr(m.lifecycle)){
   const e=elements.get(lc.element)?.value,s=section(e?.name||lc.element);host.append(s);
   const model=lifecycleModel(lc);draw(s,model);
-  const links=el('div','tabs');
-  for(const id of model.used){const f=operations.get(id)?.value;if(f)links.append(button(f.name,()=>openFlow(id,[])))}
-  s.append(links,raw('完整 Lifecycle',lc));
+  s.append(raw('完整 Lifecycle',lc));
  }
  if(!arr(m.lifecycle).length)host.append(el('p','muted','無 Lifecycle 定義。'));
 }
@@ -244,7 +265,7 @@ function render(){
  }else if(tab==='function'){
   if(m.function?.entry){const s=section('指令入口');s.append(el('pre','',pretty(m.function.entry)));main.append(s)}
   const roots=rootsFor(m);for(const id of roots)renderOperation(main,operations.get(id).value,m);
-  if(!roots.length)main.append(el('p','muted','沒有 Function'));
+  if(!roots.length)main.append(el('p','muted',arr(m.function?.operations).length?'Function 已收合至 Lifecycle。':'沒有 Function。'));
   main.append(raw('完整 Function',m.function||{}));
  }else if(tab==='constraint'){
   main.append(el('pre','',pretty(m.constraint||{})));
