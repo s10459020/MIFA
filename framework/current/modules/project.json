@@ -23,13 +23,9 @@
     {
       "element": "D001",
       "state": "state",
-      "start": [
-        "F001"
-      ],
       "end": [
         "F002"
-      ],
-      "other": []
+      ]
     }
   ],
   "function": {

@@ -8,6 +8,7 @@
 :root{color-scheme:light;--ink:#193342;--muted:#506778;--line:#c5d5dc;--accent:#12695f;--bg:#f1f5f7;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,summary{cursor:pointer;font:inherit}button{color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 11px}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:14px 20px;background:#183644;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px}nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px;background:white;border-bottom:1px solid var(--line)}button.active{background:var(--accent);color:white;border-color:var(--accent)}main{max-width:1400px;margin:auto;padding:16px}h1{font-size:24px;margin:12px 0}h2{font-size:18px;margin:0 0 12px}.tabs{padding:0 0 12px;background:transparent;border:0}.surface{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;min-width:0}.scroll{overflow:auto;max-width:100%;background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:10px}.diagram{position:relative;margin:auto;min-width:1px;min-height:1px}.node{width:190px;background:white;border:1px solid #9eb7c3;border-radius:9px;padding:9px;overflow-wrap:anywhere;box-shadow:0 1px 2px #18364412}.node.placed{position:absolute}.node button{padding:0;border:0;background:transparent;text-align:left;width:100%;font-weight:650}.node .kind,.muted{color:var(--muted);font-size:12px}.attrs{border-top:1px solid var(--line);margin-top:7px;padding-top:5px;font-size:12px}.attrs div{display:flex;justify-content:space-between;gap:6px}.node .expand{border:1px solid var(--line);padding:3px 7px;width:auto;margin-top:5px;font-weight:400}.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.wires .edge{pointer-events:stroke;cursor:pointer}.wires text{font:12px system-ui;fill:#284657}.subflow{margin:10px 0;border-left:3px solid var(--line);padding:8px 12px}.subflow summary{color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;background:#f4f7f9;padding:12px;border-radius:8px}dialog{border:1px solid var(--line);border-radius:12px;width:min(620px,94vw);max-height:85vh;color:var(--ink)}dialog::backdrop{background:#18364466}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px}.error{color:#9b3325}.legend{font-size:12px;color:var(--muted)}@media(max-width:500px){main{padding:8px}.surface{padding:9px}header{padding:10px}nav{padding:8px}}
 .flow-dialog{width:min(1050px,96vw);max-width:96vw;max-height:92vh;padding:14px}.flow-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-14px;background:white;z-index:2;padding:8px 0;border-bottom:1px solid var(--line)}.flow-path{flex:1;overflow-wrap:anywhere;font-size:13px}.flow-dialog .surface{margin:10px 0}
+.node.marker{width:20px;height:20px;padding:0;border:2px solid #284657;border-radius:50%;box-shadow:none}.node.marker.start{background:#284657}.node.marker.end{background:white}
 </style>
 <script src="./vendor/elk-0.10.0.js"></script>
 </head>
@@ -56,9 +57,10 @@ async function draw(host,model){
  scroll.append(canvas);host.append(scroll);
  const cards=new Map(),panels=[];
  for(const n of model.nodes){
-  const card=el('div','node');
+  const card=el('div',n.marker?'node marker '+n.marker:'node');
+  if(n.marker)card.setAttribute('aria-label',n.marker==='start'?'起點':'終點');
   if(n.kind)card.append(el('div','kind',n.kind));
-  card.append(button(n.label,()=>inspect(n.id,n.raw??n)));
+  if(!n.marker)card.append(button(n.label,()=>inspect(n.id,n.raw??n)));
   if(n.attrs?.length){
    const attrs=el('div','attrs');
    for(const [k,v] of n.attrs){const row=el('div');row.append(el('span','',k),el('span','',v));attrs.append(row)}
@@ -175,11 +177,12 @@ function architectureModel(){
  }
  return {nodes:modules.map(m=>({id:m.module,label:m.module,raw:m})),edges};
 }
-function lifecycleFunctions(lc){return [...arr(lc.start),...arr(lc.end),...arr(lc.other)]}
 function lifecycleModel(lc){
  const element=elements.get(lc.element)?.value,state=lc.state;
- const present=state?arr(element?.attrs?.[state]?.enum):['存在'];
- const nodes=[{id:'absent',label:'不存在'},...present.map(v=>({id:'v:'+v,label:v}))],edges=[];
+ const present=state?arr(element?.attrs?.[state]?.enum):[element?.name||lc.element];
+ const nodes=[{id:'start',marker:'start'},...present.map(v=>({id:'v:'+v,label:v}))];
+ if(arr(lc.end).length)nodes.push({id:'end',marker:'end'});
+ const edges=[],used=new Set(),end=new Set(arr(lc.end));
  function guard(expr,path,value){
   if(!expr||typeof expr!=='object')return null;
   if(Array.isArray(expr.eq)){const [a,b]=expr.eq;if(a===path&&typeof b==='string')return value===b;if(b===path&&typeof a==='string')return value===a}
@@ -187,33 +190,36 @@ function lifecycleModel(lc){
   if(expr.or){const a=expr.or.map(e=>guard(e,path,value));return a.includes(true)?true:a.every(x=>x===false)?false:null}
   return null;
  }
- for(const id of lifecycleFunctions(lc)){
-  const f=operations.get(id)?.value;if(!f)continue;
-  const steps=arr(f.flow?.steps),inputs=steps.find(s=>s.kind==='entry')?.inputs||{};
+ for(const [id,entry] of operations){
+  const f=entry.value,steps=arr(f.flow?.steps),inputs=steps.find(s=>s.kind==='entry')?.inputs||{};
   const vars=Object.keys(inputs).filter(k=>inputs[k]?.ref===lc.element).map(k=>String.fromCharCode(36)+k);
   const rules=modules.flatMap(m=>arr(m.constraint?.rules)).filter(r=>r.operation===id);
   function sources(v){return state?present.filter(value=>!rules.some(r=>guard(r.require,v+'.'+state,value)===false)):present}
-  function edge(from,to){if(from!==to)edges.push({id,from,to,label:id,raw:f})}
+  function edge(from,to,label=id){if(from!==to){edges.push({id,from,to,label,raw:f});used.add(id)}}
   for(const s of steps)for(const e of arr(s.effects)){
-   if(e.create?.type===lc.element){const dest=state?e.create.attrs?.[state]:'存在';if(present.includes(dest))edge('absent','v:'+dest)}
-   if(e.delete_all===lc.element)for(const v of present)edge('v:'+v,'absent');
-   if(vars.includes(e.delete))for(const v of sources(e.delete))edge('v:'+v,'absent');
-   if(state&&Array.isArray(e.set)){const [path,dest]=e.set,variable=vars.find(v=>path===v+'.'+state);if(variable&&present.includes(dest))for(const v of sources(variable))edge('v:'+v,'v:'+dest)}
+   if(e.create?.type===lc.element){
+    const dest=state?e.create.attrs?.[state]:present[0];
+    if(present.includes(dest))edge('start','v:'+dest);
+   }
+   if(vars.includes(e.delete)&&end.has(id))for(const v of sources(e.delete))edge('v:'+v,'end');
+   if(state&&Array.isArray(e.set)){
+    const [path,dest]=e.set,variable=vars.find(v=>path===v+'.'+state);
+    if(variable&&present.includes(dest)){
+     for(const v of sources(variable))edge('v:'+v,'v:'+dest);
+     if(end.has(id))edge('v:'+dest,'end','');
+    }
+   }
   }
  }
- return {nodes,edges};
+ return {nodes,edges,used};
 }
 function renderLifecycle(host,m){
  for(const lc of arr(m.lifecycle)){
   const e=elements.get(lc.element)?.value,s=section(lc.element+' · '+(e?.name||lc.element));host.append(s);
-  draw(s,lifecycleModel(lc));
-  for(const [key,label] of [['start','起點'],['end','終點'],['other','其他行為']]){
-   const links=el('div','tabs');links.append(el('span','muted',label+' '));
-   for(const id of arr(lc[key])){const f=operations.get(id)?.value;if(f)links.append(button(id+' · '+f.name,()=>openFlow(id,[])))}
-   if(!arr(lc[key]).length)links.append(el('span','muted','尚未定義'));
-   s.append(links);
-  }
-  s.append(raw('完整 Lifecycle',lc));
+  const model=lifecycleModel(lc);draw(s,model);
+  const links=el('div','tabs');
+  for(const id of model.used){const f=operations.get(id)?.value;if(f)links.append(button(id+' · '+f.name,()=>openFlow(id,[])))}
+  s.append(links,raw('完整 Lifecycle',lc));
  }
  if(!arr(m.lifecycle).length)host.append(el('p','muted','無 Lifecycle 定義。'));
 }

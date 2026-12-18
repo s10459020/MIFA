@@ -47,23 +47,12 @@
   "lifecycle": [
     {
       "element": "D006",
-      "start": [
-        "F025"
-      ],
-      "end": [],
-      "other": []
+      "end": []
     },
     {
       "element": "D007",
       "state": "state",
-      "start": [
-        "F026"
-      ],
-      "end": [],
-      "other": [
-        "F029",
-        "F030"
-      ]
+      "end": []
     }
   ],
   "function": {

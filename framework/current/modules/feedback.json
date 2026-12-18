@@ -31,23 +31,15 @@
   "lifecycle": [
     {
       "element": "D002",
-      "start": [
-        "F003"
-      ],
       "end": [
         "F006"
-      ],
-      "other": []
+      ]
     },
     {
       "element": "D003",
-      "start": [
-        "F004"
-      ],
       "end": [
         "F007"
-      ],
-      "other": []
+      ]
     }
   ],
   "function": {
