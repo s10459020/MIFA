@@ -35,10 +35,10 @@
         "name": "add_feedback",
         "description": "快速記錄，允許重複。",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "id": "ID",
@@ -47,10 +47,10 @@
                   "optional": "Text"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -65,10 +65,10 @@
                   }
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -81,20 +81,20 @@
         "description": "建立統整後的主題。",
         "flow_only": true,
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "id": "ID",
                 "title": "Text",
                 "content": "Text"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -109,10 +109,10 @@
                   }
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -125,10 +125,10 @@
         "description": "補充既有主題，保留有意義的差異。",
         "flow_only": true,
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "i": {
@@ -137,10 +137,10 @@
                 "title": "Text",
                 "content": "Text"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -156,10 +156,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -172,10 +172,10 @@
         "description": "僅在確認資訊已由 Issue 承接後清除。",
         "flow_only": true,
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "f": {
@@ -183,20 +183,20 @@
                 },
                 "confirmed": "Bool"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
                   "delete": "$f"
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -208,10 +208,10 @@
         "name": "remove_issue",
         "description": "確認處理完成且無須保留後移除。",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "i": {
@@ -219,20 +219,20 @@
                 },
                 "confirmed": "Bool"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
                   "delete": "$i"
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -244,37 +244,37 @@
         "name": "integrate",
         "description": "由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {},
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "read",
               "sources": [
                 "D002",
                 "D003"
               ],
               "scope": "effective",
-              "next": "S002",
+              "next": "S003",
               "name": "read"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "decision",
               "branches": {
-                "change": "S003",
-                "done": "S005",
-                "blocked": "S006"
+                "change": "S004",
+                "done": "S006",
+                "blocked": "S007"
               },
               "name": "decide"
             },
             {
-              "id": "S003",
+              "id": "S004",
               "kind": "call",
               "allowed": [
                 "F004",
@@ -289,12 +289,12 @@
                   ]
                 }
               },
-              "success": "S001",
-              "failure": "S004",
+              "success": "S002",
+              "failure": "S005",
               "name": "apply"
             },
             {
-              "id": "S004",
+              "id": "S005",
               "kind": "read",
               "sources": [
                 "D002",
@@ -302,25 +302,25 @@
               ],
               "scope": "effective",
               "branches": {
-                "known": "S002",
-                "unknown": "S007"
+                "known": "S003",
+                "unknown": "S008"
               },
               "name": "refresh"
             },
             {
-              "id": "S005",
+              "id": "S006",
               "kind": "end",
               "result": "DONE",
               "name": "done"
             },
             {
-              "id": "S006",
+              "id": "S007",
               "kind": "end",
               "result": "BLOCKED",
               "name": "blocked"
             },
             {
-              "id": "S007",
+              "id": "S008",
               "kind": "end",
               "result": "UNKNOWN",
               "name": "unknown"
@@ -335,16 +335,16 @@
         "description": "唯讀取得 Issue 集合，供 REPLAN 使用。",
         "flow_only": true,
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {},
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "end",
               "result": "DONE",
               "value": {

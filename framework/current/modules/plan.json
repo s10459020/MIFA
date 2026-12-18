@@ -68,10 +68,10 @@
         "id": "F010",
         "name": "add_task",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "id": "ID",
@@ -85,10 +85,10 @@
                   ]
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -105,10 +105,10 @@
                   }
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -119,10 +119,10 @@
         "id": "F011",
         "name": "revise_task",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -138,10 +138,10 @@
                   ]
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -157,10 +157,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -171,10 +171,10 @@
         "id": "F012",
         "name": "link_dep",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -184,10 +184,10 @@
                   "ref": "D004"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -198,10 +198,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -212,10 +212,10 @@
         "id": "F013",
         "name": "unlink_dep",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -225,10 +225,10 @@
                   "ref": "D004"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -239,10 +239,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -253,19 +253,19 @@
         "id": "F014",
         "name": "add_check",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "id": "ID",
                 "title": "Text"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -280,10 +280,10 @@
                   }
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -294,10 +294,10 @@
         "id": "F015",
         "name": "link_check",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -307,10 +307,10 @@
                   "ref": "D005"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -321,10 +321,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -335,10 +335,10 @@
         "id": "F016",
         "name": "unlink_check",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -348,10 +348,10 @@
                   "ref": "D005"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -362,10 +362,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -377,20 +377,20 @@
         "name": "complete_check",
         "description": "依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "c": {
                   "ref": "D005"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -400,10 +400,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -414,20 +414,20 @@
         "id": "F018",
         "name": "reopen_check",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "c": {
                   "ref": "D005"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -437,10 +437,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -451,20 +451,20 @@
         "id": "F019",
         "name": "start_task",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
                   "ref": "D004"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -474,10 +474,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -489,10 +489,10 @@
         "name": "complete_task",
         "flow_only": true,
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -502,10 +502,10 @@
                   "optional": "Text"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -521,10 +521,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -535,10 +535,10 @@
         "id": "F021",
         "name": "terminate_task",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -546,10 +546,10 @@
                 },
                 "note": "Text"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -565,10 +565,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -579,30 +579,30 @@
         "id": "F022",
         "name": "clear_tasks",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "p": {
                   "ref": "D001"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
                   "delete_all": "D004"
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -613,20 +613,20 @@
         "id": "F023",
         "name": "planning",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "purpose": "Text"
               },
-              "next": "S008"
+              "next": "S002"
             },
             {
-              "id": "S008",
+              "id": "S002",
               "kind": "read",
-              "next": "S009",
+              "next": "S003",
               "sources": [
                 "D001",
                 "D004",
@@ -642,17 +642,17 @@
               ]
             },
             {
-              "id": "S009",
+              "id": "S003",
               "kind": "decision",
               "branches": {
-                "change": "S010",
-                "done": "S012",
-                "blocked": "S013"
+                "change": "S004",
+                "done": "S006",
+                "blocked": "S007"
               },
               "name": "decide"
             },
             {
-              "id": "S010",
+              "id": "S004",
               "kind": "call",
               "allowed": [
                 "F010",
@@ -664,8 +664,8 @@
                 "F015",
                 "F016"
               ],
-              "success": "S008",
-              "failure": "S011",
+              "success": "S002",
+              "failure": "S005",
               "conditions": {
                 "F015": {
                   "eq": [
@@ -683,11 +683,11 @@
               "name": "apply"
             },
             {
-              "id": "S011",
+              "id": "S005",
               "kind": "read",
               "branches": {
-                "known": "S009",
-                "unknown": "S014"
+                "known": "S003",
+                "unknown": "S008"
               },
               "sources": [
                 "D001",
@@ -701,19 +701,19 @@
               "name": "refresh"
             },
             {
-              "id": "S012",
+              "id": "S006",
               "kind": "end",
               "result": "DONE",
               "name": "done"
             },
             {
-              "id": "S013",
+              "id": "S007",
               "kind": "end",
               "result": "BLOCKED",
               "name": "blocked"
             },
             {
-              "id": "S014",
+              "id": "S008",
               "kind": "end",
               "result": "UNKNOWN",
               "name": "unknown"
@@ -728,20 +728,20 @@
         "name": "execute_task",
         "description": "依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
                   "ref": "D004"
                 }
               },
-              "next": "S015"
+              "next": "S002"
             },
             {
-              "id": "S015",
+              "id": "S002",
               "kind": "read",
               "sources": [
                 "D004",
@@ -750,66 +750,66 @@
                 "R001"
               ],
               "scope": "effective",
-              "next": "S016",
+              "next": "S003",
               "name": "read"
             },
             {
-              "id": "S016",
+              "id": "S003",
               "kind": "decision",
               "description": "依 ACTIVE Task 的主要 Type 選擇工作方法。",
               "branches": {
-                "RESEARCH": "S017",
-                "IMPLEMENTATION": "S018",
-                "RECONCILIATION": "S019",
-                "REPLAN": "S020",
-                "blocked": "S025"
+                "RESEARCH": "S004",
+                "IMPLEMENTATION": "S005",
+                "RECONCILIATION": "S006",
+                "REPLAN": "S007",
+                "blocked": "S013"
               },
               "name": "type"
             },
             {
-              "id": "S017",
+              "id": "S004",
               "kind": "decision",
               "description": "依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。",
               "branches": {
-                "more": "S017",
-                "ready": "S021",
-                "blocked": "S025"
+                "more": "S004",
+                "ready": "S008",
+                "blocked": "S013"
               },
               "name": "research"
             },
             {
-              "id": "S018",
+              "id": "S005",
               "kind": "decision",
               "description": "依 task_types.IMPLEMENTATION 執行合法修改及驗證。",
               "branches": {
-                "more": "S018",
-                "ready": "S021",
-                "blocked": "S025"
+                "more": "S005",
+                "ready": "S008",
+                "blocked": "S013"
               },
               "name": "implementation"
             },
             {
-              "id": "S019",
+              "id": "S006",
               "kind": "call",
               "allowed": [
                 "F008"
               ],
-              "success": "S021",
-              "failure": "S026",
+              "success": "S008",
+              "failure": "S014",
               "name": "reconcile"
             },
             {
-              "id": "S020",
+              "id": "S007",
               "kind": "call",
               "allowed": [
                 "F023"
               ],
-              "success": "S021",
-              "failure": "S026",
+              "success": "S008",
+              "failure": "S014",
               "name": "replan"
             },
             {
-              "id": "S021",
+              "id": "S008",
               "kind": "read",
               "sources": [
                 "D004",
@@ -818,23 +818,23 @@
                 "R001"
               ],
               "scope": "effective",
-              "next": "S022",
+              "next": "S009",
               "name": "verify"
             },
             {
-              "id": "S022",
+              "id": "S009",
               "kind": "decision",
               "description": "核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。",
               "branches": {
-                "pass": "S023",
-                "more": "S016",
-                "blocked": "S025",
-                "check": "S027"
+                "pass": "S011",
+                "more": "S003",
+                "blocked": "S013",
+                "check": "S010"
               },
               "name": "assess"
             },
             {
-              "id": "S027",
+              "id": "S010",
               "kind": "call",
               "name": "check",
               "description": "呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。",
@@ -860,17 +860,17 @@
                   ]
                 }
               },
-              "success": "S021",
-              "failure": "S026"
+              "success": "S008",
+              "failure": "S014"
             },
             {
-              "id": "S023",
+              "id": "S011",
               "kind": "call",
               "allowed": [
                 "F020"
               ],
-              "success": "S024",
-              "failure": "S026",
+              "success": "S012",
+              "failure": "S014",
               "name": "complete",
               "conditions": {
                 "F020": {
@@ -882,19 +882,19 @@
               }
             },
             {
-              "id": "S024",
+              "id": "S012",
               "kind": "end",
               "result": "DONE",
               "name": "done"
             },
             {
-              "id": "S025",
+              "id": "S013",
               "kind": "end",
               "result": "BLOCKED",
               "name": "blocked"
             },
             {
-              "id": "S026",
+              "id": "S014",
               "kind": "end",
               "result": "UNKNOWN",
               "name": "unknown"

@@ -50,19 +50,19 @@
         "id": "F025",
         "name": "add_aspect",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "id": "ID",
                 "title": "Text"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -76,10 +76,10 @@
                   }
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -90,10 +90,10 @@
         "id": "F026",
         "name": "add_target",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "a": {
@@ -103,10 +103,10 @@
                 "criteria": "Text",
                 "weight": "PositiveInt"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -129,10 +129,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -143,10 +143,10 @@
         "id": "F027",
         "name": "register_check",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -156,10 +156,10 @@
                   "ref": "D005"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -170,10 +170,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -184,10 +184,10 @@
         "id": "F028",
         "name": "unregister_check",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
@@ -197,10 +197,10 @@
                   "ref": "D005"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -211,10 +211,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -225,20 +225,20 @@
         "id": "F029",
         "name": "complete_target",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
                   "ref": "D007"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -248,10 +248,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -262,20 +262,20 @@
         "id": "F030",
         "name": "reopen_target",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "t": {
                   "ref": "D007"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -285,10 +285,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -299,20 +299,20 @@
         "id": "F031",
         "name": "calculate_progress",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "a": {
                   "ref": "D006"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "end",
               "result": "DONE",
               "value": {

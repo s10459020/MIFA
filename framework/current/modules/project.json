@@ -25,18 +25,18 @@
         "id": "F001",
         "name": "init_project",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "id": "ID"
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -50,10 +50,10 @@
                   }
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
@@ -64,20 +64,20 @@
         "id": "F002",
         "name": "close_project",
         "flow": {
-          "entry": "S000",
+          "entry": "S001",
           "steps": [
             {
-              "id": "S000",
+              "id": "S001",
               "kind": "entry",
               "inputs": {
                 "p": {
                   "ref": "D001"
                 }
               },
-              "next": "S001"
+              "next": "S002"
             },
             {
-              "id": "S001",
+              "id": "S002",
               "kind": "effect",
               "effects": [
                 {
@@ -87,10 +87,10 @@
                   ]
                 }
               ],
-              "next": "S002"
+              "next": "S003"
             },
             {
-              "id": "S002",
+              "id": "S003",
               "kind": "end",
               "result": "DONE"
             }
