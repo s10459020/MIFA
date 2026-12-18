@@ -97,6 +97,7 @@ h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-
 .fullsource{margin:10px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#f7fafc;padding:14px;font:12px/1.55 ui-monospace,Consolas,monospace}
 .fullsource:focus{outline:2px solid var(--accent)}
 .fullsummary{font-size:13px;color:var(--muted);margin:0 0 12px}
+.behavior-diagram{position:relative;padding-right:calc(15px + var(--lanes,0)*4px)}.behavior-diagram>.flowlist{position:relative;z-index:1}.behavior-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.behavior-diagram .subflowbody{min-width:0}.basicflow{display:flex;flex-direction:column;align-items:center;gap:5px}.basic-node{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}.basicflow .destination{min-width:120px;justify-content:center}.behavior-card{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -297,11 +298,10 @@ function render(){
  if(isStructured())return renderStructured();
  observer.disconnect();infoRegistry={};flowSerial=0;
  const nav=$('#navigation'),main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-2?'active':'')+'" data-flows>流程總覽</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
+ nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
   mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
  nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
  nav.querySelector('[data-full]').onclick=()=>{selected=-3;view='complete';render()};
- nav.querySelector('[data-flows]').onclick=()=>{selected=-2;view='flows';render()};
  nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
  let html;
  if(selected===-1)html=architecture();
@@ -369,22 +369,22 @@ function structuredStructure(m){
  return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
 }
 let flowSerial=0;
-function flowCatalog(){
+function flowCatalog(module){
  const all=new Map();
  mods.forEach((m,mi)=>safeArray(m.function?.operations).forEach((op,oi)=>{
-  if(op.flow?.steps)all.set(op.id,{op,mi,oi});
+  all.set(op.id,{op,mi,oi});
  }));
  const reach=new Map();
  function visit(id,seen){
   if(seen.has(id)||!all.has(id))return;
   seen.add(id);
-  for(const s of all.get(id).op.flow.steps)for(const target of safeArray(s.allowed))visit(target,seen);
+  for(const s of safeArray(all.get(id).op.flow?.steps))for(const target of safeArray(s.allowed))visit(target,seen);
  }
  for(const id of all.keys()){const seen=new Set();visit(id,seen);reach.set(id,seen)}
- const roots=[];
- for(const id of all.keys()){
+ const local=safeArray(module.function?.operations).map(op=>op.id), roots=[];
+ for(const id of local){
   // A mutually reachable group is represented once, with its cycle visible on expansion.
-  const incoming=[...all.keys()].some(other=>other!==id&&reach.get(other).has(id)&&!reach.get(id).has(other));
+  const incoming=local.some(other=>other!==id&&reach.get(other).has(id)&&!reach.get(id).has(other));
   const represented=roots.some(other=>reach.get(other).has(id)&&reach.get(id).has(other));
   if(!incoming&&!represented)roots.push(id);
  }
@@ -403,13 +403,12 @@ function structuredFlow(op,trail=[]){
   if(mi<0)return '<span class="rule">'+esc(id)+'</span>';
   const oi=mods[mi].function.operations.findIndex(f=>f.id===id), f=mods[mi].function.operations[oi];
   const link='<button class="destination" data-flow-module="'+mi+'" data-flow-operation="'+oi+'">'+esc(id+' · '+(f.name||''))+'</button>';
-  if(!f.flow?.steps)return link;
   const path=[...trail,op.id];
   if(path.includes(id))return link+'<span class="muted">循環引用</span>';
-  return link+'<details class="subflow" data-subflow="'+esc(id)+'" data-trail="'+esc(JSON.stringify(path))+'"><summary>展開流程</summary><div class="subflowbody"></div></details>';
+  return link+'<details class="subflow" data-subflow="'+esc(id)+'" data-trail="'+esc(JSON.stringify(path))+'"><summary>展開行為</summary><div class="subflowbody"></div></details>';
  }
  return '<section class="surface"><h2>'+esc(op.id+' · '+op.name)+' · 流程</h2>'+
-  '<p class="flowcaption">箭頭表示流程轉移。允許呼叫的流程可展開查看。</p><div class="flowlist">'+
+  '<p class="flowcaption">箭頭表示流程轉移。允許呼叫的行為可展開查看。</p><div class="behavior-diagram"><svg class="behavior-wires" aria-hidden="true"></svg><div class="flowlist">'+
   steps.map((s,i)=>{
    const terminal=s.kind==='end', calls=safeArray(s.allowed).map(callLink).join('');
    const typeKey=steps.flatMap(n=>Object.entries(n.branches||{})).find(([label,to])=>to===s.id&&Object.hasOwn(owner?.task_types||{},label))?.[0];
@@ -423,13 +422,25 @@ function structuredFlow(op,trail=[]){
       '<a class="destination" href="#'+prefix+j+'" data-fjump="'+prefix+j+'"><b>'+esc(label)+'</b> → '+esc(to)+'</a>';
     }).join('')+(terminal?'<span class="muted">'+esc(s.result||'結束')+'</span>':'')+'</div>'+
     (calls?'<div class="flowout"><span class="muted">允許呼叫</span>'+calls+'</div>':'')+guidance+'</div></div>';
-  }).join('')+'</div></section>';
+  }).join('')+'</div></div></section>';
 }
-function structuredFlowOverview(){
- const {all,roots}=flowCatalog();
- return '<h1>流程總覽</h1><p class="muted">依允許呼叫的引用推導入口。獨立流程各自顯示，點選節點可展開其流程。</p>'+
-  (roots.length?roots.map(id=>structuredFlow(all.get(id).op)).join(''):'<p>沒有宣告 Flow。</p>');
+function functionInfo(op){
+ const rules=mods.flatMap(m=>safeArray(m.constraint?.rules)).filter(r=>r.operation===op.id);
+ return {name:op.name||op.id,description:op.id,raw:JSON.stringify(op,null,2),refs:rules.map(r=>r.id)};
 }
+function basicBehavior(op){
+ const nodes=[];
+ const rules=mods.flatMap(m=>safeArray(m.constraint?.rules)).filter(r=>r.operation===op.id);
+ nodes.push({name:'輸入',raw:JSON.stringify(op.inputs??{},null,2)});
+ if(rules.length)nodes.push({name:'准入檢查',raw:rules.map(r=>r.id).join(' · '),refs:rules.map(r=>r.id)});
+ if(op.effects?.length){nodes.push({name:'暫存效果',raw:JSON.stringify(op.effects,null,2)});nodes.push({name:'驗證與提交',raw:'依 L1 驗證有效不變量、型別、引用及基數；通過後提交，失敗不提交。'});}
+ if(op.return!==undefined)nodes.push({name:'回傳',raw:JSON.stringify(op.return,null,2)});
+ nodes.push({name:'完成',raw:'依現行 L1 執行及驗證規則處理。'});
+ const key='basic-'+(++flowSerial);
+ infoRegistry[key]={nodes};
+ return '<section class="surface behavior-card"><h2>'+esc(op.id+' · '+op.name)+'</h2><div class="basicflow">'+nodes.map((n,i)=>'<div class="basic-node"><button class="destination" data-skey="'+key+'" data-srel="'+i+'">'+esc(n.name)+'</button>'+(['准入檢查','驗證與提交'].includes(n.name)?'<span class="muted">未通過 → 拒絕</span>':'')+'</div>'+(i<nodes.length-1?'<span class="relarrow" aria-hidden="true">↓</span>':'')).join('')+'</div></section>';
+}
+function behaviorDiagram(op,trail=[]){return op.flow?.steps?structuredFlow(op,trail):basicBehavior(op)}
 function fullSource(title,value){
  return '<section class="surface"><h2>'+esc(title)+'</h2><pre class="fullsource" tabindex="0">'+esc(JSON.stringify(value,null,2))+'</pre></section>';
 }
@@ -458,13 +469,9 @@ function structuredBehavior(m){
  for(const entry of safeArray(m.function?.entry)){
   out+='<section class="surface"><h2>ID 指令入口 · '+esc(entry.element)+'</h2><div class="rulegrid">'+Object.entries(entry.cases||{}).map(([state, calls])=>'<span class="rule">'+esc(state)+' → '+esc(calls.join(' → '))+'</span>').join('')+'</div></section>';
  }
- for(const op of ops.filter(x=>x.flow?.steps))out+='<details class="surface"><summary>'+esc(op.id+' · '+op.name)+' · 流程</summary>'+structuredFlow(op)+'</details>';
- infoRegistry['structured-operations']={nodes:ops.map(op=>({
-  name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow_only:op.flow_only,flow:op.flow,
-   constraint_refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)},null,2), refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)
- }))};
- out+='<section class="surface"><h2>功能</h2><div class="operationgrid">'+ops.map((op,i)=>
-  '<button class="opcard" data-sop="'+i+'"><strong>'+esc(op.name||op.id)+'</strong><small>'+esc(op.id+' · '+([op.effects?'操作':'',op.return?'查詢':'',op.flow?'流程':''].filter(Boolean).join(' / ')||'Function'))+'</small></button>').join('')+'</div></section>';
+ const {all,roots}=flowCatalog(m);
+ for(const id of roots)out+=behaviorDiagram(all.get(id).op);
+ infoRegistry['structured-operations']={nodes:ops.map(functionInfo)};
  infoRegistry['structured-rules']={nodes:rules.map(r=>({name:r.id,raw:JSON.stringify(r,null,2)}))};
  out+='<section class="surface"><h2>限制</h2><div class="operationgrid">'+rules.map((r,i)=>
   '<button class="opcard" data-srule="'+i+'"><strong>'+esc(r.id)+'</strong><small>'+esc(r.operation||'結構不變量')+'</small></button>').join('')+'</div></section>';
@@ -492,18 +499,44 @@ function structuredArchitecture(){
  return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭由使用者模組指向被引用模組。點選連線查看引用。</p>'+
   register('architecture',nodes,edges)+'</section>';
 }
+function wireBehaviorDiagrams(root){
+ root.querySelectorAll('.behavior-diagram').forEach(diagram=>{
+  if(diagram._wired)return;diagram._wired=true;
+  const list=diagram.querySelector(':scope > .flowlist'), svg=diagram.querySelector(':scope > svg');
+  if(!list||!svg)return;
+  const rows=[...list.children], edges=[];
+  for(const row of rows)for(const link of row.querySelectorAll(':scope > div > .flowout > [data-fjump]')){
+   const to=rows.find(x=>x.id===link.dataset.fjump);
+   if(to)edges.push({from:row,to,link});
+  }
+  diagram.style.setProperty('--lanes',Math.min(edges.length,18));
+  const draw=()=>{
+   const rect=diagram.getBoundingClientRect();if(!rect.width||!rect.height)return;
+   svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
+   const marker='arrow-'+rows[0]?.id;
+   let html='<defs><marker id="'+marker+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#648399"/></marker></defs>';
+   edges.forEach((e,i)=>{
+    const a=e.from.getBoundingClientRect(), b=e.to.getBoundingClientRect(), l=e.link.getBoundingClientRect();
+    const x=a.right-rect.left, tx=b.right-rect.left, y=Math.min(a.bottom-rect.top-5,Math.max(a.top-rect.top+5,l.top-rect.top+l.height/2)), ty=b.top-rect.top+Math.min(22,b.height/2);
+    const lane=Math.min(rect.width-5,Math.max(x,tx)+9+(i%18)*4);
+    const ey=Math.abs(y-ty)<4?ty+12:ty;
+    html+='<path d="M '+x+' '+y+' H '+lane+' V '+ey+' H '+tx+'" fill="none" stroke="#648399" stroke-width="1.15" marker-end="url(#'+marker+')"/>';
+   });
+   svg.innerHTML=html;
+  };
+  diagram._draw=draw;observer.observe(diagram);draw();
+ });
+}
 function renderStructured(){
  observer.disconnect();infoRegistry={};flowSerial=0;
  const nav=$('#navigation'), main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-2?'active':'')+'" data-flows>流程總覽</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
+ nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-3?'active':'')+'" data-full>完整規範</button><div class="navlabel">模組</div>'+
   mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
  nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
- nav.querySelector('[data-flows]').onclick=()=>{selected=-2;view='flows';render()};
  nav.querySelector('[data-full]').onclick=()=>{selected=-3;view='complete';render()};
  nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
  let html;
  if(selected===-1)html=structuredArchitecture();
- else if(selected===-2)html=structuredFlowOverview();
  else if(selected===-3)html=completeSpecification();
  else{
   const m=mods[selected];
@@ -523,7 +556,7 @@ function renderStructured(){
   if(!b||!main.contains(b))return;
   if(b.hasAttribute('data-srel'))showInfo(b.dataset.skey,'node',Number(b.dataset.srel));
   else if(b.hasAttribute('data-flow-module')){
-   selected=Number(b.dataset.flowModule);view='behavior';const i=Number(b.dataset.flowOperation);render();showInfo('structured-operations','node',i);
+   const op=mods[Number(b.dataset.flowModule)]?.function?.operations?.[Number(b.dataset.flowOperation)]; if(op){infoRegistry['function-detail']={nodes:[functionInfo(op)]};showInfo('function-detail','node',0)}
   }else{
    e.preventDefault();const target=document.getElementById(b.dataset.fjump);
    if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true})}
@@ -534,10 +567,10 @@ function renderStructured(){
   const d=e.target;
   if(!d.matches('details[data-subflow]')||!d.open||d.dataset.loaded)return;
   const target=mods.flatMap(m=>safeArray(m.function?.operations)).find(f=>f.id===d.dataset.subflow);
-  if(target?.flow?.steps){d.querySelector('.subflowbody').innerHTML=structuredFlow(target,JSON.parse(d.dataset.trail));d.dataset.loaded='1'}
+  if(target){d.querySelector('.subflowbody').innerHTML=behaviorDiagram(target,JSON.parse(d.dataset.trail));d.dataset.loaded='1';wireBehaviorDiagrams(d)}
  };
  main.addEventListener('toggle',main._flowToggle,true);
- wireGraphs();
+ wireBehaviorDiagrams(main);wireGraphs();
 }
 
 async function readJSON(path){let r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error(path+' · '+r.status);return r.json()}
