@@ -33,13 +33,15 @@
       "element": "D002",
       "end": [
         "F006"
-      ]
+      ],
+      "description": "Feedback 的建立及狀態轉移由 Function 推導。終點由 end 所列 Function 指定。"
     },
     {
       "element": "D003",
       "end": [
         "F007"
-      ]
+      ],
+      "description": "Issue 的建立及狀態轉移由 Function 推導。終點由 end 所列 Function 指定。"
     }
   ],
   "function": {
@@ -61,7 +63,8 @@
                   "optional": "Text"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "快速記錄 Feedback。提供 ID、內容及可選的脈絡。"
             },
             {
               "id": "S002",
@@ -79,12 +82,14 @@
                   }
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "保存原始 Feedback；內容可與其他紀錄重複。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "快速記錄 Feedback的 Function 呼叫結束。"
             }
           ]
         }
@@ -105,7 +110,8 @@
                 "title": "Text",
                 "content": "Text"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "建立 Issue。提供 Issue ID、標題與統整內容。"
             },
             {
               "id": "S002",
@@ -123,12 +129,14 @@
                   }
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "建立統整後的 Issue。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "建立 Issue的 Function 呼叫結束。"
             }
           ]
         }
@@ -151,7 +159,8 @@
                 "title": "Text",
                 "content": "Text"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "修訂 Issue。指定 Issue，並提供新的標題與內容。"
             },
             {
               "id": "S002",
@@ -170,12 +179,14 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "更新該 Issue 的標題與內容。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "修訂 Issue的 Function 呼叫結束。"
             }
           ]
         }
@@ -197,7 +208,8 @@
                 },
                 "confirmed": "Bool"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "移除 Feedback。指定 Feedback 與承接確認值。"
             },
             {
               "id": "S002",
@@ -207,12 +219,14 @@
                   "delete": "$f"
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "確認值為 true 且限制通過後，刪除該 Feedback。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "移除 Feedback的 Function 呼叫結束。"
             }
           ]
         }
@@ -233,7 +247,8 @@
                 },
                 "confirmed": "Bool"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "移除 Issue。指定 Issue 與處理確認值。"
             },
             {
               "id": "S002",
@@ -243,12 +258,14 @@
                   "delete": "$i"
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "確認值為 true 且限制通過後，刪除該 Issue。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "移除 Issue的 Function 呼叫結束。"
             }
           ]
         }
@@ -264,7 +281,8 @@
               "id": "S001",
               "kind": "entry",
               "inputs": {},
-              "next": "S002"
+              "next": "S002",
+              "description": "無外部參數；開始統整現存 Feedback 與 Issue。"
             },
             {
               "id": "S002",
@@ -275,7 +293,8 @@
               ],
               "scope": "effective",
               "next": "S003",
-              "name": "read"
+              "name": "read",
+              "description": "讀取有效 Feedback 與 Issue，作為同題比較的共同集合。"
             },
             {
               "id": "S003",
@@ -285,7 +304,8 @@
                 "done": "S006",
                 "blocked": "S007"
               },
-              "name": "decide"
+              "name": "decide",
+              "description": "依內容判斷新增、補充或保留。done 表示本次統整已處理完畢；如何辨識同題與充分承接需由執行者提供判斷。"
             },
             {
               "id": "S004",
@@ -305,7 +325,8 @@
               },
               "success": "S002",
               "failure": "S005",
-              "name": "apply"
+              "name": "apply",
+              "description": "依選定操作呼叫 add、revise 或 remove。移除原始紀錄需 confirmed=true；此值的證據來源尚未結構化。"
             },
             {
               "id": "S005",
@@ -319,25 +340,29 @@
                 "known": "S003",
                 "unknown": "S008"
               },
-              "name": "refresh"
+              "name": "refresh",
+              "description": "操作失敗後重新讀取資料；能確認效果則回到判斷，效果未知則停止。"
             },
             {
               "id": "S006",
               "kind": "end",
               "result": "DONE",
-              "name": "done"
+              "name": "done",
+              "description": "回報本次統整完成；目前完成分支由執行者選擇，未機械驗證所有原始紀錄均已承接。"
             },
             {
               "id": "S007",
               "kind": "end",
               "result": "BLOCKED",
-              "name": "blocked"
+              "name": "blocked",
+              "description": "回報阻塞，保留尚未確認承接的紀錄。"
             },
             {
               "id": "S008",
               "kind": "end",
               "result": "UNKNOWN",
-              "name": "unknown"
+              "name": "unknown",
+              "description": "回報效果未知；停止後續寫入，待重新核對。"
             }
           ]
         },
@@ -355,7 +380,8 @@
               "id": "S001",
               "kind": "entry",
               "inputs": {},
-              "next": "S002"
+              "next": "S002",
+              "description": "取得 Issue 集合。此流程不接收額外參數。"
             },
             {
               "id": "S002",
@@ -363,7 +389,8 @@
               "result": "DONE",
               "value": {
                 "collection": "D003"
-              }
+              },
+              "description": "回傳有效 Issue 集合，不變更資料。"
             }
           ]
         }
@@ -377,7 +404,8 @@
         "require": {
           "nonblank": "$input.content"
         },
-        "operation": "F003"
+        "operation": "F003",
+        "description": "Feedback 內容去除首尾空白後不可為空。"
       },
       {
         "id": "C004",
@@ -391,7 +419,8 @@
               "nonblank": "$input.content"
             }
           ]
-        }
+        },
+        "description": "Issue 標題與內容皆不可空白。"
       },
       {
         "id": "C005",
@@ -405,7 +434,8 @@
               "nonblank": "$input.content"
             }
           ]
-        }
+        },
+        "description": "修訂 Issue 時，標題與內容皆不可空白。"
       },
       {
         "id": "C006",
@@ -415,7 +445,8 @@
             "$input.confirmed",
             true
           ]
-        }
+        },
+        "description": "刪除 Feedback 前，呼叫者須傳入 confirmed=true。"
       },
       {
         "id": "C007",
@@ -425,11 +456,13 @@
             "$input.confirmed",
             true
           ]
-        }
+        },
+        "description": "刪除 Issue 前，呼叫者須傳入 confirmed=true。"
       }
     ]
   },
   "modes": {
     "Standard": {}
-  }
+  },
+  "description": "Feedback 保存原始意見，Issue 保存統整後的主題。統整與清除的語意確認由執行者提供。"
 }

@@ -28,7 +28,8 @@
               "REPLAN"
             ]
           }
-        }
+        },
+        "description": "可獨立執行的工作單位，包含目的、工作 Type、生命狀態及可選備註。"
       },
       {
         "id": "D005",
@@ -42,7 +43,8 @@
               "DONE"
             ]
           }
-        }
+        },
+        "description": "可關聯至 Task 或 Target 的檢核項目；DONE 表示已被判定完成，目前允許重開。"
       }
     ],
     "relations": [
@@ -51,14 +53,16 @@
         "from": "D004",
         "to": "D004",
         "from_card": "0..*",
-        "to_card": "0..*"
+        "to_card": "0..*",
+        "description": "由 Task 指向其前置 Task；啟動時檢查所有前置 Task 是否完成。"
       },
       {
         "id": "R002",
         "from": "D004",
         "to": "D005",
         "from_card": "0..*",
-        "to_card": "0..*"
+        "to_card": "0..*",
+        "description": "將 Task 與其 Check 關聯；同一 Check 可供多個 Task 使用。"
       }
     ]
   },
@@ -69,12 +73,14 @@
       "end": [
         "F020",
         "F021"
-      ]
+      ],
+      "description": "Task 的建立及狀態轉移由 Function 推導。終點由 end 所列 Function 指定。"
     },
     {
       "element": "D005",
       "state": "state",
-      "end": []
+      "end": [],
+      "description": "Check 的建立及狀態轉移由 Function 推導。目前未指定生命終點。"
     }
   ],
   "function": {
@@ -100,7 +106,8 @@
                   ]
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "建立 Task。提供 Task ID、目的與 Type。"
             },
             {
               "id": "S002",
@@ -120,15 +127,18 @@
                   }
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "建立 PENDING Task，note 初始為 null。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "建立 Task的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "建立 Task。"
       },
       {
         "id": "F011",
@@ -153,7 +163,8 @@
                   ]
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "修訂 Task。指定 Task，並提供新的目的與 Type。"
             },
             {
               "id": "S002",
@@ -172,15 +183,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "僅在 Task 為 PENDING 且目的非空白時更新目的與 Type。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "修訂 Task的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "修訂 Task。"
       },
       {
         "id": "F012",
@@ -199,7 +213,8 @@
                   "ref": "D004"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "建立 Task 依賴。指定 Task 與其前置 Task。"
             },
             {
               "id": "S002",
@@ -213,15 +228,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "將兩個 Task 連至依賴關係；須符合 PENDING、不同物件及無循環限制。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "建立 Task 依賴的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "建立 Task 依賴。"
       },
       {
         "id": "F013",
@@ -240,7 +258,8 @@
                   "ref": "D004"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "移除 Task 依賴。指定 Task 與前置 Task。"
             },
             {
               "id": "S002",
@@ -254,15 +273,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "在 Task 為 PENDING 時解除指定依賴。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "移除 Task 依賴的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "移除 Task 依賴。"
       },
       {
         "id": "F014",
@@ -277,7 +299,8 @@
                 "id": "ID",
                 "title": "Text"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "建立 Check。提供 Check ID 與標題。"
             },
             {
               "id": "S002",
@@ -295,15 +318,18 @@
                   }
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "建立狀態為 OPEN 的 Check。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "建立 Check的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "建立 Check。"
       },
       {
         "id": "F015",
@@ -322,7 +348,8 @@
                   "ref": "D005"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "連結 Task 與 Check。指定 Task 與 Check。"
             },
             {
               "id": "S002",
@@ -336,15 +363,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "建立兩者的關聯；此 Function 本身未限制 Task 狀態。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "連結 Task 與 Check的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "連結 Task 與 Check。"
       },
       {
         "id": "F016",
@@ -363,7 +393,8 @@
                   "ref": "D005"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "解除 Task 與 Check 的連結。指定 Task 與 Check。"
             },
             {
               "id": "S002",
@@ -377,15 +408,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "移除指定關聯；此 Function 本身未限制 Task 狀態。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "解除 Task 與 Check 的連結的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "解除 Task 與 Check 的連結。"
       },
       {
         "id": "F017",
@@ -402,7 +436,8 @@
                   "ref": "D005"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "完成 Check。指定 Check。"
             },
             {
               "id": "S002",
@@ -415,12 +450,14 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "在 Check 為 OPEN 時設為 DONE；實際驗證依據由執行者提供判斷。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "完成 Check的 Function 呼叫結束。"
             }
           ]
         }
@@ -439,7 +476,8 @@
                   "ref": "D005"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "重開 Check。指定 Check。"
             },
             {
               "id": "S002",
@@ -452,15 +490,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "在 Check 為 DONE 時設回 OPEN；目前未定義重開原因。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "重開 Check的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "重開 Check。"
       },
       {
         "id": "F019",
@@ -476,7 +517,8 @@
                   "ref": "D004"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "啟動 Task。指定 Task。"
             },
             {
               "id": "S002",
@@ -489,15 +531,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "確認 Task 為 PENDING 且前置 Task 皆為 DONE 後，設為 ACTIVE。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "啟動 Task的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "啟動 Task。"
       },
       {
         "id": "F020",
@@ -517,7 +562,8 @@
                   "optional": "Text"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "完成 Task。指定 Task，並可提供 note。"
             },
             {
               "id": "S002",
@@ -536,15 +582,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "在 Task 為 ACTIVE 且關聯 Check 皆為 DONE 時，設為 DONE 並寫入 note。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "完成 Task的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "完成 Task。"
       },
       {
         "id": "F021",
@@ -561,7 +610,8 @@
                 },
                 "note": "Text"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "終止 Task。指定 Task 並提供終止原因。"
             },
             {
               "id": "S002",
@@ -580,15 +630,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "在 Task 為 PENDING 或 ACTIVE 且原因非空白時，設為 TERMINATED 並保存原因。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "終止 Task的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "終止 Task。"
       },
       {
         "id": "F022",
@@ -604,7 +657,8 @@
                   "ref": "D001"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "清除 Task。指定 Project。"
             },
             {
               "id": "S002",
@@ -614,15 +668,18 @@
                   "delete_all": "D004"
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "Project 為 CLOSED 時刪除 D004 的全部實例；目前未依 Task 狀態篩選。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "清除 Task的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "清除 Task。"
       },
       {
         "id": "F023",
@@ -636,7 +693,8 @@
               "inputs": {
                 "purpose": "Text"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "提供本次重新規劃的目的。"
             },
             {
               "id": "S002",
@@ -654,7 +712,8 @@
               "name": "read",
               "allowed": [
                 "F009"
-              ]
+              ],
+              "description": "讀取 Project、Task、Check、依賴與 Issue 的有效集合；Issue 僅在重新規劃時納入工作判斷。"
             },
             {
               "id": "S003",
@@ -664,7 +723,8 @@
                 "done": "S006",
                 "blocked": "S007"
               },
-              "name": "decide"
+              "name": "decide",
+              "description": "依目的與現況決定調整、維持或阻塞。何種結果足以完成需由執行者判定。"
             },
             {
               "id": "S004",
@@ -695,7 +755,8 @@
                   ]
                 }
               },
-              "name": "apply"
+              "name": "apply",
+              "description": "依需求呼叫 Task、依賴及 Check 操作後重新讀取。link／unlink Check 的條件引用 $t，但本流程未宣告該綁定，需釐清呼叫參數。"
             },
             {
               "id": "S005",
@@ -713,25 +774,29 @@
                 "D003"
               ],
               "scope": "effective",
-              "name": "refresh"
+              "name": "refresh",
+              "description": "重新讀取以核對失敗效果；已知時重新判斷，未知時停止寫入。"
             },
             {
               "id": "S006",
               "kind": "end",
               "result": "DONE",
-              "name": "done"
+              "name": "done",
+              "description": "回報規劃完成，也可保留原計畫；不代表所有 Task 已執行。"
             },
             {
               "id": "S007",
               "kind": "end",
               "result": "BLOCKED",
-              "name": "blocked"
+              "name": "blocked",
+              "description": "回報無法完成規劃的阻塞。"
             },
             {
               "id": "S008",
               "kind": "end",
               "result": "UNKNOWN",
-              "name": "unknown"
+              "name": "unknown",
+              "description": "回報規劃操作效果未知，等待核對。"
             }
           ]
         },
@@ -753,7 +818,8 @@
                   "ref": "D004"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "指定目前 ACTIVE 的 Task；入口另可由 Task ID 依狀態先啟動或接續。"
             },
             {
               "id": "S002",
@@ -766,12 +832,13 @@
               ],
               "scope": "effective",
               "next": "S003",
-              "name": "read"
+              "name": "read",
+              "description": "讀取該 Task、Check、依賴及關聯的有效資料。"
             },
             {
               "id": "S003",
               "kind": "decision",
-              "description": "依 ACTIVE Task 的主要 Type 選擇工作方法。",
+              "description": "依 ACTIVE Task 的主要 Type 選擇工作方法。 依 Task Type 選擇研究、實作、統整或重新規劃；不合法狀態進入阻塞。",
               "branches": {
                 "RESEARCH": "S004",
                 "IMPLEMENTATION": "S005",
@@ -784,7 +851,7 @@
             {
               "id": "S004",
               "kind": "decision",
-              "description": "依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。",
+              "description": "依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。 依 RESEARCH 步驟執行研究；仍需工作時繼續，交付充分時進入核對，受阻時停止。具體證據由執行者取得。",
               "branches": {
                 "more": "S004",
                 "ready": "S008",
@@ -795,7 +862,7 @@
             {
               "id": "S005",
               "kind": "decision",
-              "description": "依 task_types.IMPLEMENTATION 執行合法修改及驗證。",
+              "description": "依 task_types.IMPLEMENTATION 執行合法修改及驗證。 依 IMPLEMENTATION 步驟執行已確定的變更及驗證；依現況選擇繼續、核對或阻塞。",
               "branches": {
                 "more": "S005",
                 "ready": "S008",
@@ -811,7 +878,8 @@
               ],
               "success": "S008",
               "failure": "S014",
-              "name": "reconcile"
+              "name": "reconcile",
+              "description": "呼叫 integrate 統整 Feedback 與 Issue；成功後核對原 Task，失敗則進入未知處理。"
             },
             {
               "id": "S007",
@@ -821,7 +889,8 @@
               ],
               "success": "S008",
               "failure": "S014",
-              "name": "replan"
+              "name": "replan",
+              "description": "呼叫 plan 重新規劃；成功後核對原 Task，失敗則進入未知處理。呼叫時 purpose 的具體綁定需由執行者提供。"
             },
             {
               "id": "S008",
@@ -834,12 +903,13 @@
               ],
               "scope": "effective",
               "next": "S009",
-              "name": "verify"
+              "name": "verify",
+              "description": "重新讀取 Task、Check 與依賴，核對本次交付及效果。"
             },
             {
               "id": "S009",
               "kind": "decision",
-              "description": "核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。",
+              "description": "核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。 依交付證據選擇補做、完成已驗證的 Check、通過或阻塞。交付充分性與證據來源尚未結構化。",
               "branches": {
                 "pass": "S011",
                 "more": "S003",
@@ -852,7 +922,7 @@
               "id": "S010",
               "kind": "call",
               "name": "check",
-              "description": "呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。",
+              "description": "呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。 只呼叫目前 Task 關聯且已驗證的 Check 的 complete；成功後重新讀取。關聯條件可檢查，驗證證據仍需執行者提供。",
               "allowed": [
                 "F017"
               ],
@@ -894,25 +964,29 @@
                     "$t"
                   ]
                 }
-              }
+              },
+              "description": "在核對通過後呼叫目前 Task 的 complete；Task 狀態與 Check 條件由 Constraint 再次檢查。"
             },
             {
               "id": "S012",
               "kind": "end",
               "result": "DONE",
-              "name": "done"
+              "name": "done",
+              "description": "回報本次 Task 執行完成。"
             },
             {
               "id": "S013",
               "kind": "end",
               "result": "BLOCKED",
-              "name": "blocked"
+              "name": "blocked",
+              "description": "回報阻塞，保留目前 Task 狀態以便接續。"
             },
             {
               "id": "S014",
               "kind": "end",
               "result": "UNKNOWN",
-              "name": "unknown"
+              "name": "unknown",
+              "description": "回報效果未知；停止寫入並核對已提交的效果。"
             }
           ]
         }
@@ -942,14 +1016,16 @@
         "require": {
           "acyclic": "R001"
         },
-        "scope": "all"
+        "scope": "all",
+        "description": "所有 Task 依賴關係必須無循環。"
       },
       {
         "id": "C009",
         "operation": "F010",
         "require": {
           "nonblank": "$input.purpose"
-        }
+        },
+        "description": "新 Task 的目的不可空白。"
       },
       {
         "id": "C010",
@@ -966,7 +1042,8 @@
               "nonblank": "$input.purpose"
             }
           ]
-        }
+        },
+        "description": "僅能修訂 PENDING Task，且新目的不可空白。"
       },
       {
         "id": "C011",
@@ -986,7 +1063,8 @@
               ]
             }
           ]
-        }
+        },
+        "description": "僅能為 PENDING Task 新增依賴，且不可依賴自身。"
       },
       {
         "id": "C012",
@@ -996,7 +1074,8 @@
             "$t.state",
             "PENDING"
           ]
-        }
+        },
+        "description": "僅能從 PENDING Task 解除依賴。"
       },
       {
         "id": "C013",
@@ -1022,7 +1101,8 @@
               }
             }
           ]
-        }
+        },
+        "description": "啟動時 Task 必須為 PENDING，且所有前置 Task 都為 DONE。"
       },
       {
         "id": "C014",
@@ -1048,7 +1128,8 @@
               }
             }
           ]
-        }
+        },
+        "description": "完成時 Task 必須為 ACTIVE，且所有關聯 Check 都為 DONE；空集合依 L1 為真。"
       },
       {
         "id": "C015",
@@ -1075,7 +1156,8 @@
               "nonblank": "$input.note"
             }
           ]
-        }
+        },
+        "description": "僅能終止 PENDING 或 ACTIVE Task，並須提供非空白原因。"
       },
       {
         "id": "C016",
@@ -1085,7 +1167,8 @@
             "$c.state",
             "OPEN"
           ]
-        }
+        },
+        "description": "僅能將 OPEN Check 設為 DONE。"
       },
       {
         "id": "C017",
@@ -1095,7 +1178,8 @@
             "$c.state",
             "DONE"
           ]
-        }
+        },
+        "description": "僅能將 DONE Check 設回 OPEN；目前無原因欄位。"
       },
       {
         "id": "C018",
@@ -1105,14 +1189,16 @@
             "$p.state",
             "CLOSED"
           ]
-        }
+        },
+        "description": "清除 Task 前指定 Project 必須為 CLOSED；未依 Task 狀態篩選。"
       },
       {
         "id": "C019",
         "operation": "F023",
         "require": {
           "nonblank": "$input.purpose"
-        }
+        },
+        "description": "重新規劃的目的不可空白。"
       },
       {
         "id": "C020",
@@ -1122,7 +1208,8 @@
             "$t.state",
             "ACTIVE"
           ]
-        }
+        },
+        "description": "執行流程僅接受 ACTIVE Task。"
       }
     ]
   },
@@ -1170,5 +1257,6 @@
         "核對規劃結果"
       ]
     }
-  }
+  },
+  "description": "Plan 管理 Task、Check、依賴及四種工作 Type。執行時依 Task Type 選擇流程。"
 }

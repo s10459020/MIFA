@@ -74,5 +74,12 @@
     "end": "end 明確指定終止生命流程的 Function。狀態可重開時不列為終點。資料清除只有被指定為 end 時才構成生命終點。",
     "transitions": "中間轉移由 Function 對生命狀態的寫入與 Constraint 推導。狀態值取自 Definition。生命流程不另存轉移或其他 Function 清單。",
     "presentation": "由上至下呈現。實心圓為起點，空心圓為終點。未定義終點時不繪製終點。轉移仍受 Function 與 Constraint 限制。"
+  },
+  "description_rules": {
+    "purpose": "description 說明元件與流程步驟的意圖、輸入、效果及分支意義。描述不取代型別、效果、轉移與 Constraint 的可檢查規則。",
+    "l1": "L1 定義欄位、作用範圍與合法性判定方式，包括輸入綁定、呼叫、提交及未知效果處理。",
+    "l2": "L2 定義各模組的 Element、Relation、Lifecycle、Function、Constraint 與 Mode。每一步說明其目的與分支；准入與狀態轉移須由結構化規則表達。",
+    "l3": "L3 提供具體實例、輸入、選擇、驗證證據與執行結果。執行者依 L2 判斷合法性；L3 不得自行改寫 L1／L2 的限制。",
+    "gaps": "描述發現的綁定或判定缺口須另行修正規則。缺少必要資訊或效果未知時，不以描述猜測合法性。"
   }
 }

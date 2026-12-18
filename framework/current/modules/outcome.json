@@ -9,7 +9,8 @@
         "attrs": {
           "id": "ID",
           "title": "Text"
-        }
+        },
+        "description": "一組 Target 的評估面向，用於彙整加權進度。"
       },
       {
         "id": "D007",
@@ -24,7 +25,8 @@
               "DONE"
             ]
           }
-        }
+        },
+        "description": "Aspect 下具有判定標準與正整數權重的成果項目，狀態可重開。"
       }
     ],
     "relations": [
@@ -33,26 +35,30 @@
         "from": "D006",
         "to": "D007",
         "from_card": "1..1",
-        "to_card": "0..*"
+        "to_card": "0..*",
+        "description": "將 Aspect 與 Target 關聯；建立 Target 時連至指定 Aspect。"
       },
       {
         "id": "R004",
         "from": "D007",
         "to": "D005",
         "from_card": "0..*",
-        "to_card": "0..*"
+        "to_card": "0..*",
+        "description": "將 Target 與 Check 關聯，供 Verified 認列時檢查。"
       }
     ]
   },
   "lifecycle": [
     {
       "element": "D006",
-      "end": []
+      "end": [],
+      "description": "Aspect 的建立及狀態轉移由 Function 推導。目前未指定生命終點。"
     },
     {
       "element": "D007",
       "state": "state",
-      "end": []
+      "end": [],
+      "description": "Target 的建立及狀態轉移由 Function 推導。目前未指定生命終點。"
     }
   ],
   "function": {
@@ -70,7 +76,8 @@
                 "id": "ID",
                 "title": "Text"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "建立 Aspect。提供 Aspect ID 與標題。"
             },
             {
               "id": "S002",
@@ -87,15 +94,18 @@
                   }
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "建立 Aspect。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "建立 Aspect的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "建立 Aspect。"
       },
       {
         "id": "F026",
@@ -114,7 +124,8 @@
                 "criteria": "Text",
                 "weight": "PositiveInt"
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "建立 Target。指定 Aspect，並提供 Target ID、判定標準與權重。"
             },
             {
               "id": "S002",
@@ -140,15 +151,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "建立 OPEN Target，並將它連結至指定 Aspect。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "建立 Target的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "建立 Target。"
       },
       {
         "id": "F027",
@@ -167,7 +181,8 @@
                   "ref": "D005"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "登錄 Target 的 Check。指定 Target 與 Check。"
             },
             {
               "id": "S002",
@@ -181,15 +196,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "僅在 Target 為 OPEN 時建立 R004 關聯。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "登錄 Target 的 Check的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "登錄 Target 的 Check。"
       },
       {
         "id": "F028",
@@ -208,7 +226,8 @@
                   "ref": "D005"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "解除 Target 的 Check。指定 Target 與 Check。"
             },
             {
               "id": "S002",
@@ -222,15 +241,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "僅在 Target 為 OPEN 時解除 R004 關聯。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "解除 Target 的 Check的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "解除 Target 的 Check。"
       },
       {
         "id": "F029",
@@ -246,7 +268,8 @@
                   "ref": "D007"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "認列 Target。指定 Target。"
             },
             {
               "id": "S002",
@@ -259,15 +282,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "在 Target 為 OPEN 且有效限制通過後設為 DONE；Verified 模式另檢查關聯 Check。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "認列 Target的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "認列 Target。"
       },
       {
         "id": "F030",
@@ -283,7 +309,8 @@
                   "ref": "D007"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "重開 Target。指定 Target。"
             },
             {
               "id": "S002",
@@ -296,15 +323,18 @@
                   ]
                 }
               ],
-              "next": "S003"
+              "next": "S003",
+              "description": "在 Target 為 DONE 時設回 OPEN。"
             },
             {
               "id": "S003",
               "kind": "end",
-              "result": "DONE"
+              "result": "DONE",
+              "description": "重開 Target的 Function 呼叫結束。"
             }
           ]
-        }
+        },
+        "description": "重開 Target。"
       },
       {
         "id": "F031",
@@ -320,7 +350,8 @@
                   "ref": "D006"
                 }
               },
-              "next": "S002"
+              "next": "S002",
+              "description": "計算 Aspect 進度。指定 Aspect。"
             },
             {
               "id": "S002",
@@ -349,10 +380,12 @@
                     }
                   }
                 }
-              }
+              },
+              "description": "回傳 Aspect 的已完成 Target 權重占比；總權重為零時回傳 null。"
             }
           ]
-        }
+        },
+        "description": "計算 Aspect 進度。"
       }
     ]
   },
@@ -366,7 +399,8 @@
             "$t.state",
             "OPEN"
           ]
-        }
+        },
+        "description": "僅能認列 OPEN Target。"
       },
       {
         "id": "C022",
@@ -376,7 +410,8 @@
             "$t.state",
             "DONE"
           ]
-        }
+        },
+        "description": "僅能重開 DONE Target。"
       },
       {
         "id": "C023",
@@ -391,7 +426,8 @@
             },
             1
           ]
-        }
+        },
+        "description": "認列 Target 時至少須關聯一個 Check；是否啟用取決於 Mode。"
       },
       {
         "id": "C024",
@@ -407,7 +443,8 @@
               ]
             }
           }
-        }
+        },
+        "description": "認列 Target 時所有關聯 Check 均須為 DONE；是否啟用取決於 Mode。"
       },
       {
         "id": "C025",
@@ -417,7 +454,8 @@
             "$t.state",
             "OPEN"
           ]
-        }
+        },
+        "description": "僅能為 OPEN Target 登錄 Check。"
       },
       {
         "id": "C026",
@@ -427,7 +465,8 @@
             "$t.state",
             "OPEN"
           ]
-        }
+        },
+        "description": "僅能從 OPEN Target 解除 Check。"
       }
     ]
   },
@@ -440,5 +479,6 @@
       "C023": true,
       "C024": true
     }
-  }
+  },
+  "description": "Outcome 管理 Aspect、Target 與 Check 關聯。Basic 不要求 Check；Verified 在認列時檢查關聯 Check。"
 }

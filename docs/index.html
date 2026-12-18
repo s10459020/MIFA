@@ -17,7 +17,7 @@
 <header><strong>MIFA 規範閱讀器</strong><span id="version"></span></header>
 <nav id="modules" aria-label="模組導覽"></nav>
 <main id="main">載入規範中…</main>
-<dialog id="detail"><div class="dialoghead"><strong id="detail-title"></strong><button id="close">關閉</button></div><pre id="detail-body"></pre></dialog>
+<dialog id="detail"><div class="dialoghead"><strong id="detail-title"></strong><button id="close">關閉</button></div><p id="detail-description" hidden></p><pre id="detail-body"></pre></dialog>
 <dialog id="flow-dialog" class="flow-dialog"><div class="flow-nav"><button id="flow-back">返回</button><span id="flow-path" class="flow-path"></span><button id="flow-close">關閉</button></div><div id="flow-body"></div></dialog>
 <script type="module">
 const $=s=>document.querySelector(s);
@@ -28,6 +28,7 @@ let modules=[],principles,selected=-1,tab='definition',serial=0;
 const operations=new Map(),elements=new Map(),definitions=new Map();
 function inspect(id,value){
  $('#detail-title').textContent=id;
+ const description=$('#detail-description');description.textContent=value?.description||'';description.hidden=!description.textContent;
  $('#detail-body').textContent=pretty(value)??String(value);
  $('#detail').showModal();
 }
@@ -189,7 +190,14 @@ function flowModel(f,trail){
 }
 function renderOperation(host,f,m,trail=[f.id]){
  const s=section(f.name);host.append(s);
+ if(f.description)s.append(el('p','',f.description));
  draw(s,flowModel(f,trail));
+ const notes=el('details','subflow');notes.append(el('summary','','步驟說明'));
+ const list=el('ol');
+ for(const step of arr(f.flow?.steps)){
+  const item=el('li');item.append(el('strong','',step.name||step.kind),el('p','',step.description||'尚無說明。'));list.append(item);
+ }
+ notes.append(list);s.append(notes);
  s.append(raw('完整定義',f));
  const rules=modules.flatMap(x=>arr(x.constraint?.rules)).filter(r=>r.operation===f.id);
  if(rules.length)s.append(raw('Constraint',rules));
