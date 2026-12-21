@@ -6,7 +6,7 @@ new vm.Script(js);
 const ctx=vm.createContext({console,URL});
 vm.runInContext(js,ctx);
 ctx.p=JSON.parse(fs.readFileSync(root+'/framework/current/principles.json'));
-ctx.ms=ctx.p.modules.map(f=>JSON.parse(fs.readFileSync(root+'/framework/current/'+f)));
+ctx.ms=fs.readdirSync(root+'/framework/current/modules').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(root+'/framework/current/modules/'+f)));
 ctx.sc=JSON.parse(fs.readFileSync(root+'/framework/current/l1.schema.json'));
 vm.runInContext('principles=p;schema=sc;mods=ms;indexAll();',ctx);
 const run=s=>vm.runInContext(s,ctx);
@@ -33,7 +33,7 @@ assert.deepEqual(JSON.parse(run('JSON.stringify(stateGuard({or:[{eq:["$t.state",
 assert(run("fields({a:'<script>'})").includes('&lt;script&gt;'));
 assert(run('architecture()').includes('套件依賴'));
 const l1=run('l1View()');
-assert(l1.includes('representation') && l1.includes('execution'));
+assert(l1.includes('execution.order'));
 assert(l1.includes('類別圖'));
 assert(l1.includes('execution.order') && l1.includes('<svg'));
 assert(run("pointer(schema,'#/$defs/signature').type")==='object');

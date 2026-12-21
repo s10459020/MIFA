@@ -1,3 +1,4 @@
+from l1_source import load_projection
 """Regression checks for compact signatures and affected example operations."""
 import copy
 import json
@@ -33,7 +34,7 @@ def legacy_bind(sig, value):
 class MinimalRules(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.l1 = json.loads((CURRENT / "principles.json").read_text())
+        cls.l1 = load_projection(CURRENT)
         cls.modules = [json.loads((CURRENT / f).read_text()) for f in cls.l1["modules"]]
         cls.ops = {o["id"]: o for m in cls.modules for o in m["function"]["operations"]}
         cls.rules = [c for m in cls.modules for c in m["constraint"]["rules"]]

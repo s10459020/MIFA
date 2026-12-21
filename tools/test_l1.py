@@ -18,8 +18,11 @@ class L1Tests(unittest.TestCase):
     def test_invalid_l1(self):
         for mutate in [
             lambda d: d.update(zero_rule={}),
-            lambda d: d.pop("structure"),
-            lambda d: d["structure"].append("Definition"),
+            lambda d: d.pop("execution"),
+            lambda d: d.update(version="0.1.12"),
+            lambda d: d.update(status="active"),
+            lambda d: d.update(modules=[]),
+            lambda d: d.update(structure=[]),
             lambda d: d.update(mode_rules={}),
             lambda d: d.update(progress="L2 only"),
             lambda d: d.update(scope="L2 only"),

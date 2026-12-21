@@ -1,3 +1,4 @@
+from l1_source import load_projection
 import copy
 import json
 import tempfile
@@ -10,7 +11,7 @@ from validate_links import validate_links, validate_module_sections
 class ModuleResponsibility(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.l1 = json.loads((CURRENT / 'principles.json').read_text())
+        cls.l1 = load_projection(CURRENT)
         cls.schema = json.loads(BASELINE.read_text())
         cls.modules = [json.loads((CURRENT / f).read_text()) for f in cls.l1['modules']]
 

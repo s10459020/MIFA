@@ -1,3 +1,4 @@
+from l1_source import load_projection
 """Check L1 signatures against the notation used by the current L2 modules."""
 import copy
 import json
@@ -10,7 +11,7 @@ from signature_rules import bind_arguments
 class RuleStructure(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.l1 = json.loads((CURRENT / "principles.json").read_text())
+        cls.l1 = load_projection(CURRENT)
         cls.schema = json.loads(BASELINE.read_text())
         cls.modules = [json.loads((CURRENT / p).read_text()) for p in cls.l1["modules"]]
         cls.elements = {e["id"]: e for m in cls.modules for e in m["definition"]["elements"]}

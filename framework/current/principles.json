@@ -1,17 +1,4 @@
 {
-  "version": "0.1.11",
-  "status": "正式規範",
-  "modules": [
-    "modules/project.json",
-    "modules/feedback.json",
-    "modules/plan.json",
-    "modules/outcome.json"
-  ],
-  "structure": [
-    "Definition",
-    "Function",
-    "Constraint"
-  ],
   "inheritance": {
     "parent": {
       "root": "empty_list",
@@ -47,156 +34,217 @@
   "expressions": {
     "eq": {
       "form": "array",
-      "inputs": {
-        "left": "Value",
-        "right": "Value"
-      },
       "returns": "Bool",
       "description": "兩值相等。",
-      "order": [
-        "left",
-        "right"
+      "parameters": [
+        {
+          "name": "left",
+          "type": "Value"
+        },
+        {
+          "name": "right",
+          "type": "Value"
+        }
       ]
     },
     "ne": {
       "form": "array",
-      "inputs": {
-        "left": "Value",
-        "right": "Value"
-      },
       "returns": "Bool",
       "description": "兩值不相等。",
-      "order": [
-        "left",
-        "right"
+      "parameters": [
+        {
+          "name": "left",
+          "type": "Value"
+        },
+        {
+          "name": "right",
+          "type": "Value"
+        }
       ]
     },
     "and": {
       "form": "array",
-      "inputs": {
-        "items": "BoolList"
-      },
       "returns": "Bool",
       "description": "所有條件皆真。",
-      "order": [
-        "items"
+      "parameters": [
+        {
+          "name": "items",
+          "type": "BoolList"
+        }
       ]
     },
     "or": {
       "form": "array",
-      "inputs": {
-        "items": "BoolList"
-      },
       "returns": "Bool",
       "description": "至少一個條件為真。",
-      "order": [
-        "items"
+      "parameters": [
+        {
+          "name": "items",
+          "type": "BoolList"
+        }
       ]
     },
     "gte": {
       "form": "array",
-      "inputs": {
-        "left": "Number",
-        "right": "Number"
-      },
       "returns": "Bool",
       "description": "左值大於等於右值。",
-      "order": [
-        "left",
-        "right"
+      "parameters": [
+        {
+          "name": "left",
+          "type": "Number"
+        },
+        {
+          "name": "right",
+          "type": "Number"
+        }
       ]
     },
     "all": {
       "form": "record",
-      "inputs": {
-        "relation": "RelationRef",
-        "from": "InstanceRef",
-        "where": "BoolExpression"
-      },
       "returns": "Bool",
-      "description": "逐一檢查關係終點；空集合為真。"
+      "description": "逐一檢查關係終點；空集合為真。",
+      "parameters": [
+        {
+          "name": "relation",
+          "type": "RelationRef"
+        },
+        {
+          "name": "from",
+          "type": "InstanceRef"
+        },
+        {
+          "name": "where",
+          "type": "BoolExpression"
+        }
+      ]
     },
     "count": {
       "form": "record",
-      "inputs": {
-        "relation": "RelationRef",
-        "from": "InstanceRef"
-      },
       "returns": "Number",
-      "description": "計算來源的連結數。"
+      "description": "計算來源的連結數。",
+      "parameters": [
+        {
+          "name": "relation",
+          "type": "RelationRef"
+        },
+        {
+          "name": "from",
+          "type": "InstanceRef"
+        }
+      ]
     },
     "size": {
       "form": "value",
-      "inputs": {
-        "element": "ElementRef"
-      },
       "returns": "Number",
-      "description": "計算指定型別的實例數。"
+      "description": "計算指定型別的實例數。",
+      "parameters": [
+        {
+          "name": "element",
+          "type": "ElementRef"
+        }
+      ]
     },
     "unique": {
       "form": "value",
-      "inputs": {
-        "element": "ElementRef"
-      },
       "returns": "Bool",
-      "description": "指定型別的實例 ID 互異。"
+      "description": "指定型別的實例 ID 互異。",
+      "parameters": [
+        {
+          "name": "element",
+          "type": "ElementRef"
+        }
+      ]
     },
     "acyclic": {
       "form": "value",
-      "inputs": {
-        "relation": "RelationRef"
-      },
       "returns": "Bool",
-      "description": "指定有向關係無循環。"
+      "description": "指定有向關係無循環。",
+      "parameters": [
+        {
+          "name": "relation",
+          "type": "RelationRef"
+        }
+      ]
     },
     "nonblank": {
       "form": "value",
-      "inputs": {
-        "value": "TextExpression"
-      },
       "returns": "Bool",
-      "description": "去除首尾空白後長度大於零。"
+      "description": "去除首尾空白後長度大於零。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "TextExpression"
+        }
+      ]
     },
     "sum": {
       "form": "record",
-      "inputs": {
-        "relation": "RelationRef",
-        "from": "InstanceRef",
-        "attribute": "FieldName",
-        "where": "BoolExpression"
-      },
-      "optional": [
-        "where"
-      ],
       "returns": "Number",
-      "description": "加總符合條件的終點屬性；空集合為 0。"
+      "description": "加總符合條件的終點屬性；空集合為 0。",
+      "parameters": [
+        {
+          "name": "relation",
+          "type": "RelationRef"
+        },
+        {
+          "name": "from",
+          "type": "InstanceRef"
+        },
+        {
+          "name": "attribute",
+          "type": "FieldName"
+        },
+        {
+          "name": "where",
+          "type": "BoolExpression",
+          "optional": true
+        }
+      ]
     },
     "percent": {
       "form": "record",
-      "inputs": {
-        "part": "Number",
-        "total": "Number"
-      },
       "returns": "NumberOrNull",
-      "description": "100 × part / total；分母為 0 時回傳 null。"
+      "description": "100 × part / total；分母為 0 時回傳 null。",
+      "parameters": [
+        {
+          "name": "part",
+          "type": "Number"
+        },
+        {
+          "name": "total",
+          "type": "Number"
+        }
+      ]
     },
     "merge": {
       "form": "record",
-      "inputs": {
-        "existing": "Value",
-        "incoming": "Value"
-      },
       "returns": "Value",
-      "description": "合併 JSON 物件文字，null 視為缺省；兩者皆缺省時回傳 null。sections 依 id 保序去重；相異內容或其他欄位衝突時拒絕；保留原欄位。"
+      "description": "合併 JSON 物件文字，null 視為缺省；兩者皆缺省時回傳 null。sections 依 id 保序去重；相異內容或其他欄位衝突時拒絕；保留原欄位。",
+      "parameters": [
+        {
+          "name": "existing",
+          "type": "Value"
+        },
+        {
+          "name": "incoming",
+          "type": "Value"
+        }
+      ]
     },
     "incoming_count": {
       "form": "record",
-      "inputs": {
-        "relation": "RelationRef",
-        "to": "InstanceRef"
-      },
       "returns": "Number",
-      "description": "計算指向指定實例的有效連結數。"
+      "description": "計算指向指定實例的有效連結數。",
+      "parameters": [
+        {
+          "name": "relation",
+          "type": "RelationRef"
+        },
+        {
+          "name": "to",
+          "type": "InstanceRef"
+        }
+      ]
     }
   },
   "values": {
@@ -214,79 +262,104 @@
     },
     "forms": {
       "value": "單一參數對應 inputs 唯一欄位。",
-      "array": "依 order 對應位置；單一 BoolList 參數接收整個運算陣列。",
+      "array": "依 parameters 宣告順序對應位置；單一 BoolList 參數接收整個運算陣列。",
       "record": "依 inputs 名稱對應欄位。簽章省略 optional 表示無可省略參數。"
     }
   },
   "effects": {
     "create": {
       "form": "record",
-      "inputs": {
-        "type": "ElementRef",
-        "attrs": "AttributeValues",
-        "as": "BindingName"
-      },
       "returns": "Binding",
-      "description": "建立實例並綁定；重複 ID 拒絕。"
+      "description": "建立實例並綁定；重複 ID 拒絕。",
+      "parameters": [
+        {
+          "name": "type",
+          "type": "ElementRef"
+        },
+        {
+          "name": "attrs",
+          "type": "AttributeValues"
+        },
+        {
+          "name": "as",
+          "type": "BindingName"
+        }
+      ]
     },
     "set": {
       "form": "array",
-      "inputs": {
-        "target": "AttributeRef",
-        "value": "Value"
-      },
       "returns": "Effect",
       "description": "以求值結果更新指定屬性。",
-      "order": [
-        "target",
-        "value"
+      "parameters": [
+        {
+          "name": "target",
+          "type": "AttributeRef"
+        },
+        {
+          "name": "value",
+          "type": "Value"
+        }
       ]
     },
     "link": {
       "form": "array",
-      "inputs": {
-        "relation": "RelationRef",
-        "from": "InstanceRef",
-        "to": "InstanceRef"
-      },
       "returns": "Effect",
       "description": "新增指定關係，端點必須存在。",
-      "order": [
-        "relation",
-        "from",
-        "to"
+      "parameters": [
+        {
+          "name": "relation",
+          "type": "RelationRef"
+        },
+        {
+          "name": "from",
+          "type": "InstanceRef"
+        },
+        {
+          "name": "to",
+          "type": "InstanceRef"
+        }
       ]
     },
     "unlink": {
       "form": "array",
-      "inputs": {
-        "relation": "RelationRef",
-        "from": "InstanceRef",
-        "to": "InstanceRef"
-      },
       "returns": "Effect",
       "description": "移除指定關係；連結不存在時拒絕。",
-      "order": [
-        "relation",
-        "from",
-        "to"
+      "parameters": [
+        {
+          "name": "relation",
+          "type": "RelationRef"
+        },
+        {
+          "name": "from",
+          "type": "InstanceRef"
+        },
+        {
+          "name": "to",
+          "type": "InstanceRef"
+        }
       ]
     },
     "delete": {
       "form": "value",
-      "inputs": {
-        "target": "InstanceRef"
-      },
       "returns": "Effect",
-      "description": "刪除實例及其關係；必要引用須先解除。"
+      "description": "刪除實例及其關係；必要引用須先解除。",
+      "parameters": [
+        {
+          "name": "target",
+          "type": "InstanceRef"
+        }
+      ]
     },
     "delete_all": {
       "form": "value",
-      "inputs": {
-        "element": "ElementRef"
-      },
       "returns": "Effect",
-      "description": "刪除指定型別實例及其關係。"
+      "description": "刪除指定型別實例及其關係。",
+      "parameters": [
+        {
+          "name": "element",
+          "type": "ElementRef"
+        }
+      ]
     }
   },
   "types": {
@@ -310,27 +383,36 @@
     "constructors": {
       "enum": {
         "form": "value",
-        "inputs": {
-          "values": "TextList"
-        },
         "returns": "Type",
-        "description": "允許值為列舉集合。"
+        "description": "允許值為列舉集合。",
+        "parameters": [
+          {
+            "name": "values",
+            "type": "TextList"
+          }
+        ]
       },
       "optional": {
         "form": "value",
-        "inputs": {
-          "item": "Type"
-        },
         "returns": "Type",
-        "description": "缺省為 null。"
+        "description": "缺省為 null。",
+        "parameters": [
+          {
+            "name": "item",
+            "type": "Type"
+          }
+        ]
       },
       "ref": {
         "form": "value",
-        "inputs": {
-          "target": "ElementRef"
-        },
         "returns": "Type",
-        "description": "值為指定 Element 型別的實例 ID。"
+        "description": "值為指定 Element 型別的實例 ID。",
+        "parameters": [
+          {
+            "name": "target",
+            "type": "ElementRef"
+          }
+        ]
       }
     },
     "categories": {
@@ -492,44 +574,5 @@
     "responsibility": "每個模組及其功能須說明單一責任與必要性。新增或修改時審查與既有能力是否重疊；可由既有功能合法組合者優先重用。保留相似功能須說明不同責任或條件。",
     "composition": "跨模組使用須透過有效父模組的同種類引用；依實際使用宣告父模組，禁止循環。流程呼叫遵守准入、輸入與限制，flow_only 功能僅能由允許的流程呼叫。",
     "review": "驗證器拒絕未宣告模組、重複定義 ID、無效引用及循環。責任與語意重疊由審查者核對用途、輸入、效果及限制，記錄判定與理由。"
-  },
-  "representation": {
-    "standard": "UML 2.5.1",
-    "source": "MIFA JSON",
-    "structure": {
-      "module": "package",
-      "parent": "dependency",
-      "element": "class",
-      "attribute": "property",
-      "relation": "association",
-      "cardinality": "association_end"
-    },
-    "behavior": {
-      "function": "behavior",
-      "flow": "activity",
-      "effect": "action",
-      "state": "state_machine",
-      "constraint": "constraint"
-    },
-    "rules": [
-      "UML 用於呈現 MIFA 規範。JSON 與 L1 所定義的執行、引用及限制規則為唯一權威。",
-      "Element 顯示為類別，Attribute 顯示於類別內，Relation 顯示為關聯。from_card 與 to_card 分別標於對應端點。",
-      "Module 顯示為套件，parents 顯示為指向父模組的依賴。繼承依 L1 順序解析，連線僅呈現引用關係。",
-      "Function 屬於宣告模組。具 flow 的功能顯示活動、分支與呼叫；原子效果依宣告順序顯示。",
-      "具有 state 列舉的元素可顯示狀態機。轉換由建立或明確設定狀態的效果與其准入條件推導，無法推導的來源標為未知。",
-      "Constraint 保留原定作用範圍，附於對應功能或結構。讀取、呼叫與分支的細節可查閱原始定義。",
-      "圖表不得補造步驟、條件、繼承或狀態轉換。無法表示或推導的資訊須保留原文與未知標示。",
-      "具有成功與失敗等多個結果的動作可顯示衍生判斷符號，分支仍指向原宣告的節點。",
-      "L1 結構以 L1 JSON Schema 為來源。物件顯示為類別，純量屬性顯示於類別內，物件屬性及物件參照顯示為關聯。必要性與集合上下限由 Schema 推導；動態鍵保留其型別限制。",
-      "L1 執行活動僅依 execution.order 呈現成功路徑的宣告順序。未宣告的分支與狀態轉換不予推導。其他規則保留來源文字。"
-    ],
-    "meta": {
-      "source": "L1 JSON Schema",
-      "object": "class",
-      "property": "property",
-      "reference": "association",
-      "order_source": "execution.order",
-      "order": "activity"
-    }
   }
 }

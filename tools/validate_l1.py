@@ -5,6 +5,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError
 from validate_links import validate_links
+from l1_source import load_projection, module_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 CURRENT = ROOT / "framework" / "current"
@@ -30,6 +31,7 @@ def validate(instance=None):
         errors = validate_document(l1, schema)
         if errors:
             return errors
+        l1 = load_projection(CURRENT)
         errors.extend(validate_module_files(CURRENT, l1["modules"]))
         modules = []
         for source in l1["modules"]:

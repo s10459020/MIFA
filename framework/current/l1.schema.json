@@ -3,31 +3,18 @@
   "title": "MIFA L1 schema",
   "type": "object",
   "required": [
-    "version",
-    "status",
     "inheritance",
     "execution",
     "values",
     "effects",
     "types",
     "query",
-    "modules",
-    "structure",
     "expressions",
     "definition_rules",
     "input_control",
-    "module_rules",
-    "representation"
+    "module_rules"
   ],
   "properties": {
-    "version": {
-      "type": "string",
-      "minLength": 1
-    },
-    "status": {
-      "type": "string",
-      "minLength": 1
-    },
     "inheritance": {
       "type": "object",
       "properties": {
@@ -102,7 +89,8 @@
           "items": {
             "type": "string",
             "minLength": 1
-          }
+          },
+          "x-uml-activity": true
         },
         "validation": {
           "type": "array",
@@ -323,24 +311,6 @@
         "description"
       ],
       "additionalProperties": false
-    },
-    "modules": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 1,
-      "uniqueItems": true
-    },
-    "structure": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 1,
-      "uniqueItems": true
     },
     "expressions": {
       "type": "object",
@@ -878,149 +848,10 @@
         "review"
       ],
       "additionalProperties": false
-    },
-    "representation": {
-      "type": "object",
-      "properties": {
-        "standard": {
-          "type": "string",
-          "const": "UML 2.5.1"
-        },
-        "source": {
-          "type": "string",
-          "const": "MIFA JSON"
-        },
-        "structure": {
-          "type": "object",
-          "properties": {
-            "module": {
-              "type": "string",
-              "const": "package"
-            },
-            "parent": {
-              "type": "string",
-              "const": "dependency"
-            },
-            "element": {
-              "type": "string",
-              "const": "class"
-            },
-            "attribute": {
-              "type": "string",
-              "const": "property"
-            },
-            "relation": {
-              "type": "string",
-              "const": "association"
-            },
-            "cardinality": {
-              "type": "string",
-              "const": "association_end"
-            }
-          },
-          "required": [
-            "module",
-            "parent",
-            "element",
-            "attribute",
-            "relation",
-            "cardinality"
-          ],
-          "additionalProperties": false
-        },
-        "behavior": {
-          "type": "object",
-          "properties": {
-            "function": {
-              "type": "string",
-              "const": "behavior"
-            },
-            "flow": {
-              "type": "string",
-              "const": "activity"
-            },
-            "effect": {
-              "type": "string",
-              "const": "action"
-            },
-            "state": {
-              "type": "string",
-              "const": "state_machine"
-            },
-            "constraint": {
-              "type": "string",
-              "const": "constraint"
-            }
-          },
-          "required": [
-            "function",
-            "flow",
-            "effect",
-            "state",
-            "constraint"
-          ],
-          "additionalProperties": false
-        },
-        "rules": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "meta": {
-          "type": "object",
-          "properties": {
-            "source": {
-              "type": "string",
-              "const": "L1 JSON Schema"
-            },
-            "object": {
-              "type": "string",
-              "const": "class"
-            },
-            "property": {
-              "type": "string",
-              "const": "property"
-            },
-            "reference": {
-              "type": "string",
-              "const": "association"
-            },
-            "order": {
-              "type": "string",
-              "const": "activity"
-            },
-            "order_source": {
-              "type": "string",
-              "const": "execution.order"
-            }
-          },
-          "required": [
-            "source",
-            "object",
-            "property",
-            "reference",
-            "order",
-            "order_source"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "standard",
-        "source",
-        "structure",
-        "behavior",
-        "rules",
-        "meta"
-      ],
-      "additionalProperties": false
     }
   },
   "additionalProperties": false,
-  "$id": "urn:mifa:l1:schema:0.1.11",
+  "$id": "urn:mifa:l1:schema",
   "description": "以 JSON Schema Draft 2020-12 驗證 L1 的表示結構。",
   "$defs": {
     "typeToken": {
@@ -1037,20 +868,6 @@
             "record"
           ]
         },
-        "inputs": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/$defs/typeToken"
-          }
-        },
-        "optional": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "uniqueItems": true
-        },
         "returns": {
           "$ref": "#/$defs/typeToken"
         },
@@ -1058,43 +875,39 @@
           "type": "string",
           "minLength": 1
         },
-        "order": {
+        "parameters": {
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "$ref": "#/$defs/typeToken"
+              },
+              "optional": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": false
           },
-          "uniqueItems": true
+          "minItems": 1
         }
       },
       "required": [
         "form",
-        "inputs",
         "returns",
-        "description"
+        "description",
+        "parameters"
       ],
-      "additionalProperties": false,
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "form": {
-                "const": "array"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "order"
-            ]
-          },
-          "else": {
-            "properties": {
-              "order": false
-            }
-          }
-        }
-      ]
+      "additionalProperties": false
     }
   }
 }

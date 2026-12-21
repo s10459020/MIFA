@@ -1,3 +1,4 @@
+from l1_source import load_projection, collapse_projection
 """Regression tests for structured control rules and L2 reference checks."""
 import copy
 import json
@@ -9,7 +10,7 @@ from validate_links import validate_links
 class ControlRules(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.l1 = json.loads((CURRENT / "principles.json").read_text())
+        cls.l1 = load_projection(CURRENT)
         cls.schema = json.loads(BASELINE.read_text())
         cls.modules = [json.loads((CURRENT / f).read_text()) for f in cls.l1["modules"]]
 
@@ -50,21 +51,21 @@ class ControlRules(unittest.TestCase):
             with self.subTest(change=change):
                 p = copy.deepcopy(self.l1)
                 change(p)
-                self.assertTrue(validate_document(p, self.schema))
+                self.assertTrue(validate_document(collapse_projection(p), self.schema))
 
     def test_schema_does_not_fix_policy_values(self):
         p = copy.deepcopy(self.l1)
         p["execution"]["flow_commit"] = "alternative_policy"
-        self.assertEqual(validate_document(p, self.schema), [])
+        self.assertEqual(validate_document(collapse_projection(p), self.schema), [])
 
     def test_unknown_l1_references(self):
         for mutate in (
             lambda p: p["expressions"]["eq"]["inputs"].update(left="Unknown"),
-            lambda p: p["expressions"]["eq"].update(order=["left", "missing"]),
+            lambda p: p["expressions"]["eq"].update(form="value"),
         ):
             p = copy.deepcopy(self.l1)
             mutate(p)
-            self.assertEqual(validate_document(p, self.schema), [])
+            self.assertEqual(validate_document(collapse_projection(p), self.schema), [])
             self.assertTrue(validate_links(p, self.modules))
 
     def test_invalid_links(self):
