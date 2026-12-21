@@ -6,528 +6,332 @@
 <title>MIFA 規範閱讀器</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#183047;--muted:#586e82;--line:#d3dfe7;--accent:#087a70;--soft:#e2f4ef;--paper:#fff;--bg:#f1f5f8}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[role=button]:focus-visible{outline:3px solid #168c83;outline-offset:3px}
-header{height:62px;display:flex;align-items:center;gap:14px;background:#14283b;color:white;padding:0 22px;position:sticky;top:0;z-index:4}
-header strong{font-size:24px;letter-spacing:2px}header small{margin-left:auto;color:#b9e6df;border:1px solid #577486;border-radius:18px;padding:3px 12px}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr);min-height:calc(100vh - 62px)}
-aside{background:var(--paper);border-right:1px solid var(--line);padding:18px 12px}
-main{padding:clamp(16px,3vw,38px);min-width:0;max-width:1350px}
-.navbtn,.tab{border:1px solid transparent;background:transparent;border-radius:9px;padding:9px 12px;text-align:left}
-.navbtn{display:block;width:100%;margin:3px 0}
-.active{background:var(--soft);border-color:#8bcac0;color:#075e56;font-weight:700}
-.navlabel,.muted{color:var(--muted);font-size:13px}.navlabel{margin:17px 10px 5px;font-weight:700}
-h1{font-size:clamp(26px,4vw,38px);margin:4px 0 17px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 12px}
-.tabs{display:flex;gap:8px;margin:0 0 16px}.tab{background:white;border-color:var(--line)}.tab.active{background:var(--soft);border-color:#8bcac0}
-.surface{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 7px #213c5310}
-.graph{position:relative;isolation:isolate;padding:42px 46px;min-height:130px;border-radius:10px;overflow:hidden;background-color:#f7fafc;background-image:radial-gradient(#cad7e2 1px,transparent 1px);background-size:18px 18px}
-.graphnodes{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:65px 80px;pointer-events:none}
-.gn{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-height:55px;border:1.5px solid #91aab9;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 3px 8px #20384b12;pointer-events:auto}
-.gn:hover,.gn:focus-visible{border-color:var(--accent);background:#f0fbf7}
-.gnname{font-weight:750;font-size:17px;color:#153b50}
-.gn.initial{border-color:#138e81;background:#e8f7f2}.gn.terminal{border-color:#8d82ae;background:#f4f1fa}.gn.inherited{border-style:dashed}
-.gnattrs{margin-top:9px;border-top:1px solid var(--line);padding-top:5px;display:grid;gap:4px}
-.gnattrs>span{display:flex;justify-content:space-between;gap:8px;font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.gnattrs b{font-weight:600}.gnattrs em{font-style:normal;color:var(--muted);text-align:right}
-.wires{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
-.edge{pointer-events:auto;cursor:pointer}.edge path{stroke:#648399;stroke-width:1.8;fill:none;pointer-events:stroke}
-.edge text{font:600 12px system-ui;fill:#294c61;stroke:#f7fafc;stroke-width:5;paint-order:stroke;stroke-linejoin:round;pointer-events:auto}
-.edge:hover path,.edge:focus path{stroke:var(--accent);stroke-width:3}
-.edge:focus text,.edge:hover text{fill:var(--accent)}
-.operationgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:10px}
-.opcard{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px}
-.opcard:hover{border-color:var(--accent)}.opcard strong{font:650 13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.effectrow,.rulegrid{display:flex;gap:6px;flex-wrap:wrap}.effect,.rule{border-radius:6px;padding:3px 8px;font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.effect{background:#e4edf5;color:#27536b}.effect.create,.effect.link{background:#dff4e8;color:#14603e}.effect.delete,.effect.unlink{background:#fce8e3;color:#94412c}.effect.set{background:#e7e3f8;color:#514180}
-.rule{background:#fff2d7;color:#805712;border:1px solid #e5c68a}
-.inspector[hidden]{display:none}.inspector{position:fixed;bottom:16px;right:16px;z-index:6;border:1px solid #9bb8c6;border-radius:14px;box-shadow:0 8px 35px #102b4240;max-width:min(430px,calc(100vw - 32px));max-height:65vh;overflow:auto;padding:15px 18px}
-.inspecthead{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--accent)}.inspecthead button{border:0;background:#e6eef2;border-radius:7px;padding:2px 9px;font-size:20px}
-.inspectline{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:8px 0;font-size:13px;font-family:ui-monospace,Consolas,system-ui,monospace}
-.prose{white-space:pre-wrap;overflow-wrap:anywhere}#status:empty{display:none}#status{padding:10px;background:#fff4d9;border-radius:8px;margin-bottom:12px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.layout>aside{border-right:0;border-bottom:1px solid var(--line);padding:8px}#navigation{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.navbtn{width:auto;margin:0;padding:6px 9px}.navlabel{margin:4px}.surface{padding:10px}.graph{padding:34px 36px}.graphnodes{grid-template-columns:repeat(2,minmax(0,1fr))}.graphnodes{gap:54px 45px}header{padding:0 14px}.gnname{font-size:15px}}
-
-@media(max-width:460px){.graphnodes{grid-template-columns:1fr}.graph{padding:30px 36px}.edge text{font-size:11px}}
-
-.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px}
-.specnode,.relcard,.flowstep{min-width:0;border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:13px}
-.specnode{display:flex;flex-direction:column;gap:7px;text-align:left}
-.specnode strong,.flowname{font-size:16px;font-weight:700;overflow-wrap:anywhere}
-.specnode .gnattrs{width:100%}
-.rellist,.flowlist{display:grid;gap:10px}
-.relcard{display:flex;flex-direction:column;gap:8px;text-align:left;width:100%}
-.relroute{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.endpoint,.destination{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;border:1px solid #aac2cc;background:white;border-radius:8px;padding:5px 9px}
-.endpoint small,.destination small{color:var(--muted)}
-.relarrow{font-weight:750;color:var(--accent);overflow-wrap:anywhere}
-.flowstep{display:grid;grid-template-columns:minmax(115px,1fr) minmax(0,2fr);gap:12px;align-items:start;background:#f7fafc;scroll-margin:85px}
-.flowstep:focus{outline:2px solid var(--accent);outline-offset:2px}
-.flowstep.initial{border-color:#138e81;background:#e8f7f2}
-.flowstep.terminal{border-color:#8d82ae;background:#f4f1fa}
-.flowhead{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:transparent;border:0;padding:0;text-align:left;min-width:0}
-.flowout{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
-.destination{text-decoration:none;color:var(--ink);flex-wrap:wrap;font-size:13px}
-.destination:hover,.specnode:hover,.relcard:hover{border-color:var(--accent);background:#f0fbf7}
-.flowcaption{margin:0 0 10px;color:var(--muted);font-size:13px}
-@media(max-width:600px){.flowstep{grid-template-columns:1fr;gap:8px}.specnode,.relcard,.flowstep{padding:10px}}
-
-.routed{overflow-x:auto;overflow-y:hidden;padding:0;min-height:0}
-.routecanvas{position:relative;width:100%;padding:18px 0;box-sizing:border-box}
-.routenodes{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-around;min-height:inherit;gap:40px;padding-left:16px;z-index:1;pointer-events:none}
-.routenodes .gn{width:204px;min-width:204px;max-width:204px;pointer-events:auto;overflow-wrap:anywhere;min-height:48px;box-sizing:border-box}
-.routenodes .gnattrs{display:flex;flex-direction:column;gap:5px;width:100%}
-.routenodes .gnattrs span{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
-.routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
-.routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.routewires .edge text{font-size:11px}
-.relation-key{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:14px}
-.relation-key h3{font-size:15px;margin:0}.relation-key .opcard{text-align:left}
-.relation-key small{margin-left:8px;color:#586e82}
-.routed{overflow-x:auto;overflow-y:hidden;padding:0;min-height:0}
-.routecanvas{position:relative;width:max-content;min-width:100%;box-sizing:border-box;padding-bottom:18px}
-.routenodes{position:relative;display:flex;flex-direction:row;align-items:center;gap:38px;padding:0 18px;z-index:1;pointer-events:none}
-.routenodes .gn{width:204px;min-width:204px;max-width:204px;pointer-events:auto;overflow-wrap:anywhere;box-sizing:border-box}
-.routenodes .gnattrs{display:flex;flex-direction:column;gap:5px;width:100%}
-.routenodes .gnattrs span{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
-.routenodes .gnattrs em{overflow-wrap:anywhere;white-space:normal;font-style:normal;max-width:100%}
-.routewires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.routewires .edge text{font-size:11px}
-
-.reader-search{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;color:var(--ink);background:#f8fbfd}
-.searchresults{display:grid;gap:4px;margin:8px 0}.searchresults button{background:white;border:1px solid var(--line);border-radius:8px;text-align:left;padding:8px;overflow-wrap:anywhere}
-.searchresults small,.opcard small{display:block;color:var(--muted)}
-.fieldlist{display:grid;gap:8px;margin:8px 0;min-width:0}.fieldrow{display:grid;grid-template-columns:minmax(90px,20%) minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
-.fieldrow dt{color:var(--muted);font:600 13px/1.5 ui-monospace,Consolas,monospace}.fieldrow dd{margin:0;min-width:0;white-space:pre-wrap}
-.fieldlist .fieldlist{margin-left:8px;border-left:2px solid var(--line);padding-left:10px}
-.readarray{margin:0;padding-left:22px}.readarray li{padding:4px 0}
-.readsection{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
-.readsection>summary{cursor:pointer;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
-.readsection[open]>summary{margin-bottom:12px}.inspectline{white-space:pre-wrap;overflow-wrap:anywhere}
-.inspector{overflow:auto;max-height:85vh}.opcard{text-align:left;overflow-wrap:anywhere}
-.flowstep p{margin:3px 0;color:var(--muted);font-size:13px;grid-column:1/-1}
-.flowsection>summary{cursor:pointer;font-size:18px;font-weight:700}
-.flowsection[open]>summary{margin-bottom:12px}
-@media(max-width:760px){.layout{display:block}.layout>aside{border-right:0;border-bottom:1px solid var(--line);padding:10px}.layout>aside nav{display:flex;flex-wrap:wrap;gap:4px}.navbtn{width:auto}.navlabel{width:100%;margin:4px}.fieldrow{grid-template-columns:1fr;gap:2px}.graph{padding:18px}.graphnodes{gap:22px;grid-template-columns:1fr}.inspector{max-width:calc(100vw - 24px)}}
+:root{color-scheme:light;--ink:#193148;--muted:#52687b;--line:#cbd9e2;--paper:#fff;--bg:#eef3f6;--accent:#08776e;--soft:#e1f3ed;--wire:#56748a;--purple:#6857a0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:#142b40;color:white;min-height:60px;display:flex;align-items:center;gap:12px;padding:10px 22px}
+header strong{font-size:24px;letter-spacing:1px}header small{margin-left:auto;color:#c4eae1;border:1px solid #527388;border-radius:18px;padding:3px 12px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:calc(100vh - 60px)}
+aside.nav{background:var(--paper);border-right:1px solid var(--line);padding:16px 12px}
+main{min-width:0;max-width:1500px;padding:clamp(15px,3vw,38px)}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.2;margin:0 0 16px}h2{font-size:20px;margin:0 0 9px}h3{font-size:16px;margin:12px 0 6px}p{margin:6px 0 12px}.muted,small{color:var(--muted)}.muted{font-size:13px}
+nav button,.tab{border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;padding:8px 11px}
+nav button{display:block;width:100%;margin:3px 0}.active,.tab.active{background:var(--soft);color:#075c54;border-color:#8bc8bc;font-weight:700}
+.navlabel{font-size:12px;color:var(--muted);font-weight:700;margin:15px 10px 4px}
+#search{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:#f8fbfd}
+#results button{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:6px;margin:4px 0;padding:6px;overflow-wrap:anywhere}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tab{background:white;border-color:var(--line)}
+.surface{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,20px);margin:0 0 16px;box-shadow:0 2px 6px #1931480b;min-width:0}
+.diagram{overflow:auto;border:1px solid #d8e4eb;border-radius:10px;background-color:#f8fbfd;background-image:radial-gradient(#cddbe3 1px,transparent 1px);background-size:17px 17px;margin:10px 0}
+.diagram svg{display:block;max-width:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.diagram [role=button]{cursor:pointer}.diagram [role=button]:hover .shape,.diagram [role=button]:focus .shape{stroke:var(--accent);stroke-width:2.5}
+.shape{fill:white;stroke:#7693a6;stroke-width:1.5}.shape.inherited{stroke-dasharray:5 4;fill:#f3f6f8}.shape.action{fill:#e8f6f1;stroke:#468d83}.shape.decision{fill:#fff2d8;stroke:#aa7927}.shape.state{fill:#eae7f6;stroke:#8272ae}
+.wire{fill:none;stroke:var(--wire);stroke-width:1.6;stroke-linejoin:round}.svg-title{font-weight:700;font-size:14px;fill:var(--ink)}.svg-text{font-size:12px;fill:var(--ink)}.svg-label{font-size:11px;fill:#29475c}.label-bg{fill:#f8fbfd;stroke:#d7e3eb;stroke-width:1}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:9px}
+.card,.step{border:1px solid var(--line);background:#f8fbfd;border-radius:9px;padding:11px;text-align:left;overflow-wrap:anywhere;min-width:0}
+button.card{width:100%}button.card:hover,.step:focus-within{border-color:var(--accent)}
+.card strong,.step strong{display:block}.card p,.step p{font-size:13px;margin:4px 0}.step{margin:6px 0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:5px;background:white;padding:1px 5px;font:12px/1.5 ui-monospace,Consolas,monospace;margin:2px}
+dl.fields{margin:5px 0;display:grid;gap:5px}.fields>div{display:grid;grid-template-columns:minmax(85px,22%) minmax(0,1fr);gap:8px;border-top:1px solid #e1e8ed;padding:5px 0}
+dt{font-weight:650;color:var(--muted);overflow-wrap:anywhere}dd{margin:0;min-width:0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#edf3f6;padding:10px;border-radius:7px}
+details{margin:8px 0}summary{cursor:pointer;color:var(--accent);font-weight:650}
+#inspect[hidden]{display:none}#inspect{position:fixed;z-index:8;right:14px;bottom:14px;width:min(440px,calc(100vw - 28px));max-height:78vh;overflow:auto;background:white;border:1px solid #91afbd;border-radius:12px;padding:15px;box-shadow:0 5px 30px #17364a40}
+#inspect .head{display:flex;justify-content:space-between;align-items:center;gap:8px}#inspect button{border:0;background:var(--soft);border-radius:6px;font-size:18px}
+#status:empty{display:none}#status{background:#fff1d3;padding:10px;border-radius:8px}
+@media(max-width:760px){.layout{display:block}aside.nav{border-right:0;border-bottom:1px solid var(--line);padding:8px}#navigation{display:flex;flex-wrap:wrap;gap:3px}#navigation button{width:auto;padding:5px 8px;margin:0}.navlabel{display:none}.fields>div{grid-template-columns:1fr;gap:1px}header{padding:8px 12px}}
 </style>
 </head>
 <body>
 <header><strong>MIFA</strong><span>規範閱讀器</span><small id="version"></small></header>
-<div class="layout"><aside><input id="reader-search" class="reader-search" type="search" placeholder="搜尋名稱、ID、內容" aria-label="搜尋規範"><div id="searchresults" class="searchresults" aria-live="polite"></div><nav id="navigation" aria-label="規範導覽"></nav></aside>
-<main><div id="status" role="status">載入現行規範中…</div><div id="content"></div></main></div>
+<div class="layout"><aside class="nav"><input id="search" type="search" placeholder="搜尋名稱、ID、內容" aria-label="搜尋規範"><div id="results" aria-live="polite"></div><nav id="navigation" aria-label="規範導覽"></nav></aside>
+<main><div id="status" role="status">載入中</div><div id="content"></div></main></div>
+<aside id="inspect" hidden aria-label="規範細節"></aside>
 <script type="module">
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const base=new URL(location.pathname.includes('/docs/')?'../framework/current/':'./framework/current/',location.href);
+const arr=v=>Array.isArray(v)?v:[];
 const $=s=>document.querySelector(s);
-let principles,l1Schema,mods=[],selected=-1,view='architecture',detail=null;
-const safeArray=v=>Array.isArray(v)?v:[];
-const word=(s,n)=>new RegExp('(^|[^\\w])'+String(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^\\w]|$)').test(String(s));
-function parseState(v){
- if(typeof v!=='string'||!/^State\s*\{/.test(v))return null;
- const initial=v.match(/initial\s*:\s*([\w-]+)/)?.[1];
- const list=k=>(v.match(new RegExp(k+'\\s*:\\s*\\[([^\\]]*)\\]'))?.[1]||'').split(',').map(s=>s.trim()).filter(Boolean);
- return initial?{initial,middle:list('middle'),terminal:list('terminal')}:null;
+let principles,schema,mods=[],selected=-1,view='structure',diagramCount=0,idx=new Map();
+const registry=new Map();
+function fields(v){
+ if(v===null)return '<span class="muted">null</span>';
+ if(Array.isArray(v))return v.length?'<ol>'+v.map(x=>'<li>'+fields(x)+'</li>').join('')+'</ol>':'<span class="muted">空清單</span>';
+ if(typeof v==='object')return '<dl class="fields">'+Object.entries(v).map(([k,x])=>'<div><dt>'+esc(k)+'</dt><dd>'+fields(x)+'</dd></div>').join('')+'</dl>';
+ return esc(v);
 }
-function splitArgs(s){
- let out=[],start=0,depth=0,quote='',escape=false;
- for(let i=0;i<s.length;i++){
-  let c=s[i];if(quote){if(escape)escape=false;else if(c==='\\')escape=true;else if(c===quote)quote='';continue}
-  if(c==='"'||c==="'"){quote=c;continue}
-  if('([{'.includes(c))depth++;else if(')]}'.includes(c))depth--;
-  else if(c===','&&depth===0){out.push(s.slice(start,i).trim());start=i+1}
- }out.push(s.slice(start).trim());return out;
-}
-function parseEffect(raw){
- const m=String(raw).match(/^\s*(create|delete|link|unlink|set)\s*\(([\s\S]*)\)\s*$/);
- return m?{kind:m[1],args:splitArgs(m[2]),raw}:{kind:'unknown',args:[],raw};
-}
-function conditions(m,name){
- const c=m.constraint||{};
- return {allow:safeArray(c.allow_only_when).filter(x=>x.op===name).map(x=>x.cond),
- forbid:safeArray(c.forbid_when).filter(x=>x.op===name).map(x=>x.cond)};
-}
-function opEffects(op){return safeArray(op.effects).map(parseEffect)}
-function targetType(op,variable){
- const entries=[op.target,...safeArray(op.inputs)];
- return entries.map(x=>String(x||'').match(/^\s*(\w+)\s*:\s*(\w+)/)).find(m=>m&&m[1]===variable)?.[2];
-}
-function stateModel(m,element){
- const states=parseState(element.attrs?.state);if(!states)return null;
- let edges=[];
- for(const op of safeArray(m.function?.operations)){
-  const cond=conditions(m,op.name);
-  for(const fx of opEffects(op)){
-   if(fx.kind==='create'){
-    const match=fx.args[0]?.match(/^(\w+)\s*:\s*(\w+)\s*\{([\s\S]*)\}$/);
-    if(match&&match[2]===element.name){
-     const state=match[3].match(/(?:^|,)\s*state\s*:\s*([\w-]+)/)?.[1];
-     if(state&&[states.initial,...states.middle,...states.terminal].includes(state))edges.push({from:'@new',to:state,op,cond,fx});
-    }
-   }
-   if(fx.kind==='set'){
-    const match=fx.args[0]?.match(/^(\w+)\.state$/),to=fx.args[1];
-    if(!match||targetType(op,match[1])!==element.name||![states.initial,...states.middle,...states.terminal].includes(to))continue;
-    const v=match[1], sources=new Set();
-    for(const c of cond.allow){
-     // Only explicit equalities on the bound target are understood.
-     // Mixed expressions are retained in the inspector.
-     const parts=String(c).split(/\s+(?:AND|OR)\s+/);
-     for(const part of parts){const eq=part.trim().match(new RegExp('^'+v+'\\.state\\s*==\\s*([\\w-]+)$'));if(eq)sources.add(eq[1])}
-    }
-    if(!sources.size)sources.add('@unknown');
-    for(const from of sources)edges.push({from,to,op,cond,fx});
-   }
-  }
+function inspect(title,data){
+ const box=$('#inspect');box.innerHTML='<div class="head"><strong>'+esc(title)+'</strong><button id="close-inspect" aria-label="關閉">×</button></div>'+fields(data);
+ const own=data?.id, refs=new Set((JSON.stringify(data).match(/[DRFC]\d{3}/g)||[]).filter(id=>idx.has(id)&&id!==own));
+ if(own)for(const {item} of idx.values())if(item.require&&(item.operation===own||(!item.operation&&JSON.stringify(item.require).includes('"'+own+'"'))))refs.add(item.id);
+ if(refs.size){
+  const links=document.createElement('div');links.className='legend';
+  for(const id of refs){const b=document.createElement('button');b.textContent=id+' · '+nameOf(id);
+   b.onclick=()=>{const x=idx.get(id);inspect(id+' · '+(x.item.name||x.module.module),{module:x.module.module,...x.item})};links.append(b)}
+  box.append(links);
  }
- return {...states,edges};
+ box.hidden=false;$('#close-inspect').onclick=()=>box.hidden=true;
 }
-function chainElements(m){
- const seen=new Set(),result=new Map();
- function visit(x){if(!x||seen.has(x.module))return;seen.add(x.module);
-  for(const el of safeArray(x.definition?.elements))if(!result.has(el.name))result.set(el.name,el);
-  for(const p of safeArray(x.parents))visit(mods.find(a=>a.module===p));}
- visit(m);
- return result;
+function register(key,items){registry.set(key,items);return key}
+function show(key,i){const x=registry.get(key)?.[i];if(x)inspect(x.title||x.id||'細節',x.raw??x)}
+function labelType(t){return typeof t==='string'?t:t?.enum? t.enum.join(' | '):t?.ref?'→ '+t.ref:t?.optional?labelType(t.optional)+' [0..1]':JSON.stringify(t)}
+function effective(m){
+ const seen=new Set(),out=[];
+ function visit(x){if(!x||seen.has(x.module))return;seen.add(x.module);for(const p of arr(x.parents))visit(mods.find(y=>y.module===p));out.push(x)}
+ visit(m);return out;
 }
-function relationElement(s){return String(s||'').match(/^\s*(\w+)/)?.[1]||''}
-function invariants(m,name){
- return safeArray(m.constraint?.always).filter(c=>word(c,name));
+function indexAll(){
+ idx=new Map();
+ for(const m of mods)for(const group of [m.definition?.elements,m.definition?.relations,m.function?.operations,m.constraint?.rules])
+  for(const x of arr(group))idx.set(x.id,{item:x,module:m});
 }
-function graph(nodes,edges,id){
- const top=edges.length*36+30;
- return '<div class="graph routed" data-graph="'+esc(id)+'"><div class="routecanvas" style="padding-top:'+top+'px">'+
- '<svg class="routewires" aria-label="關係連線"></svg><div class="routenodes">'+
- nodes.map((n,i)=>'<button class="gn '+(n.kind||'')+'" data-node="'+i+'" aria-label="'+esc(n.name)+'"><span class="gnname">'+esc(n.name)+'</span>'+
- (n.attrs?.length?'<span class="gnattrs">'+n.attrs.map(([k,v])=>'<span><b>'+esc(k)+'</b><em>'+esc(v)+'</em></span>').join('')+'</span>':'')+'</button>').join('')+
- '</div></div></div>';
+function nameOf(id){return idx.get(id)?.item.name||id}
+function widthOf(s){return [...String(s)].reduce((n,c)=>n+(c.codePointAt(0)>255?12:7),0)}
+function wrap(s,max=190){
+ const lines=[];let line='';
+ for(const c of String(s??'')){if(c==='\n'){lines.push(line);line='';continue}if(line&&widthOf(line+c)>max){lines.push(line);line=''}line+=c}
+ if(line||!lines.length)lines.push(line);return lines;
 }
-function wireGraphs(){
- document.querySelectorAll('.routed').forEach(g=>{
-  const canvas=g.querySelector('.routecanvas'),svg=g.querySelector('svg'),buttons=[...g.querySelectorAll('.gn')],edges=infoRegistry[g.dataset.graph].edges;
-  function draw(){
-   const box=canvas.getBoundingClientRect();if(!box.width||!box.height)return;
-   svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
-   const marker='arr'+g.dataset.graph.replace(/\W/g,'');
-   let markup='<defs><marker id="'+marker+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#648399"/></marker></defs>';
-   edges.forEach((e,i)=>{
-    const a=buttons[e.a]?.getBoundingClientRect(),b=buttons[e.b]?.getBoundingClientRect();if(!a||!b)return;
-    const offset=((i%5)-2)*12;
-    let ax=a.left-box.left+a.width/2+offset,bx=b.left-box.left+b.width/2+offset;
-    if(e.a===e.b){ax-=24;bx+=24}
-    const ay=a.top-box.top,by=b.top-box.top,y=topLane(i);
-    const path='M '+ax+' '+ay+' V '+y+' H '+bx+' V '+by;
-    const mid=(ax+bx)/2, labelWidth=Math.max(38,e.label.length*7+14);
-    markup+='<g class="edge" tabindex="0" role="button" data-edge="'+i+'" aria-label="'+esc(e.label)+'">'+
-     '<path d="'+path+'" marker-end="url(#'+marker+')"/>'+
-     '<rect x="'+(mid-labelWidth/2)+'" y="'+(y-11)+'" width="'+labelWidth+'" height="22" rx="5" fill="#f7fafc"/>'+
-     '<text x="'+mid+'" y="'+(y+4)+'" text-anchor="middle">'+esc(e.label)+'</text></g>';
-   });
-   function topLane(i){return 18+i*36}
-   svg.innerHTML=markup;
-   svg.querySelectorAll('[data-edge]').forEach(b=>{
-    const open=()=>showInfo(g.dataset.graph,'edge',Number(b.dataset.edge));
-    b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
-   });
-  }
-  buttons.forEach((b,i)=>b.onclick=()=>{
-   if(g.dataset.graph==='architecture'){selected=i;view='structure';render()}
-   else showInfo(g.dataset.graph,'node',i);
-  });
-  g._draw=draw;draw();observer.observe(canvas);
+function textLines(lines,x,y,cls='svg-text',anchor='middle',spacing=16){
+ return '<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+lines.map((s,i)=>'<tspan x="'+x+'" dy="'+(i?spacing:0)+'">'+esc(s)+'</tspan>').join('')+'</text>';
+}
+function svgStart(w,h,id,title){
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'"><defs><marker id="arrow'+id+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#56748a"/></marker></defs>';
+}
+function svgLabel(s,x,y){
+ if(!s)return '';const w=Math.max(24,widthOf(s)+12);
+ return '<g><rect class="label-bg" x="'+(x-w/2)+'" y="'+(y-11)+'" width="'+w+'" height="19" rx="4"/>'+textLines([s],x,y+2,'svg-label')+'</g>';
+}
+function interactive(key,i,body,title){return '<g role="button" tabindex="0" data-ukey="'+esc(key)+'" data-ui="'+i+'" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title>'+body+'</g>'}
+function keyFor(items){return register('diagram-'+(++diagramCount),items)}
+// Associations and state transitions use a shared, compact routed view.
+function network(nodes,edges,title,mode){
+ if(!nodes.length)return '<p class="muted">無宣告元素</p>';
+ const key=keyFor(nodes.map(n=>({title:n.title||n.name,raw:n.raw})));
+ const ek=keyFor(edges.map(e=>({title:e.title||e.label,raw:e.raw})));
+ const ports=nodes.map(()=>[]);
+ edges.forEach((e,i)=>{if(ports[e.a])ports[e.a].push(i+'a');if(ports[e.b])ports[e.b].push(i+'b')});
+ const sizes=nodes.map((n,i)=>{
+  const attrs=arr(n.attrs).flatMap(([a,t])=>wrap(a+' : '+t,205));
+  const names=wrap(n.name,205);
+  const base=mode==='association'?232:160;
+  return {w:Math.max(base,46*(ports[i].length+1)),h:n.kind==='start'?52:Math.max(48,24+names.length*16+(attrs.length?12+attrs.length*16:0)),attrs,names};
  });
-}
-const observer=new ResizeObserver(entries=>entries.forEach(x=>x.target._draw?.()));
-let infoRegistry={};
-function register(id,nodes,edges){infoRegistry[id]={nodes,edges};return graph(nodes,edges,id)}
-function readable(value){
- if(value===null)return '<span class="muted">null</span>';
- if(Array.isArray(value)){
-  if(!value.length)return '<span class="muted">空清單</span>';
-  return '<ol class="readarray">'+value.map(v=>'<li>'+readable(v)+'</li>').join('')+'</ol>';
- }
- if(typeof value==='object'){
-  const entries=Object.entries(value);
-  if(!entries.length)return '<span class="muted">空物件</span>';
-  return '<dl class="fieldlist">'+entries.map(([k,v])=>'<div class="fieldrow"><dt>'+esc(k)+'</dt><dd>'+readable(v)+'</dd></div>').join('')+'</dl>';
- }
- return esc(value);
-}
-function readableRaw(raw){
- try{return readable(JSON.parse(raw))}catch{return '<div class="inspectline">'+esc(raw)+'</div>'}
-}
-function renderL1(){
- return '<h1>L1 規範</h1><p class="muted">框架的描述、繼承、執行與模組規則。</p>'+
- Object.entries(principles).map(([k,v])=>'<details class="readsection" '+(['module_rules','inheritance','structure'].includes(k)?'open':'')+'><summary>'+esc(k)+'</summary>'+readable(v)+'</details>').join('')+
- '<details class="readsection"><summary>L1 JSON Schema</summary>'+readable(l1Schema)+'</details>';
-}
-function initSearch(){
- const box=$('#reader-search'),out=$('#searchresults');
- box.oninput=()=>{
-  const q=box.value.trim().toLowerCase();out.replaceChildren();if(!q)return;
-  const hits=[];
-  mods.forEach((m,i)=>{
-   for(const [kind,items] of [['結構',m.definition?.elements],['關係',m.definition?.relations],['行為',m.function?.operations],['限制',m.constraint?.rules]])
-    for(const item of safeArray(items))if(JSON.stringify(item).toLowerCase().includes(q))hits.push({i,kind,item});
-  });
-  const count=document.createElement('small');count.textContent=hits.length+' 筆結果';out.append(count);
-  for(const h of hits.slice(0,60)){
-   const b=document.createElement('button');b.textContent=h.item.id+' · '+(h.item.name||h.kind);
-   const sub=document.createElement('small');sub.textContent=mods[h.i].module+' · '+h.kind;b.append(sub);
-   b.onclick=()=>{selected=h.i;view=['結構','關係'].includes(h.kind)?'structure':'behavior';render();
-    infoRegistry['search-detail']={nodes:[{name:h.item.id+' · '+(h.item.name||h.kind),raw:JSON.stringify(h.item)}]};
-    showInfo('search-detail','node',0);box.value='';out.replaceChildren()};
-   out.append(b);
+ const top=34+edges.length*28, gap=36;
+ let x=22;const pos=sizes.map(s=>{let p={x,y:top,w:s.w,h:s.h};x+=s.w+gap;return p});
+ const w=Math.max(290,x-gap+22),h=top+Math.max(...sizes.map(s=>s.h))+24,id=diagramCount;
+ let wires='',labels='';
+ edges.forEach((e,i)=>{
+  const a=pos[e.a],b=pos[e.b];if(!a||!b)return;
+  const port=(n,side,p)=>p.x+p.w*(ports[n].indexOf(i+side)+1)/(ports[n].length+1);
+  const y=17+i*28, ax=port(e.a,'a',a), bx=port(e.b,'b',b);
+  const mark=mode==='association'?'':' marker-end="url(#arrow'+id+')"';
+  wires+=interactive(ek,i,'<path class="wire" d="M '+ax+' '+a.y+' V '+y+' H '+bx+' V '+b.y+'"'+mark+'/>',e.label);
+  labels+=svgLabel(e.label,(ax+bx)/2,y);
+  if(e.fromCard)labels+=svgLabel(e.fromCard,ax,a.y-10);
+  if(e.toCard)labels+=svgLabel(e.toCard,bx,b.y-10);
+ });
+ let body='';
+ nodes.forEach((n,i)=>{
+  const p=pos[i],s=sizes[i];let content='';
+  if(n.kind==='start'){
+   content='<circle cx="'+(p.x+p.w/2)+'" cy="'+(p.y+10)+'" r="9" fill="#193148"/>'+textLines(s.names,p.x+p.w/2,p.y+38,'svg-text');
+  }else if(mode==='package'){
+   content='<path class="shape" d="M '+p.x+' '+(p.y+12)+' v -12 h 65 v 12 h '+(p.w-65)+' v '+(p.h-12)+' h -'+p.w+' Z"/>'+textLines(s.names,p.x+p.w/2,p.y+33,'svg-title');
+  }else{
+   content='<rect class="shape '+esc(n.kind||'')+'" x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="'+(mode==='association'?3:10)+'"/>';
+   content+=textLines(s.names,p.x+p.w/2,p.y+21,'svg-title');
   }
- };
+  if(s.attrs.length){let y=p.y+21+(s.names.length-1)*16+9;content+='<path class="wire" d="M '+p.x+' '+y+' H '+(p.x+p.w)+'"/>'+textLines(s.attrs,p.x+10,y+18,'svg-text','start')}
+  body+=interactive(key,i,content,n.title||n.name);
+ });
+ return '<div class="diagram">'+svgStart(w,h,id,title)+wires+labels+body+'</svg></div>';
 }
-function showInfo(id,kind,i){
- const data=infoRegistry[id]?.[kind==='node'?'nodes':'edges']?.[i];if(!data)return;
- const area=document.querySelector('#inspector');if(!area)return;
- let lines=[];
- if(data.description)lines.push(data.description);
- if(data.raw)lines.push(data.raw);
- if(data.rules?.length)lines.push(...data.rules);
- if(data.cond?.allow?.length)lines.push('准入 · '+data.cond.allow.join('\n'));
- if(data.cond?.forbid?.length)lines.push('禁止 · '+data.cond.forbid.join('\n'));
- if(data.effects?.length)lines.push('原子效果 · '+data.effects.join('\n'));
- if(data.target)lines.push('目標 · '+data.target);
- if(data.inputs?.length)lines.push('輸入 · '+data.inputs.join(' / '));
- area.innerHTML='<div class="inspecthead"><strong>'+esc(data.name||data.label||'細節')+'</strong><button id="closeInfo" aria-label="關閉">×</button></div>'+
- (lines.length?lines.map(x=>readableRaw(x)).join(''):'<span class="muted">無額外資訊</span>');
- if(data.refs?.length){
-  const idx=structuredIndex(), links=document.createElement('div');links.className='rellist';
-  for(const ref of data.refs){const b=document.createElement('button');b.className='opcard';b.textContent=ref;
-   b.onclick=()=>{const item=idx.get(ref)?.item;if(!item)return;infoRegistry['ref-detail']={nodes:[{name:ref,raw:JSON.stringify(item,null,2)}]};showInfo('ref-detail','node',0)};
-   links.appendChild(b);
-  }area.appendChild(links);
+function rankFlow(nodes,edges,entry){
+ const by=new Map(nodes.map((n,i)=>[n.id,i])), adj=nodes.map(()=>[]);
+ edges.forEach((e,i)=>{if(by.has(e.from)&&by.has(e.to))adj[by.get(e.from)].push([by.get(e.to),i])});
+ const color=nodes.map(()=>0),back=new Set(),order=[];
+ function dfs(n){color[n]=1;for(const [to,ei] of adj[n]){if(color[to]===1)back.add(ei);else if(!color[to])dfs(to)}color[n]=2;order.push(n)}
+ if(by.has(entry))dfs(by.get(entry));nodes.forEach((_,i)=>{if(!color[i])dfs(i)});
+ const rank=nodes.map(()=>0);
+ for(const n of order.reverse())for(const [to,ei] of adj[n])if(!back.has(ei))rank[to]=Math.max(rank[to],rank[n]+1);
+ return {by,rank};
+}
+function flowDiagram(op){
+ const flow=op.flow,steps=arr(flow.steps), nodes=[{id:'@start',kind:'start',name:'開始',raw:{entry:flow.entry}},...steps.map(s=>({...s,raw:s}))];
+ const edges=[{from:'@start',to:flow.entry,label:''}];
+ for(const s of steps){
+  const outcomes=['success','failure'].filter(k=>s[k]).length+Object.keys(s.branches||{}).length;
+  // A result decision makes the alternatives explicit after an action.
+  let from=s.id;
+  if(outcomes>1&&s.kind!=='decision'){
+   from='@result-'+s.id;
+   nodes.push({id:from,kind:'decision',name:'結果',raw:{source:s.id,success:s.success,failure:s.failure,branches:s.branches}});
+   edges.push({from:s.id,to:from,label:''});
+  }
+  for(const k of ['next','success','failure'])if(s[k])edges.push({from,to:s[k],label:k==='next'?'':k});
+  for(const [label,to] of Object.entries(s.branches||{}))edges.push({from,to,label});
  }
- area.hidden=false;$('#closeInfo').onclick=()=>{area.hidden=true};
+ const known=new Set(nodes.map(n=>n.id));
+ for(const e of edges)if(!known.has(e.to)){known.add(e.to);nodes.push({id:e.to,kind:'unknown',name:'未解析 '+e.to,raw:{reference:e.to}})}
+ const {by,rank}=rankFlow(nodes,edges,'@start');
+ const size=nodes.map(n=>{
+  const lines=wrap((n.id==='@start'?'':n.id+' · ')+(n.name||n.kind),170);
+  const w=n.kind==='start'?52:200;
+  const h=n.kind==='start'?42:n.kind==='end'?50+lines.length*16:n.kind==='decision'?58+lines.length*16:Math.max(56,24+lines.length*16);
+  return {w,h,lines};
+ });
+ const rows=[];nodes.forEach((_,i)=>(rows[rank[i]]??=[]).push(i));
+ const rowW=rows.map(row=>row.reduce((n,i)=>n+size[i].w,0)+Math.max(0,row.length-1)*24);
+ const baseW=Math.max(280,...rowW)+40;
+ const outgoing=rows.map(()=>[]);
+ edges.forEach((e,i)=>{const a=by.get(e.from);if(a!==undefined)outgoing[rank[a]].push(i)});
+ const pos=[];let y=24;
+ rows.forEach((row,r)=>{
+  let x=(baseW-rowW[r])/2;const h=Math.max(...row.map(i=>size[i].h));
+  row.forEach(i=>{pos[i]={x,y,w:size[i].w,h:size[i].h,cx:x+size[i].w/2,rank:r};x+=size[i].w+24});
+  y+=h+32+outgoing[r].length*24;
+ });
+ const long=edges.filter(e=>{let a=pos[by.get(e.from)],b=pos[by.get(e.to)];return a&&b&&(b.rank!==a.rank+1)});
+ const laneW=16,w=baseW+Math.max(20,long.length*laneW+20),h=y+12,id=++diagramCount;
+ const nk=register('diagram-'+id,nodes.map(n=>({title:n.id+' · '+n.name,raw:n.raw})));
+ const ek=keyFor(edges.map(e=>({title:(e.label||'流程')+' · '+e.from+' → '+e.to,raw:e})));
+ let wires='',labels='',lane=0;
+ edges.forEach((e,i)=>{
+  const a=pos[by.get(e.from)],b=pos[by.get(e.to)];if(!a||!b)return;
+  const slot=outgoing[a.rank].indexOf(i),rowBottom=Math.max(...rows[a.rank].map(n=>pos[n].y+pos[n].h));
+  const exit=rowBottom+14+slot*24;
+  let path='M '+a.cx+' '+(a.y+a.h)+' V '+exit;
+  if(b.rank===a.rank+1)path+=' H '+b.cx+' V '+b.y;
+  else{const lx=baseW+12+(lane++)*laneW;path+=' H '+lx+' V '+(b.y-12)+' H '+b.cx+' V '+b.y}
+  wires+=interactive(ek,i,'<path class="wire" d="'+path+'" marker-end="url(#arrow'+id+')"/>',e.from+' → '+e.to);
+  labels+=svgLabel(e.label,a.cx,exit);
+ });
+ let body='';
+ nodes.forEach((n,i)=>{
+  const p=pos[i],s=size[i];let shape='';
+  if(n.kind==='start')shape='<circle cx="'+p.cx+'" cy="'+(p.y+21)+'" r="10" fill="#193148"/>';
+  else if(n.kind==='end')shape='<circle class="shape" cx="'+p.cx+'" cy="'+(p.y+17)+'" r="11"/><circle cx="'+p.cx+'" cy="'+(p.y+17)+'" r="6" fill="#193148"/>'+textLines(s.lines,p.cx,p.y+40);
+  else if(n.kind==='decision'){
+   const dh=45+s.lines.length*12;
+   shape='<path class="shape decision" d="M '+p.cx+' '+p.y+' L '+(p.x+p.w)+' '+(p.y+dh/2)+' L '+p.cx+' '+(p.y+dh)+' L '+p.x+' '+(p.y+dh/2)+' Z"/>'+textLines(s.lines,p.cx,p.y+dh/2-((s.lines.length-1)*8)+4);
+   if(dh<p.h)shape+='<path class="wire" d="M '+p.cx+' '+(p.y+dh)+' V '+(p.y+p.h)+'"/>';
+  }else shape='<rect class="shape action" x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="13"/>'+textLines(s.lines,p.cx,p.y+p.h/2-((s.lines.length-1)*8)+4);
+  body+=interactive(nk,i,shape,n.id+' '+n.name);
+ });
+ return '<div class="diagram">'+svgStart(w,h,id,'活動圖 '+op.id)+wires+labels+body+'</svg></div>';
+}
+function stateGuard(expr,varName){
+ if(!expr||typeof expr!=='object')return [];
+ if(Array.isArray(expr.and))return expr.and.flatMap(x=>stateGuard(x,varName));
+ if(Array.isArray(expr.eq)&&expr.eq[0]==='$'+varName+'.state'&&typeof expr.eq[1]==='string')return [expr.eq[1]];
+ return [];
+}
+function stateModel(el,m){
+ const states=el.attrs?.state?.enum;if(!Array.isArray(states))return null;
+ const chain=effective(m),ops=chain.flatMap(x=>arr(x.function?.operations)),rules=chain.flatMap(x=>arr(x.constraint?.rules));
+ const edges=[],extra=new Set();
+ for(const op of ops)for(const fx of arr(op.effects)){
+  const guards=rules.filter(r=>r.operation===op.id);
+  if(fx.create?.type===el.id&&states.includes(fx.create.attrs?.state)){
+   edges.push({from:'@new',to:fx.create.attrs.state,op,guards});extra.add('@new');
+  }
+  if(!Array.isArray(fx.set))continue;
+  const match=String(fx.set[0]).match(/^\$(\w+)\.state$/),to=fx.set[1];
+  if(!match||op.inputs?.[match[1]]?.ref!==el.id||!states.includes(to))continue;
+  const from=[...new Set(guards.flatMap(r=>stateGuard(r.require,match[1])))];
+  if(!from.length){from.push('@unknown');extra.add('@unknown')}
+  for(const f of from)if(states.includes(f)||f==='@unknown')edges.push({from:f,to,op,guards});
+ }
+ return {states,edges,extra};
+}
+function stateDiagram(el,m){
+ const model=stateModel(el,m);if(!model?.edges.length)return '';
+ const names=[...(model.extra.has('@new')?['@new']:[]),...model.states,...(model.extra.has('@unknown')?['@unknown']:[])];
+ const nodes=names.map(n=>({name:n==='@new'?'建立':n==='@unknown'?'來源未限定':n,kind:n==='@new'?'start':'state',raw:{element:el.id,state:n}}));
+ const edges=model.edges.map(e=>({a:names.indexOf(e.from),b:names.indexOf(e.to),label:e.op.id,title:e.op.name,raw:{operation:e.op, constraints:e.guards}}));
+ return '<section class="surface"><h2>'+esc(el.name)+' · 狀態機</h2><p class="muted">由狀態效果與明確准入條件推導。點選轉換查看操作及限制。</p>'+network(nodes,edges,el.name+' 狀態機','state')+'</section>';
+}
+function dataDiagram(m){
+ const local=arr(m.definition?.elements),rels=arr(m.definition?.relations),ids=new Set(local.map(e=>e.id));
+ rels.forEach(r=>{ids.add(r.from);ids.add(r.to)});
+ const all=[...ids].map(id=>idx.get(id)).filter(Boolean);
+ const nodes=all.map(({item:e,module:owner})=>({name:e.name||e.id,kind:owner!==m?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,labelType(v)]),title:e.id+' · '+e.name,raw:{module:owner.module,...e}}));
+ const idsList=all.map(x=>x.item.id);
+ const edges=rels.map(r=>({a:idsList.indexOf(r.from),b:idsList.indexOf(r.to),label:r.id,fromCard:r.from_card,toCard:r.to_card,title:r.id,raw:r})).filter(e=>e.a>=0&&e.b>=0);
+ return '<section class="surface"><h2>類別圖</h2><p class="muted">方框為元素與屬性，連線端點標示數量。虛線框為引用的其他模組元素。</p>'+network(nodes,edges,m.module+' 類別圖','association')+
+ (rels.length?'<div class="cards">'+rels.map(r=>'<button class="card" data-ref="'+esc(r.id)+'"><strong>'+esc(r.id)+'</strong><p>'+esc(nameOf(r.from))+' · '+esc(r.from_card)+' — '+esc(nameOf(r.to))+' · '+esc(r.to_card)+'</p></button>').join('')+'</div>':'')+'</section>';
+}
+function flowView(op){
+ const steps=arr(op.flow.steps);
+ return '<section class="surface"><h2>'+esc(op.id+' · '+op.name)+'</h2><p>'+esc(op.description||'')+'</p>'+
+ '<div class="legend"><span>圓點 · 入口</span><span>圓角框 · 動作</span><span>菱形 · 判斷</span><span>雙圓 · 結束</span></div>'+
+ flowDiagram(op)+'<details open><summary>步驟與條件</summary>'+steps.map(s=>'<div class="step"><strong>'+esc(s.id+' · '+s.name)+'</strong>'+fields(s)+'</div>').join('')+'</details></section>';
+}
+function behaviorView(m){
+ const ops=arr(m.function?.operations),rules=arr(m.constraint?.rules);
+ let out='';
+ for(const op of ops.filter(o=>o.flow?.steps))out+=flowView(op);
+ out+='<section class="surface"><h2>功能</h2><div class="cards">'+ops.map(o=>'<button class="card" data-ref="'+esc(o.id)+'"><strong>'+esc(o.id+' · '+o.name)+'</strong><p>'+esc(o.description||'')+'</p><small>'+ (o.flow?'活動流程':o.return?'查詢':'原子效果')+'</small></button>').join('')+'</div></section>';
+ out+='<section class="surface"><h2>限制</h2><div class="cards">'+rules.map(r=>'<button class="card" data-ref="'+esc(r.id)+'"><strong>'+esc(r.id)+'</strong><p>'+esc(r.operation?nameOf(r.operation):'結構不變量')+'</p>'+fields(r.require)+'</button>').join('')+'</div></section>';
+ if(m.function?.entry)out+='<section class="surface"><h2>ID 指令入口</h2>'+fields(m.function.entry)+'</section>';
+ if(m.task_types)out+='<section class="surface"><h2>任務類型</h2>'+fields(m.task_types)+'</section>';
+ return out;
 }
 function architecture(){
- const nodes=mods.map(m=>({name:m.module,description:'父模組 · '+(safeArray(m.parents).join(', ')||'NONE')}));
- const edges=mods.flatMap((m,i)=>safeArray(m.parents).map(p=>mods.findIndex(x=>x.module===p)).filter(p=>p>=0).map(p=>({a:p,b:i,label:'繼承'})));
- const html=register('architecture',nodes,edges);
- // Module selection is available directly from the architecture view.
- return '<h1>模組架構</h1><section class="surface">'+html+'</section>';
+ const nodes=mods.map(m=>({name:m.module,raw:{module:m.module,parents:m.parents}}));
+ const edges=mods.flatMap((m,i)=>arr(m.parents).map(p=>({a:i,b:mods.findIndex(x=>x.module===p),label:'父模組',raw:{module:m.module,parent:p}}))).filter(e=>e.b>=0);
+ return '<h1>模組架構</h1><section class="surface"><h2>套件依賴</h2><p class="muted">箭頭指向父模組。點選模組進入其規範。</p>'+network(nodes,edges,'模組依賴','package')+
+ '<div class="cards">'+mods.map((m,i)=>'<button class="card" data-module="'+i+'"><strong>'+esc(m.module)+'</strong><small>'+esc(arr(m.parents).join(' · ')||'根模組')+'</small></button>').join('')+'</div></section>';
 }
-function structure(m){
- const all=chainElements(m), local=safeArray(m.definition?.elements),rels=safeArray(m.definition?.relations);
- let names=local.map(x=>x.name);
- rels.forEach(r=>[relationElement(r.from),relationElement(r.to)].forEach(n=>{if(n&&!names.includes(n))names.push(n)}));
- const nodes=names.map(n=>{
-  let el=all.get(n)||{}, attrs=Object.entries(el.attrs||{}).map(([k,v])=>[k,parseState(v)?'State':v]);
-  return {name:n,attrs,kind:local.some(x=>x.name===n)?'':'inherited',description:el.description,rules:invariants(m,n)};
+function l1View(){
+ const r=principles.representation;
+ return '<h1>L1 規範</h1><section class="surface"><h2>UML 表示</h2><p>以同一份 MIFA JSON 產生結構與行為視圖。</p>'+fields(r)+'</section>'+
+ Object.entries(principles).filter(([k])=>k!=='representation').map(([k,v])=>'<section class="surface"><h2>'+esc(k)+'</h2>'+fields(v)+'</section>').join('')+
+ '<details class="surface"><summary>L1 JSON Schema</summary>'+fields(schema)+'</details>';
+}
+function bind(){
+ document.querySelectorAll('[data-ukey]').forEach(el=>{
+  const open=()=>show(el.dataset.ukey,Number(el.dataset.ui));
+  el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
  });
- const edges=rels.map(r=>({a:names.indexOf(relationElement(r.from)),b:names.indexOf(relationElement(r.to)),label:r.name+' · '+(r.from_card||'')+' / '+(r.to_card||''),description:r.description,rules:invariants(m,r.name),raw:r.from+' → '+r.to}));
- return '<h1>'+esc(m.module)+'</h1><section class="surface">'+(nodes.length?register('structure',nodes,edges):'<p class="muted">未宣告元件</p>')+'</section>';
-}
-function effectView(op,m){
- const fx=opEffects(op),cond=conditions(m,op.name);
- return {name:op.name,description:op.description,cond,effects:fx.map(x=>x.raw),target:op.target,inputs:op.inputs};
-}
-function behavior(m){
- let all=chainElements(m),stateEls=[...all.values()].filter(x=>parseState(x.attrs?.state));
- let out='<h1>'+esc(m.module)+'</h1><section class="surface"><h2>資料結構圖</h2>'+dataDiagram(m)+'</section>';
- let used=new Set();
- for(const el of stateEls){
-  const model=stateModel(m,el);if(!model?.edges.length)continue;
-  const names=[...new Set([...(model.edges.some(x=>x.from==='@new')?['@new']:[]),model.initial,...model.middle,...model.terminal,...model.edges.flatMap(x=>[x.from,x.to])])];
-  const nodes=names.map(n=>({name:n==='@new'?'建立':n==='@unknown'?'來源未宣告':n,kind:model.terminal.includes(n)?'terminal':n===model.initial?'initial':'',rules:invariants(m,el.name)}));
-  const edges=model.edges.map(x=>{used.add(x.op.name);return {a:names.indexOf(x.from),b:names.indexOf(x.to),label:x.op.name+(x.cond.allow.length||x.cond.forbid.length?' ◇':''),name:x.op.name,description:x.op.description,cond:x.cond,effects:safeArray(x.op.effects)}});
-  out+='<section class="surface"><h2>'+esc(el.name)+' · state</h2>'+register('state'+out.length,nodes,edges)+'</section>';
- }
- const other=safeArray(m.function?.operations).filter(x=>!used.has(x.name));
- if(other.length){
-  out+='<section class="surface"><h2>其他操作</h2><div class="operationgrid">'+other.map(op=>{
-   let fx=opEffects(op);
-   return '<button class="opcard" data-operation="'+esc(op.name)+'"><strong>'+esc(op.name)+'</strong>'+
-    '<span class="effectrow">'+fx.map(f=>'<span class="effect '+esc(f.kind)+'">'+esc(f.kind)+'</span>').join('')+'</span>'+
-    (op.target?'<small>'+esc(op.target)+'</small>':'')+'</button>';
-  }).join('')+'</div></section>';
- }
- const always=safeArray(m.constraint?.always);
- if(always.length)out+='<section class="surface"><h2>結構限制</h2><div class="rulegrid">'+always.map(r=>'<span class="rule">'+esc(r)+'</span>').join('')+'</div></section>';
- return out;
+ document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{const x=idx.get(b.dataset.ref);if(x)inspect(x.item.id+' · '+(x.item.name||x.module.module),{module:x.module.module,...x.item})});
+ document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
 }
 function render(){
- if(isStructured())return renderStructured();
- observer.disconnect();infoRegistry={};
+ registry.clear();diagramCount=0;$('#inspect').hidden=true;
  const nav=$('#navigation'),main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-2?'active':'')+'" data-l1>L1 規範</button><div class="navlabel">模組</div>'+
-  mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
- nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
- nav.querySelector('[data-l1]').onclick=()=>{selected=-2;view='l1';render()};
- nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
- let html;
- if(selected===-1)html=architecture();
- else {
-  const m=mods[selected];
-  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為']].map(([k,n])=>'<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
-   (view==='structure'?structure(m):behavior(m));
- }
- main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
- main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.open);view='structure';render()});
- main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
- main.querySelectorAll('[data-operation]').forEach(b=>b.onclick=()=>{
-  let op=safeArray(mods[selected].function?.operations).find(x=>x.name===b.dataset.operation);
-  let d=effectView(op,mods[selected]),area=$('#inspector');
-  area.innerHTML='<div class="inspecthead"><strong>'+esc(d.name)+'</strong><button id="closeInfo" aria-label="關閉">×</button></div>'+
-   [d.description,d.target,...safeArray(d.inputs),...d.effects,...d.cond.allow.map(x=>'准入 · '+x),...d.cond.forbid.map(x=>'禁止 · '+x)].filter(Boolean).map(x=>'<div class="inspectline">'+esc(x)+'</div>').join('');
-  area.hidden=false;$('#closeInfo').onclick=()=>area.hidden=true;
- });
- wireGraphs();
-}
-// Structured schemas are rendered from IDs, references, effects and references.
-function isStructured(){
- return mods.some(m=>safeArray(m.definition?.elements).some(e=>typeof e.id==='string') ||
-  safeArray(m.function?.operations).some(o=>typeof o.id==='string'));
-}
-function structuredIndex(){
- const index=new Map();
- for(const m of mods)for(const group of [m.definition?.elements,m.definition?.relations,m.function?.operations,m.constraint?.rules])
-  for(const item of safeArray(group))if(item.id)index.set(item.id,{item,module:m.module});
- return index;
-}
-function typeLabel(t){
- if(typeof t==='string')return t;
- if(t?.enum)return t.enum.join(' | ');
- if(t?.ref)return '→ '+t.ref;
- if(t?.optional)return typeLabel(t.optional)+' ?';
- return JSON.stringify(t);
-}
-function endpointName(id,idx){
- const v=idx.get(id);return v?v.module+' · '+(v.item.name||id.split('.').pop()):id;
-}
-function relationCards(rels,key,idx){
- infoRegistry[key]={nodes:rels.map(r=>({name:r.id||r.name,raw:JSON.stringify(r,null,2)}))};
- return '<div class="rellist">'+rels.map((r,i)=>'<button class="relcard" data-skey="'+esc(key)+'" data-srel="'+i+'">'+
-  '<strong>'+esc(r.id||r.name)+'</strong><span class="relroute">'+
-  '<span class="endpoint">'+esc(endpointName(r.from,idx))+(r.from_card?'<small>'+esc(r.from_card)+'</small>':'')+'</span>'+
-  '<span class="relarrow" aria-label="指向">→</span>'+
-  '<span class="endpoint">'+esc(endpointName(r.to,idx))+(r.to_card?'<small>'+esc(r.to_card)+'</small>':'')+'</span></span></button>').join('')+'</div>';
-}
-function dataDiagram(module=null){
- const idx=structuredIndex(), all=mods.flatMap(m=>safeArray(m.definition?.elements).map(e=>({...e,owner:m.module})));
- const rels=(module?[module]:mods).flatMap(m=>safeArray(m.definition?.relations));
- const localIds=new Set((module?safeArray(module.definition?.elements):all).map(e=>e.id));
- for(const r of rels){localIds.add(r.from);localIds.add(r.to)}
- const nodes=all.filter(e=>localIds.has(e.id)).map(e=>({name:e.name||e.id,kind:module&&e.owner!==module.module?'inherited':'',attrs:Object.entries(e.attrs||{}).map(([k,v])=>[k,typeLabel(v)]),raw:JSON.stringify(e,null,2),description:e.owner+' · '+e.id}));
- const ids=all.filter(e=>localIds.has(e.id)).map(e=>e.id);
- const numbered=rels.map((r,i)=>({r,code:r.id||'R'+String(i+1).padStart(2,'0')}));
- const edges=numbered.map(({r,code})=>({a:ids.indexOf(r.from),b:ids.indexOf(r.to),label:code+' · '+(r.from_card||'')+' : '+(r.to_card||''),raw:JSON.stringify(r,null,2)})).filter(e=>e.a>=0&&e.b>=0);
- infoRegistry['relation-key']={nodes:numbered.map(({r,code})=>({name:code,description:endpointName(r.from,idx)+' → '+endpointName(r.to,idx),raw:JSON.stringify(r,null,2)}))};
- const key=numbered.length?'<div class="relation-key"><h3>關係對照</h3>'+numbered.map(({r,code},i)=>
-  '<button class="opcard" data-relkey="'+i+'"><strong>'+esc(code)+'</strong> '+esc(idx.get(r.from)?.item.name||r.from)+' → '+esc(idx.get(r.to)?.item.name||r.to)+' <small>'+esc(r.from_card||'')+' : '+esc(r.to_card||'')+'</small></button>').join('')+'</div>':'';
- return nodes.length?register('data-structure',nodes,edges)+key:'<p class="muted">無元件</p>';
-}
-function structuredStructure(m){
- return '<h1>'+esc(m.module)+'</h1><section class="surface"><h2>內部資料結構</h2>'+dataDiagram(m)+'</section>';
-}
-function structuredFlow(op,opIndex){
- const steps=op.flow.steps, ids=steps.map(s=>s.id), prefix='flow-'+opIndex+'-';
- const key='structured-flow-steps-'+opIndex;
- infoRegistry[key]={nodes:steps.map(s=>({name:s.id,raw:JSON.stringify(s,null,2)}))};
- function outgoing(s){
-  return [...['next','success','failure'].filter(k=>s[k]).map(k=>[k,s[k]]),...Object.entries(s.branches||{})];
- }
- return '<details class="surface flowsection"><summary>'+esc(op.id+' · '+op.name)+' · 流程</summary>'+
-  '<p class="flowcaption">每列顯示步驟及其分支目的地。點選目的地可定位對應步驟。</p><div class="flowlist">'+
-  steps.map((s,i)=>{
-   const terminal=s.kind==='end';
-   return '<div class="flowstep '+(s.id===op.flow.entry?'initial':terminal?'terminal':'')+'" id="'+prefix+i+'" tabindex="-1">'+
-    '<button class="flowhead" data-skey="'+key+'" data-srel="'+i+'"><span class="muted">'+esc(String(i+1).padStart(2,'0'))+' · '+esc(s.kind)+'</span>'+
-    '<span class="flowname">'+esc(s.id+' · '+(s.name||s.kind))+'</span></button><div class="flowout">'+
-    outgoing(s).map(([label,to])=>{
-     const j=ids.indexOf(to);
-     return j<0?'<span class="rule">'+esc(label+' → '+to)+'</span>':
-      '<a class="destination" href="#'+prefix+j+'" data-fjump="'+prefix+j+'"><b>'+esc(label)+'</b><span class="relarrow">→</span>'+esc(String(j+1).padStart(2,'0')+' '+to)+'</a>';
-    }).join('')+(terminal?'<span class="muted">'+esc(s.result||'結束')+'</span>':'')+'</div>'+(s.description?'<p>'+esc(s.description)+'</p>':'')+'</div>';
-  }).join('')+'</div></details>';
-}
-function structuredBehavior(m){
- const ops=safeArray(m.function?.operations), rules=safeArray(m.constraint?.rules);
- let out='<h1>'+esc(m.module)+' · 行為</h1>';
- for(const entry of safeArray(m.function?.entry)){
-  out+='<section class="surface"><h2>ID 指令入口 · '+esc(entry.element)+'</h2><div class="rulegrid">'+Object.entries(entry.cases||{}).map(([state, calls])=>'<span class="rule">'+esc(state)+' → '+esc(calls.join(' → '))+'</span>').join('')+'</div></section>';
- }
- for(const op of ops.filter(x=>x.flow?.steps))out+=structuredFlow(op,ops.indexOf(op));
- infoRegistry['structured-operations']={nodes:ops.map(op=>({
-  name:op.name||op.id,description:op.id,raw:JSON.stringify({inputs:op.inputs,effects:op.effects,return:op.return,flow_only:op.flow_only,flow:op.flow,
-   constraint_refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)},null,2), refs:rules.filter(r=>r.operation===op.id).map(r=>r.id)
- }))};
- out+='<section class="surface"><h2>功能</h2><div class="operationgrid">'+ops.map((op,i)=>
-  '<button class="opcard" data-sop="'+i+'"><strong>'+esc(op.name||op.id)+'</strong><small>'+esc(op.id)+'</small></button>').join('')+'</div></section>';
- infoRegistry['structured-rules']={nodes:rules.map(r=>({name:r.id,raw:JSON.stringify(r,null,2)}))};
- out+='<section class="surface"><h2>限制</h2><div class="operationgrid">'+rules.map((r,i)=>
-  '<button class="opcard" data-srule="'+i+'"><strong>'+esc(r.id)+'</strong><small>'+esc(r.operation||'結構不變量')+'</small></button>').join('')+'</div></section>';
- return out;
-}
-function structuredArchitecture(){
- const idx=structuredIndex(), moduleIds=new Map(mods.map((m,i)=>[m.module,i]));
- const deps=new Map();
- function add(from,to,why){
-  if(from===to||!moduleIds.has(from)||!moduleIds.has(to))return;
-  const key=from+'|'+to;if(!deps.has(key))deps.set(key,{from,to,why:new Set()});
-  deps.get(key).why.add(why);
- }
- function scan(v,owner){
-  if(typeof v==='string'){const target=idx.get(v);if(target)add(owner,target.module,v)}
-  else if(Array.isArray(v))v.forEach(x=>scan(x,owner));
-  else if(v&&typeof v==='object')Object.values(v).forEach(x=>scan(x,owner));
- }
- for(const m of mods){
-  for(const p of safeArray(m.parents))add(m.module,p,'繼承');
-  scan(m.definition,m.module);scan(m.function,m.module);scan(m.constraint,m.module);
- }
- const nodes=mods.map(m=>({name:m.module,description:'模組 · '+m.module,raw:JSON.stringify({module:m.module,parents:m.parents},null,2)}));
- const edges=[...deps.values()].map(d=>({a:moduleIds.get(d.from),b:moduleIds.get(d.to),label:d.why.has('繼承')&&d.why.size===1?'繼承':'依賴',raw:[...d.why].join('\n')}));
- return '<h1>模組架構</h1><section class="surface"><h2>外部依賴</h2><p class="muted">箭頭由使用者模組指向被引用模組。點選連線查看引用。</p>'+
-  register('architecture',nodes,edges)+'</section>';
-}
-function renderStructured(){
- observer.disconnect();infoRegistry={};
- const nav=$('#navigation'), main=$('#content');
- nav.innerHTML='<button class="navbtn '+(selected===-1?'active':'')+'" data-arch>模組架構</button><button class="navbtn '+(selected===-2?'active':'')+'" data-l1>L1 規範</button><div class="navlabel">L2 模組</div>'+
-  mods.map((m,i)=>'<button class="navbtn '+(selected===i?'active':'')+'" data-module="'+i+'">'+esc(m.module)+'</button>').join('');
- nav.querySelector('[data-arch]').onclick=()=>{selected=-1;view='architecture';render()};
- nav.querySelector('[data-l1]').onclick=()=>{selected=-2;view='l1';render()};
- nav.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.module);view='structure';render()});
- let html;
- if(selected===-1)html=structuredArchitecture();
- else if(selected===-2){
-  html=renderL1();
- }
+ nav.innerHTML='<button data-page="-1" class="'+(selected===-1?'active':'')+'">模組架構</button><button data-page="-2" class="'+(selected===-2?'active':'')+'">L1 規範</button><div class="navlabel">L2 模組</div>'+
+ mods.map((m,i)=>'<button data-page="'+i+'" class="'+(selected===i?'active':'')+'">'+esc(m.module)+'</button>').join('');
+ nav.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.page);view='structure';render()});
+ if(selected===-1)main.innerHTML=architecture();
+ else if(selected===-2)main.innerHTML=l1View();
  else{
-  const m=mods[selected];
-  html='<nav class="tabs">'+[['structure','結構'],['behavior','行為']].map(([k,n])=>
-   '<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</nav>'+
-   (view==='behavior'?structuredBehavior(m):structuredStructure(m));
+  const m=mods[selected];const local=arr(m.definition?.elements);
+  const hasState=local.some(e=>Array.isArray(e.attrs?.state?.enum));
+  const tabs=[['structure','結構'],['behavior','行為'],...(hasState?[['state','狀態']]:[])];
+  main.innerHTML='<h1>'+esc(m.module)+'</h1><div class="tabs">'+tabs.map(([k,n])=>'<button class="tab '+(view===k?'active':'')+'" data-view="'+k+'">'+n+'</button>').join('')+'</div>'+
+   (view==='structure'?dataDiagram(m):view==='behavior'?behaviorView(m):local.map(e=>stateDiagram(e,m)).join('')||'<p>無可推導的狀態轉換。</p>');
+  main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
  }
- main.innerHTML=html+'<aside id="inspector" class="inspector" hidden></aside>';
- main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
- main.querySelectorAll('[data-relkey]').forEach(b=>b.onclick=()=>showInfo('relation-key','node',Number(b.dataset.relkey)));
- main.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>showInfo('structured-operations','node',Number(b.dataset.sop)));
- main.querySelectorAll('[data-srule]').forEach(b=>b.onclick=()=>showInfo('structured-rules','node',Number(b.dataset.srule)));
- main.querySelectorAll('[data-open-module]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.openModule);view='structure';render()});
- main.querySelectorAll('[data-snode]').forEach(b=>b.onclick=()=>showInfo('structured-elements','node',Number(b.dataset.snode)));
- main.querySelectorAll('[data-srel]').forEach(b=>b.onclick=()=>showInfo(b.dataset.skey,'node',Number(b.dataset.srel)));
- main.querySelectorAll('[data-fjump]').forEach(b=>b.onclick=e=>{
-  e.preventDefault();const target=document.getElementById(b.dataset.fjump);
-  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true})}
- });
- wireGraphs();
+ bind();
 }
-
-const embedded=/* MIFA_DATA_BEGIN */{"principles.json":{"version":"0.1.9","status":"正式規範","modules":["modules/project.json","modules/feedback.json","modules/plan.json","modules/outcome.json"],"structure":["Definition","Function","Constraint"],"inheritance":{"parent":{"root":"empty_list","order":"ordered_postorder_unique","missing":"reject","cycle":"reject"},"definitions":{"identity":"global","inherit":"retain_id","child":"add_only","references":"effective_same_kind"}},"execution":{"order":["validate_input","check_admission","stage_effects","validate_state","commit"],"validation":["enabled_invariants","types","references","cardinality"],"failure":"discard_operation","flow_commit":"per_operation","staging":"temporary_state"},"expressions":{"eq":{"form":"array","inputs":{"left":"Value","right":"Value"},"returns":"Bool","description":"兩值相等。","order":["left","right"]},"ne":{"form":"array","inputs":{"left":"Value","right":"Value"},"returns":"Bool","description":"兩值不相等。","order":["left","right"]},"and":{"form":"array","inputs":{"items":"BoolList"},"returns":"Bool","description":"所有條件皆真。","order":["items"]},"or":{"form":"array","inputs":{"items":"BoolList"},"returns":"Bool","description":"至少一個條件為真。","order":["items"]},"gte":{"form":"array","inputs":{"left":"Number","right":"Number"},"returns":"Bool","description":"左值大於等於右值。","order":["left","right"]},"all":{"form":"record","inputs":{"relation":"RelationRef","from":"InstanceRef","where":"BoolExpression"},"returns":"Bool","description":"逐一檢查關係終點；空集合為真。"},"count":{"form":"record","inputs":{"relation":"RelationRef","from":"InstanceRef"},"returns":"Number","description":"計算來源的連結數。"},"size":{"form":"value","inputs":{"element":"ElementRef"},"returns":"Number","description":"計算指定型別的實例數。"},"unique":{"form":"value","inputs":{"element":"ElementRef"},"returns":"Bool","description":"指定型別的實例 ID 互異。"},"acyclic":{"form":"value","inputs":{"relation":"RelationRef"},"returns":"Bool","description":"指定有向關係無循環。"},"nonblank":{"form":"value","inputs":{"value":"TextExpression"},"returns":"Bool","description":"去除首尾空白後長度大於零。"},"sum":{"form":"record","inputs":{"relation":"RelationRef","from":"InstanceRef","attribute":"FieldName","where":"BoolExpression"},"optional":["where"],"returns":"Number","description":"加總符合條件的終點屬性；空集合為 0。"},"percent":{"form":"record","inputs":{"part":"Number","total":"Number"},"returns":"NumberOrNull","description":"100 × part / total；分母為 0 時回傳 null。"},"merge":{"form":"record","inputs":{"existing":"Value","incoming":"Value"},"returns":"Value","description":"合併 JSON 物件文字，null 視為缺省；兩者皆缺省時回傳 null。sections 依 id 保序去重；相異內容或其他欄位衝突時拒絕；保留原欄位。"},"incoming_count":{"form":"record","inputs":{"relation":"RelationRef","to":"InstanceRef"},"returns":"Number","description":"計算指向指定實例的有效連結數。"}},"values":{"input":"$input","item":"$item","separator":".","variable_prefix":"$","unbound":"error","other_strings":"literal","references":{"definition":"Element、Relation 與 Function 使用定義 ID；引用目標須在有效組合內且類別相符。","instance":"$input.參數 取得輸入；$變數 取得綁定實例；$變數.屬性 依實例型別解析屬性。","scope":"$input 在操作內有效；create.as 在後續效果內有效；$item 在 all 或 sum 的 where 內有效。","failure":"未宣告、未綁定、類別不符或目標不存在時求值失敗。"},"forms":{"value":"單一參數對應 inputs 唯一欄位。","array":"依 order 對應位置；單一 BoolList 參數接收整個運算陣列。","record":"依 inputs 名稱對應欄位。簽章省略 optional 表示無可省略參數。"}},"effects":{"create":{"form":"record","inputs":{"type":"ElementRef","attrs":"AttributeValues","as":"BindingName"},"returns":"Binding","description":"建立實例並綁定；重複 ID 拒絕。"},"set":{"form":"array","inputs":{"target":"AttributeRef","value":"Value"},"returns":"Effect","description":"以求值結果更新指定屬性。","order":["target","value"]},"link":{"form":"array","inputs":{"relation":"RelationRef","from":"InstanceRef","to":"InstanceRef"},"returns":"Effect","description":"新增指定關係，端點必須存在。","order":["relation","from","to"]},"unlink":{"form":"array","inputs":{"relation":"RelationRef","from":"InstanceRef","to":"InstanceRef"},"returns":"Effect","description":"移除指定關係；連結不存在時拒絕。","order":["relation","from","to"]},"delete":{"form":"value","inputs":{"target":"InstanceRef"},"returns":"Effect","description":"刪除實例及其關係；必要引用須先解除。"},"delete_all":{"form":"value","inputs":{"element":"ElementRef"},"returns":"Effect","description":"刪除指定型別實例及其關係。"}},"types":{"primitives":{"ID":{"json_type":"string","min_length":1},"Text":{"json_type":"string","min_length":0},"Bool":{"json_type":"boolean"},"PositiveInt":{"json_type":"integer","minimum":1}},"constructors":{"enum":{"form":"value","inputs":{"values":"TextList"},"returns":"Type","description":"允許值為列舉集合。"},"optional":{"form":"value","inputs":{"item":"Type"},"returns":"Type","description":"缺省為 null。"},"ref":{"form":"value","inputs":{"target":"ElementRef"},"returns":"Type","description":"值為指定 Element 型別的實例 ID。"}},"categories":{"TextList":"文字值的有序集合。","Type":"基本型別名稱或型別建構式。","ElementRef":"組合中有效 Element 定義的 ID。","RelationRef":"組合中有效 Relation 定義的 ID。","InstanceRef":"已綁定的實例參照；可用 $input.參數 或 $變數。","AttributeRef":"已綁定實例的屬性路徑，格式為 $變數.屬性。","FieldName":"指定 Element 的屬性名稱。","BindingName":"新實例的區域變數名稱。","AttributeValues":"以屬性名稱為鍵、待求值為值的物件。","Binding":"新建實例的區域綁定。","Effect":"資料變更操作。","Value":"常值、變數路徑或運算結果。","Number":"數值或產生數值的運算。","NumberOrNull":"數值或 null。","BoolList":"依序求值的布林運算集合。","BoolExpression":"布林常值或產生布林值的運算。","TextExpression":"文字常值、文字路徑或產生文字的運算。"}},"query":{"result":"evaluate_return","mutation":"none","collection":"effective_instances","read":"effective_sources","interpretation":"executor_with_confirmation","description":"查詢回傳求值結果；需語意統整時，由執行者依流程提出並確認。"},"definition_rules":{"element":"Element 是模組內具名的結構定義單位。每項定義具有全域唯一的 id、name 與 attrs；id 識別定義，name 為顯示名稱，attrs 定義該元件可承載的屬性。元件無內建行為種類。","attribute":"Attribute 屬於一個 Element，以 attrs 的鍵表示名稱、值表示型別規格。實例依此保存屬性值。若宣告名為 id、型別為 ID 的屬性，該值識別該型別的實例，與 Element 定義的 id 分開。","relation":"Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID，關係連結具體實例。基數以 min..max 表示，min 與 max 為非負整數，max 可為 *，有限上限須大於等於下限。from_card 限制每個 to 實例連結的 from 數量；to_card 限制每個 from 實例連結的 to 數量。","identifier":{"format":{"prefix":"uppercase_letter","digits":3,"minimum":1,"maximum":999},"prefixes":{"D":"Element","R":"Relation","F":"Function","C":"Constraint","S":"Section","N":"FlowNode"},"scope":{"definitions":"MIFA","Section":"Text","FlowNode":"Function"},"allocation":{"initial":1,"next":"high_water_plus_one","persist":"on_allocation","delete":"retain_high_water","update":"retain_id","exhausted":"manual_review"},"sequence_meaning":"identity_only","new_prefix":"on_demand","instance_id":"nonempty_string","description":"跨局部範圍引用須指定所屬項目；已刪除 ID 不重用。"}},"input_control":{"command":{"forms":["instance_id","function_id_with_arguments"],"arguments":"declaration_order","order_source":"serialized_inputs_members","strings_with_spaces":"json_string","trailing_optional":"omit","extra":"reject"},"resolve":{"order":["read_effective_rules_and_instance","resolve_unique_id","validate_arguments"],"instance_dispatch":"declared_entry","function":"effective_id","reference":"matching_type","invalid":"no_write","missing":"ask_missing","ambiguous":"ask_or_list","discussion":"no_admission"},"entry":{"fields":["element","attribute","input","cases"],"select":"attribute_value","bind":"same_instance","sequence":"declared_functions","unknown":"reject","each_call":["resolve","validate_input","check_constraints"],"failure":"stop","unknown_effect":"stop"},"scope":{"active_node":"allowed_only","read_node":"read_only","explicit_function":"respect_active_node","flow_only":"require_flow_call","outside_flow":"explicit_and_constraints","bypass":"reject"},"conditions":{"flow":["bound_variables","callee_input"],"function":["own_input","constraints"],"combine":"all","check":"confirmed_evidence"},"resume":{"entry":"read","source":"effective_state","branch":"evidence","unknown_effect":"verify_first","unresolved":"stop","retry_write":"after_confirmation"},"guidance":{"position":"response_end","layout":"one_option_per_line","identity":"existing_id_or_Temp","fields":["target","purpose","reasoning_level"],"parallel":"when_independent_and_admitted","dependent":"state_prerequisite","submission":"same_admission","recommendation":"no_implicit_approval"}},"module_rules":{"ownership":"每個 L2 Element、Relation、Function、Constraint 定義及其屬性與流程節點歸屬於所屬模組。定義只宣告一次，其他模組透過繼承引用。現行模組目錄僅包含清單宣告的模組。","responsibility":"每個模組及其功能須說明單一責任與必要性。新增或修改時審查與既有能力是否重疊；可由既有功能合法組合者優先重用。保留相似功能須說明不同責任或條件。","composition":"跨模組使用須透過有效父模組的同種類引用；依實際使用宣告父模組，禁止循環。流程呼叫遵守准入、輸入與限制，flow_only 功能僅能由允許的流程呼叫。","review":"驗證器拒絕未宣告模組、重複定義 ID、無效引用及循環。責任與語意重疊由審查者核對用途、輸入、效果及限制，記錄判定與理由。"}},"l1.schema.json":{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"MIFA L1 schema","type":"object","required":["version","status","inheritance","execution","values","effects","types","query","modules","structure","expressions","definition_rules","input_control","module_rules"],"properties":{"version":{"type":"string","minLength":1},"status":{"type":"string","minLength":1},"inheritance":{"type":"object","properties":{"parent":{"type":"object","properties":{"root":{"type":"string","minLength":1},"order":{"type":"string","minLength":1},"missing":{"type":"string","minLength":1},"cycle":{"type":"string","minLength":1}},"required":["root","order","missing","cycle"],"additionalProperties":false},"definitions":{"type":"object","properties":{"identity":{"type":"string","minLength":1},"inherit":{"type":"string","minLength":1},"child":{"type":"string","minLength":1},"references":{"type":"string","minLength":1}},"required":["identity","inherit","child","references"],"additionalProperties":false}},"required":["parent","definitions"],"additionalProperties":false},"execution":{"type":"object","properties":{"order":{"type":"array","items":{"type":"string","minLength":1}},"validation":{"type":"array","items":{"type":"string","minLength":1}},"failure":{"type":"string","minLength":1},"flow_commit":{"type":"string","minLength":1},"staging":{"type":"string","minLength":1}},"required":["order","validation","failure","flow_commit","staging"],"additionalProperties":false},"values":{"type":"object","properties":{"input":{"type":"string","minLength":1},"item":{"type":"string","minLength":1},"separator":{"type":"string","minLength":1},"variable_prefix":{"type":"string","minLength":1},"unbound":{"type":"string","minLength":1},"other_strings":{"type":"string","minLength":1},"references":{"type":"object","properties":{"definition":{"type":"string","minLength":1},"instance":{"type":"string","minLength":1},"scope":{"type":"string","minLength":1},"failure":{"type":"string","minLength":1}},"required":["definition","instance","scope","failure"],"additionalProperties":false},"forms":{"type":"object","properties":{"value":{"type":"string","minLength":1},"array":{"type":"string","minLength":1},"record":{"type":"string","minLength":1}},"required":["value","array","record"],"additionalProperties":false}},"required":["input","item","separator","variable_prefix","unbound","other_strings","references","forms"],"additionalProperties":false},"effects":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/signature"}},"types":{"type":"object","properties":{"primitives":{"type":"object","minProperties":1,"additionalProperties":{"type":"object","properties":{"json_type":{"enum":["string","boolean","integer","number","null"]},"min_length":{"type":"integer","minimum":0},"minimum":{"type":"number"}},"required":["json_type"],"additionalProperties":false}},"constructors":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/signature"}},"categories":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","minLength":1}}},"required":["primitives","constructors","categories"],"additionalProperties":false},"query":{"type":"object","properties":{"result":{"type":"string","minLength":1},"mutation":{"type":"string","minLength":1},"collection":{"type":"string","minLength":1},"read":{"type":"string","minLength":1},"interpretation":{"type":"string","minLength":1},"description":{"type":"string","minLength":1}},"required":["result","mutation","collection","read","interpretation","description"],"additionalProperties":false},"modules":{"type":"array","items":{"type":"string","minLength":1},"minItems":1,"uniqueItems":true},"structure":{"type":"array","items":{"type":"string","minLength":1},"minItems":1,"uniqueItems":true},"expressions":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/signature"}},"definition_rules":{"type":"object","required":["element","attribute","relation","identifier"],"properties":{"element":{"type":"string","minLength":1},"attribute":{"type":"string","minLength":1},"relation":{"type":"string","minLength":1},"identifier":{"type":"object","properties":{"format":{"type":"object","properties":{"prefix":{"type":"string","minLength":1},"digits":{"type":"integer"},"minimum":{"type":"integer"},"maximum":{"type":"integer"}},"required":["prefix","digits","minimum","maximum"],"additionalProperties":false},"prefixes":{"type":"object","properties":{"D":{"type":"string","minLength":1},"R":{"type":"string","minLength":1},"F":{"type":"string","minLength":1},"C":{"type":"string","minLength":1},"S":{"type":"string","minLength":1},"N":{"type":"string","minLength":1}},"required":["D","R","F","C","S","N"],"additionalProperties":false},"scope":{"type":"object","properties":{"definitions":{"type":"string","minLength":1},"Section":{"type":"string","minLength":1},"FlowNode":{"type":"string","minLength":1}},"required":["definitions","Section","FlowNode"],"additionalProperties":false},"allocation":{"type":"object","properties":{"initial":{"type":"integer"},"next":{"type":"string","minLength":1},"persist":{"type":"string","minLength":1},"delete":{"type":"string","minLength":1},"update":{"type":"string","minLength":1},"exhausted":{"type":"string","minLength":1}},"required":["initial","next","persist","delete","update","exhausted"],"additionalProperties":false},"sequence_meaning":{"type":"string","minLength":1},"new_prefix":{"type":"string","minLength":1},"instance_id":{"type":"string","minLength":1},"description":{"type":"string","minLength":1}},"required":["format","prefixes","scope","allocation","sequence_meaning","new_prefix","instance_id","description"],"additionalProperties":false}},"additionalProperties":false,"description":"定義結構、屬性、關係與識別規則。"},"input_control":{"type":"object","properties":{"command":{"type":"object","properties":{"forms":{"type":"array","items":{"type":"string","minLength":1}},"arguments":{"type":"string","minLength":1},"order_source":{"type":"string","minLength":1},"strings_with_spaces":{"type":"string","minLength":1},"trailing_optional":{"type":"string","minLength":1},"extra":{"type":"string","minLength":1}},"required":["forms","arguments","order_source","strings_with_spaces","trailing_optional","extra"],"additionalProperties":false},"resolve":{"type":"object","properties":{"order":{"type":"array","items":{"type":"string","minLength":1}},"instance_dispatch":{"type":"string","minLength":1},"function":{"type":"string","minLength":1},"reference":{"type":"string","minLength":1},"invalid":{"type":"string","minLength":1},"missing":{"type":"string","minLength":1},"ambiguous":{"type":"string","minLength":1},"discussion":{"type":"string","minLength":1}},"required":["order","instance_dispatch","function","reference","invalid","missing","ambiguous","discussion"],"additionalProperties":false},"entry":{"type":"object","properties":{"fields":{"type":"array","items":{"type":"string","minLength":1}},"select":{"type":"string","minLength":1},"bind":{"type":"string","minLength":1},"sequence":{"type":"string","minLength":1},"unknown":{"type":"string","minLength":1},"each_call":{"type":"array","items":{"type":"string","minLength":1}},"failure":{"type":"string","minLength":1},"unknown_effect":{"type":"string","minLength":1}},"required":["fields","select","bind","sequence","unknown","each_call","failure","unknown_effect"],"additionalProperties":false},"scope":{"type":"object","properties":{"active_node":{"type":"string","minLength":1},"read_node":{"type":"string","minLength":1},"explicit_function":{"type":"string","minLength":1},"flow_only":{"type":"string","minLength":1},"outside_flow":{"type":"string","minLength":1},"bypass":{"type":"string","minLength":1}},"required":["active_node","read_node","explicit_function","flow_only","outside_flow","bypass"],"additionalProperties":false},"conditions":{"type":"object","properties":{"flow":{"type":"array","items":{"type":"string","minLength":1}},"function":{"type":"array","items":{"type":"string","minLength":1}},"combine":{"type":"string","minLength":1},"check":{"type":"string","minLength":1}},"required":["flow","function","combine","check"],"additionalProperties":false},"resume":{"type":"object","properties":{"entry":{"type":"string","minLength":1},"source":{"type":"string","minLength":1},"branch":{"type":"string","minLength":1},"unknown_effect":{"type":"string","minLength":1},"unresolved":{"type":"string","minLength":1},"retry_write":{"type":"string","minLength":1}},"required":["entry","source","branch","unknown_effect","unresolved","retry_write"],"additionalProperties":false},"guidance":{"type":"object","properties":{"position":{"type":"string","minLength":1},"layout":{"type":"string","minLength":1},"identity":{"type":"string","minLength":1},"fields":{"type":"array","items":{"type":"string","minLength":1}},"parallel":{"type":"string","minLength":1},"dependent":{"type":"string","minLength":1},"submission":{"type":"string","minLength":1},"recommendation":{"type":"string","minLength":1}},"required":["position","layout","identity","fields","parallel","dependent","submission","recommendation"],"additionalProperties":false}},"required":["command","resolve","entry","scope","conditions","resume","guidance"],"additionalProperties":false},"module_rules":{"type":"object","properties":{"ownership":{"type":"string","minLength":1},"responsibility":{"type":"string","minLength":1},"composition":{"type":"string","minLength":1},"review":{"type":"string","minLength":1}},"required":["ownership","responsibility","composition","review"],"additionalProperties":false}},"additionalProperties":false,"$id":"urn:mifa:l1:schema:0.1.5","description":"以 JSON Schema Draft 2020-12 驗證 L1 的表示結構。","$defs":{"typeToken":{"type":"string","minLength":1},"signature":{"type":"object","properties":{"form":{"enum":["value","array","record"]},"inputs":{"type":"object","additionalProperties":{"$ref":"#/$defs/typeToken"}},"optional":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true},"returns":{"$ref":"#/$defs/typeToken"},"description":{"type":"string","minLength":1},"order":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true}},"required":["form","inputs","returns","description"],"additionalProperties":false,"allOf":[{"if":{"properties":{"form":{"const":"array"}}},"then":{"required":["order"]},"else":{"properties":{"order":false}}}]}}},"modules/project.json":{"module":"Project","definition":{"elements":[{"id":"D001","name":"Project","attrs":{"id":"ID","state":{"enum":["ACTIVE","CLOSED"]}}}],"relations":[]},"function":{"operations":[{"id":"F001","name":"init_project","inputs":{"id":"ID"},"effects":[{"create":{"type":"D001","attrs":{"id":"$input.id","state":"ACTIVE"},"as":"p"}}],"description":"建立 ACTIVE 專案，記錄專案 ID。"},{"id":"F002","name":"close_project","inputs":{"p":{"ref":"D001"}},"effects":[{"set":["$p.state","CLOSED"]}],"description":"將指定專案標記為 CLOSED。"}]},"constraint":{"rules":[{"id":"C001","operation":"F001","require":{"eq":[{"size":"D001"},0]}},{"id":"C002","operation":"F002","require":{"eq":["$p.state","ACTIVE"]}}]},"parents":[]},"modules/feedback.json":{"module":"Feedback","definition":{"elements":[{"id":"D002","name":"Feedback","description":"快速保存自由描述的改善意見。","attrs":{"id":"ID","content":"Text","context":{"optional":"Text"}}},{"id":"D003","name":"Issue","description":"保存統整後可持續取得的主題。","attrs":{"id":"ID","title":"Text","content":"Text"}}],"relations":[]},"function":{"operations":[{"id":"F003","name":"add_feedback","description":"快速記錄，允許重複。","inputs":{"id":"ID","content":"Text","context":{"optional":"Text"}},"effects":[{"create":{"type":"D002","attrs":{"id":"$input.id","content":"$input.content","context":"$input.context"},"as":"f"}}]},{"id":"F004","name":"add_issue","description":"建立統整後的主題。","inputs":{"id":"ID","title":"Text","content":"Text"},"effects":[{"create":{"type":"D003","attrs":{"id":"$input.id","title":"$input.title","content":"$input.content"},"as":"i"}}],"flow_only":true},{"id":"F005","name":"revise_issue","description":"補充既有主題，保留有意義的差異。","inputs":{"i":{"ref":"D003"},"title":"Text","content":"Text"},"effects":[{"set":["$i.title","$input.title"]},{"set":["$i.content","$input.content"]}],"flow_only":true},{"id":"F006","name":"remove_feedback","description":"僅在確認資訊已由 Issue 承接後清除。","inputs":{"f":{"ref":"D002"},"confirmed":"Bool"},"effects":[{"delete":"$f"}],"flow_only":true},{"id":"F007","name":"remove_issue","description":"確認處理完成且無須保留後移除。","inputs":{"i":{"ref":"D003"},"confirmed":"Bool"},"effects":[{"delete":"$i"}]},{"id":"F008","name":"integrate","inputs":{},"description":"由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。","flow":{"entry":"N001","steps":[{"id":"N001","kind":"read","sources":["D002","D003"],"scope":"effective","next":"N002","name":"read"},{"id":"N002","kind":"decision","branches":{"change":"N003","done":"N005","blocked":"N006"},"name":"decide"},{"id":"N003","kind":"call","allowed":["F004","F005","F006"],"conditions":{"F006":{"eq":["$input.confirmed",true]}},"success":"N001","failure":"N004","name":"apply"},{"id":"N004","kind":"read","sources":["D002","D003"],"scope":"effective","branches":{"known":"N002","unknown":"N007"},"name":"refresh"},{"id":"N005","kind":"end","result":"DONE","name":"done"},{"id":"N006","kind":"end","result":"BLOCKED","name":"blocked"},{"id":"N007","kind":"end","result":"UNKNOWN","name":"unknown"}]},"flow_only":true},{"id":"F009","name":"get_issues","inputs":{},"return":{"collection":"D003"},"description":"唯讀取得 Issue 集合，供 REPLAN 使用。","flow_only":true}]},"constraint":{"rules":[{"id":"C003","require":{"nonblank":"$input.content"},"operation":"F003"},{"id":"C004","operation":"F004","require":{"and":[{"nonblank":"$input.title"},{"nonblank":"$input.content"}]}},{"id":"C005","operation":"F005","require":{"and":[{"nonblank":"$input.title"},{"nonblank":"$input.content"}]}},{"id":"C006","operation":"F006","require":{"eq":["$input.confirmed",true]}},{"id":"C007","operation":"F007","require":{"eq":["$input.confirmed",true]}}]},"parents":[]},"modules/plan.json":{"module":"Plan","definition":{"elements":[{"id":"D004","name":"Task","attrs":{"id":"ID","purpose":"Text","state":{"enum":["PENDING","ACTIVE","DONE","TERMINATED"]},"note":{"optional":"Text"},"type":{"enum":["RESEARCH","IMPLEMENTATION","RECONCILIATION","REPLAN","REVIEW"]}}},{"id":"D005","name":"Check","attrs":{"id":"ID","title":"Text","state":{"enum":["OPEN","DONE"]}}}],"relations":[{"id":"R001","from":"D004","to":"D004","from_card":"0..*","to_card":"0..*"},{"id":"R002","from":"D004","to":"D005","from_card":"0..*","to_card":"0..*"}]},"function":{"operations":[{"id":"F010","name":"add_task","inputs":{"id":"ID","purpose":"Text","type":{"enum":["RESEARCH","IMPLEMENTATION","RECONCILIATION","REPLAN","REVIEW"]}},"effects":[{"create":{"type":"D004","attrs":{"id":"$input.id","purpose":"$input.purpose","state":"PENDING","note":null,"type":"$input.type"},"as":"t"}}],"description":"建立 PENDING 任務，記錄目的與 Type。"},{"id":"F011","name":"revise_task","inputs":{"t":{"ref":"D004"},"purpose":"Text","type":{"enum":["RESEARCH","IMPLEMENTATION","RECONCILIATION","REPLAN","REVIEW"]}},"effects":[{"set":["$t.purpose","$input.purpose"]},{"set":["$t.type","$input.type"]}],"description":"修訂待執行任務的目的與 Type。"},{"id":"F012","name":"link_dep","inputs":{"t":{"ref":"D004"},"pre":{"ref":"D004"}},"effects":[{"link":["R001","$t","$input.pre"]}],"description":"將指定前置任務加入任務依賴。"},{"id":"F013","name":"unlink_dep","inputs":{"t":{"ref":"D004"},"pre":{"ref":"D004"}},"effects":[{"unlink":["R001","$t","$input.pre"]}],"description":"解除指定的任務依賴。"},{"id":"F014","name":"add_check","inputs":{"id":"ID","title":"Text"},"effects":[{"create":{"type":"D005","attrs":{"id":"$input.id","title":"$input.title","state":"OPEN"},"as":"c"}}],"description":"建立 OPEN 檢核項目。"},{"id":"F015","name":"link_check","inputs":{"t":{"ref":"D004"},"c":{"ref":"D005"}},"effects":[{"link":["R002","$t","$input.c"]}],"description":"將檢核項目連結至待執行任務。"},{"id":"F016","name":"unlink_check","inputs":{"t":{"ref":"D004"},"c":{"ref":"D005"}},"effects":[{"unlink":["R002","$t","$input.c"]}],"description":"解除待執行任務與檢核項目的連結。"},{"id":"F017","name":"complete_check","inputs":{"c":{"ref":"D005"}},"effects":[{"set":["$c.state","DONE"]}],"description":"依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。"},{"id":"F018","name":"reopen_check","inputs":{"c":{"ref":"D005"}},"effects":[{"set":["$c.state","OPEN"]}],"description":"將 DONE 檢核項目重新設為 OPEN。"},{"id":"F019","name":"start_task","inputs":{"t":{"ref":"D004"}},"effects":[{"set":["$t.state","ACTIVE"]}],"description":"在前置任務完成後將 PENDING 任務設為 ACTIVE。"},{"id":"F020","name":"complete_task","inputs":{"t":{"ref":"D004"},"note":{"optional":"Text"}},"effects":[{"set":["$t.state","DONE"]},{"set":["$t.note",{"merge":{"existing":"$t.note","incoming":"$input.note"}}]}],"flow_only":true,"description":"完成前核對交付及關聯 Check。未提供 note 時保留原值；提供時須保留既有 Section 歷史與已執行事實。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。"},{"id":"F021","name":"terminate_task","inputs":{"t":{"ref":"D004"},"note":"Text"},"effects":[{"set":["$t.state","TERMINATED"]},{"set":["$t.note",{"merge":{"existing":"$t.note","incoming":"$input.note"}}]}],"description":"終止時保留既有 Section 歷史與已執行事實，並記錄終止原因。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。"},{"id":"F022","name":"clear_tasks","inputs":{"p":{"ref":"D001"},"t":{"ref":"D004"},"confirmed":"Bool"},"effects":[{"delete":"$t"}],"description":"僅清除唯一已關閉專案中，經確認從未執行、無紀錄及外部引用的指定 Task。呼叫者須核對從未執行的證據；刪除時保留 Check。 confirmed 表示呼叫者已核對從未執行的證據。"},{"id":"F023","name":"planning","inputs":{"purpose":"Text"},"flow":{"entry":"N008","steps":[{"id":"N008","kind":"read","next":"N029","sources":["D001","D004","D005","R001","R002","D003"],"scope":"effective","name":"read","allowed":["F009"]},{"id":"N009","kind":"decision","branches":{"change":"N010","done":"N012","blocked":"N013"},"name":"decide"},{"id":"N010","kind":"call","allowed":["F010","F011","F021","F012","F013","F014","F015","F016"],"success":"N008","failure":"N011","conditions":{"F015":{"eq":["$t.state","PENDING"]},"F016":{"eq":["$t.state","PENDING"]}},"name":"apply"},{"id":"N011","kind":"read","branches":{"known":"N009","unknown":"N014"},"sources":["D001","D004","D005","R001","R002","D003"],"scope":"effective","name":"refresh"},{"id":"N012","kind":"end","result":"DONE","name":"done"},{"id":"N013","kind":"end","result":"BLOCKED","name":"blocked"},{"id":"N014","kind":"end","result":"UNKNOWN","name":"unknown"},{"id":"N029","kind":"decision","name":"direction","branches":{"clear":"N030","discuss":"N031","blocked":"N013"},"description":"方向有衝突或疑慮時先與使用者討論。"},{"id":"N031","kind":"decision","name":"discussion","branches":{"confirmed":"N029","pending":"N013"},"description":"討論收束後重新核對方向。"},{"id":"N030","kind":"decision","name":"context_need","branches":{"keep":"N009","update":"N032"},"description":"核對近期脈絡是否需要更新。"},{"id":"N032","kind":"decision","name":"approval","branches":{"confirmed":"N033","pending":"N013"},"description":"核對使用者對具體更新內容與原因的核可證據。"},{"id":"N033","kind":"decision","name":"context_saved","branches":{"known":"N009","unknown":"N014"},"description":"核對新脈絡、前版與原因已保存；未知時停止並重新讀取。"}]},"description":"REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。 先核對近期脈絡；需更新時提出原因與內容，取得使用者核可後保存前版及原因，未核可不得進入重新編排。無須更新則保留原脈絡。核對未完成工作與依賴，保留已執行事實；無須變更可完成規劃。","flow_only":true},{"id":"F024","name":"execute_task","description":"依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。 Task 共通流程先讀取目的、規則與 Check；PENDING 依 F019／C013 啟動，ACTIVE 接續。依 Type 執行主任務，核對交付與 Check 後才依 F020 完成。結果未知先重新讀取，仍未知則停止。Section 按需產生，核對所屬 Task 目的與適用規則、執行、核對並保存結果；不限時序因果，獨立且符合准入的工作可並行。S001 預設直接處理完整目標，僅有分節價值時新增 Section。Temp 是無正式 Task 編號的臨時任務，仍須有目的、完成條件並遵守適用 Type 與 Section 規則；必要時保存接續位置。 Section 結束核對並追加本節結果，同一 Section 不重複追加；結尾依 L1 guidance 推薦，預告不建立 Section。暫停 Task 保留原因、目前 Section 與接續條件，未獲接續指示不得執行。 執行前核對暫停原因、Section 與接續條件；Temp 完成後依使用者指示及原任務准入決定返回。","inputs":{"t":{"ref":"D004"}},"flow":{"entry":"N015","steps":[{"id":"N015","kind":"read","sources":["D004","D005","R002","R001"],"scope":"effective","next":"N034","name":"read"},{"id":"N016","kind":"decision","description":"依 ACTIVE Task 的主要 Type 選擇工作方法。","branches":{"RESEARCH":"N017","IMPLEMENTATION":"N018","RECONCILIATION":"N019","REPLAN":"N020","blocked":"N025","REVIEW":"N028"},"name":"type"},{"id":"N017","kind":"decision","description":"依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。","branches":{"more":"N017","ready":"N021","blocked":"N025"},"name":"research"},{"id":"N018","kind":"decision","description":"依 task_types.IMPLEMENTATION 執行合法修改及驗證。","branches":{"more":"N018","ready":"N021","blocked":"N025"},"name":"implementation"},{"id":"N019","kind":"call","allowed":["F008"],"success":"N021","failure":"N026","name":"reconcile"},{"id":"N020","kind":"call","allowed":["F023"],"success":"N021","failure":"N026","name":"replan"},{"id":"N021","kind":"read","sources":["D004","D005","R002","R001"],"scope":"effective","next":"N022","name":"verify"},{"id":"N022","kind":"decision","description":"核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。","branches":{"pass":"N023","more":"N016","blocked":"N025","check":"N027"},"name":"assess"},{"id":"N027","kind":"call","name":"check","description":"呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。","allowed":["F017"],"conditions":{"F017":{"eq":[{"all":{"relation":"R002","from":"$t","where":{"ne":["$item","$input.c"]}}},false]}},"success":"N021","failure":"N026"},{"id":"N023","kind":"call","allowed":["F020"],"success":"N024","failure":"N026","name":"complete","conditions":{"F020":{"eq":["$input.t","$t"]}}},{"id":"N024","kind":"end","result":"DONE","name":"done"},{"id":"N025","kind":"end","result":"BLOCKED","name":"blocked"},{"id":"N026","kind":"end","result":"UNKNOWN","name":"unknown"},{"id":"N028","kind":"decision","name":"review","description":"核對原始目標與近期脈絡，整理已做、在做與待做工作，提交發現與建議。使用建議更新脈絡或規劃前須取得使用者核可。","branches":{"more":"N028","ready":"N021","blocked":"N025"}},{"id":"N034","kind":"decision","name":"suspension","branches":{"clear":"N016","paused":"N025","unknown":"N026"},"description":"核對暫停紀錄；解除暫停須有使用者接續指示並符合保存的接續條件。"}]}}],"entry":[{"element":"D004","attribute":"state","input":"t","cases":{"PENDING":["F019","F024"],"ACTIVE":["F024"]}}]},"constraint":{"rules":[{"id":"C008","require":{"acyclic":"R001"},"scope":"all"},{"id":"C009","operation":"F010","require":{"nonblank":"$input.purpose"}},{"id":"C010","operation":"F011","require":{"and":[{"eq":["$t.state","PENDING"]},{"nonblank":"$input.purpose"}]}},{"id":"C011","operation":"F012","require":{"and":[{"eq":["$t.state","PENDING"]},{"ne":["$t","$input.pre"]}]}},{"id":"C012","operation":"F013","require":{"eq":["$t.state","PENDING"]}},{"id":"C013","operation":"F019","require":{"and":[{"eq":["$t.state","PENDING"]},{"all":{"relation":"R001","from":"$t","where":{"eq":["$item.state","DONE"]}}}]}},{"id":"C014","operation":"F020","require":{"and":[{"eq":["$t.state","ACTIVE"]},{"all":{"relation":"R002","from":"$t","where":{"eq":["$item.state","DONE"]}}}]}},{"id":"C015","operation":"F021","require":{"and":[{"or":[{"eq":["$t.state","PENDING"]},{"eq":["$t.state","ACTIVE"]}]},{"nonblank":"$input.note"}]}},{"id":"C016","operation":"F017","require":{"eq":["$c.state","OPEN"]}},{"id":"C017","operation":"F018","require":{"eq":["$c.state","DONE"]}},{"id":"C018","operation":"F022","require":{"and":[{"eq":["$p.state","CLOSED"]},{"eq":[{"size":"D001"},1]},{"eq":["$t.state","PENDING"]},{"eq":["$t.note",null]},{"eq":[{"incoming_count":{"relation":"R001","to":"$t"}},0]},{"eq":["$input.confirmed",true]}]}},{"id":"C019","operation":"F023","require":{"nonblank":"$input.purpose"}},{"id":"C020","operation":"F024","require":{"eq":["$t.state","ACTIVE"]}}]},"task_types":{"RESEARCH":{"purpose":"分析、研究、設計","steps":["取得目的與既有資訊","辨識未知及必要證據","分析、比較或實驗","形成有據結論；證據不足時繼續取得，無法取得則記錄限制","依原 Check 核對交付；不足且無法繼續時受阻"]},"IMPLEMENTATION":{"purpose":"執行已確定變更","steps":["核對已確定要求與現況","確認影響範圍","執行合法修改","驗證結果；不符時在授權範圍內修正再驗證，受阻則保留現況","核對 Check 與交付"]},"RECONCILIATION":{"purpose":"蒐集意見與清點 Issue","steps":["讀取 Feedback 與 Issue","統整同題及差異","建立或補充 Issue","確認承接後清除對應 Feedback","交付清點結果"]},"REPLAN":{"purpose":"視需要重新規劃","steps":["讀取計畫、成果、Check 與 Issue","比對現況","判斷維持或調整","依需要修訂 Task 與依賴","核對規劃結果"]},"REVIEW":{"purpose":"審查現況與提出建議","steps":["核對原始目標與近期脈絡","整理已做、在做及待做工作","依需要核對證據與提出發現","提交報告與建議","等待使用者確認後才依核可內容更新脈絡或規劃"]}},"parents":["Project","Feedback"]},"modules/outcome.json":{"module":"Outcome","definition":{"elements":[{"id":"D006","name":"Aspect","attrs":{"id":"ID","title":"Text"}},{"id":"D007","name":"Target","attrs":{"id":"ID","criteria":"Text","weight":"PositiveInt","state":{"enum":["OPEN","DONE"]}}}],"relations":[{"id":"R003","from":"D006","to":"D007","from_card":"1..1","to_card":"0..*"},{"id":"R004","from":"D007","to":"D005","from_card":"0..*","to_card":"0..*"}]},"function":{"operations":[{"id":"F025","name":"add_aspect","inputs":{"id":"ID","title":"Text"},"effects":[{"create":{"type":"D006","attrs":{"id":"$input.id","title":"$input.title"},"as":"a"}}],"description":"建立 Aspect，記錄其 ID 與標題。"},{"id":"F026","name":"add_target","inputs":{"a":{"ref":"D006"},"id":"ID","criteria":"Text","weight":"PositiveInt"},"effects":[{"create":{"type":"D007","attrs":{"id":"$input.id","criteria":"$input.criteria","weight":"$input.weight","state":"OPEN"},"as":"t"}},{"link":["R003","$input.a","$t"]}],"description":"建立 OPEN Target，記錄判定條件與權重，並連結所屬 Aspect。"},{"id":"F027","name":"register_check","inputs":{"t":{"ref":"D007"},"c":{"ref":"D005"}},"effects":[{"link":["R004","$t","$input.c"]}],"description":"將 Check 連結至 Target，供成果判定使用。"},{"id":"F028","name":"unregister_check","inputs":{"t":{"ref":"D007"},"c":{"ref":"D005"}},"effects":[{"unlink":["R004","$t","$input.c"]}],"description":"解除 Target 與指定 Check 的連結。"},{"id":"F029","name":"complete_target","inputs":{"t":{"ref":"D007"}},"effects":[{"set":["$t.state","DONE"]}],"description":"認列 OPEN Target。成果成立由呼叫者依目標判定。"},{"id":"F030","name":"reopen_target","inputs":{"t":{"ref":"D007"}},"effects":[{"set":["$t.state","OPEN"]}],"description":"重開 Target；Check 狀態獨立，Check 重開不自動變更 Target。"},{"id":"F031","name":"calculate_progress","inputs":{"a":{"ref":"D006"}},"return":{"percent":{"part":{"sum":{"relation":"R003","from":"$input.a","attribute":"weight","where":{"eq":["$item.state","DONE"]}}},"total":{"sum":{"relation":"R003","from":"$input.a","attribute":"weight"}}}},"description":"進度為 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。查詢不寫入 Target。"},{"id":"F032","name":"outcome_planning","inputs":{"purpose":"Text"},"flow":{"entry":"N001","steps":[{"id":"N001","kind":"read","name":"read_outcomes","scope":"effective","sources":["D006","D007","D005","R003","R004","D004","R001","R002"],"next":"N002"},{"id":"N002","kind":"decision","name":"assess_coverage","branches":{"change":"N003","covered":"N006","unknown":"N007","blocked":"N008"},"description":"依 Aspect、Target 判定條件、相關 Check 證據與現行 Task 承接，判斷成果缺口。無 Target 或證據不足時保留未知。只檢視，不認列成果。"},{"id":"N003","kind":"call","name":"plan_work","allowed":["F023"],"success":"N004","failure":"N007","description":"以本次目的呼叫 F023，交由 Plan 依其准入、核可與限制規劃 Task、Check 及依賴。"},{"id":"N004","kind":"read","name":"read_outcomes","scope":"effective","sources":["D006","D007","D005","R003","R004","D004","R001","R002"],"next":"N005"},{"id":"N005","kind":"decision","name":"verify_coverage","branches":{"covered":"N006","remaining":"N008","unknown":"N007"},"description":"核對新計畫是否承接成果缺口；尚有缺口時停止並保留未承接事項，避免無進展重複規劃。"},{"id":"N006","kind":"end","name":"done","result":"DONE"},{"id":"N007","kind":"end","name":"unknown","result":"UNKNOWN"},{"id":"N008","kind":"end","name":"blocked","result":"BLOCKED"}]},"description":"成果導向規劃。依成果證據判斷計畫缺口，必要時組合 Plan 的 F023，再核對承接。無 Target 或證據不足時停止並保留未知。計畫覆蓋不代表成果完成，不自動認列 Target 或清除 Issue。"}]},"constraint":{"rules":[{"id":"C021","operation":"F029","require":{"eq":["$t.state","OPEN"]}},{"id":"C022","operation":"F030","require":{"eq":["$t.state","DONE"]}},{"id":"C025","operation":"F027","require":{"eq":["$t.state","OPEN"]}},{"id":"C026","operation":"F028","require":{"eq":["$t.state","OPEN"]}},{"id":"C027","operation":"F032","require":{"nonblank":"$input.purpose"}}]},"parents":["Plan"]}}/* MIFA_DATA_END */;
-async function readJSON(path){if(!(path in embedded))throw Error("Unknown source: "+path);return embedded[path]}
-async function start(){
- const status=$('#status');
- try{
-  status.textContent='載入規範中…';principles=await readJSON('principles.json');
-  [l1Schema,mods]=await Promise.all([readJSON('l1.schema.json'),Promise.all(safeArray(principles.modules).map(readJSON))]);
-  initSearch();$('#version').textContent=principles.version||'';selected=-1;view='architecture';status.textContent='';render();
- }catch(e){status.textContent='載入失敗 · '+e.message;let b=document.createElement('button');b.textContent='重試';b.onclick=start;status.append(b)}
+function search(){
+ $('#search').oninput=()=>{
+  const out=$('#results'),q=$('#search').value.trim().toLowerCase();out.replaceChildren();if(!q)return;
+  const hits=[...idx.values()].filter(x=>JSON.stringify(x.item).toLowerCase().includes(q));
+  const count=document.createElement('small');count.textContent=hits.length+' 筆結果';out.append(count);
+  for(const x of hits){const b=document.createElement('button');b.textContent=x.item.id+' · '+(x.item.name||x.module.module);
+   b.onclick=()=>{selected=mods.indexOf(x.module);view= (x.item.attrs||x.item.from)?'structure':'behavior';render();inspect(x.item.id,{module:x.module.module,...x.item});out.replaceChildren();$('#search').value=''};out.append(b)}
+ };
 }
-start();
+function init(){
+ try{principles=embedded['principles.json'];schema=embedded['l1.schema.json'];mods=principles.modules.map(p=>embedded[p]);
+  if(!principles.representation||mods.some(x=>!x))throw Error('規範來源不完整');
+  indexAll();$('#version').textContent=principles.version;$('#status').textContent='';search();render();
+ }catch(e){$('#status').textContent='載入失敗 · '+e.message}
+}
+const embedded=/* MIFA_DATA_BEGIN */{"principles.json":{"version":"0.1.10","status":"正式規範","modules":["modules/project.json","modules/feedback.json","modules/plan.json","modules/outcome.json"],"structure":["Definition","Function","Constraint"],"inheritance":{"parent":{"root":"empty_list","order":"ordered_postorder_unique","missing":"reject","cycle":"reject"},"definitions":{"identity":"global","inherit":"retain_id","child":"add_only","references":"effective_same_kind"}},"execution":{"order":["validate_input","check_admission","stage_effects","validate_state","commit"],"validation":["enabled_invariants","types","references","cardinality"],"failure":"discard_operation","flow_commit":"per_operation","staging":"temporary_state"},"expressions":{"eq":{"form":"array","inputs":{"left":"Value","right":"Value"},"returns":"Bool","description":"兩值相等。","order":["left","right"]},"ne":{"form":"array","inputs":{"left":"Value","right":"Value"},"returns":"Bool","description":"兩值不相等。","order":["left","right"]},"and":{"form":"array","inputs":{"items":"BoolList"},"returns":"Bool","description":"所有條件皆真。","order":["items"]},"or":{"form":"array","inputs":{"items":"BoolList"},"returns":"Bool","description":"至少一個條件為真。","order":["items"]},"gte":{"form":"array","inputs":{"left":"Number","right":"Number"},"returns":"Bool","description":"左值大於等於右值。","order":["left","right"]},"all":{"form":"record","inputs":{"relation":"RelationRef","from":"InstanceRef","where":"BoolExpression"},"returns":"Bool","description":"逐一檢查關係終點；空集合為真。"},"count":{"form":"record","inputs":{"relation":"RelationRef","from":"InstanceRef"},"returns":"Number","description":"計算來源的連結數。"},"size":{"form":"value","inputs":{"element":"ElementRef"},"returns":"Number","description":"計算指定型別的實例數。"},"unique":{"form":"value","inputs":{"element":"ElementRef"},"returns":"Bool","description":"指定型別的實例 ID 互異。"},"acyclic":{"form":"value","inputs":{"relation":"RelationRef"},"returns":"Bool","description":"指定有向關係無循環。"},"nonblank":{"form":"value","inputs":{"value":"TextExpression"},"returns":"Bool","description":"去除首尾空白後長度大於零。"},"sum":{"form":"record","inputs":{"relation":"RelationRef","from":"InstanceRef","attribute":"FieldName","where":"BoolExpression"},"optional":["where"],"returns":"Number","description":"加總符合條件的終點屬性；空集合為 0。"},"percent":{"form":"record","inputs":{"part":"Number","total":"Number"},"returns":"NumberOrNull","description":"100 × part / total；分母為 0 時回傳 null。"},"merge":{"form":"record","inputs":{"existing":"Value","incoming":"Value"},"returns":"Value","description":"合併 JSON 物件文字，null 視為缺省；兩者皆缺省時回傳 null。sections 依 id 保序去重；相異內容或其他欄位衝突時拒絕；保留原欄位。"},"incoming_count":{"form":"record","inputs":{"relation":"RelationRef","to":"InstanceRef"},"returns":"Number","description":"計算指向指定實例的有效連結數。"}},"values":{"input":"$input","item":"$item","separator":".","variable_prefix":"$","unbound":"error","other_strings":"literal","references":{"definition":"Element、Relation 與 Function 使用定義 ID；引用目標須在有效組合內且類別相符。","instance":"$input.參數 取得輸入；$變數 取得綁定實例；$變數.屬性 依實例型別解析屬性。","scope":"$input 在操作內有效；create.as 在後續效果內有效；$item 在 all 或 sum 的 where 內有效。","failure":"未宣告、未綁定、類別不符或目標不存在時求值失敗。"},"forms":{"value":"單一參數對應 inputs 唯一欄位。","array":"依 order 對應位置；單一 BoolList 參數接收整個運算陣列。","record":"依 inputs 名稱對應欄位。簽章省略 optional 表示無可省略參數。"}},"effects":{"create":{"form":"record","inputs":{"type":"ElementRef","attrs":"AttributeValues","as":"BindingName"},"returns":"Binding","description":"建立實例並綁定；重複 ID 拒絕。"},"set":{"form":"array","inputs":{"target":"AttributeRef","value":"Value"},"returns":"Effect","description":"以求值結果更新指定屬性。","order":["target","value"]},"link":{"form":"array","inputs":{"relation":"RelationRef","from":"InstanceRef","to":"InstanceRef"},"returns":"Effect","description":"新增指定關係，端點必須存在。","order":["relation","from","to"]},"unlink":{"form":"array","inputs":{"relation":"RelationRef","from":"InstanceRef","to":"InstanceRef"},"returns":"Effect","description":"移除指定關係；連結不存在時拒絕。","order":["relation","from","to"]},"delete":{"form":"value","inputs":{"target":"InstanceRef"},"returns":"Effect","description":"刪除實例及其關係；必要引用須先解除。"},"delete_all":{"form":"value","inputs":{"element":"ElementRef"},"returns":"Effect","description":"刪除指定型別實例及其關係。"}},"types":{"primitives":{"ID":{"json_type":"string","min_length":1},"Text":{"json_type":"string","min_length":0},"Bool":{"json_type":"boolean"},"PositiveInt":{"json_type":"integer","minimum":1}},"constructors":{"enum":{"form":"value","inputs":{"values":"TextList"},"returns":"Type","description":"允許值為列舉集合。"},"optional":{"form":"value","inputs":{"item":"Type"},"returns":"Type","description":"缺省為 null。"},"ref":{"form":"value","inputs":{"target":"ElementRef"},"returns":"Type","description":"值為指定 Element 型別的實例 ID。"}},"categories":{"TextList":"文字值的有序集合。","Type":"基本型別名稱或型別建構式。","ElementRef":"組合中有效 Element 定義的 ID。","RelationRef":"組合中有效 Relation 定義的 ID。","InstanceRef":"已綁定的實例參照；可用 $input.參數 或 $變數。","AttributeRef":"已綁定實例的屬性路徑，格式為 $變數.屬性。","FieldName":"指定 Element 的屬性名稱。","BindingName":"新實例的區域變數名稱。","AttributeValues":"以屬性名稱為鍵、待求值為值的物件。","Binding":"新建實例的區域綁定。","Effect":"資料變更操作。","Value":"常值、變數路徑或運算結果。","Number":"數值或產生數值的運算。","NumberOrNull":"數值或 null。","BoolList":"依序求值的布林運算集合。","BoolExpression":"布林常值或產生布林值的運算。","TextExpression":"文字常值、文字路徑或產生文字的運算。"}},"query":{"result":"evaluate_return","mutation":"none","collection":"effective_instances","read":"effective_sources","interpretation":"executor_with_confirmation","description":"查詢回傳求值結果；需語意統整時，由執行者依流程提出並確認。"},"definition_rules":{"element":"Element 是模組內具名的結構定義單位。每項定義具有全域唯一的 id、name 與 attrs；id 識別定義，name 為顯示名稱，attrs 定義該元件可承載的屬性。元件無內建行為種類。","attribute":"Attribute 屬於一個 Element，以 attrs 的鍵表示名稱、值表示型別規格。實例依此保存屬性值。若宣告名為 id、型別為 ID 的屬性，該值識別該型別的實例，與 Element 定義的 id 分開。","relation":"Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID，關係連結具體實例。基數以 min..max 表示，min 與 max 為非負整數，max 可為 *，有限上限須大於等於下限。from_card 限制每個 to 實例連結的 from 數量；to_card 限制每個 from 實例連結的 to 數量。","identifier":{"format":{"prefix":"uppercase_letter","digits":3,"minimum":1,"maximum":999},"prefixes":{"D":"Element","R":"Relation","F":"Function","C":"Constraint","S":"Section","N":"FlowNode"},"scope":{"definitions":"MIFA","Section":"Text","FlowNode":"Function"},"allocation":{"initial":1,"next":"high_water_plus_one","persist":"on_allocation","delete":"retain_high_water","update":"retain_id","exhausted":"manual_review"},"sequence_meaning":"identity_only","new_prefix":"on_demand","instance_id":"nonempty_string","description":"跨局部範圍引用須指定所屬項目；已刪除 ID 不重用。"}},"input_control":{"command":{"forms":["instance_id","function_id_with_arguments"],"arguments":"declaration_order","order_source":"serialized_inputs_members","strings_with_spaces":"json_string","trailing_optional":"omit","extra":"reject"},"resolve":{"order":["read_effective_rules_and_instance","resolve_unique_id","validate_arguments"],"instance_dispatch":"declared_entry","function":"effective_id","reference":"matching_type","invalid":"no_write","missing":"ask_missing","ambiguous":"ask_or_list","discussion":"no_admission"},"entry":{"fields":["element","attribute","input","cases"],"select":"attribute_value","bind":"same_instance","sequence":"declared_functions","unknown":"reject","each_call":["resolve","validate_input","check_constraints"],"failure":"stop","unknown_effect":"stop"},"scope":{"active_node":"allowed_only","read_node":"read_only","explicit_function":"respect_active_node","flow_only":"require_flow_call","outside_flow":"explicit_and_constraints","bypass":"reject"},"conditions":{"flow":["bound_variables","callee_input"],"function":["own_input","constraints"],"combine":"all","check":"confirmed_evidence"},"resume":{"entry":"read","source":"effective_state","branch":"evidence","unknown_effect":"verify_first","unresolved":"stop","retry_write":"after_confirmation"},"guidance":{"position":"response_end","layout":"one_option_per_line","identity":"existing_id_or_Temp","fields":["target","purpose","reasoning_level"],"parallel":"when_independent_and_admitted","dependent":"state_prerequisite","submission":"same_admission","recommendation":"no_implicit_approval"}},"module_rules":{"ownership":"每個 L2 Element、Relation、Function、Constraint 定義及其屬性與流程節點歸屬於所屬模組。定義只宣告一次，其他模組透過繼承引用。現行模組目錄僅包含清單宣告的模組。","responsibility":"每個模組及其功能須說明單一責任與必要性。新增或修改時審查與既有能力是否重疊；可由既有功能合法組合者優先重用。保留相似功能須說明不同責任或條件。","composition":"跨模組使用須透過有效父模組的同種類引用；依實際使用宣告父模組，禁止循環。流程呼叫遵守准入、輸入與限制，flow_only 功能僅能由允許的流程呼叫。","review":"驗證器拒絕未宣告模組、重複定義 ID、無效引用及循環。責任與語意重疊由審查者核對用途、輸入、效果及限制，記錄判定與理由。"},"representation":{"standard":"UML 2.5.1","source":"MIFA JSON","structure":{"module":"package","parent":"dependency","element":"class","attribute":"property","relation":"association","cardinality":"association_end"},"behavior":{"function":"behavior","flow":"activity","effect":"action","state":"state_machine","constraint":"constraint"},"rules":["UML 用於呈現 MIFA 規範。JSON 與 L1 所定義的執行、引用及限制規則為唯一權威。","Element 顯示為類別，Attribute 顯示於類別內，Relation 顯示為關聯。from_card 與 to_card 分別標於對應端點。","Module 顯示為套件，parents 顯示為指向父模組的依賴。繼承依 L1 順序解析，連線僅呈現引用關係。","Function 屬於宣告模組。具 flow 的功能顯示活動、分支與呼叫；原子效果依宣告順序顯示。","具有 state 列舉的元素可顯示狀態機。轉換由建立或明確設定狀態的效果與其准入條件推導，無法推導的來源標為未知。","Constraint 保留原定作用範圍，附於對應功能或結構。讀取、呼叫與分支的細節可查閱原始定義。","圖表不得補造步驟、條件、繼承或狀態轉換。無法表示或推導的資訊須保留原文與未知標示。","具有成功與失敗等多個結果的動作可顯示衍生判斷符號，分支仍指向原宣告的節點。"]}},"l1.schema.json":{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"MIFA L1 schema","type":"object","required":["version","status","inheritance","execution","values","effects","types","query","modules","structure","expressions","definition_rules","input_control","module_rules","representation"],"properties":{"version":{"type":"string","minLength":1},"status":{"type":"string","minLength":1},"inheritance":{"type":"object","properties":{"parent":{"type":"object","properties":{"root":{"type":"string","minLength":1},"order":{"type":"string","minLength":1},"missing":{"type":"string","minLength":1},"cycle":{"type":"string","minLength":1}},"required":["root","order","missing","cycle"],"additionalProperties":false},"definitions":{"type":"object","properties":{"identity":{"type":"string","minLength":1},"inherit":{"type":"string","minLength":1},"child":{"type":"string","minLength":1},"references":{"type":"string","minLength":1}},"required":["identity","inherit","child","references"],"additionalProperties":false}},"required":["parent","definitions"],"additionalProperties":false},"execution":{"type":"object","properties":{"order":{"type":"array","items":{"type":"string","minLength":1}},"validation":{"type":"array","items":{"type":"string","minLength":1}},"failure":{"type":"string","minLength":1},"flow_commit":{"type":"string","minLength":1},"staging":{"type":"string","minLength":1}},"required":["order","validation","failure","flow_commit","staging"],"additionalProperties":false},"values":{"type":"object","properties":{"input":{"type":"string","minLength":1},"item":{"type":"string","minLength":1},"separator":{"type":"string","minLength":1},"variable_prefix":{"type":"string","minLength":1},"unbound":{"type":"string","minLength":1},"other_strings":{"type":"string","minLength":1},"references":{"type":"object","properties":{"definition":{"type":"string","minLength":1},"instance":{"type":"string","minLength":1},"scope":{"type":"string","minLength":1},"failure":{"type":"string","minLength":1}},"required":["definition","instance","scope","failure"],"additionalProperties":false},"forms":{"type":"object","properties":{"value":{"type":"string","minLength":1},"array":{"type":"string","minLength":1},"record":{"type":"string","minLength":1}},"required":["value","array","record"],"additionalProperties":false}},"required":["input","item","separator","variable_prefix","unbound","other_strings","references","forms"],"additionalProperties":false},"effects":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/signature"}},"types":{"type":"object","properties":{"primitives":{"type":"object","minProperties":1,"additionalProperties":{"type":"object","properties":{"json_type":{"enum":["string","boolean","integer","number","null"]},"min_length":{"type":"integer","minimum":0},"minimum":{"type":"number"}},"required":["json_type"],"additionalProperties":false}},"constructors":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/signature"}},"categories":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","minLength":1}}},"required":["primitives","constructors","categories"],"additionalProperties":false},"query":{"type":"object","properties":{"result":{"type":"string","minLength":1},"mutation":{"type":"string","minLength":1},"collection":{"type":"string","minLength":1},"read":{"type":"string","minLength":1},"interpretation":{"type":"string","minLength":1},"description":{"type":"string","minLength":1}},"required":["result","mutation","collection","read","interpretation","description"],"additionalProperties":false},"modules":{"type":"array","items":{"type":"string","minLength":1},"minItems":1,"uniqueItems":true},"structure":{"type":"array","items":{"type":"string","minLength":1},"minItems":1,"uniqueItems":true},"expressions":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/signature"}},"definition_rules":{"type":"object","required":["element","attribute","relation","identifier"],"properties":{"element":{"type":"string","minLength":1},"attribute":{"type":"string","minLength":1},"relation":{"type":"string","minLength":1},"identifier":{"type":"object","properties":{"format":{"type":"object","properties":{"prefix":{"type":"string","minLength":1},"digits":{"type":"integer"},"minimum":{"type":"integer"},"maximum":{"type":"integer"}},"required":["prefix","digits","minimum","maximum"],"additionalProperties":false},"prefixes":{"type":"object","properties":{"D":{"type":"string","minLength":1},"R":{"type":"string","minLength":1},"F":{"type":"string","minLength":1},"C":{"type":"string","minLength":1},"S":{"type":"string","minLength":1},"N":{"type":"string","minLength":1}},"required":["D","R","F","C","S","N"],"additionalProperties":false},"scope":{"type":"object","properties":{"definitions":{"type":"string","minLength":1},"Section":{"type":"string","minLength":1},"FlowNode":{"type":"string","minLength":1}},"required":["definitions","Section","FlowNode"],"additionalProperties":false},"allocation":{"type":"object","properties":{"initial":{"type":"integer"},"next":{"type":"string","minLength":1},"persist":{"type":"string","minLength":1},"delete":{"type":"string","minLength":1},"update":{"type":"string","minLength":1},"exhausted":{"type":"string","minLength":1}},"required":["initial","next","persist","delete","update","exhausted"],"additionalProperties":false},"sequence_meaning":{"type":"string","minLength":1},"new_prefix":{"type":"string","minLength":1},"instance_id":{"type":"string","minLength":1},"description":{"type":"string","minLength":1}},"required":["format","prefixes","scope","allocation","sequence_meaning","new_prefix","instance_id","description"],"additionalProperties":false}},"additionalProperties":false,"description":"定義結構、屬性、關係與識別規則。"},"input_control":{"type":"object","properties":{"command":{"type":"object","properties":{"forms":{"type":"array","items":{"type":"string","minLength":1}},"arguments":{"type":"string","minLength":1},"order_source":{"type":"string","minLength":1},"strings_with_spaces":{"type":"string","minLength":1},"trailing_optional":{"type":"string","minLength":1},"extra":{"type":"string","minLength":1}},"required":["forms","arguments","order_source","strings_with_spaces","trailing_optional","extra"],"additionalProperties":false},"resolve":{"type":"object","properties":{"order":{"type":"array","items":{"type":"string","minLength":1}},"instance_dispatch":{"type":"string","minLength":1},"function":{"type":"string","minLength":1},"reference":{"type":"string","minLength":1},"invalid":{"type":"string","minLength":1},"missing":{"type":"string","minLength":1},"ambiguous":{"type":"string","minLength":1},"discussion":{"type":"string","minLength":1}},"required":["order","instance_dispatch","function","reference","invalid","missing","ambiguous","discussion"],"additionalProperties":false},"entry":{"type":"object","properties":{"fields":{"type":"array","items":{"type":"string","minLength":1}},"select":{"type":"string","minLength":1},"bind":{"type":"string","minLength":1},"sequence":{"type":"string","minLength":1},"unknown":{"type":"string","minLength":1},"each_call":{"type":"array","items":{"type":"string","minLength":1}},"failure":{"type":"string","minLength":1},"unknown_effect":{"type":"string","minLength":1}},"required":["fields","select","bind","sequence","unknown","each_call","failure","unknown_effect"],"additionalProperties":false},"scope":{"type":"object","properties":{"active_node":{"type":"string","minLength":1},"read_node":{"type":"string","minLength":1},"explicit_function":{"type":"string","minLength":1},"flow_only":{"type":"string","minLength":1},"outside_flow":{"type":"string","minLength":1},"bypass":{"type":"string","minLength":1}},"required":["active_node","read_node","explicit_function","flow_only","outside_flow","bypass"],"additionalProperties":false},"conditions":{"type":"object","properties":{"flow":{"type":"array","items":{"type":"string","minLength":1}},"function":{"type":"array","items":{"type":"string","minLength":1}},"combine":{"type":"string","minLength":1},"check":{"type":"string","minLength":1}},"required":["flow","function","combine","check"],"additionalProperties":false},"resume":{"type":"object","properties":{"entry":{"type":"string","minLength":1},"source":{"type":"string","minLength":1},"branch":{"type":"string","minLength":1},"unknown_effect":{"type":"string","minLength":1},"unresolved":{"type":"string","minLength":1},"retry_write":{"type":"string","minLength":1}},"required":["entry","source","branch","unknown_effect","unresolved","retry_write"],"additionalProperties":false},"guidance":{"type":"object","properties":{"position":{"type":"string","minLength":1},"layout":{"type":"string","minLength":1},"identity":{"type":"string","minLength":1},"fields":{"type":"array","items":{"type":"string","minLength":1}},"parallel":{"type":"string","minLength":1},"dependent":{"type":"string","minLength":1},"submission":{"type":"string","minLength":1},"recommendation":{"type":"string","minLength":1}},"required":["position","layout","identity","fields","parallel","dependent","submission","recommendation"],"additionalProperties":false}},"required":["command","resolve","entry","scope","conditions","resume","guidance"],"additionalProperties":false},"module_rules":{"type":"object","properties":{"ownership":{"type":"string","minLength":1},"responsibility":{"type":"string","minLength":1},"composition":{"type":"string","minLength":1},"review":{"type":"string","minLength":1}},"required":["ownership","responsibility","composition","review"],"additionalProperties":false},"representation":{"type":"object","properties":{"standard":{"type":"string","const":"UML 2.5.1"},"source":{"type":"string","const":"MIFA JSON"},"structure":{"type":"object","properties":{"module":{"type":"string","const":"package"},"parent":{"type":"string","const":"dependency"},"element":{"type":"string","const":"class"},"attribute":{"type":"string","const":"property"},"relation":{"type":"string","const":"association"},"cardinality":{"type":"string","const":"association_end"}},"required":["module","parent","element","attribute","relation","cardinality"],"additionalProperties":false},"behavior":{"type":"object","properties":{"function":{"type":"string","const":"behavior"},"flow":{"type":"string","const":"activity"},"effect":{"type":"string","const":"action"},"state":{"type":"string","const":"state_machine"},"constraint":{"type":"string","const":"constraint"}},"required":["function","flow","effect","state","constraint"],"additionalProperties":false},"rules":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}},"required":["standard","source","structure","behavior","rules"],"additionalProperties":false}},"additionalProperties":false,"$id":"urn:mifa:l1:schema:0.1.5","description":"以 JSON Schema Draft 2020-12 驗證 L1 的表示結構。","$defs":{"typeToken":{"type":"string","minLength":1},"signature":{"type":"object","properties":{"form":{"enum":["value","array","record"]},"inputs":{"type":"object","additionalProperties":{"$ref":"#/$defs/typeToken"}},"optional":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true},"returns":{"$ref":"#/$defs/typeToken"},"description":{"type":"string","minLength":1},"order":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true}},"required":["form","inputs","returns","description"],"additionalProperties":false,"allOf":[{"if":{"properties":{"form":{"const":"array"}}},"then":{"required":["order"]},"else":{"properties":{"order":false}}}]}}},"modules/project.json":{"module":"Project","definition":{"elements":[{"id":"D001","name":"Project","attrs":{"id":"ID","state":{"enum":["ACTIVE","CLOSED"]}}}],"relations":[]},"function":{"operations":[{"id":"F001","name":"init_project","inputs":{"id":"ID"},"effects":[{"create":{"type":"D001","attrs":{"id":"$input.id","state":"ACTIVE"},"as":"p"}}],"description":"建立 ACTIVE 專案，記錄專案 ID。"},{"id":"F002","name":"close_project","inputs":{"p":{"ref":"D001"}},"effects":[{"set":["$p.state","CLOSED"]}],"description":"將指定專案標記為 CLOSED。"}]},"constraint":{"rules":[{"id":"C001","operation":"F001","require":{"eq":[{"size":"D001"},0]}},{"id":"C002","operation":"F002","require":{"eq":["$p.state","ACTIVE"]}}]},"parents":[]},"modules/feedback.json":{"module":"Feedback","definition":{"elements":[{"id":"D002","name":"Feedback","description":"快速保存自由描述的改善意見。","attrs":{"id":"ID","content":"Text","context":{"optional":"Text"}}},{"id":"D003","name":"Issue","description":"保存統整後可持續取得的主題。","attrs":{"id":"ID","title":"Text","content":"Text"}}],"relations":[]},"function":{"operations":[{"id":"F003","name":"add_feedback","description":"快速記錄，允許重複。","inputs":{"id":"ID","content":"Text","context":{"optional":"Text"}},"effects":[{"create":{"type":"D002","attrs":{"id":"$input.id","content":"$input.content","context":"$input.context"},"as":"f"}}]},{"id":"F004","name":"add_issue","description":"建立統整後的主題。","inputs":{"id":"ID","title":"Text","content":"Text"},"effects":[{"create":{"type":"D003","attrs":{"id":"$input.id","title":"$input.title","content":"$input.content"},"as":"i"}}],"flow_only":true},{"id":"F005","name":"revise_issue","description":"補充既有主題，保留有意義的差異。","inputs":{"i":{"ref":"D003"},"title":"Text","content":"Text"},"effects":[{"set":["$i.title","$input.title"]},{"set":["$i.content","$input.content"]}],"flow_only":true},{"id":"F006","name":"remove_feedback","description":"僅在確認資訊已由 Issue 承接後清除。","inputs":{"f":{"ref":"D002"},"confirmed":"Bool"},"effects":[{"delete":"$f"}],"flow_only":true},{"id":"F007","name":"remove_issue","description":"確認處理完成且無須保留後移除。","inputs":{"i":{"ref":"D003"},"confirmed":"Bool"},"effects":[{"delete":"$i"}]},{"id":"F008","name":"integrate","inputs":{},"description":"由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。","flow":{"entry":"N001","steps":[{"id":"N001","kind":"read","sources":["D002","D003"],"scope":"effective","next":"N002","name":"read"},{"id":"N002","kind":"decision","branches":{"change":"N003","done":"N005","blocked":"N006"},"name":"decide"},{"id":"N003","kind":"call","allowed":["F004","F005","F006"],"conditions":{"F006":{"eq":["$input.confirmed",true]}},"success":"N001","failure":"N004","name":"apply"},{"id":"N004","kind":"read","sources":["D002","D003"],"scope":"effective","branches":{"known":"N002","unknown":"N007"},"name":"refresh"},{"id":"N005","kind":"end","result":"DONE","name":"done"},{"id":"N006","kind":"end","result":"BLOCKED","name":"blocked"},{"id":"N007","kind":"end","result":"UNKNOWN","name":"unknown"}]},"flow_only":true},{"id":"F009","name":"get_issues","inputs":{},"return":{"collection":"D003"},"description":"唯讀取得 Issue 集合，供 REPLAN 使用。","flow_only":true}]},"constraint":{"rules":[{"id":"C003","require":{"nonblank":"$input.content"},"operation":"F003"},{"id":"C004","operation":"F004","require":{"and":[{"nonblank":"$input.title"},{"nonblank":"$input.content"}]}},{"id":"C005","operation":"F005","require":{"and":[{"nonblank":"$input.title"},{"nonblank":"$input.content"}]}},{"id":"C006","operation":"F006","require":{"eq":["$input.confirmed",true]}},{"id":"C007","operation":"F007","require":{"eq":["$input.confirmed",true]}}]},"parents":[]},"modules/plan.json":{"module":"Plan","definition":{"elements":[{"id":"D004","name":"Task","attrs":{"id":"ID","purpose":"Text","state":{"enum":["PENDING","ACTIVE","DONE","TERMINATED"]},"note":{"optional":"Text"},"type":{"enum":["RESEARCH","IMPLEMENTATION","RECONCILIATION","REPLAN","REVIEW"]}}},{"id":"D005","name":"Check","attrs":{"id":"ID","title":"Text","state":{"enum":["OPEN","DONE"]}}}],"relations":[{"id":"R001","from":"D004","to":"D004","from_card":"0..*","to_card":"0..*"},{"id":"R002","from":"D004","to":"D005","from_card":"0..*","to_card":"0..*"}]},"function":{"operations":[{"id":"F010","name":"add_task","inputs":{"id":"ID","purpose":"Text","type":{"enum":["RESEARCH","IMPLEMENTATION","RECONCILIATION","REPLAN","REVIEW"]}},"effects":[{"create":{"type":"D004","attrs":{"id":"$input.id","purpose":"$input.purpose","state":"PENDING","note":null,"type":"$input.type"},"as":"t"}}],"description":"建立 PENDING 任務，記錄目的與 Type。"},{"id":"F011","name":"revise_task","inputs":{"t":{"ref":"D004"},"purpose":"Text","type":{"enum":["RESEARCH","IMPLEMENTATION","RECONCILIATION","REPLAN","REVIEW"]}},"effects":[{"set":["$t.purpose","$input.purpose"]},{"set":["$t.type","$input.type"]}],"description":"修訂待執行任務的目的與 Type。"},{"id":"F012","name":"link_dep","inputs":{"t":{"ref":"D004"},"pre":{"ref":"D004"}},"effects":[{"link":["R001","$t","$input.pre"]}],"description":"將指定前置任務加入任務依賴。"},{"id":"F013","name":"unlink_dep","inputs":{"t":{"ref":"D004"},"pre":{"ref":"D004"}},"effects":[{"unlink":["R001","$t","$input.pre"]}],"description":"解除指定的任務依賴。"},{"id":"F014","name":"add_check","inputs":{"id":"ID","title":"Text"},"effects":[{"create":{"type":"D005","attrs":{"id":"$input.id","title":"$input.title","state":"OPEN"},"as":"c"}}],"description":"建立 OPEN 檢核項目。"},{"id":"F015","name":"link_check","inputs":{"t":{"ref":"D004"},"c":{"ref":"D005"}},"effects":[{"link":["R002","$t","$input.c"]}],"description":"將檢核項目連結至待執行任務。"},{"id":"F016","name":"unlink_check","inputs":{"t":{"ref":"D004"},"c":{"ref":"D005"}},"effects":[{"unlink":["R002","$t","$input.c"]}],"description":"解除待執行任務與檢核項目的連結。"},{"id":"F017","name":"complete_check","inputs":{"c":{"ref":"D005"}},"effects":[{"set":["$c.state","DONE"]}],"description":"依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。"},{"id":"F018","name":"reopen_check","inputs":{"c":{"ref":"D005"}},"effects":[{"set":["$c.state","OPEN"]}],"description":"將 DONE 檢核項目重新設為 OPEN。"},{"id":"F019","name":"start_task","inputs":{"t":{"ref":"D004"}},"effects":[{"set":["$t.state","ACTIVE"]}],"description":"在前置任務完成後將 PENDING 任務設為 ACTIVE。"},{"id":"F020","name":"complete_task","inputs":{"t":{"ref":"D004"},"note":{"optional":"Text"}},"effects":[{"set":["$t.state","DONE"]},{"set":["$t.note",{"merge":{"existing":"$t.note","incoming":"$input.note"}}]}],"flow_only":true,"description":"完成前核對交付及關聯 Check。未提供 note 時保留原值；提供時須保留既有 Section 歷史與已執行事實。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。"},{"id":"F021","name":"terminate_task","inputs":{"t":{"ref":"D004"},"note":"Text"},"effects":[{"set":["$t.state","TERMINATED"]},{"set":["$t.note",{"merge":{"existing":"$t.note","incoming":"$input.note"}}]}],"description":"終止時保留既有 Section 歷史與已執行事實，並記錄終止原因。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。"},{"id":"F022","name":"clear_tasks","inputs":{"p":{"ref":"D001"},"t":{"ref":"D004"},"confirmed":"Bool"},"effects":[{"delete":"$t"}],"description":"僅清除唯一已關閉專案中，經確認從未執行、無紀錄及外部引用的指定 Task。呼叫者須核對從未執行的證據；刪除時保留 Check。 confirmed 表示呼叫者已核對從未執行的證據。"},{"id":"F023","name":"planning","inputs":{"purpose":"Text"},"flow":{"entry":"N008","steps":[{"id":"N008","kind":"read","next":"N029","sources":["D001","D004","D005","R001","R002","D003"],"scope":"effective","name":"read","allowed":["F009"]},{"id":"N009","kind":"decision","branches":{"change":"N010","done":"N012","blocked":"N013"},"name":"decide"},{"id":"N010","kind":"call","allowed":["F010","F011","F021","F012","F013","F014","F015","F016"],"success":"N008","failure":"N011","conditions":{"F015":{"eq":["$t.state","PENDING"]},"F016":{"eq":["$t.state","PENDING"]}},"name":"apply"},{"id":"N011","kind":"read","branches":{"known":"N009","unknown":"N014"},"sources":["D001","D004","D005","R001","R002","D003"],"scope":"effective","name":"refresh"},{"id":"N012","kind":"end","result":"DONE","name":"done"},{"id":"N013","kind":"end","result":"BLOCKED","name":"blocked"},{"id":"N014","kind":"end","result":"UNKNOWN","name":"unknown"},{"id":"N029","kind":"decision","name":"direction","branches":{"clear":"N030","discuss":"N031","blocked":"N013"},"description":"方向有衝突或疑慮時先與使用者討論。"},{"id":"N031","kind":"decision","name":"discussion","branches":{"confirmed":"N029","pending":"N013"},"description":"討論收束後重新核對方向。"},{"id":"N030","kind":"decision","name":"context_need","branches":{"keep":"N009","update":"N032"},"description":"核對近期脈絡是否需要更新。"},{"id":"N032","kind":"decision","name":"approval","branches":{"confirmed":"N033","pending":"N013"},"description":"核對使用者對具體更新內容與原因的核可證據。"},{"id":"N033","kind":"decision","name":"context_saved","branches":{"known":"N009","unknown":"N014"},"description":"核對新脈絡、前版與原因已保存；未知時停止並重新讀取。"}]},"description":"REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。 先核對近期脈絡；需更新時提出原因與內容，取得使用者核可後保存前版及原因，未核可不得進入重新編排。無須更新則保留原脈絡。核對未完成工作與依賴，保留已執行事實；無須變更可完成規劃。","flow_only":true},{"id":"F024","name":"execute_task","description":"依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。 Task 共通流程先讀取目的、規則與 Check；PENDING 依 F019／C013 啟動，ACTIVE 接續。依 Type 執行主任務，核對交付與 Check 後才依 F020 完成。結果未知先重新讀取，仍未知則停止。Section 按需產生，核對所屬 Task 目的與適用規則、執行、核對並保存結果；不限時序因果，獨立且符合准入的工作可並行。S001 預設直接處理完整目標，僅有分節價值時新增 Section。Temp 是無正式 Task 編號的臨時任務，仍須有目的、完成條件並遵守適用 Type 與 Section 規則；必要時保存接續位置。 Section 結束核對並追加本節結果，同一 Section 不重複追加；結尾依 L1 guidance 推薦，預告不建立 Section。暫停 Task 保留原因、目前 Section 與接續條件，未獲接續指示不得執行。 執行前核對暫停原因、Section 與接續條件；Temp 完成後依使用者指示及原任務准入決定返回。","inputs":{"t":{"ref":"D004"}},"flow":{"entry":"N015","steps":[{"id":"N015","kind":"read","sources":["D004","D005","R002","R001"],"scope":"effective","next":"N034","name":"read"},{"id":"N016","kind":"decision","description":"依 ACTIVE Task 的主要 Type 選擇工作方法。","branches":{"RESEARCH":"N017","IMPLEMENTATION":"N018","RECONCILIATION":"N019","REPLAN":"N020","blocked":"N025","REVIEW":"N028"},"name":"type"},{"id":"N017","kind":"decision","description":"依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。","branches":{"more":"N017","ready":"N021","blocked":"N025"},"name":"research"},{"id":"N018","kind":"decision","description":"依 task_types.IMPLEMENTATION 執行合法修改及驗證。","branches":{"more":"N018","ready":"N021","blocked":"N025"},"name":"implementation"},{"id":"N019","kind":"call","allowed":["F008"],"success":"N021","failure":"N026","name":"reconcile"},{"id":"N020","kind":"call","allowed":["F023"],"success":"N021","failure":"N026","name":"replan"},{"id":"N021","kind":"read","sources":["D004","D005","R002","R001"],"scope":"effective","next":"N022","name":"verify"},{"id":"N022","kind":"decision","description":"核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。","branches":{"pass":"N023","more":"N016","blocked":"N025","check":"N027"},"name":"assess"},{"id":"N027","kind":"call","name":"check","description":"呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。","allowed":["F017"],"conditions":{"F017":{"eq":[{"all":{"relation":"R002","from":"$t","where":{"ne":["$item","$input.c"]}}},false]}},"success":"N021","failure":"N026"},{"id":"N023","kind":"call","allowed":["F020"],"success":"N024","failure":"N026","name":"complete","conditions":{"F020":{"eq":["$input.t","$t"]}}},{"id":"N024","kind":"end","result":"DONE","name":"done"},{"id":"N025","kind":"end","result":"BLOCKED","name":"blocked"},{"id":"N026","kind":"end","result":"UNKNOWN","name":"unknown"},{"id":"N028","kind":"decision","name":"review","description":"核對原始目標與近期脈絡，整理已做、在做與待做工作，提交發現與建議。使用建議更新脈絡或規劃前須取得使用者核可。","branches":{"more":"N028","ready":"N021","blocked":"N025"}},{"id":"N034","kind":"decision","name":"suspension","branches":{"clear":"N016","paused":"N025","unknown":"N026"},"description":"核對暫停紀錄；解除暫停須有使用者接續指示並符合保存的接續條件。"}]}}],"entry":[{"element":"D004","attribute":"state","input":"t","cases":{"PENDING":["F019","F024"],"ACTIVE":["F024"]}}]},"constraint":{"rules":[{"id":"C008","require":{"acyclic":"R001"},"scope":"all"},{"id":"C009","operation":"F010","require":{"nonblank":"$input.purpose"}},{"id":"C010","operation":"F011","require":{"and":[{"eq":["$t.state","PENDING"]},{"nonblank":"$input.purpose"}]}},{"id":"C011","operation":"F012","require":{"and":[{"eq":["$t.state","PENDING"]},{"ne":["$t","$input.pre"]}]}},{"id":"C012","operation":"F013","require":{"eq":["$t.state","PENDING"]}},{"id":"C013","operation":"F019","require":{"and":[{"eq":["$t.state","PENDING"]},{"all":{"relation":"R001","from":"$t","where":{"eq":["$item.state","DONE"]}}}]}},{"id":"C014","operation":"F020","require":{"and":[{"eq":["$t.state","ACTIVE"]},{"all":{"relation":"R002","from":"$t","where":{"eq":["$item.state","DONE"]}}}]}},{"id":"C015","operation":"F021","require":{"and":[{"or":[{"eq":["$t.state","PENDING"]},{"eq":["$t.state","ACTIVE"]}]},{"nonblank":"$input.note"}]}},{"id":"C016","operation":"F017","require":{"eq":["$c.state","OPEN"]}},{"id":"C017","operation":"F018","require":{"eq":["$c.state","DONE"]}},{"id":"C018","operation":"F022","require":{"and":[{"eq":["$p.state","CLOSED"]},{"eq":[{"size":"D001"},1]},{"eq":["$t.state","PENDING"]},{"eq":["$t.note",null]},{"eq":[{"incoming_count":{"relation":"R001","to":"$t"}},0]},{"eq":["$input.confirmed",true]}]}},{"id":"C019","operation":"F023","require":{"nonblank":"$input.purpose"}},{"id":"C020","operation":"F024","require":{"eq":["$t.state","ACTIVE"]}}]},"task_types":{"RESEARCH":{"purpose":"分析、研究、設計","steps":["取得目的與既有資訊","辨識未知及必要證據","分析、比較或實驗","形成有據結論；證據不足時繼續取得，無法取得則記錄限制","依原 Check 核對交付；不足且無法繼續時受阻"]},"IMPLEMENTATION":{"purpose":"執行已確定變更","steps":["核對已確定要求與現況","確認影響範圍","執行合法修改","驗證結果；不符時在授權範圍內修正再驗證，受阻則保留現況","核對 Check 與交付"]},"RECONCILIATION":{"purpose":"蒐集意見與清點 Issue","steps":["讀取 Feedback 與 Issue","統整同題及差異","建立或補充 Issue","確認承接後清除對應 Feedback","交付清點結果"]},"REPLAN":{"purpose":"視需要重新規劃","steps":["讀取計畫、成果、Check 與 Issue","比對現況","判斷維持或調整","依需要修訂 Task 與依賴","核對規劃結果"]},"REVIEW":{"purpose":"審查現況與提出建議","steps":["核對原始目標與近期脈絡","整理已做、在做及待做工作","依需要核對證據與提出發現","提交報告與建議","等待使用者確認後才依核可內容更新脈絡或規劃"]}},"parents":["Project","Feedback"]},"modules/outcome.json":{"module":"Outcome","definition":{"elements":[{"id":"D006","name":"Aspect","attrs":{"id":"ID","title":"Text"}},{"id":"D007","name":"Target","attrs":{"id":"ID","criteria":"Text","weight":"PositiveInt","state":{"enum":["OPEN","DONE"]}}}],"relations":[{"id":"R003","from":"D006","to":"D007","from_card":"1..1","to_card":"0..*"},{"id":"R004","from":"D007","to":"D005","from_card":"0..*","to_card":"0..*"}]},"function":{"operations":[{"id":"F025","name":"add_aspect","inputs":{"id":"ID","title":"Text"},"effects":[{"create":{"type":"D006","attrs":{"id":"$input.id","title":"$input.title"},"as":"a"}}],"description":"建立 Aspect，記錄其 ID 與標題。"},{"id":"F026","name":"add_target","inputs":{"a":{"ref":"D006"},"id":"ID","criteria":"Text","weight":"PositiveInt"},"effects":[{"create":{"type":"D007","attrs":{"id":"$input.id","criteria":"$input.criteria","weight":"$input.weight","state":"OPEN"},"as":"t"}},{"link":["R003","$input.a","$t"]}],"description":"建立 OPEN Target，記錄判定條件與權重，並連結所屬 Aspect。"},{"id":"F027","name":"register_check","inputs":{"t":{"ref":"D007"},"c":{"ref":"D005"}},"effects":[{"link":["R004","$t","$input.c"]}],"description":"將 Check 連結至 Target，供成果判定使用。"},{"id":"F028","name":"unregister_check","inputs":{"t":{"ref":"D007"},"c":{"ref":"D005"}},"effects":[{"unlink":["R004","$t","$input.c"]}],"description":"解除 Target 與指定 Check 的連結。"},{"id":"F029","name":"complete_target","inputs":{"t":{"ref":"D007"}},"effects":[{"set":["$t.state","DONE"]}],"description":"認列 OPEN Target。成果成立由呼叫者依目標判定。"},{"id":"F030","name":"reopen_target","inputs":{"t":{"ref":"D007"}},"effects":[{"set":["$t.state","OPEN"]}],"description":"重開 Target；Check 狀態獨立，Check 重開不自動變更 Target。"},{"id":"F031","name":"calculate_progress","inputs":{"a":{"ref":"D006"}},"return":{"percent":{"part":{"sum":{"relation":"R003","from":"$input.a","attribute":"weight","where":{"eq":["$item.state","DONE"]}}},"total":{"sum":{"relation":"R003","from":"$input.a","attribute":"weight"}}}},"description":"進度為 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。查詢不寫入 Target。"},{"id":"F032","name":"outcome_planning","inputs":{"purpose":"Text"},"flow":{"entry":"N001","steps":[{"id":"N001","kind":"read","name":"read_outcomes","scope":"effective","sources":["D006","D007","D005","R003","R004","D004","R001","R002"],"next":"N002"},{"id":"N002","kind":"decision","name":"assess_coverage","branches":{"change":"N003","covered":"N006","unknown":"N007","blocked":"N008"},"description":"依 Aspect、Target 判定條件、相關 Check 證據與現行 Task 承接，判斷成果缺口。無 Target 或證據不足時保留未知。只檢視，不認列成果。"},{"id":"N003","kind":"call","name":"plan_work","allowed":["F023"],"success":"N004","failure":"N007","description":"以本次目的呼叫 F023，交由 Plan 依其准入、核可與限制規劃 Task、Check 及依賴。"},{"id":"N004","kind":"read","name":"read_outcomes","scope":"effective","sources":["D006","D007","D005","R003","R004","D004","R001","R002"],"next":"N005"},{"id":"N005","kind":"decision","name":"verify_coverage","branches":{"covered":"N006","remaining":"N008","unknown":"N007"},"description":"核對新計畫是否承接成果缺口；尚有缺口時停止並保留未承接事項，避免無進展重複規劃。"},{"id":"N006","kind":"end","name":"done","result":"DONE"},{"id":"N007","kind":"end","name":"unknown","result":"UNKNOWN"},{"id":"N008","kind":"end","name":"blocked","result":"BLOCKED"}]},"description":"成果導向規劃。依成果證據判斷計畫缺口，必要時組合 Plan 的 F023，再核對承接。無 Target 或證據不足時停止並保留未知。計畫覆蓋不代表成果完成，不自動認列 Target 或清除 Issue。"}]},"constraint":{"rules":[{"id":"C021","operation":"F029","require":{"eq":["$t.state","OPEN"]}},{"id":"C022","operation":"F030","require":{"eq":["$t.state","DONE"]}},{"id":"C025","operation":"F027","require":{"eq":["$t.state","OPEN"]}},{"id":"C026","operation":"F028","require":{"eq":["$t.state","OPEN"]}},{"id":"C027","operation":"F032","require":{"nonblank":"$input.purpose"}}]},"parents":["Plan"]}}/* MIFA_DATA_END */;
+init();
 </script>
 </body>
 </html>

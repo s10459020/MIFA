@@ -1,18 +1,34 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const root=require('path').resolve(__dirname,'..');
-let html=fs.readFileSync(root+'/docs/index.html','utf8');
-let js=html.split('<script type="module">')[1].split('</script>')[0].replace(/start\(\);\s*$/,'');
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(root+'/docs/index.html','utf8');
+let js=html.split('<script type="module">')[1].split('</script>')[0].replace(/init\(\);\s*$/,'');
 new vm.Script(js);
-const ctx=vm.createContext({location:{pathname:'/',href:'http://localhost/'},ResizeObserver:class{disconnect(){} observe(){}},console,URL});
+const ctx=vm.createContext({console,URL});
 vm.runInContext(js,ctx);
 ctx.p=JSON.parse(fs.readFileSync(root+'/framework/current/principles.json'));
 ctx.ms=ctx.p.modules.map(f=>JSON.parse(fs.readFileSync(root+'/framework/current/'+f)));
-vm.runInContext('principles=p;mods=ms;',ctx);
-for(let i=0;i<4;i++){
- let a=vm.runInContext('structuredStructure(mods['+i+'])',ctx);
- let b=vm.runInContext('structuredBehavior(mods['+i+'])',ctx);
- assert(a.includes('內部資料結構')); assert(b.includes('功能'));assert(b.includes('限制'));
+vm.runInContext('principles=p;mods=ms;indexAll();',ctx);
+const run=s=>vm.runInContext(s,ctx);
+for(let i=0;i<ctx.ms.length;i++){
+ for(const expr of ['dataDiagram(mods['+i+'])','behaviorView(mods['+i+'])']){
+  const out=run(expr);assert(!/NaN|undefined|Infinity/.test(out),expr);
+ }
+ for(const op of ctx.ms[i].function.operations.filter(o=>o.flow)){
+  ctx.op=op;
+  const svg=run('flowDiagram(op)');assert(svg.includes('<svg'));assert(!/NaN|undefined|Infinity/.test(svg),op.id);
+  for(const n of op.flow.steps)assert(svg.includes(n.id),op.id+':'+n.id);
+ }
+ for(const el of ctx.ms[i].definition.elements.filter(e=>Array.isArray(e.attrs?.state?.enum))){
+  ctx.el=el;ctx.m=ctx.ms[i];assert(run('stateDiagram(el,m)').includes('狀態機')||run('stateModel(el,m).edges.length')===0);
+ }
 }
-assert(vm.runInContext("readable({a:'<script>',b:[1,2]})",ctx).includes('&lt;script&gt;'));
-assert(vm.runInContext("renderL1()",ctx).includes('module_rules'));
-console.log('4 modules rendered; L1, escaping, structure and behavior PASS');
+ctx.m=ctx.ms.find(m=>m.module==='Outcome');
+ctx.el=ctx.m.definition.elements.find(e=>e.id==='D007');
+const transitions=JSON.parse(run('JSON.stringify(stateModel(el,m).edges.map(e=>[e.from,e.to,e.op.id]))'));
+assert(transitions.some(x=>x[0]==='OPEN'&&x[1]==='DONE'&&x[2]==='F029'));
+assert(transitions.some(x=>x[0]==='DONE'&&x[1]==='OPEN'&&x[2]==='F030'));
+assert(!transitions.some(x=>x[2]==='F032'));
+assert.deepEqual(JSON.parse(run('JSON.stringify(stateGuard({or:[{eq:["$t.state","OPEN"]}]},"t"))')),[]);
+assert(run("fields({a:'<script>'})").includes('&lt;script&gt;'));
+assert(run('architecture()').includes('套件依賴'));
+console.log('UML reader: 4 modules, flows, state transitions, unknown guards, escaping PASS');

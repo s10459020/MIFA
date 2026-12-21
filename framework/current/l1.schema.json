@@ -16,7 +16,8 @@
     "expressions",
     "definition_rules",
     "input_control",
-    "module_rules"
+    "module_rules",
+    "representation"
   ],
   "properties": {
     "version": {
@@ -875,6 +876,106 @@
         "responsibility",
         "composition",
         "review"
+      ],
+      "additionalProperties": false
+    },
+    "representation": {
+      "type": "object",
+      "properties": {
+        "standard": {
+          "type": "string",
+          "const": "UML 2.5.1"
+        },
+        "source": {
+          "type": "string",
+          "const": "MIFA JSON"
+        },
+        "structure": {
+          "type": "object",
+          "properties": {
+            "module": {
+              "type": "string",
+              "const": "package"
+            },
+            "parent": {
+              "type": "string",
+              "const": "dependency"
+            },
+            "element": {
+              "type": "string",
+              "const": "class"
+            },
+            "attribute": {
+              "type": "string",
+              "const": "property"
+            },
+            "relation": {
+              "type": "string",
+              "const": "association"
+            },
+            "cardinality": {
+              "type": "string",
+              "const": "association_end"
+            }
+          },
+          "required": [
+            "module",
+            "parent",
+            "element",
+            "attribute",
+            "relation",
+            "cardinality"
+          ],
+          "additionalProperties": false
+        },
+        "behavior": {
+          "type": "object",
+          "properties": {
+            "function": {
+              "type": "string",
+              "const": "behavior"
+            },
+            "flow": {
+              "type": "string",
+              "const": "activity"
+            },
+            "effect": {
+              "type": "string",
+              "const": "action"
+            },
+            "state": {
+              "type": "string",
+              "const": "state_machine"
+            },
+            "constraint": {
+              "type": "string",
+              "const": "constraint"
+            }
+          },
+          "required": [
+            "function",
+            "flow",
+            "effect",
+            "state",
+            "constraint"
+          ],
+          "additionalProperties": false
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "standard",
+        "source",
+        "structure",
+        "behavior",
+        "rules"
       ],
       "additionalProperties": false
     }

@@ -4,7 +4,7 @@
 
 ## 現行規範
 
-`framework/current/` 為 **0.1.9 正式規範**。
+`framework/current/` 為 **0.1.10 正式規範**。
 
 - framework/current/l1.schema.json 為 L1 的 JSON Schema 2020-12，驗證 framework/current/principles.json（L1）。L1 定義 L2 的規範。
 - `principles.json` 定義 L1、繼承、運算與 ID 指令准入規則。
@@ -55,6 +55,12 @@ L1 採用 JSON Schema 2020-12。執行 `python3 tools/validate_l1.py` 核對 L1 
 - 引用須指向繼承範圍內的對應種類。
 - `tools/validate_links.py` 核對使用證據、引用與流程連結。執行方式見上方驗證指令。
 
+## UML 表示
+
+L1 的 `representation` 定義 UML 2.5.1 視圖對應。類別圖呈現元素、屬性及關聯，活動圖呈現流程與分支，狀態機呈現可由明確效果及准入條件推導的轉換。模組以套件及父依賴呈現。原子效果、查詢、限制及完整節點內容可在閱讀器查閱。
+
+JSON 與 L1 執行規則持續作為權威。圖表不補造行為，無法推導的來源標為未知。UML 視圖不改變 L2 的模組歸屬或執行方式。
+
 ## 閱讀器
 
 [開啟 GitHub Pages 閱讀器](https://s10459020.github.io/MIFA/)。閱讀器載入建置目錄的現行規範與 L1 Schema。
@@ -67,7 +73,7 @@ L1 採用 JSON Schema 2020-12。執行 `python3 tools/validate_l1.py` 核對 L1 
 
 執行 `python3 tools/build_reader.py <新輸出目錄>` 產生靜態網站。網站與規範使用同一份建置來源；以 HTTP 伺服器提供輸出目錄。
 
-本版已依核可修訂規範並執行本機驗證。遠端發布須另行確認。專案實例由原位工作紀錄維護。
+本版依核可範圍發布規範與閱讀器。專案實例由原位工作紀錄維護。
 
 ## 模組責任規範
 

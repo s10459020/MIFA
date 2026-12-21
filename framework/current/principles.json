@@ -1,5 +1,5 @@
 {
-  "version": "0.1.9",
+  "version": "0.1.10",
   "status": "正式規範",
   "modules": [
     "modules/project.json",
@@ -492,5 +492,34 @@
     "responsibility": "每個模組及其功能須說明單一責任與必要性。新增或修改時審查與既有能力是否重疊；可由既有功能合法組合者優先重用。保留相似功能須說明不同責任或條件。",
     "composition": "跨模組使用須透過有效父模組的同種類引用；依實際使用宣告父模組，禁止循環。流程呼叫遵守准入、輸入與限制，flow_only 功能僅能由允許的流程呼叫。",
     "review": "驗證器拒絕未宣告模組、重複定義 ID、無效引用及循環。責任與語意重疊由審查者核對用途、輸入、效果及限制，記錄判定與理由。"
+  },
+  "representation": {
+    "standard": "UML 2.5.1",
+    "source": "MIFA JSON",
+    "structure": {
+      "module": "package",
+      "parent": "dependency",
+      "element": "class",
+      "attribute": "property",
+      "relation": "association",
+      "cardinality": "association_end"
+    },
+    "behavior": {
+      "function": "behavior",
+      "flow": "activity",
+      "effect": "action",
+      "state": "state_machine",
+      "constraint": "constraint"
+    },
+    "rules": [
+      "UML 用於呈現 MIFA 規範。JSON 與 L1 所定義的執行、引用及限制規則為唯一權威。",
+      "Element 顯示為類別，Attribute 顯示於類別內，Relation 顯示為關聯。from_card 與 to_card 分別標於對應端點。",
+      "Module 顯示為套件，parents 顯示為指向父模組的依賴。繼承依 L1 順序解析，連線僅呈現引用關係。",
+      "Function 屬於宣告模組。具 flow 的功能顯示活動、分支與呼叫；原子效果依宣告順序顯示。",
+      "具有 state 列舉的元素可顯示狀態機。轉換由建立或明確設定狀態的效果與其准入條件推導，無法推導的來源標為未知。",
+      "Constraint 保留原定作用範圍，附於對應功能或結構。讀取、呼叫與分支的細節可查閱原始定義。",
+      "圖表不得補造步驟、條件、繼承或狀態轉換。無法表示或推導的資訊須保留原文與未知標示。",
+      "具有成功與失敗等多個結果的動作可顯示衍生判斷符號，分支仍指向原宣告的節點。"
+    ]
   }
 }
