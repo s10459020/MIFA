@@ -1,6 +1,5 @@
 {
   "module": "Outcome",
-  "parent": "Plan",
   "definition": {
     "elements": [
       {
@@ -9,8 +8,7 @@
         "attrs": {
           "id": "ID",
           "title": "Text"
-        },
-        "description": "一組 Target 的評估面向，用於彙整加權進度。"
+        }
       },
       {
         "id": "D007",
@@ -25,8 +23,7 @@
               "DONE"
             ]
           }
-        },
-        "description": "Aspect 下具有判定標準與正整數權重的成果項目，狀態可重開。"
+        }
       }
     ],
     "relations": [
@@ -35,357 +32,286 @@
         "from": "D006",
         "to": "D007",
         "from_card": "1..1",
-        "to_card": "0..*",
-        "description": "將 Aspect 與 Target 關聯；建立 Target 時連至指定 Aspect。"
+        "to_card": "0..*"
       },
       {
         "id": "R004",
         "from": "D007",
         "to": "D005",
         "from_card": "0..*",
-        "to_card": "0..*",
-        "description": "將 Target 與 Check 關聯，供 Verified 認列時檢查。"
+        "to_card": "0..*"
       }
     ]
   },
-  "lifecycle": [
-    {
-      "element": "D006",
-      "end": [],
-      "description": "Aspect 的建立及狀態轉移由 Function 推導。目前未指定生命終點。"
-    },
-    {
-      "element": "D007",
-      "state": "state",
-      "end": [],
-      "description": "Target 的建立及狀態轉移由 Function 推導。目前未指定生命終點。"
-    }
-  ],
   "function": {
     "operations": [
       {
         "id": "F025",
-        "name": "add",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "id": "ID",
-                "title": "Text"
-              },
-              "next": "S002",
-              "description": "建立 Aspect。提供 Aspect ID 與標題。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "create": {
-                    "type": "D006",
-                    "attrs": {
-                      "id": "$input.id",
-                      "title": "$input.title"
-                    },
-                    "as": "a"
-                  }
-                }
-              ],
-              "next": "S003",
-              "description": "建立 Aspect。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "建立 Aspect的 Function 呼叫結束。"
-            }
-          ]
+        "name": "add_aspect",
+        "inputs": {
+          "id": "ID",
+          "title": "Text"
         },
-        "description": "建立 Aspect。"
+        "effects": [
+          {
+            "create": {
+              "type": "D006",
+              "attrs": {
+                "id": "$input.id",
+                "title": "$input.title"
+              },
+              "as": "a"
+            }
+          }
+        ],
+        "description": "建立 Aspect，記錄其 ID 與標題。"
       },
       {
         "id": "F026",
-        "name": "add",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "a": {
-                  "ref": "D006"
-                },
-                "id": "ID",
-                "criteria": "Text",
-                "weight": "PositiveInt"
-              },
-              "next": "S002",
-              "description": "建立 Target。指定 Aspect，並提供 Target ID、判定標準與權重。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "create": {
-                    "type": "D007",
-                    "attrs": {
-                      "id": "$input.id",
-                      "criteria": "$input.criteria",
-                      "weight": "$input.weight",
-                      "state": "OPEN"
-                    },
-                    "as": "t"
-                  }
-                },
-                {
-                  "link": [
-                    "R003",
-                    "$input.a",
-                    "$t"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "建立 OPEN Target，並將它連結至指定 Aspect。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "建立 Target的 Function 呼叫結束。"
-            }
-          ]
+        "name": "add_target",
+        "inputs": {
+          "a": {
+            "ref": "D006"
+          },
+          "id": "ID",
+          "criteria": "Text",
+          "weight": "PositiveInt"
         },
-        "description": "建立 Target。"
+        "effects": [
+          {
+            "create": {
+              "type": "D007",
+              "attrs": {
+                "id": "$input.id",
+                "criteria": "$input.criteria",
+                "weight": "$input.weight",
+                "state": "OPEN"
+              },
+              "as": "t"
+            }
+          },
+          {
+            "link": [
+              "R003",
+              "$input.a",
+              "$t"
+            ]
+          }
+        ],
+        "description": "建立 OPEN Target，記錄判定條件與權重，並連結所屬 Aspect。"
       },
       {
         "id": "F027",
-        "name": "register",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D007"
-                },
-                "c": {
-                  "ref": "D005"
-                }
-              },
-              "next": "S002",
-              "description": "登錄 Target 的 Check。指定 Target 與 Check。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "link": [
-                    "R004",
-                    "$t",
-                    "$input.c"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "僅在 Target 為 OPEN 時建立 R004 關聯。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "登錄 Target 的 Check的 Function 呼叫結束。"
-            }
-          ]
+        "name": "register_check",
+        "inputs": {
+          "t": {
+            "ref": "D007"
+          },
+          "c": {
+            "ref": "D005"
+          }
         },
-        "description": "登錄 Target 的 Check。"
+        "effects": [
+          {
+            "link": [
+              "R004",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ],
+        "description": "將 Check 連結至 Target，供成果判定使用。"
       },
       {
         "id": "F028",
-        "name": "unregister",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D007"
-                },
-                "c": {
-                  "ref": "D005"
-                }
-              },
-              "next": "S002",
-              "description": "解除 Target 的 Check。指定 Target 與 Check。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "unlink": [
-                    "R004",
-                    "$t",
-                    "$input.c"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "僅在 Target 為 OPEN 時解除 R004 關聯。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "解除 Target 的 Check的 Function 呼叫結束。"
-            }
-          ]
+        "name": "unregister_check",
+        "inputs": {
+          "t": {
+            "ref": "D007"
+          },
+          "c": {
+            "ref": "D005"
+          }
         },
-        "description": "解除 Target 的 Check。"
+        "effects": [
+          {
+            "unlink": [
+              "R004",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ],
+        "description": "解除 Target 與指定 Check 的連結。"
       },
       {
         "id": "F029",
-        "name": "complete",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D007"
-                }
-              },
-              "next": "S002",
-              "description": "認列 Target。指定 Target。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$t.state",
-                    "DONE"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "在 Target 為 OPEN 且有效限制通過後設為 DONE；Verified 模式另檢查關聯 Check。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "認列 Target的 Function 呼叫結束。"
-            }
-          ]
+        "name": "complete_target",
+        "inputs": {
+          "t": {
+            "ref": "D007"
+          }
         },
-        "description": "認列 Target。"
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "DONE"
+            ]
+          }
+        ],
+        "description": "認列 OPEN Target。成果成立由呼叫者依目標判定。"
       },
       {
         "id": "F030",
-        "name": "reopen",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D007"
-                }
-              },
-              "next": "S002",
-              "description": "重開 Target。指定 Target。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$t.state",
-                    "OPEN"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "在 Target 為 DONE 時設回 OPEN。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "重開 Target的 Function 呼叫結束。"
-            }
-          ]
+        "name": "reopen_target",
+        "inputs": {
+          "t": {
+            "ref": "D007"
+          }
         },
-        "description": "重開 Target。"
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "OPEN"
+            ]
+          }
+        ],
+        "description": "重開 Target；Check 狀態獨立，Check 重開不自動變更 Target。"
       },
       {
         "id": "F031",
-        "name": "progress",
+        "name": "calculate_progress",
+        "inputs": {
+          "a": {
+            "ref": "D006"
+          }
+        },
+        "return": {
+          "percent": {
+            "part": {
+              "sum": {
+                "relation": "R003",
+                "from": "$input.a",
+                "attribute": "weight",
+                "where": {
+                  "eq": [
+                    "$item.state",
+                    "DONE"
+                  ]
+                }
+              }
+            },
+            "total": {
+              "sum": {
+                "relation": "R003",
+                "from": "$input.a",
+                "attribute": "weight"
+              }
+            }
+          }
+        },
+        "description": "進度為 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。查詢不寫入 Target。"
+      },
+      {
+        "id": "F032",
+        "name": "outcome_planning",
+        "inputs": {
+          "purpose": "Text"
+        },
         "flow": {
-          "entry": "S001",
+          "entry": "N001",
           "steps": [
             {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "a": {
-                  "ref": "D006"
-                }
-              },
-              "next": "S002",
-              "description": "計算 Aspect 進度。指定 Aspect。"
+              "id": "N001",
+              "kind": "read",
+              "name": "read_outcomes",
+              "scope": "effective",
+              "sources": [
+                "D006",
+                "D007",
+                "D005",
+                "R003",
+                "R004",
+                "D004",
+                "R001",
+                "R002"
+              ],
+              "next": "N002"
             },
             {
-              "id": "S002",
-              "kind": "end",
-              "result": "DONE",
-              "value": {
-                "percent": {
-                  "part": {
-                    "sum": {
-                      "relation": "R003",
-                      "from": "$input.a",
-                      "attribute": "weight",
-                      "where": {
-                        "eq": [
-                          "$item.state",
-                          "DONE"
-                        ]
-                      }
-                    }
-                  },
-                  "total": {
-                    "sum": {
-                      "relation": "R003",
-                      "from": "$input.a",
-                      "attribute": "weight"
-                    }
-                  }
-                }
+              "id": "N002",
+              "kind": "decision",
+              "name": "assess_coverage",
+              "branches": {
+                "change": "N003",
+                "covered": "N006",
+                "unknown": "N007",
+                "blocked": "N008"
               },
-              "description": "回傳 Aspect 的已完成 Target 權重占比；總權重為零時回傳 null。"
+              "description": "依 Aspect、Target 判定條件、相關 Check 證據與現行 Task 承接，判斷成果缺口。無 Target 或證據不足時保留未知。只檢視，不認列成果。"
+            },
+            {
+              "id": "N003",
+              "kind": "call",
+              "name": "plan_work",
+              "allowed": [
+                "F023"
+              ],
+              "success": "N004",
+              "failure": "N007",
+              "description": "以本次目的呼叫 F023，交由 Plan 依其准入、核可與限制規劃 Task、Check 及依賴。"
+            },
+            {
+              "id": "N004",
+              "kind": "read",
+              "name": "read_outcomes",
+              "scope": "effective",
+              "sources": [
+                "D006",
+                "D007",
+                "D005",
+                "R003",
+                "R004",
+                "D004",
+                "R001",
+                "R002"
+              ],
+              "next": "N005"
+            },
+            {
+              "id": "N005",
+              "kind": "decision",
+              "name": "verify_coverage",
+              "branches": {
+                "covered": "N006",
+                "remaining": "N008",
+                "unknown": "N007"
+              },
+              "description": "核對新計畫是否承接成果缺口；尚有缺口時停止並保留未承接事項，避免無進展重複規劃。"
+            },
+            {
+              "id": "N006",
+              "kind": "end",
+              "name": "done",
+              "result": "DONE"
+            },
+            {
+              "id": "N007",
+              "kind": "end",
+              "name": "unknown",
+              "result": "UNKNOWN"
+            },
+            {
+              "id": "N008",
+              "kind": "end",
+              "name": "blocked",
+              "result": "BLOCKED"
             }
           ]
         },
-        "description": "計算 Aspect 進度。"
+        "description": "成果導向規劃。依成果證據判斷計畫缺口，必要時組合 Plan 的 F023，再核對承接。無 Target 或證據不足時停止並保留未知。計畫覆蓋不代表成果完成，不自動認列 Target 或清除 Issue。"
       }
     ]
   },
@@ -399,8 +325,7 @@
             "$t.state",
             "OPEN"
           ]
-        },
-        "description": "僅能認列 OPEN Target。"
+        }
       },
       {
         "id": "C022",
@@ -410,41 +335,7 @@
             "$t.state",
             "DONE"
           ]
-        },
-        "description": "僅能重開 DONE Target。"
-      },
-      {
-        "id": "C023",
-        "operation": "F029",
-        "require": {
-          "gte": [
-            {
-              "count": {
-                "relation": "R004",
-                "from": "$t"
-              }
-            },
-            1
-          ]
-        },
-        "description": "認列 Target 時至少須關聯一個 Check；是否啟用取決於 Mode。"
-      },
-      {
-        "id": "C024",
-        "operation": "F029",
-        "require": {
-          "all": {
-            "relation": "R004",
-            "from": "$t",
-            "where": {
-              "eq": [
-                "$item.state",
-                "DONE"
-              ]
-            }
-          }
-        },
-        "description": "認列 Target 時所有關聯 Check 均須為 DONE；是否啟用取決於 Mode。"
+        }
       },
       {
         "id": "C025",
@@ -454,8 +345,7 @@
             "$t.state",
             "OPEN"
           ]
-        },
-        "description": "僅能為 OPEN Target 登錄 Check。"
+        }
       },
       {
         "id": "C026",
@@ -465,20 +355,18 @@
             "$t.state",
             "OPEN"
           ]
-        },
-        "description": "僅能從 OPEN Target 解除 Check。"
+        }
+      },
+      {
+        "id": "C027",
+        "operation": "F032",
+        "require": {
+          "nonblank": "$input.purpose"
+        }
       }
     ]
   },
-  "modes": {
-    "Basic": {
-      "C023": false,
-      "C024": false
-    },
-    "Verified": {
-      "C023": true,
-      "C024": true
-    }
-  },
-  "description": "Outcome 管理 Aspect、Target 與 Check 關聯。Basic 不要求 Check；Verified 在認列時檢查關聯 Check。"
+  "parents": [
+    "Plan"
+  ]
 }

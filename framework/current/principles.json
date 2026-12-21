@@ -1,6 +1,6 @@
 {
-  "version": "0.1.5",
-  "status": "開發候選",
+  "version": "0.1.9",
+  "status": "正式規範",
   "modules": [
     "modules/project.json",
     "modules/feedback.json",
@@ -9,77 +9,488 @@
   ],
   "structure": [
     "Definition",
-    "Lifecycle",
     "Function",
-    "Constraint",
-    "Mode"
+    "Constraint"
   ],
-  "mode_rules": {
-    "default_enabled": true,
-    "values": [
-      true,
-      false
+  "inheritance": {
+    "parent": {
+      "root": "empty_list",
+      "order": "ordered_postorder_unique",
+      "missing": "reject",
+      "cycle": "reject"
+    },
+    "definitions": {
+      "identity": "global",
+      "inherit": "retain_id",
+      "child": "add_only",
+      "references": "effective_same_kind"
+    }
+  },
+  "execution": {
+    "order": [
+      "validate_input",
+      "check_admission",
+      "stage_effects",
+      "validate_state",
+      "commit"
     ],
-    "resolution": "由根至葉，套用各層所選模式的 ID 布林值；未指定沿用，最近的明確設定生效。",
-    "content_override": false,
-    "selection": "每個採用的模組各選一個本層已宣告模式。",
-    "references": "有效規範只能引用有效 ID；結構與引用不完整的組合不可使用。"
+    "validation": [
+      "enabled_invariants",
+      "types",
+      "references",
+      "cardinality"
+    ],
+    "failure": "discard_operation",
+    "flow_commit": "per_operation",
+    "staging": "temporary_state"
   },
-  "inheritance": "沿 parent 單一路徑繼承；ID 全域唯一。子模組只新增定義，不重定義已有 ID。",
-  "execution": "每次呼叫依 Function 流程執行。入口檢查輸入與准入 Constraint，effect 暫存並驗證後提交。流程中的呼叫各自依其規則提交。",
   "expressions": {
-    "eq/ne": "兩值等於／不等於",
-    "and/or": "布林合取／析取",
-    "gte": "數值大於等於",
-    "all": "沿關係 from 到 to 列舉，逐項求 where；空集合為真",
-    "count": "沿關係 from 到 to 的連結數",
-    "size": "指定型別的實例數",
-    "unique": "指定型別的 id 互異",
-    "acyclic": "指定有向關係無循環",
-    "nonblank": "文字去除首尾空白後長度大於零",
-    "sum": "沿指定關係列舉終點，加總 attribute；有 where 時只加總符合者，空集合為 0",
-    "percent": "100 × part / total；total 為 0 時回傳 null"
+    "eq": {
+      "form": "array",
+      "inputs": {
+        "left": "Value",
+        "right": "Value"
+      },
+      "returns": "Bool",
+      "description": "兩值相等。",
+      "order": [
+        "left",
+        "right"
+      ]
+    },
+    "ne": {
+      "form": "array",
+      "inputs": {
+        "left": "Value",
+        "right": "Value"
+      },
+      "returns": "Bool",
+      "description": "兩值不相等。",
+      "order": [
+        "left",
+        "right"
+      ]
+    },
+    "and": {
+      "form": "array",
+      "inputs": {
+        "items": "BoolList"
+      },
+      "returns": "Bool",
+      "description": "所有條件皆真。",
+      "order": [
+        "items"
+      ]
+    },
+    "or": {
+      "form": "array",
+      "inputs": {
+        "items": "BoolList"
+      },
+      "returns": "Bool",
+      "description": "至少一個條件為真。",
+      "order": [
+        "items"
+      ]
+    },
+    "gte": {
+      "form": "array",
+      "inputs": {
+        "left": "Number",
+        "right": "Number"
+      },
+      "returns": "Bool",
+      "description": "左值大於等於右值。",
+      "order": [
+        "left",
+        "right"
+      ]
+    },
+    "all": {
+      "form": "record",
+      "inputs": {
+        "relation": "RelationRef",
+        "from": "InstanceRef",
+        "where": "BoolExpression"
+      },
+      "returns": "Bool",
+      "description": "逐一檢查關係終點；空集合為真。"
+    },
+    "count": {
+      "form": "record",
+      "inputs": {
+        "relation": "RelationRef",
+        "from": "InstanceRef"
+      },
+      "returns": "Number",
+      "description": "計算來源的連結數。"
+    },
+    "size": {
+      "form": "value",
+      "inputs": {
+        "element": "ElementRef"
+      },
+      "returns": "Number",
+      "description": "計算指定型別的實例數。"
+    },
+    "unique": {
+      "form": "value",
+      "inputs": {
+        "element": "ElementRef"
+      },
+      "returns": "Bool",
+      "description": "指定型別的實例 ID 互異。"
+    },
+    "acyclic": {
+      "form": "value",
+      "inputs": {
+        "relation": "RelationRef"
+      },
+      "returns": "Bool",
+      "description": "指定有向關係無循環。"
+    },
+    "nonblank": {
+      "form": "value",
+      "inputs": {
+        "value": "TextExpression"
+      },
+      "returns": "Bool",
+      "description": "去除首尾空白後長度大於零。"
+    },
+    "sum": {
+      "form": "record",
+      "inputs": {
+        "relation": "RelationRef",
+        "from": "InstanceRef",
+        "attribute": "FieldName",
+        "where": "BoolExpression"
+      },
+      "optional": [
+        "where"
+      ],
+      "returns": "Number",
+      "description": "加總符合條件的終點屬性；空集合為 0。"
+    },
+    "percent": {
+      "form": "record",
+      "inputs": {
+        "part": "Number",
+        "total": "Number"
+      },
+      "returns": "NumberOrNull",
+      "description": "100 × part / total；分母為 0 時回傳 null。"
+    },
+    "merge": {
+      "form": "record",
+      "inputs": {
+        "existing": "Value",
+        "incoming": "Value"
+      },
+      "returns": "Value",
+      "description": "合併 JSON 物件文字，null 視為缺省；兩者皆缺省時回傳 null。sections 依 id 保序去重；相異內容或其他欄位衝突時拒絕；保留原欄位。"
+    },
+    "incoming_count": {
+      "form": "record",
+      "inputs": {
+        "relation": "RelationRef",
+        "to": "InstanceRef"
+      },
+      "returns": "Number",
+      "description": "計算指向指定實例的有效連結數。"
+    }
   },
-  "values": "$input.x 為輸入；$變數.欄位為實例屬性；其餘字串為常值。create 的 as 綁定新實例；all 的 $item 為每個終點。",
-  "effects": "effect.effects 依序套用 create、set、link、unlink、delete_all 或 delete。create 以 as 綁定新實例。重複建立、缺失引用或移除不存在的關係均拒絕。",
-  "types": "ID 為非空字串；Text 為字串；PositiveInt 為大於零整數；enum 為列舉值；optional 缺省為 null；ref 為指定型別的實例 ID。每型別 id 唯一。 Bool 為布林值。",
-  "progress": "Aspect 進度為其 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。計算不寫入 Target。",
-  "scope": "候選規格。Check 與 Target 狀態分開；Verified 僅在認列 Target 時檢查關聯 Check。成果成立由呼叫者判定；後續 Check 重開不自動變更 Target。",
-  "query": "end.value 求值並回傳，不更新資料。value.collection 指定 Element 時回傳其有效實例集合。read 讀取指定來源的有效集合。語意統整由執行者依流程提出並確認。delete 效果刪除已綁定實例及其關係，必要引用由驗證保護。",
+  "values": {
+    "input": "$input",
+    "item": "$item",
+    "separator": ".",
+    "variable_prefix": "$",
+    "unbound": "error",
+    "other_strings": "literal",
+    "references": {
+      "definition": "Element、Relation 與 Function 使用定義 ID；引用目標須在有效組合內且類別相符。",
+      "instance": "$input.參數 取得輸入；$變數 取得綁定實例；$變數.屬性 依實例型別解析屬性。",
+      "scope": "$input 在操作內有效；create.as 在後續效果內有效；$item 在 all 或 sum 的 where 內有效。",
+      "failure": "未宣告、未綁定、類別不符或目標不存在時求值失敗。"
+    },
+    "forms": {
+      "value": "單一參數對應 inputs 唯一欄位。",
+      "array": "依 order 對應位置；單一 BoolList 參數接收整個運算陣列。",
+      "record": "依 inputs 名稱對應欄位。簽章省略 optional 表示無可省略參數。"
+    }
+  },
+  "effects": {
+    "create": {
+      "form": "record",
+      "inputs": {
+        "type": "ElementRef",
+        "attrs": "AttributeValues",
+        "as": "BindingName"
+      },
+      "returns": "Binding",
+      "description": "建立實例並綁定；重複 ID 拒絕。"
+    },
+    "set": {
+      "form": "array",
+      "inputs": {
+        "target": "AttributeRef",
+        "value": "Value"
+      },
+      "returns": "Effect",
+      "description": "以求值結果更新指定屬性。",
+      "order": [
+        "target",
+        "value"
+      ]
+    },
+    "link": {
+      "form": "array",
+      "inputs": {
+        "relation": "RelationRef",
+        "from": "InstanceRef",
+        "to": "InstanceRef"
+      },
+      "returns": "Effect",
+      "description": "新增指定關係，端點必須存在。",
+      "order": [
+        "relation",
+        "from",
+        "to"
+      ]
+    },
+    "unlink": {
+      "form": "array",
+      "inputs": {
+        "relation": "RelationRef",
+        "from": "InstanceRef",
+        "to": "InstanceRef"
+      },
+      "returns": "Effect",
+      "description": "移除指定關係；連結不存在時拒絕。",
+      "order": [
+        "relation",
+        "from",
+        "to"
+      ]
+    },
+    "delete": {
+      "form": "value",
+      "inputs": {
+        "target": "InstanceRef"
+      },
+      "returns": "Effect",
+      "description": "刪除實例及其關係；必要引用須先解除。"
+    },
+    "delete_all": {
+      "form": "value",
+      "inputs": {
+        "element": "ElementRef"
+      },
+      "returns": "Effect",
+      "description": "刪除指定型別實例及其關係。"
+    }
+  },
+  "types": {
+    "primitives": {
+      "ID": {
+        "json_type": "string",
+        "min_length": 1
+      },
+      "Text": {
+        "json_type": "string",
+        "min_length": 0
+      },
+      "Bool": {
+        "json_type": "boolean"
+      },
+      "PositiveInt": {
+        "json_type": "integer",
+        "minimum": 1
+      }
+    },
+    "constructors": {
+      "enum": {
+        "form": "value",
+        "inputs": {
+          "values": "TextList"
+        },
+        "returns": "Type",
+        "description": "允許值為列舉集合。"
+      },
+      "optional": {
+        "form": "value",
+        "inputs": {
+          "item": "Type"
+        },
+        "returns": "Type",
+        "description": "缺省為 null。"
+      },
+      "ref": {
+        "form": "value",
+        "inputs": {
+          "target": "ElementRef"
+        },
+        "returns": "Type",
+        "description": "值為指定 Element 型別的實例 ID。"
+      }
+    },
+    "categories": {
+      "TextList": "文字值的有序集合。",
+      "Type": "基本型別名稱或型別建構式。",
+      "ElementRef": "組合中有效 Element 定義的 ID。",
+      "RelationRef": "組合中有效 Relation 定義的 ID。",
+      "InstanceRef": "已綁定的實例參照；可用 $input.參數 或 $變數。",
+      "AttributeRef": "已綁定實例的屬性路徑，格式為 $變數.屬性。",
+      "FieldName": "指定 Element 的屬性名稱。",
+      "BindingName": "新實例的區域變數名稱。",
+      "AttributeValues": "以屬性名稱為鍵、待求值為值的物件。",
+      "Binding": "新建實例的區域綁定。",
+      "Effect": "資料變更操作。",
+      "Value": "常值、變數路徑或運算結果。",
+      "Number": "數值或產生數值的運算。",
+      "NumberOrNull": "數值或 null。",
+      "BoolList": "依序求值的布林運算集合。",
+      "BoolExpression": "布林常值或產生布林值的運算。",
+      "TextExpression": "文字常值、文字路徑或產生文字的運算。"
+    }
+  },
+  "query": {
+    "result": "evaluate_return",
+    "mutation": "none",
+    "collection": "effective_instances",
+    "read": "effective_sources",
+    "interpretation": "executor_with_confirmation",
+    "description": "查詢回傳求值結果；需語意統整時，由執行者依流程提出並確認。"
+  },
   "definition_rules": {
     "element": "Element 是模組內具名的結構定義單位。每項定義具有全域唯一的 id、name 與 attrs；id 識別定義，name 為顯示名稱，attrs 定義該元件可承載的屬性。元件無內建行為種類。",
     "attribute": "Attribute 屬於一個 Element，以 attrs 的鍵表示名稱、值表示型別規格。實例依此保存屬性值。若宣告名為 id、型別為 ID 的屬性，該值識別該型別的實例，與 Element 定義的 id 分開。",
-    "relation": "Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID；基數限制每端實例可連結的對端數量。關係連結具體實例。",
-    "identifier": "定義 ID 使用 D、R、F、C 加三位數字，分別識別 Element、Relation、Function、Constraint。各類別在全框架內唯一，從 001 依序配置。引用保留原 ID。流程節點使用 S 加三位數字，在每個 Function 內從 S001 起依 steps 順序編號。節點引用限於所屬 Function。實例 ID 為非空字串，在所屬 Element 型別內唯一。"
+    "relation": "Relation 具有全域唯一的定義 id、from 與 to 端點及 from_card、to_card。端點引用 Element 定義 ID，關係連結具體實例。基數以 min..max 表示，min 與 max 為非負整數，max 可為 *，有限上限須大於等於下限。from_card 限制每個 to 實例連結的 from 數量；to_card 限制每個 from 實例連結的 to 數量。",
+    "identifier": {
+      "format": {
+        "prefix": "uppercase_letter",
+        "digits": 3,
+        "minimum": 1,
+        "maximum": 999
+      },
+      "prefixes": {
+        "D": "Element",
+        "R": "Relation",
+        "F": "Function",
+        "C": "Constraint",
+        "S": "Section",
+        "N": "FlowNode"
+      },
+      "scope": {
+        "definitions": "MIFA",
+        "Section": "Text",
+        "FlowNode": "Function"
+      },
+      "allocation": {
+        "initial": 1,
+        "next": "high_water_plus_one",
+        "persist": "on_allocation",
+        "delete": "retain_high_water",
+        "update": "retain_id",
+        "exhausted": "manual_review"
+      },
+      "sequence_meaning": "identity_only",
+      "new_prefix": "on_demand",
+      "instance_id": "nonempty_string",
+      "description": "跨局部範圍引用須指定所屬項目；已刪除 ID 不重用。"
+    }
   },
   "input_control": {
-    "command": "使用一行最小指令：單一實例 ID，或 Function ID 加必要參數。參數依 flow.entry 節點 inputs 的宣告順序及型別解析；含空白字串使用 JSON 雙引號，尾端 optional 可省略。不得附加其他指令或敘述。",
-    "resolve": "先讀取現行 L3 與有效規範，再唯一解析 ID。單一實例 ID 僅在 function.entry 宣告的 Element 上分派；Function ID 必須有效，實例參數必須符合 ref 型別。歧義、未知 ID 或不合法參數不得寫入；僅提示合法 ID 或詢問缺項。自由討論不是操作指令，不隱含准入。",
-    "entry": "function.entry 依 element、attribute、input、cases 選擇 Function ID 序列，將同一實例綁定至各 Function 的入口參數。未宣告的值拒絕。每次呼叫重新核對有效 ID、輸入與 Constraint，失敗或效果未知立即停止序列。",
-    "scope": "在 read 或 call 節點只能呼叫 allowed 所列 Function，並滿足節點條件及被呼叫 Function 的 Constraint。明確 Function ID 不得跳過流程限制。flow_only:true 的 Function 必須由合法節點呼叫。其他 Function 可在流程外依明確指令及 Constraint 執行。",
-    "conditions": "flow.conditions 以目前流程的已綁定變數及待呼叫 Function 的 $input 評估。被呼叫 Function 再使用自身輸入綁定評估 Constraint；兩者均須成立。已證實的 Check 才可判定通過。",
-    "resume": "中斷後由流程 read 入口重新取得有效狀態，不依對話記憶假定節點或已提交效果。依證據重新判定分支；未知效果先核對，不能確認則停止，不重送寫入。",
-    "guidance": "回覆結尾只提供可用的最小 ID 指令，或以相同指令為內容的互動按鈕。按鈕與文字走相同准入；點擊後重新驗證，不因顯示按鈕而提前授權或寫入。"
+    "command": {
+      "forms": [
+        "instance_id",
+        "function_id_with_arguments"
+      ],
+      "arguments": "declaration_order",
+      "order_source": "serialized_inputs_members",
+      "strings_with_spaces": "json_string",
+      "trailing_optional": "omit",
+      "extra": "reject"
+    },
+    "resolve": {
+      "order": [
+        "read_effective_rules_and_instance",
+        "resolve_unique_id",
+        "validate_arguments"
+      ],
+      "instance_dispatch": "declared_entry",
+      "function": "effective_id",
+      "reference": "matching_type",
+      "invalid": "no_write",
+      "missing": "ask_missing",
+      "ambiguous": "ask_or_list",
+      "discussion": "no_admission"
+    },
+    "entry": {
+      "fields": [
+        "element",
+        "attribute",
+        "input",
+        "cases"
+      ],
+      "select": "attribute_value",
+      "bind": "same_instance",
+      "sequence": "declared_functions",
+      "unknown": "reject",
+      "each_call": [
+        "resolve",
+        "validate_input",
+        "check_constraints"
+      ],
+      "failure": "stop",
+      "unknown_effect": "stop"
+    },
+    "scope": {
+      "active_node": "allowed_only",
+      "read_node": "read_only",
+      "explicit_function": "respect_active_node",
+      "flow_only": "require_flow_call",
+      "outside_flow": "explicit_and_constraints",
+      "bypass": "reject"
+    },
+    "conditions": {
+      "flow": [
+        "bound_variables",
+        "callee_input"
+      ],
+      "function": [
+        "own_input",
+        "constraints"
+      ],
+      "combine": "all",
+      "check": "confirmed_evidence"
+    },
+    "resume": {
+      "entry": "read",
+      "source": "effective_state",
+      "branch": "evidence",
+      "unknown_effect": "verify_first",
+      "unresolved": "stop",
+      "retry_write": "after_confirmation"
+    },
+    "guidance": {
+      "position": "response_end",
+      "layout": "one_option_per_line",
+      "identity": "existing_id_or_Temp",
+      "fields": [
+        "target",
+        "purpose",
+        "reasoning_level"
+      ],
+      "parallel": "when_independent_and_admitted",
+      "dependent": "state_prerequisite",
+      "submission": "same_admission",
+      "recommendation": "no_implicit_approval"
+    }
   },
-  "function_rules": {
-    "definition": "Function 以唯一 id、簡潔 name 與 flow 定義行為。name 可重複，引用一律使用 id。flow.entry 指向入口節點，flow.steps 定義節點。每個 Function 使用相同格式。",
-    "nodes": "entry 以 inputs 宣告參數並以 next 轉移。effect 以 effects 宣告資料變更並以 next 轉移。read 讀取 sources 的有效資料，以 next 或 branches 轉移。decision 依 branches 選擇路徑。call 以 allowed 限定可呼叫的 Function，conditions 限定呼叫條件，success 與 failure 指定結果路徑。end 以 result 表示結束狀態，可用 value 求值回傳。",
-    "execution": "呼叫前依入口 inputs 檢查型別與 Function 的准入 Constraint。effect 先在暫存資料套用效果，驗證有效不變量、型別、引用及基數後提交。失敗不提交該次效果。call 呼叫的 Function 獨立檢查與提交。end.value 求值不寫入資料。",
-    "control": "next、branches、success、failure 引用本流程節點。allowed 是可呼叫範圍，實際呼叫須符合節點條件與被呼叫 Function 的 Constraint。flow_only 為 true 時僅能從合法呼叫節點進入。",
-    "presentation": "所有 Function 依 flow 節點與轉移繪圖。行為涵蓋依可呼叫引用推導，展開時沿用相同呈現方式。"
-  },
-  "lifecycle_rules": {
-    "definition": "每個 Element 的 Lifecycle 以 element 引用定義，state 指定生命狀態屬性（無狀態屬性時省略），end 為終點 Function ID 清單。未定義終點時 end 為空清單。",
-    "start": "所有直接建立該 Element 的 Function 為起點。建立時的狀態由 create 效果取得。",
-    "end": "end 明確指定終止生命流程的 Function。狀態可重開時不列為終點。資料清除只有被指定為 end 時才構成生命終點。",
-    "transitions": "中間轉移由 Function 對生命狀態的寫入與 Constraint 推導。狀態值取自 Definition。生命流程不另存轉移或其他 Function 清單。",
-    "presentation": "由上至下呈現。實心圓為起點，空心圓為終點。未定義終點時不繪製終點。轉移仍受 Function 與 Constraint 限制。"
-  },
-  "description_rules": {
-    "purpose": "description 說明元件與流程步驟的意圖、輸入、效果及分支意義。描述不取代型別、效果、轉移與 Constraint 的可檢查規則。",
-    "l1": "L1 定義欄位、作用範圍與合法性判定方式，包括輸入綁定、呼叫、提交及未知效果處理。",
-    "l2": "L2 定義各模組的 Element、Relation、Lifecycle、Function、Constraint 與 Mode。每一步說明其目的與分支；准入與狀態轉移須由結構化規則表達。",
-    "l3": "L3 提供具體實例、輸入、選擇、驗證證據與執行結果。執行者依 L2 判斷合法性；L3 不得自行改寫 L1／L2 的限制。",
-    "gaps": "描述發現的綁定或判定缺口須另行修正規則。缺少必要資訊或效果未知時，不以描述猜測合法性。"
+  "module_rules": {
+    "ownership": "每個 L2 Element、Relation、Function、Constraint 定義及其屬性與流程節點歸屬於所屬模組。定義只宣告一次，其他模組透過繼承引用。現行模組目錄僅包含清單宣告的模組。",
+    "responsibility": "每個模組及其功能須說明單一責任與必要性。新增或修改時審查與既有能力是否重疊；可由既有功能合法組合者優先重用。保留相似功能須說明不同責任或條件。",
+    "composition": "跨模組使用須透過有效父模組的同種類引用；依實際使用宣告父模組，禁止循環。流程呼叫遵守准入、輸入與限制，flow_only 功能僅能由允許的流程呼叫。",
+    "review": "驗證器拒絕未宣告模組、重複定義 ID、無效引用及循環。責任與語意重疊由審查者核對用途、輸入、效果及限制，記錄判定與理由。"
   }
 }

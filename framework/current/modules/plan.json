@@ -1,6 +1,5 @@
 {
   "module": "Plan",
-  "parent": "Feedback",
   "definition": {
     "elements": [
       {
@@ -25,11 +24,11 @@
               "RESEARCH",
               "IMPLEMENTATION",
               "RECONCILIATION",
-              "REPLAN"
+              "REPLAN",
+              "REVIEW"
             ]
           }
-        },
-        "description": "可獨立執行的工作單位，包含目的、工作 Type、生命狀態及可選備註。"
+        }
       },
       {
         "id": "D005",
@@ -43,8 +42,7 @@
               "DONE"
             ]
           }
-        },
-        "description": "可關聯至 Task 或 Target 的檢核項目；DONE 表示已被判定完成，目前允許重開。"
+        }
       }
     ],
     "relations": [
@@ -53,653 +51,345 @@
         "from": "D004",
         "to": "D004",
         "from_card": "0..*",
-        "to_card": "0..*",
-        "description": "由 Task 指向其前置 Task；啟動時檢查所有前置 Task 是否完成。"
+        "to_card": "0..*"
       },
       {
         "id": "R002",
         "from": "D004",
         "to": "D005",
         "from_card": "0..*",
-        "to_card": "0..*",
-        "description": "將 Task 與其 Check 關聯；同一 Check 可供多個 Task 使用。"
+        "to_card": "0..*"
       }
     ]
   },
-  "lifecycle": [
-    {
-      "element": "D004",
-      "state": "state",
-      "end": [
-        "F020",
-        "F021"
-      ],
-      "description": "Task 的建立及狀態轉移由 Function 推導。終點由 end 所列 Function 指定。"
-    },
-    {
-      "element": "D005",
-      "state": "state",
-      "end": [],
-      "description": "Check 的建立及狀態轉移由 Function 推導。目前未指定生命終點。"
-    }
-  ],
   "function": {
     "operations": [
       {
         "id": "F010",
-        "name": "add",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "id": "ID",
-                "purpose": "Text",
-                "type": {
-                  "enum": [
-                    "RESEARCH",
-                    "IMPLEMENTATION",
-                    "RECONCILIATION",
-                    "REPLAN"
-                  ]
-                }
-              },
-              "next": "S002",
-              "description": "建立 Task。提供 Task ID、目的與 Type。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "create": {
-                    "type": "D004",
-                    "attrs": {
-                      "id": "$input.id",
-                      "purpose": "$input.purpose",
-                      "state": "PENDING",
-                      "note": null,
-                      "type": "$input.type"
-                    },
-                    "as": "t"
-                  }
-                }
-              ],
-              "next": "S003",
-              "description": "建立 PENDING Task，note 初始為 null。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "建立 Task的 Function 呼叫結束。"
-            }
-          ]
+        "name": "add_task",
+        "inputs": {
+          "id": "ID",
+          "purpose": "Text",
+          "type": {
+            "enum": [
+              "RESEARCH",
+              "IMPLEMENTATION",
+              "RECONCILIATION",
+              "REPLAN",
+              "REVIEW"
+            ]
+          }
         },
-        "description": "建立 Task。"
+        "effects": [
+          {
+            "create": {
+              "type": "D004",
+              "attrs": {
+                "id": "$input.id",
+                "purpose": "$input.purpose",
+                "state": "PENDING",
+                "note": null,
+                "type": "$input.type"
+              },
+              "as": "t"
+            }
+          }
+        ],
+        "description": "建立 PENDING 任務，記錄目的與 Type。"
       },
       {
         "id": "F011",
-        "name": "revise",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                },
-                "purpose": "Text",
-                "type": {
-                  "enum": [
-                    "RESEARCH",
-                    "IMPLEMENTATION",
-                    "RECONCILIATION",
-                    "REPLAN"
-                  ]
-                }
-              },
-              "next": "S002",
-              "description": "修訂 Task。指定 Task，並提供新的目的與 Type。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$t.purpose",
-                    "$input.purpose"
-                  ]
-                },
-                {
-                  "set": [
-                    "$t.type",
-                    "$input.type"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "僅在 Task 為 PENDING 且目的非空白時更新目的與 Type。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "修訂 Task的 Function 呼叫結束。"
-            }
-          ]
+        "name": "revise_task",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          },
+          "purpose": "Text",
+          "type": {
+            "enum": [
+              "RESEARCH",
+              "IMPLEMENTATION",
+              "RECONCILIATION",
+              "REPLAN",
+              "REVIEW"
+            ]
+          }
         },
-        "description": "修訂 Task。"
+        "effects": [
+          {
+            "set": [
+              "$t.purpose",
+              "$input.purpose"
+            ]
+          },
+          {
+            "set": [
+              "$t.type",
+              "$input.type"
+            ]
+          }
+        ],
+        "description": "修訂待執行任務的目的與 Type。"
       },
       {
         "id": "F012",
-        "name": "link",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                },
-                "pre": {
-                  "ref": "D004"
-                }
-              },
-              "next": "S002",
-              "description": "建立 Task 依賴。指定 Task 與其前置 Task。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "link": [
-                    "R001",
-                    "$t",
-                    "$input.pre"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "將兩個 Task 連至依賴關係；須符合 PENDING、不同物件及無循環限制。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "建立 Task 依賴的 Function 呼叫結束。"
-            }
-          ]
+        "name": "link_dep",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          },
+          "pre": {
+            "ref": "D004"
+          }
         },
-        "description": "建立 Task 依賴。"
+        "effects": [
+          {
+            "link": [
+              "R001",
+              "$t",
+              "$input.pre"
+            ]
+          }
+        ],
+        "description": "將指定前置任務加入任務依賴。"
       },
       {
         "id": "F013",
-        "name": "unlink",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                },
-                "pre": {
-                  "ref": "D004"
-                }
-              },
-              "next": "S002",
-              "description": "移除 Task 依賴。指定 Task 與前置 Task。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "unlink": [
-                    "R001",
-                    "$t",
-                    "$input.pre"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "在 Task 為 PENDING 時解除指定依賴。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "移除 Task 依賴的 Function 呼叫結束。"
-            }
-          ]
+        "name": "unlink_dep",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          },
+          "pre": {
+            "ref": "D004"
+          }
         },
-        "description": "移除 Task 依賴。"
+        "effects": [
+          {
+            "unlink": [
+              "R001",
+              "$t",
+              "$input.pre"
+            ]
+          }
+        ],
+        "description": "解除指定的任務依賴。"
       },
       {
         "id": "F014",
-        "name": "add",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "id": "ID",
-                "title": "Text"
-              },
-              "next": "S002",
-              "description": "建立 Check。提供 Check ID 與標題。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "create": {
-                    "type": "D005",
-                    "attrs": {
-                      "id": "$input.id",
-                      "title": "$input.title",
-                      "state": "OPEN"
-                    },
-                    "as": "c"
-                  }
-                }
-              ],
-              "next": "S003",
-              "description": "建立狀態為 OPEN 的 Check。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "建立 Check的 Function 呼叫結束。"
-            }
-          ]
+        "name": "add_check",
+        "inputs": {
+          "id": "ID",
+          "title": "Text"
         },
-        "description": "建立 Check。"
+        "effects": [
+          {
+            "create": {
+              "type": "D005",
+              "attrs": {
+                "id": "$input.id",
+                "title": "$input.title",
+                "state": "OPEN"
+              },
+              "as": "c"
+            }
+          }
+        ],
+        "description": "建立 OPEN 檢核項目。"
       },
       {
         "id": "F015",
-        "name": "link",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                },
-                "c": {
-                  "ref": "D005"
-                }
-              },
-              "next": "S002",
-              "description": "連結 Task 與 Check。指定 Task 與 Check。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "link": [
-                    "R002",
-                    "$t",
-                    "$input.c"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "建立兩者的關聯；此 Function 本身未限制 Task 狀態。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "連結 Task 與 Check的 Function 呼叫結束。"
-            }
-          ]
+        "name": "link_check",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          },
+          "c": {
+            "ref": "D005"
+          }
         },
-        "description": "連結 Task 與 Check。"
+        "effects": [
+          {
+            "link": [
+              "R002",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ],
+        "description": "將檢核項目連結至待執行任務。"
       },
       {
         "id": "F016",
-        "name": "unlink",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                },
-                "c": {
-                  "ref": "D005"
-                }
-              },
-              "next": "S002",
-              "description": "解除 Task 與 Check 的連結。指定 Task 與 Check。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "unlink": [
-                    "R002",
-                    "$t",
-                    "$input.c"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "移除指定關聯；此 Function 本身未限制 Task 狀態。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "解除 Task 與 Check 的連結的 Function 呼叫結束。"
-            }
-          ]
+        "name": "unlink_check",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          },
+          "c": {
+            "ref": "D005"
+          }
         },
-        "description": "解除 Task 與 Check 的連結。"
+        "effects": [
+          {
+            "unlink": [
+              "R002",
+              "$t",
+              "$input.c"
+            ]
+          }
+        ],
+        "description": "解除待執行任務與檢核項目的連結。"
       },
       {
         "id": "F017",
-        "name": "complete",
-        "description": "依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "c": {
-                  "ref": "D005"
-                }
-              },
-              "next": "S002",
-              "description": "完成 Check。指定 Check。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$c.state",
-                    "DONE"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "在 Check 為 OPEN 時設為 DONE；實際驗證依據由執行者提供判斷。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "完成 Check的 Function 呼叫結束。"
-            }
-          ]
-        }
+        "name": "complete_check",
+        "inputs": {
+          "c": {
+            "ref": "D005"
+          }
+        },
+        "effects": [
+          {
+            "set": [
+              "$c.state",
+              "DONE"
+            ]
+          }
+        ],
+        "description": "依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。"
       },
       {
         "id": "F018",
-        "name": "reopen",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "c": {
-                  "ref": "D005"
-                }
-              },
-              "next": "S002",
-              "description": "重開 Check。指定 Check。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$c.state",
-                    "OPEN"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "在 Check 為 DONE 時設回 OPEN；目前未定義重開原因。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "重開 Check的 Function 呼叫結束。"
-            }
-          ]
+        "name": "reopen_check",
+        "inputs": {
+          "c": {
+            "ref": "D005"
+          }
         },
-        "description": "重開 Check。"
+        "effects": [
+          {
+            "set": [
+              "$c.state",
+              "OPEN"
+            ]
+          }
+        ],
+        "description": "將 DONE 檢核項目重新設為 OPEN。"
       },
       {
         "id": "F019",
-        "name": "start",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                }
-              },
-              "next": "S002",
-              "description": "啟動 Task。指定 Task。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$t.state",
-                    "ACTIVE"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "確認 Task 為 PENDING 且前置 Task 皆為 DONE 後，設為 ACTIVE。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "啟動 Task的 Function 呼叫結束。"
-            }
-          ]
+        "name": "start_task",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          }
         },
-        "description": "啟動 Task。"
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "ACTIVE"
+            ]
+          }
+        ],
+        "description": "在前置任務完成後將 PENDING 任務設為 ACTIVE。"
       },
       {
         "id": "F020",
-        "name": "complete",
-        "flow_only": true,
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                },
-                "note": {
-                  "optional": "Text"
-                }
-              },
-              "next": "S002",
-              "description": "完成 Task。指定 Task，並可提供 note。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$t.state",
-                    "DONE"
-                  ]
-                },
-                {
-                  "set": [
-                    "$t.note",
-                    "$input.note"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "在 Task 為 ACTIVE 且關聯 Check 皆為 DONE 時，設為 DONE 並寫入 note。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "完成 Task的 Function 呼叫結束。"
-            }
-          ]
+        "name": "complete_task",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          },
+          "note": {
+            "optional": "Text"
+          }
         },
-        "description": "完成 Task。"
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "DONE"
+            ]
+          },
+          {
+            "set": [
+              "$t.note",
+              {
+                "merge": {
+                  "existing": "$t.note",
+                  "incoming": "$input.note"
+                }
+              }
+            ]
+          }
+        ],
+        "flow_only": true,
+        "description": "完成前核對交付及關聯 Check。未提供 note 時保留原值；提供時須保留既有 Section 歷史與已執行事實。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。"
       },
       {
         "id": "F021",
-        "name": "terminate",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                },
-                "note": "Text"
-              },
-              "next": "S002",
-              "description": "終止 Task。指定 Task 並提供終止原因。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$t.state",
-                    "TERMINATED"
-                  ]
-                },
-                {
-                  "set": [
-                    "$t.note",
-                    "$input.note"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "在 Task 為 PENDING 或 ACTIVE 且原因非空白時，設為 TERMINATED 並保存原因。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "終止 Task的 Function 呼叫結束。"
-            }
-          ]
+        "name": "terminate_task",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          },
+          "note": "Text"
         },
-        "description": "終止 Task。"
+        "effects": [
+          {
+            "set": [
+              "$t.state",
+              "TERMINATED"
+            ]
+          },
+          {
+            "set": [
+              "$t.note",
+              {
+                "merge": {
+                  "existing": "$t.note",
+                  "incoming": "$input.note"
+                }
+              }
+            ]
+          }
+        ],
+        "description": "終止時保留既有 Section 歷史與已執行事實，並記錄終止原因。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。"
       },
       {
         "id": "F022",
-        "name": "clear",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "p": {
-                  "ref": "D001"
-                }
-              },
-              "next": "S002",
-              "description": "清除 Task。指定 Project。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "delete_all": "D004"
-                }
-              ],
-              "next": "S003",
-              "description": "Project 為 CLOSED 時刪除 D004 的全部實例；目前未依 Task 狀態篩選。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "清除 Task的 Function 呼叫結束。"
-            }
-          ]
+        "name": "clear_tasks",
+        "inputs": {
+          "p": {
+            "ref": "D001"
+          },
+          "t": {
+            "ref": "D004"
+          },
+          "confirmed": "Bool"
         },
-        "description": "清除 Task。"
+        "effects": [
+          {
+            "delete": "$t"
+          }
+        ],
+        "description": "僅清除唯一已關閉專案中，經確認從未執行、無紀錄及外部引用的指定 Task。呼叫者須核對從未執行的證據；刪除時保留 Check。 confirmed 表示呼叫者已核對從未執行的證據。"
       },
       {
         "id": "F023",
-        "name": "plan",
+        "name": "planning",
+        "inputs": {
+          "purpose": "Text"
+        },
         "flow": {
-          "entry": "S001",
+          "entry": "N008",
           "steps": [
             {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "purpose": "Text"
-              },
-              "next": "S002",
-              "description": "提供本次重新規劃的目的。"
-            },
-            {
-              "id": "S002",
+              "id": "N008",
               "kind": "read",
-              "next": "S003",
+              "next": "N029",
               "sources": [
                 "D001",
                 "D004",
@@ -712,22 +402,20 @@
               "name": "read",
               "allowed": [
                 "F009"
-              ],
-              "description": "讀取 Project、Task、Check、依賴與 Issue 的有效集合；Issue 僅在重新規劃時納入工作判斷。"
+              ]
             },
             {
-              "id": "S003",
+              "id": "N009",
               "kind": "decision",
               "branches": {
-                "change": "S004",
-                "done": "S006",
-                "blocked": "S007"
+                "change": "N010",
+                "done": "N012",
+                "blocked": "N013"
               },
-              "name": "decide",
-              "description": "依目的與現況決定調整、維持或阻塞。何種結果足以完成需由執行者判定。"
+              "name": "decide"
             },
             {
-              "id": "S004",
+              "id": "N010",
               "kind": "call",
               "allowed": [
                 "F010",
@@ -739,8 +427,8 @@
                 "F015",
                 "F016"
               ],
-              "success": "S002",
-              "failure": "S005",
+              "success": "N008",
+              "failure": "N011",
               "conditions": {
                 "F015": {
                   "eq": [
@@ -755,15 +443,14 @@
                   ]
                 }
               },
-              "name": "apply",
-              "description": "依需求呼叫 Task、依賴及 Check 操作後重新讀取。link／unlink Check 的條件引用 $t，但本流程未宣告該綁定，需釐清呼叫參數。"
+              "name": "apply"
             },
             {
-              "id": "S005",
+              "id": "N011",
               "kind": "read",
               "branches": {
-                "known": "S003",
-                "unknown": "S008"
+                "known": "N009",
+                "unknown": "N014"
               },
               "sources": [
                 "D001",
@@ -774,55 +461,96 @@
                 "D003"
               ],
               "scope": "effective",
-              "name": "refresh",
-              "description": "重新讀取以核對失敗效果；已知時重新判斷，未知時停止寫入。"
+              "name": "refresh"
             },
             {
-              "id": "S006",
+              "id": "N012",
               "kind": "end",
               "result": "DONE",
-              "name": "done",
-              "description": "回報規劃完成，也可保留原計畫；不代表所有 Task 已執行。"
+              "name": "done"
             },
             {
-              "id": "S007",
+              "id": "N013",
               "kind": "end",
               "result": "BLOCKED",
-              "name": "blocked",
-              "description": "回報無法完成規劃的阻塞。"
+              "name": "blocked"
             },
             {
-              "id": "S008",
+              "id": "N014",
               "kind": "end",
               "result": "UNKNOWN",
-              "name": "unknown",
-              "description": "回報規劃操作效果未知，等待核對。"
+              "name": "unknown"
+            },
+            {
+              "id": "N029",
+              "kind": "decision",
+              "name": "direction",
+              "branches": {
+                "clear": "N030",
+                "discuss": "N031",
+                "blocked": "N013"
+              },
+              "description": "方向有衝突或疑慮時先與使用者討論。"
+            },
+            {
+              "id": "N031",
+              "kind": "decision",
+              "name": "discussion",
+              "branches": {
+                "confirmed": "N029",
+                "pending": "N013"
+              },
+              "description": "討論收束後重新核對方向。"
+            },
+            {
+              "id": "N030",
+              "kind": "decision",
+              "name": "context_need",
+              "branches": {
+                "keep": "N009",
+                "update": "N032"
+              },
+              "description": "核對近期脈絡是否需要更新。"
+            },
+            {
+              "id": "N032",
+              "kind": "decision",
+              "name": "approval",
+              "branches": {
+                "confirmed": "N033",
+                "pending": "N013"
+              },
+              "description": "核對使用者對具體更新內容與原因的核可證據。"
+            },
+            {
+              "id": "N033",
+              "kind": "decision",
+              "name": "context_saved",
+              "branches": {
+                "known": "N009",
+                "unknown": "N014"
+              },
+              "description": "核對新脈絡、前版與原因已保存；未知時停止並重新讀取。"
             }
           ]
         },
-        "description": "REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。",
+        "description": "REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。 先核對近期脈絡；需更新時提出原因與內容，取得使用者核可後保存前版及原因，未核可不得進入重新編排。無須更新則保留原脈絡。核對未完成工作與依賴，保留已執行事實；無須變更可完成規劃。",
         "flow_only": true
       },
       {
         "id": "F024",
-        "name": "execute",
-        "description": "依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。",
+        "name": "execute_task",
+        "description": "依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。 Task 共通流程先讀取目的、規則與 Check；PENDING 依 F019／C013 啟動，ACTIVE 接續。依 Type 執行主任務，核對交付與 Check 後才依 F020 完成。結果未知先重新讀取，仍未知則停止。Section 按需產生，核對所屬 Task 目的與適用規則、執行、核對並保存結果；不限時序因果，獨立且符合准入的工作可並行。S001 預設直接處理完整目標，僅有分節價值時新增 Section。Temp 是無正式 Task 編號的臨時任務，仍須有目的、完成條件並遵守適用 Type 與 Section 規則；必要時保存接續位置。 Section 結束核對並追加本節結果，同一 Section 不重複追加；結尾依 L1 guidance 推薦，預告不建立 Section。暫停 Task 保留原因、目前 Section 與接續條件，未獲接續指示不得執行。 執行前核對暫停原因、Section 與接續條件；Temp 完成後依使用者指示及原任務准入決定返回。",
+        "inputs": {
+          "t": {
+            "ref": "D004"
+          }
+        },
         "flow": {
-          "entry": "S001",
+          "entry": "N015",
           "steps": [
             {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "t": {
-                  "ref": "D004"
-                }
-              },
-              "next": "S002",
-              "description": "指定目前 ACTIVE 的 Task；入口另可由 Task ID 依狀態先啟動或接續。"
-            },
-            {
-              "id": "S002",
+              "id": "N015",
               "kind": "read",
               "sources": [
                 "D004",
@@ -831,69 +559,67 @@
                 "R001"
               ],
               "scope": "effective",
-              "next": "S003",
-              "name": "read",
-              "description": "讀取該 Task、Check、依賴及關聯的有效資料。"
+              "next": "N034",
+              "name": "read"
             },
             {
-              "id": "S003",
+              "id": "N016",
               "kind": "decision",
-              "description": "依 ACTIVE Task 的主要 Type 選擇工作方法。 依 Task Type 選擇研究、實作、統整或重新規劃；不合法狀態進入阻塞。",
+              "description": "依 ACTIVE Task 的主要 Type 選擇工作方法。",
               "branches": {
-                "RESEARCH": "S004",
-                "IMPLEMENTATION": "S005",
-                "RECONCILIATION": "S006",
-                "REPLAN": "S007",
-                "blocked": "S013"
+                "RESEARCH": "N017",
+                "IMPLEMENTATION": "N018",
+                "RECONCILIATION": "N019",
+                "REPLAN": "N020",
+                "blocked": "N025",
+                "REVIEW": "N028"
               },
               "name": "type"
             },
             {
-              "id": "S004",
+              "id": "N017",
               "kind": "decision",
-              "description": "依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。 依 RESEARCH 步驟執行研究；仍需工作時繼續，交付充分時進入核對，受阻時停止。具體證據由執行者取得。",
+              "description": "依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。",
               "branches": {
-                "more": "S004",
-                "ready": "S008",
-                "blocked": "S013"
+                "more": "N017",
+                "ready": "N021",
+                "blocked": "N025"
               },
               "name": "research"
             },
             {
-              "id": "S005",
+              "id": "N018",
               "kind": "decision",
-              "description": "依 task_types.IMPLEMENTATION 執行合法修改及驗證。 依 IMPLEMENTATION 步驟執行已確定的變更及驗證；依現況選擇繼續、核對或阻塞。",
+              "description": "依 task_types.IMPLEMENTATION 執行合法修改及驗證。",
               "branches": {
-                "more": "S005",
-                "ready": "S008",
-                "blocked": "S013"
+                "more": "N018",
+                "ready": "N021",
+                "blocked": "N025"
               },
               "name": "implementation"
             },
             {
-              "id": "S006",
+              "id": "N019",
               "kind": "call",
               "allowed": [
                 "F008"
               ],
-              "success": "S008",
-              "failure": "S014",
-              "name": "reconcile",
-              "description": "呼叫 integrate 統整 Feedback 與 Issue；成功後核對原 Task，失敗則進入未知處理。"
+              "success": "N021",
+              "failure": "N026",
+              "name": "reconcile"
             },
             {
-              "id": "S007",
+              "id": "N020",
               "kind": "call",
               "allowed": [
                 "F023"
               ],
-              "success": "S008",
-              "failure": "S014",
-              "name": "replan",
-              "description": "呼叫 plan 重新規劃；成功後核對原 Task，失敗則進入未知處理。呼叫時 purpose 的具體綁定需由執行者提供。"
+              "success": "N021",
+              "failure": "N026",
+              "name": "replan"
             },
             {
-              "id": "S008",
+              "id": "N021",
               "kind": "read",
               "sources": [
                 "D004",
@@ -902,27 +628,26 @@
                 "R001"
               ],
               "scope": "effective",
-              "next": "S009",
-              "name": "verify",
-              "description": "重新讀取 Task、Check 與依賴，核對本次交付及效果。"
+              "next": "N022",
+              "name": "verify"
             },
             {
-              "id": "S009",
+              "id": "N022",
               "kind": "decision",
-              "description": "核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。 依交付證據選擇補做、完成已驗證的 Check、通過或阻塞。交付充分性與證據來源尚未結構化。",
+              "description": "核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。",
               "branches": {
-                "pass": "S011",
-                "more": "S003",
-                "blocked": "S013",
-                "check": "S010"
+                "pass": "N023",
+                "more": "N016",
+                "blocked": "N025",
+                "check": "N027"
               },
               "name": "assess"
             },
             {
-              "id": "S010",
+              "id": "N027",
               "kind": "call",
               "name": "check",
-              "description": "呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。 只呼叫目前 Task 關聯且已驗證的 Check 的 complete；成功後重新讀取。關聯條件可檢查，驗證證據仍需執行者提供。",
+              "description": "呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。",
               "allowed": [
                 "F017"
               ],
@@ -945,17 +670,17 @@
                   ]
                 }
               },
-              "success": "S008",
-              "failure": "S014"
+              "success": "N021",
+              "failure": "N026"
             },
             {
-              "id": "S011",
+              "id": "N023",
               "kind": "call",
               "allowed": [
                 "F020"
               ],
-              "success": "S012",
-              "failure": "S014",
+              "success": "N024",
+              "failure": "N026",
               "name": "complete",
               "conditions": {
                 "F020": {
@@ -964,29 +689,47 @@
                     "$t"
                   ]
                 }
-              },
-              "description": "在核對通過後呼叫目前 Task 的 complete；Task 狀態與 Check 條件由 Constraint 再次檢查。"
+              }
             },
             {
-              "id": "S012",
+              "id": "N024",
               "kind": "end",
               "result": "DONE",
-              "name": "done",
-              "description": "回報本次 Task 執行完成。"
+              "name": "done"
             },
             {
-              "id": "S013",
+              "id": "N025",
               "kind": "end",
               "result": "BLOCKED",
-              "name": "blocked",
-              "description": "回報阻塞，保留目前 Task 狀態以便接續。"
+              "name": "blocked"
             },
             {
-              "id": "S014",
+              "id": "N026",
               "kind": "end",
               "result": "UNKNOWN",
-              "name": "unknown",
-              "description": "回報效果未知；停止寫入並核對已提交的效果。"
+              "name": "unknown"
+            },
+            {
+              "id": "N028",
+              "kind": "decision",
+              "name": "review",
+              "description": "核對原始目標與近期脈絡，整理已做、在做與待做工作，提交發現與建議。使用建議更新脈絡或規劃前須取得使用者核可。",
+              "branches": {
+                "more": "N028",
+                "ready": "N021",
+                "blocked": "N025"
+              }
+            },
+            {
+              "id": "N034",
+              "kind": "decision",
+              "name": "suspension",
+              "branches": {
+                "clear": "N016",
+                "paused": "N025",
+                "unknown": "N026"
+              },
+              "description": "核對暫停紀錄；解除暫停須有使用者接續指示並符合保存的接續條件。"
             }
           ]
         }
@@ -1016,16 +759,14 @@
         "require": {
           "acyclic": "R001"
         },
-        "scope": "all",
-        "description": "所有 Task 依賴關係必須無循環。"
+        "scope": "all"
       },
       {
         "id": "C009",
         "operation": "F010",
         "require": {
           "nonblank": "$input.purpose"
-        },
-        "description": "新 Task 的目的不可空白。"
+        }
       },
       {
         "id": "C010",
@@ -1042,8 +783,7 @@
               "nonblank": "$input.purpose"
             }
           ]
-        },
-        "description": "僅能修訂 PENDING Task，且新目的不可空白。"
+        }
       },
       {
         "id": "C011",
@@ -1063,8 +803,7 @@
               ]
             }
           ]
-        },
-        "description": "僅能為 PENDING Task 新增依賴，且不可依賴自身。"
+        }
       },
       {
         "id": "C012",
@@ -1074,8 +813,7 @@
             "$t.state",
             "PENDING"
           ]
-        },
-        "description": "僅能從 PENDING Task 解除依賴。"
+        }
       },
       {
         "id": "C013",
@@ -1101,8 +839,7 @@
               }
             }
           ]
-        },
-        "description": "啟動時 Task 必須為 PENDING，且所有前置 Task 都為 DONE。"
+        }
       },
       {
         "id": "C014",
@@ -1128,8 +865,7 @@
               }
             }
           ]
-        },
-        "description": "完成時 Task 必須為 ACTIVE，且所有關聯 Check 都為 DONE；空集合依 L1 為真。"
+        }
       },
       {
         "id": "C015",
@@ -1156,8 +892,7 @@
               "nonblank": "$input.note"
             }
           ]
-        },
-        "description": "僅能終止 PENDING 或 ACTIVE Task，並須提供非空白原因。"
+        }
       },
       {
         "id": "C016",
@@ -1167,8 +902,7 @@
             "$c.state",
             "OPEN"
           ]
-        },
-        "description": "僅能將 OPEN Check 設為 DONE。"
+        }
       },
       {
         "id": "C017",
@@ -1178,27 +912,65 @@
             "$c.state",
             "DONE"
           ]
-        },
-        "description": "僅能將 DONE Check 設回 OPEN；目前無原因欄位。"
+        }
       },
       {
         "id": "C018",
         "operation": "F022",
         "require": {
-          "eq": [
-            "$p.state",
-            "CLOSED"
+          "and": [
+            {
+              "eq": [
+                "$p.state",
+                "CLOSED"
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "size": "D001"
+                },
+                1
+              ]
+            },
+            {
+              "eq": [
+                "$t.state",
+                "PENDING"
+              ]
+            },
+            {
+              "eq": [
+                "$t.note",
+                null
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "incoming_count": {
+                    "relation": "R001",
+                    "to": "$t"
+                  }
+                },
+                0
+              ]
+            },
+            {
+              "eq": [
+                "$input.confirmed",
+                true
+              ]
+            }
           ]
-        },
-        "description": "清除 Task 前指定 Project 必須為 CLOSED；未依 Task 狀態篩選。"
+        }
       },
       {
         "id": "C019",
         "operation": "F023",
         "require": {
           "nonblank": "$input.purpose"
-        },
-        "description": "重新規劃的目的不可空白。"
+        }
       },
       {
         "id": "C020",
@@ -1208,13 +980,9 @@
             "$t.state",
             "ACTIVE"
           ]
-        },
-        "description": "執行流程僅接受 ACTIVE Task。"
+        }
       }
     ]
-  },
-  "modes": {
-    "Standard": {}
   },
   "task_types": {
     "RESEARCH": {
@@ -1223,17 +991,17 @@
         "取得目的與既有資訊",
         "辨識未知及必要證據",
         "分析、比較或實驗",
-        "形成有據結論",
-        "核對 Check 與交付"
+        "形成有據結論；證據不足時繼續取得，無法取得則記錄限制",
+        "依原 Check 核對交付；不足且無法繼續時受阻"
       ]
     },
     "IMPLEMENTATION": {
       "purpose": "執行已確定變更",
       "steps": [
-        "核對要求與現況",
+        "核對已確定要求與現況",
         "確認影響範圍",
-        "執行修改",
-        "驗證結果",
+        "執行合法修改",
+        "驗證結果；不符時在授權範圍內修正再驗證，受阻則保留現況",
         "核對 Check 與交付"
       ]
     },
@@ -1256,7 +1024,20 @@
         "依需要修訂 Task 與依賴",
         "核對規劃結果"
       ]
+    },
+    "REVIEW": {
+      "purpose": "審查現況與提出建議",
+      "steps": [
+        "核對原始目標與近期脈絡",
+        "整理已做、在做及待做工作",
+        "依需要核對證據與提出發現",
+        "提交報告與建議",
+        "等待使用者確認後才依核可內容更新脈絡或規劃"
+      ]
     }
   },
-  "description": "Plan 管理 Task、Check、依賴及四種工作 Type。執行時依 Task Type 選擇流程。"
+  "parents": [
+    "Project",
+    "Feedback"
+  ]
 }

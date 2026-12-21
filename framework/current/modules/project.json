@@ -1,6 +1,5 @@
 {
   "module": "Project",
-  "parent": null,
   "definition": {
     "elements": [
       {
@@ -14,107 +13,50 @@
               "CLOSED"
             ]
           }
-        },
-        "description": "專案根物件，承載單一 Project 的識別與啟用／關閉狀態。"
+        }
       }
     ],
     "relations": []
   },
-  "lifecycle": [
-    {
-      "element": "D001",
-      "state": "state",
-      "end": [
-        "F002"
-      ],
-      "description": "Project 的建立及狀態轉移由 Function 推導。終點由 end 所列 Function 指定。"
-    }
-  ],
   "function": {
     "operations": [
       {
         "id": "F001",
-        "name": "init",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "id": "ID"
-              },
-              "next": "S002",
-              "description": "建立唯一的 Project。提供 Project ID。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "create": {
-                    "type": "D001",
-                    "attrs": {
-                      "id": "$input.id",
-                      "state": "ACTIVE"
-                    },
-                    "as": "p"
-                  }
-                }
-              ],
-              "next": "S003",
-              "description": "建立 ACTIVE 的 Project；現有 Constraint 要求尚無 Project。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "建立唯一的 Project的 Function 呼叫結束。"
-            }
-          ]
+        "name": "init_project",
+        "inputs": {
+          "id": "ID"
         },
-        "description": "建立唯一的 Project。"
+        "effects": [
+          {
+            "create": {
+              "type": "D001",
+              "attrs": {
+                "id": "$input.id",
+                "state": "ACTIVE"
+              },
+              "as": "p"
+            }
+          }
+        ],
+        "description": "建立 ACTIVE 專案，記錄專案 ID。"
       },
       {
         "id": "F002",
-        "name": "close",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "p": {
-                  "ref": "D001"
-                }
-              },
-              "next": "S002",
-              "description": "關閉 Project。提供要關閉的 Project。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$p.state",
-                    "CLOSED"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "將該 Project 從 ACTIVE 改為 CLOSED。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "關閉 Project的 Function 呼叫結束。"
-            }
-          ]
+        "name": "close_project",
+        "inputs": {
+          "p": {
+            "ref": "D001"
+          }
         },
-        "description": "關閉 Project。"
+        "effects": [
+          {
+            "set": [
+              "$p.state",
+              "CLOSED"
+            ]
+          }
+        ],
+        "description": "將指定專案標記為 CLOSED。"
       }
     ]
   },
@@ -130,8 +72,7 @@
             },
             0
           ]
-        },
-        "description": "初始化時 Project 集合必須為空。"
+        }
       },
       {
         "id": "C002",
@@ -141,13 +82,9 @@
             "$p.state",
             "ACTIVE"
           ]
-        },
-        "description": "僅允許關閉 ACTIVE Project。"
+        }
       }
     ]
   },
-  "modes": {
-    "Standard": {}
-  },
-  "description": "Project 為框架根模組，管理專案建立與關閉。"
+  "parents": []
 }

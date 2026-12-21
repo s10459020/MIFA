@@ -1,0 +1,960 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MIFA L1 schema",
+  "type": "object",
+  "required": [
+    "version",
+    "status",
+    "inheritance",
+    "execution",
+    "values",
+    "effects",
+    "types",
+    "query",
+    "modules",
+    "structure",
+    "expressions",
+    "definition_rules",
+    "input_control",
+    "module_rules"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inheritance": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order": {
+              "type": "string",
+              "minLength": 1
+            },
+            "missing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cycle": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "root",
+            "order",
+            "missing",
+            "cycle"
+          ],
+          "additionalProperties": false
+        },
+        "definitions": {
+          "type": "object",
+          "properties": {
+            "identity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "inherit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "child": {
+              "type": "string",
+              "minLength": 1
+            },
+            "references": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "identity",
+            "inherit",
+            "child",
+            "references"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "parent",
+        "definitions"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "validation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "failure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flow_commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "staging": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "order",
+        "validation",
+        "failure",
+        "flow_commit",
+        "staging"
+      ],
+      "additionalProperties": false
+    },
+    "values": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "separator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variable_prefix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unbound": {
+          "type": "string",
+          "minLength": 1
+        },
+        "other_strings": {
+          "type": "string",
+          "minLength": 1
+        },
+        "references": {
+          "type": "object",
+          "properties": {
+            "definition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "instance": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "failure": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "definition",
+            "instance",
+            "scope",
+            "failure"
+          ],
+          "additionalProperties": false
+        },
+        "forms": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "array": {
+              "type": "string",
+              "minLength": 1
+            },
+            "record": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "array",
+            "record"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "input",
+        "item",
+        "separator",
+        "variable_prefix",
+        "unbound",
+        "other_strings",
+        "references",
+        "forms"
+      ],
+      "additionalProperties": false
+    },
+    "effects": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/signature"
+      }
+    },
+    "types": {
+      "type": "object",
+      "properties": {
+        "primitives": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "json_type": {
+                "enum": [
+                  "string",
+                  "boolean",
+                  "integer",
+                  "number",
+                  "null"
+                ]
+              },
+              "min_length": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minimum": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "json_type"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "constructors": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/signature"
+          }
+        },
+        "categories": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "primitives",
+        "constructors",
+        "categories"
+      ],
+      "additionalProperties": false
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mutation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "result",
+        "mutation",
+        "collection",
+        "read",
+        "interpretation",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "structure": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "expressions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/signature"
+      }
+    },
+    "definition_rules": {
+      "type": "object",
+      "required": [
+        "element",
+        "attribute",
+        "relation",
+        "identifier"
+      ],
+      "properties": {
+        "element": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribute": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifier": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": "object",
+              "properties": {
+                "prefix": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "digits": {
+                  "type": "integer"
+                },
+                "minimum": {
+                  "type": "integer"
+                },
+                "maximum": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "prefix",
+                "digits",
+                "minimum",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "prefixes": {
+              "type": "object",
+              "properties": {
+                "D": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "R": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "F": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "C": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "S": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "N": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "D",
+                "R",
+                "F",
+                "C",
+                "S",
+                "N"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "type": "object",
+              "properties": {
+                "definitions": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "Section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "FlowNode": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "definitions",
+                "Section",
+                "FlowNode"
+              ],
+              "additionalProperties": false
+            },
+            "allocation": {
+              "type": "object",
+              "properties": {
+                "initial": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "persist": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "delete": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "update": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "exhausted": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "initial",
+                "next",
+                "persist",
+                "delete",
+                "update",
+                "exhausted"
+              ],
+              "additionalProperties": false
+            },
+            "sequence_meaning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "new_prefix": {
+              "type": "string",
+              "minLength": 1
+            },
+            "instance_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "format",
+            "prefixes",
+            "scope",
+            "allocation",
+            "sequence_meaning",
+            "new_prefix",
+            "instance_id",
+            "description"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "定義結構、屬性、關係與識別規則。"
+    },
+    "input_control": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "object",
+          "properties": {
+            "forms": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "arguments": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order_source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "strings_with_spaces": {
+              "type": "string",
+              "minLength": 1
+            },
+            "trailing_optional": {
+              "type": "string",
+              "minLength": 1
+            },
+            "extra": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "forms",
+            "arguments",
+            "order_source",
+            "strings_with_spaces",
+            "trailing_optional",
+            "extra"
+          ],
+          "additionalProperties": false
+        },
+        "resolve": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "instance_dispatch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "function": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "invalid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "missing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ambiguous": {
+              "type": "string",
+              "minLength": 1
+            },
+            "discussion": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "order",
+            "instance_dispatch",
+            "function",
+            "reference",
+            "invalid",
+            "missing",
+            "ambiguous",
+            "discussion"
+          ],
+          "additionalProperties": false
+        },
+        "entry": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "select": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sequence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unknown": {
+              "type": "string",
+              "minLength": 1
+            },
+            "each_call": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "failure": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unknown_effect": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "fields",
+            "select",
+            "bind",
+            "sequence",
+            "unknown",
+            "each_call",
+            "failure",
+            "unknown_effect"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "active_node": {
+              "type": "string",
+              "minLength": 1
+            },
+            "read_node": {
+              "type": "string",
+              "minLength": 1
+            },
+            "explicit_function": {
+              "type": "string",
+              "minLength": 1
+            },
+            "flow_only": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outside_flow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bypass": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "active_node",
+            "read_node",
+            "explicit_function",
+            "flow_only",
+            "outside_flow",
+            "bypass"
+          ],
+          "additionalProperties": false
+        },
+        "conditions": {
+          "type": "object",
+          "properties": {
+            "flow": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "function": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "combine": {
+              "type": "string",
+              "minLength": 1
+            },
+            "check": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "flow",
+            "function",
+            "combine",
+            "check"
+          ],
+          "additionalProperties": false
+        },
+        "resume": {
+          "type": "object",
+          "properties": {
+            "entry": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "branch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unknown_effect": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unresolved": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retry_write": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "entry",
+            "source",
+            "branch",
+            "unknown_effect",
+            "unresolved",
+            "retry_write"
+          ],
+          "additionalProperties": false
+        },
+        "guidance": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "string",
+              "minLength": 1
+            },
+            "layout": {
+              "type": "string",
+              "minLength": 1
+            },
+            "identity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "parallel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dependent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "submission": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recommendation": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "position",
+            "layout",
+            "identity",
+            "fields",
+            "parallel",
+            "dependent",
+            "submission",
+            "recommendation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "command",
+        "resolve",
+        "entry",
+        "scope",
+        "conditions",
+        "resume",
+        "guidance"
+      ],
+      "additionalProperties": false
+    },
+    "module_rules": {
+      "type": "object",
+      "properties": {
+        "ownership": {
+          "type": "string",
+          "minLength": 1
+        },
+        "responsibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ownership",
+        "responsibility",
+        "composition",
+        "review"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$id": "urn:mifa:l1:schema:0.1.5",
+  "description": "以 JSON Schema Draft 2020-12 驗證 L1 的表示結構。",
+  "$defs": {
+    "typeToken": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "enum": [
+            "value",
+            "array",
+            "record"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/typeToken"
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "returns": {
+          "$ref": "#/$defs/typeToken"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "form",
+        "inputs",
+        "returns",
+        "description"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "form": {
+                "const": "array"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "order"
+            ]
+          },
+          "else": {
+            "properties": {
+              "order": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

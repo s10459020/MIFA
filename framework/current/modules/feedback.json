@@ -1,6 +1,5 @@
 {
   "module": "Feedback",
-  "parent": "Project",
   "definition": {
     "elements": [
       {
@@ -28,287 +27,148 @@
     ],
     "relations": []
   },
-  "lifecycle": [
-    {
-      "element": "D002",
-      "end": [
-        "F006"
-      ],
-      "description": "Feedback 的建立及狀態轉移由 Function 推導。終點由 end 所列 Function 指定。"
-    },
-    {
-      "element": "D003",
-      "end": [
-        "F007"
-      ],
-      "description": "Issue 的建立及狀態轉移由 Function 推導。終點由 end 所列 Function 指定。"
-    }
-  ],
   "function": {
     "operations": [
       {
         "id": "F003",
-        "name": "add",
+        "name": "add_feedback",
         "description": "快速記錄，允許重複。",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "id": "ID",
-                "content": "Text",
-                "context": {
-                  "optional": "Text"
-                }
+        "inputs": {
+          "id": "ID",
+          "content": "Text",
+          "context": {
+            "optional": "Text"
+          }
+        },
+        "effects": [
+          {
+            "create": {
+              "type": "D002",
+              "attrs": {
+                "id": "$input.id",
+                "content": "$input.content",
+                "context": "$input.context"
               },
-              "next": "S002",
-              "description": "快速記錄 Feedback。提供 ID、內容及可選的脈絡。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "create": {
-                    "type": "D002",
-                    "attrs": {
-                      "id": "$input.id",
-                      "content": "$input.content",
-                      "context": "$input.context"
-                    },
-                    "as": "f"
-                  }
-                }
-              ],
-              "next": "S003",
-              "description": "保存原始 Feedback；內容可與其他紀錄重複。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "快速記錄 Feedback的 Function 呼叫結束。"
+              "as": "f"
             }
-          ]
-        }
+          }
+        ]
       },
       {
         "id": "F004",
-        "name": "add",
+        "name": "add_issue",
         "description": "建立統整後的主題。",
-        "flow_only": true,
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "id": "ID",
-                "title": "Text",
-                "content": "Text"
+        "inputs": {
+          "id": "ID",
+          "title": "Text",
+          "content": "Text"
+        },
+        "effects": [
+          {
+            "create": {
+              "type": "D003",
+              "attrs": {
+                "id": "$input.id",
+                "title": "$input.title",
+                "content": "$input.content"
               },
-              "next": "S002",
-              "description": "建立 Issue。提供 Issue ID、標題與統整內容。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "create": {
-                    "type": "D003",
-                    "attrs": {
-                      "id": "$input.id",
-                      "title": "$input.title",
-                      "content": "$input.content"
-                    },
-                    "as": "i"
-                  }
-                }
-              ],
-              "next": "S003",
-              "description": "建立統整後的 Issue。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "建立 Issue的 Function 呼叫結束。"
+              "as": "i"
             }
-          ]
-        }
+          }
+        ],
+        "flow_only": true
       },
       {
         "id": "F005",
-        "name": "revise",
+        "name": "revise_issue",
         "description": "補充既有主題，保留有意義的差異。",
-        "flow_only": true,
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "i": {
-                  "ref": "D003"
-                },
-                "title": "Text",
-                "content": "Text"
-              },
-              "next": "S002",
-              "description": "修訂 Issue。指定 Issue，並提供新的標題與內容。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "set": [
-                    "$i.title",
-                    "$input.title"
-                  ]
-                },
-                {
-                  "set": [
-                    "$i.content",
-                    "$input.content"
-                  ]
-                }
-              ],
-              "next": "S003",
-              "description": "更新該 Issue 的標題與內容。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "修訂 Issue的 Function 呼叫結束。"
-            }
-          ]
-        }
+        "inputs": {
+          "i": {
+            "ref": "D003"
+          },
+          "title": "Text",
+          "content": "Text"
+        },
+        "effects": [
+          {
+            "set": [
+              "$i.title",
+              "$input.title"
+            ]
+          },
+          {
+            "set": [
+              "$i.content",
+              "$input.content"
+            ]
+          }
+        ],
+        "flow_only": true
       },
       {
         "id": "F006",
-        "name": "remove",
+        "name": "remove_feedback",
         "description": "僅在確認資訊已由 Issue 承接後清除。",
-        "flow_only": true,
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "f": {
-                  "ref": "D002"
-                },
-                "confirmed": "Bool"
-              },
-              "next": "S002",
-              "description": "移除 Feedback。指定 Feedback 與承接確認值。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "delete": "$f"
-                }
-              ],
-              "next": "S003",
-              "description": "確認值為 true 且限制通過後，刪除該 Feedback。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "移除 Feedback的 Function 呼叫結束。"
-            }
-          ]
-        }
+        "inputs": {
+          "f": {
+            "ref": "D002"
+          },
+          "confirmed": "Bool"
+        },
+        "effects": [
+          {
+            "delete": "$f"
+          }
+        ],
+        "flow_only": true
       },
       {
         "id": "F007",
-        "name": "remove",
+        "name": "remove_issue",
         "description": "確認處理完成且無須保留後移除。",
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {
-                "i": {
-                  "ref": "D003"
-                },
-                "confirmed": "Bool"
-              },
-              "next": "S002",
-              "description": "移除 Issue。指定 Issue 與處理確認值。"
-            },
-            {
-              "id": "S002",
-              "kind": "effect",
-              "effects": [
-                {
-                  "delete": "$i"
-                }
-              ],
-              "next": "S003",
-              "description": "確認值為 true 且限制通過後，刪除該 Issue。"
-            },
-            {
-              "id": "S003",
-              "kind": "end",
-              "result": "DONE",
-              "description": "移除 Issue的 Function 呼叫結束。"
-            }
-          ]
-        }
+        "inputs": {
+          "i": {
+            "ref": "D003"
+          },
+          "confirmed": "Bool"
+        },
+        "effects": [
+          {
+            "delete": "$i"
+          }
+        ]
       },
       {
         "id": "F008",
         "name": "integrate",
+        "inputs": {},
         "description": "由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。",
         "flow": {
-          "entry": "S001",
+          "entry": "N001",
           "steps": [
             {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {},
-              "next": "S002",
-              "description": "無外部參數；開始統整現存 Feedback 與 Issue。"
-            },
-            {
-              "id": "S002",
+              "id": "N001",
               "kind": "read",
               "sources": [
                 "D002",
                 "D003"
               ],
               "scope": "effective",
-              "next": "S003",
-              "name": "read",
-              "description": "讀取有效 Feedback 與 Issue，作為同題比較的共同集合。"
+              "next": "N002",
+              "name": "read"
             },
             {
-              "id": "S003",
+              "id": "N002",
               "kind": "decision",
               "branches": {
-                "change": "S004",
-                "done": "S006",
-                "blocked": "S007"
+                "change": "N003",
+                "done": "N005",
+                "blocked": "N006"
               },
-              "name": "decide",
-              "description": "依內容判斷新增、補充或保留。done 表示本次統整已處理完畢；如何辨識同題與充分承接需由執行者提供判斷。"
+              "name": "decide"
             },
             {
-              "id": "S004",
+              "id": "N003",
               "kind": "call",
               "allowed": [
                 "F004",
@@ -323,13 +183,12 @@
                   ]
                 }
               },
-              "success": "S002",
-              "failure": "S005",
-              "name": "apply",
-              "description": "依選定操作呼叫 add、revise 或 remove。移除原始紀錄需 confirmed=true；此值的證據來源尚未結構化。"
+              "success": "N001",
+              "failure": "N004",
+              "name": "apply"
             },
             {
-              "id": "S005",
+              "id": "N004",
               "kind": "read",
               "sources": [
                 "D002",
@@ -337,32 +196,28 @@
               ],
               "scope": "effective",
               "branches": {
-                "known": "S003",
-                "unknown": "S008"
+                "known": "N002",
+                "unknown": "N007"
               },
-              "name": "refresh",
-              "description": "操作失敗後重新讀取資料；能確認效果則回到判斷，效果未知則停止。"
+              "name": "refresh"
             },
             {
-              "id": "S006",
+              "id": "N005",
               "kind": "end",
               "result": "DONE",
-              "name": "done",
-              "description": "回報本次統整完成；目前完成分支由執行者選擇，未機械驗證所有原始紀錄均已承接。"
+              "name": "done"
             },
             {
-              "id": "S007",
+              "id": "N006",
               "kind": "end",
               "result": "BLOCKED",
-              "name": "blocked",
-              "description": "回報阻塞，保留尚未確認承接的紀錄。"
+              "name": "blocked"
             },
             {
-              "id": "S008",
+              "id": "N007",
               "kind": "end",
               "result": "UNKNOWN",
-              "name": "unknown",
-              "description": "回報效果未知；停止後續寫入，待重新核對。"
+              "name": "unknown"
             }
           ]
         },
@@ -370,30 +225,13 @@
       },
       {
         "id": "F009",
-        "name": "list",
+        "name": "get_issues",
+        "inputs": {},
+        "return": {
+          "collection": "D003"
+        },
         "description": "唯讀取得 Issue 集合，供 REPLAN 使用。",
-        "flow_only": true,
-        "flow": {
-          "entry": "S001",
-          "steps": [
-            {
-              "id": "S001",
-              "kind": "entry",
-              "inputs": {},
-              "next": "S002",
-              "description": "取得 Issue 集合。此流程不接收額外參數。"
-            },
-            {
-              "id": "S002",
-              "kind": "end",
-              "result": "DONE",
-              "value": {
-                "collection": "D003"
-              },
-              "description": "回傳有效 Issue 集合，不變更資料。"
-            }
-          ]
-        }
+        "flow_only": true
       }
     ]
   },
@@ -404,8 +242,7 @@
         "require": {
           "nonblank": "$input.content"
         },
-        "operation": "F003",
-        "description": "Feedback 內容去除首尾空白後不可為空。"
+        "operation": "F003"
       },
       {
         "id": "C004",
@@ -419,8 +256,7 @@
               "nonblank": "$input.content"
             }
           ]
-        },
-        "description": "Issue 標題與內容皆不可空白。"
+        }
       },
       {
         "id": "C005",
@@ -434,8 +270,7 @@
               "nonblank": "$input.content"
             }
           ]
-        },
-        "description": "修訂 Issue 時，標題與內容皆不可空白。"
+        }
       },
       {
         "id": "C006",
@@ -445,8 +280,7 @@
             "$input.confirmed",
             true
           ]
-        },
-        "description": "刪除 Feedback 前，呼叫者須傳入 confirmed=true。"
+        }
       },
       {
         "id": "C007",
@@ -456,13 +290,9 @@
             "$input.confirmed",
             true
           ]
-        },
-        "description": "刪除 Issue 前，呼叫者須傳入 confirmed=true。"
+        }
       }
     ]
   },
-  "modes": {
-    "Standard": {}
-  },
-  "description": "Feedback 保存原始意見，Issue 保存統整後的主題。統整與清除的語意確認由執行者提供。"
+  "parents": []
 }
