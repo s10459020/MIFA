@@ -14,6 +14,8 @@ class RepresentationTests(unittest.TestCase):
             lambda x:x['representation']['structure'].update(element='activity'),
             lambda x:x['representation']['behavior'].update(flow='class'),
             lambda x:x['representation'].update(source='UML XMI'),
+            lambda x:x['representation'].pop('meta'),
+            lambda x:x['representation']['meta'].update(order_source='missing.path'),
             lambda x:x['representation'].update(rules=[]),
         ]:
             candidate=copy.deepcopy(self.l1)

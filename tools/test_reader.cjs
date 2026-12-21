@@ -7,7 +7,8 @@ const ctx=vm.createContext({console,URL});
 vm.runInContext(js,ctx);
 ctx.p=JSON.parse(fs.readFileSync(root+'/framework/current/principles.json'));
 ctx.ms=ctx.p.modules.map(f=>JSON.parse(fs.readFileSync(root+'/framework/current/'+f)));
-vm.runInContext('principles=p;mods=ms;indexAll();',ctx);
+ctx.sc=JSON.parse(fs.readFileSync(root+'/framework/current/l1.schema.json'));
+vm.runInContext('principles=p;schema=sc;mods=ms;indexAll();',ctx);
 const run=s=>vm.runInContext(s,ctx);
 for(let i=0;i<ctx.ms.length;i++){
  for(const expr of ['dataDiagram(mods['+i+'])','behaviorView(mods['+i+'])']){
@@ -33,6 +34,12 @@ assert(run("fields({a:'<script>'})").includes('&lt;script&gt;'));
 assert(run('architecture()').includes('套件依賴'));
 const l1=run('l1View()');
 assert(l1.includes('representation') && l1.includes('execution'));
+assert(l1.includes('類別圖'));
+assert(l1.includes('execution.order') && l1.includes('<svg'));
+assert(run("pointer(schema,'#/$defs/signature').type")==='object');
+for(const key of JSON.parse(run('JSON.stringify([...schemaObjects(schema).keys()])'))){
+ ctx.k=key;const svg=run('schemaDiagram(schema,k)');assert(svg.includes('<svg'),key);assert(!/NaN|undefined|Infinity/.test(svg),key);
+}
 assert(!l1.includes('類別圖範例') && !l1.includes('查看 Plan'));
 assert(run('behaviorView(mods.find(m=>m.module==="Plan"))').includes('flow-choice'));
 assert(!/NaN|undefined|Infinity/.test(l1));

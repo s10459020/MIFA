@@ -4,7 +4,7 @@
 
 ## 現行規範
 
-`framework/current/` 為 **0.1.10 正式規範**。
+`framework/current/` 為 **0.1.11 正式規範**。
 
 - framework/current/l1.schema.json 為 L1 的 JSON Schema 2020-12，驗證 framework/current/principles.json（L1）。L1 定義 L2 的規範。
 - `principles.json` 定義 L1、繼承、運算與 ID 指令准入規則。
@@ -78,3 +78,7 @@ JSON 與 L1 執行規則持續作為權威。圖表不補造行為，無法推�
 ## 模組責任規範
 
 L1 module_rules 定義歸屬、責任、組合與審查。驗證器檢查模組檔案清單、ID、引用與循環。語意重疊由審查者比對用途、輸入、效果及限制並記錄理由。已依使用者核可採用。
+
+## L1 UML 視圖
+
+L1 類別圖由 L1 JSON Schema 產生，可選擇 Schema 物件檢視屬性與關聯。執行活動圖僅呈現 execution.order 宣告的順序。閱讀器不補造分支或框架解說。

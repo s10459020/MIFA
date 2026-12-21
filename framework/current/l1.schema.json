@@ -968,6 +968,44 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "const": "L1 JSON Schema"
+            },
+            "object": {
+              "type": "string",
+              "const": "class"
+            },
+            "property": {
+              "type": "string",
+              "const": "property"
+            },
+            "reference": {
+              "type": "string",
+              "const": "association"
+            },
+            "order": {
+              "type": "string",
+              "const": "activity"
+            },
+            "order_source": {
+              "type": "string",
+              "const": "execution.order"
+            }
+          },
+          "required": [
+            "source",
+            "object",
+            "property",
+            "reference",
+            "order",
+            "order_source"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -975,13 +1013,14 @@
         "source",
         "structure",
         "behavior",
-        "rules"
+        "rules",
+        "meta"
       ],
       "additionalProperties": false
     }
   },
   "additionalProperties": false,
-  "$id": "urn:mifa:l1:schema:0.1.5",
+  "$id": "urn:mifa:l1:schema:0.1.11",
   "description": "以 JSON Schema Draft 2020-12 驗證 L1 的表示結構。",
   "$defs": {
     "typeToken": {
