@@ -32,8 +32,8 @@ assert.deepEqual(JSON.parse(run('JSON.stringify(stateGuard({or:[{eq:["$t.state",
 assert(run("fields({a:'<script>'})").includes('&lt;script&gt;'));
 assert(run('architecture()').includes('套件依賴'));
 const l1=run('l1View()');
-assert(l1.includes('類別圖範例') && l1.includes('<svg') && l1.includes('操作執行順序'));
-assert(l1.includes('驗證輸入') && l1.includes('查看 Plan 活動圖'));
+assert(l1.includes('representation') && l1.includes('execution'));
+assert(!l1.includes('類別圖範例') && !l1.includes('查看 Plan'));
 assert(run('behaviorView(mods.find(m=>m.module==="Plan"))').includes('flow-choice'));
 assert(!/NaN|undefined|Infinity/.test(l1));
 console.log('UML reader: 4 modules, flows, state transitions, unknown guards, escaping PASS');
