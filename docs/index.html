@@ -286,7 +286,9 @@ function behaviorView(m){
  out+='<section class="surface"><h2>功能</h2><div class="cards">'+ops.map(o=>'<button class="card" data-ref="'+esc(o.id)+'"><strong>'+esc(o.id+' · '+o.name)+'</strong><p>'+esc(o.description||'')+'</p><small>'+ (o.flow?'活動流程':o.return?'查詢':'原子效果')+'</small></button>').join('')+'</div></section>';
  out+='<section class="surface"><h2>限制</h2><div class="cards">'+rules.map(r=>'<button class="card" data-ref="'+esc(r.id)+'"><strong>'+esc(r.id)+'</strong><p>'+esc(r.operation?nameOf(r.operation):'結構不變量')+'</p>'+fields(r.require)+'</button>').join('')+'</div></section>';
  if(m.function?.entry)out+='<section class="surface"><h2>ID 指令入口</h2>'+fields(m.function.entry)+'</section>';
- if(m.task_types)out+='<section class="surface"><h2>任務類型</h2>'+fields(m.task_types)+'</section>';
+
+ for(const [k,v] of Object.entries(m))if(!['module','parents','definition','function','constraint'].includes(k))
+  out+='<section class="surface"><h2>'+esc(k)+'</h2>'+fields(v)+'</section>';
  return out;
 }
 function architecture(){
