@@ -52,6 +52,11 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--accent);font-weight:650}
 .order-view small{display:block}.jump{border:1px solid #8bc8bc;background:var(--soft);border-radius:7px;padding:6px 10px;color:#075c54}
 .flow-picker{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
 .flow-picker select{font:inherit;color:var(--ink);background:white;border:1px solid var(--line);padding:7px;border-radius:7px;max-width:100%}
+@media(min-width:1050px){
+ .order-view{flex-direction:row;max-width:none;gap:22px}
+ .order-view li{flex:1;margin:0;min-width:0;overflow-wrap:anywhere}
+ .order-view li:not(:last-child)::after{content:'→';top:38%;left:calc(100% + 4px)}
+}
 @media(max-width:760px){.layout{display:block}aside.nav{border-right:0;border-bottom:1px solid var(--line);padding:8px}#navigation{display:flex;flex-wrap:wrap;gap:3px}#navigation button{width:auto;padding:5px 8px;margin:0}.navlabel{display:none}.fields>div{grid-template-columns:1fr;gap:1px}header{padding:8px 12px}}
 </style>
 </head>
@@ -323,14 +328,14 @@ function representationTable(mapping){
 }
 function l1View(){
  const r=principles.representation||{}, plan=mods.find(m=>m.module==='Plan'), pi=mods.indexOf(plan);
- return '<h1>L1 規範</h1><section class="surface"><h2>表示方式</h2><p>同一份 MIFA JSON 可呈現結構、行為與狀態。圖表依原始定義產生。</p>'+
- '<div class="visual-grid"><div class="visual-panel"><h3>靜態結構</h3><p>類別包含屬性，關聯連接元素並標示基數。</p>'+representationTable(r.structure)+
+ return '<h1>L1 規範</h1><p class="muted">以下圖表以 MIFA JSON 與 L1 規則產生。點選圖中元素可查看原始定義。</p>'+
+ (plan?dataDiagram(plan).replace('<h2>類別圖</h2>','<h2>類別圖範例 · Plan</h2>'):'')+
+ '<section class="surface"><h2>操作執行順序</h2><p class="muted">依 L1 execution.order；失敗處置為 '+esc(principles.execution?.failure)+'。</p>'+executionView()+'</section>'+
+ '<section class="surface"><h2>UML 表示方式</h2><div class="visual-grid"><div class="visual-panel"><h3>靜態結構</h3><p>類別包含屬性，關聯連接元素並標示基數。</p>'+representationTable(r.structure)+
  (plan?'<button class="jump" data-jump="'+pi+'" data-jumpview="structure">查看 Plan 類別圖</button>':'')+'</div>'+
  '<div class="visual-panel"><h3>動態行為</h3><p>活動圖呈現動作與分支，狀態機呈現狀態轉換。</p>'+representationTable(r.behavior)+
  (plan?'<button class="jump" data-jump="'+pi+'" data-jumpview="behavior">查看 Plan 活動圖</button>':'')+'</div></div>'+
  '<details><summary>表示規則與限制</summary>'+fields(r.rules)+'</details></section>'+
- (plan?'<div class="surface"><h2>類別圖範例 · Plan</h2><p class="muted">直接使用 L2 的 Task、Check 與關聯定義。點選圖中元素查看原始規範。</p>'+dataDiagram(plan)+'</div>':'')+
- '<section class="surface"><h2>操作執行順序</h2><p class="muted">依 L1 execution.order；失敗處置為 '+esc(principles.execution?.failure)+'。</p>'+executionView()+'</section>'+
  Object.entries(principles).filter(([k])=>k!=='representation').map(([k,v])=>'<section class="surface"><h2>'+esc(k)+'</h2>'+fields(v)+'</section>').join('')+
  '<details class="surface"><summary>L1 JSON Schema</summary>'+fields(schema)+'</details>';
 }
