@@ -20,6 +20,14 @@ def primitive(name, a):
         arity(3)
         if type(a[0]) is not dict or type(a[1]) is not str: raise Fault('map required')
         return {**a[0],a[1]:a[2]}
+    if name=='chars':
+        arity(1)
+        if type(a[0]) is not str: raise Fault('text required')
+        return list(a[0])
+    if name=='join':
+        arity(1)
+        if type(a[0]) is not list or any(type(x) is not str for x in a[0]): raise Fault('text list required')
+        return ''.join(a[0])
     if name=='kind':
         arity(1)
         kinds={str:'text',int:'int',bool:'bool',list:'list',dict:'map',type(None):'null'}
@@ -59,35 +67,69 @@ class Kernel:
         self.fuel=fuel
         self.used=Counter()
     def evaluate(self,node,env):
-        self.fuel-=1
-        if self.fuel<0: raise Fault('evaluation budget exhausted')
-        if type(node) is not dict or 'kind' not in node: raise Fault('invalid node')
-        k=node['kind']
-        if k=='lit': return node['value']
-        if k=='arguments': return [self.evaluate(x,env) for x in node['items']]
-        if k=='let':
-            value=self.evaluate(node['value'],env)
-            return self.evaluate(node['body'],{**env,node['name']:value})
-        if k=='var':
-            if node['name'] not in env: raise Fault('unbound variable')
-            return env[node['name']]
-        if k=='if':
-            test=self.evaluate(node['test'],env)
-            if type(test) is not bool: raise Fault('boolean required')
-            return self.evaluate(node['then'] if test else node['else'],env)
-        if k in ('call','prim'):
-            name=self.evaluate(node['name'],env)
-            args=self.evaluate(node['args'],env)
-            if type(name) is not str or type(args) is not list: raise Fault('invalid invocation')
-            if k=='prim':
-                self.used[name]+=1
-                return primitive(name,args)
-            if name not in self.definitions: raise Fault('unknown function: '+name)
-            f=self.definitions[name]
-            if len(set(f['params']))!=len(f['params']): raise Fault('duplicate parameter')
-            if len(args)!=len(f['params']): raise Fault('function arity: '+name)
-            return self.evaluate(f['body'],dict(zip(f['params'],args)))
-        raise Fault('unknown node: '+str(k))
+        # Explicit continuations keep model recursion independent of Python's stack.
+        done=object()
+        stack=[]
+        value=None
+        while True:
+            if node is not done:
+                self.fuel-=1
+                if self.fuel<0: raise Fault('evaluation budget exhausted')
+                if type(node) is not dict or 'kind' not in node: raise Fault('invalid node')
+                k=node['kind']
+                if k=='lit':
+                    value=node['value']; node=done
+                elif k=='var':
+                    if node['name'] not in env: raise Fault('unbound variable')
+                    value=env[node['name']]; node=done
+                elif k=='let':
+                    stack.append(('let',node['name'],node['body'],env))
+                    node=node['value']
+                elif k=='if':
+                    stack.append(('if',node['then'],node['else'],env))
+                    node=node['test']
+                elif k=='arguments':
+                    items=node['items']
+                    if items:
+                        stack.append(('items',items,1,[],env)); node=items[0]
+                    else: value=[]; node=done
+                elif k in ('call','prim'):
+                    stack.append(('name',k,node['args'],env)); node=node['name']
+                else: raise Fault('unknown node: '+str(k))
+                continue
+            if not stack: return value
+            frame=stack.pop()
+            tag=frame[0]
+            if tag=='let':
+                _,name,body,scope=frame
+                node,env=body,{**scope,name:value}
+            elif tag=='if':
+                _,yes,no,scope=frame
+                if type(value) is not bool: raise Fault('boolean required')
+                node,env=(yes if value else no),scope
+            elif tag=='items':
+                _,items,index,values,scope=frame
+                values.append(value)
+                if index<len(items):
+                    stack.append(('items',items,index+1,values,scope))
+                    node,env=items[index],scope
+                else: value=values
+            elif tag=='name':
+                _,kind,arguments,scope=frame
+                stack.append(('apply',kind,value))
+                node,env=arguments,scope
+            elif tag=='apply':
+                _,kind,name=frame
+                if type(name) is not str or type(value) is not list: raise Fault('invalid invocation')
+                if kind=='prim':
+                    self.used[name]+=1
+                    value=primitive(name,value)
+                else:
+                    if name not in self.definitions: raise Fault('unknown function: '+name)
+                    f=self.definitions[name]
+                    if len(set(f['params']))!=len(f['params']): raise Fault('duplicate parameter')
+                    if len(value)!=len(f['params']): raise Fault('function arity: '+name)
+                    node,env=f['body'],dict(zip(f['params'],value))
     def call(self,name,args):
         return self.evaluate({'kind':'call','name':{'kind':'lit','value':name},
                               'args':{'kind':'lit','value':args}}, {})
