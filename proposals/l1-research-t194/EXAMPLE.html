@@ -1,0 +1,1008 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#1e293b;font:16px/1.6 system-ui,"Noto Sans CJK TC",sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}section,header{background:white;border-radius:14px;padding:22px;margin:14px 0}
+h1,h2,h3{line-height:1.3}nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#2563eb}svg{max-width:100%;height:auto;display:block;margin:14px auto}
+details{border:1px solid #cbd5e1;border-radius:8px;margin:10px 0;padding:10px}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;padding:12px}table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #e2e8f0;padding:6px}
+</style><main><header><h1>B</h1><nav><a href="#component0">sys2</a><a href="#component1">sys1</a></nav></header><section><h2>模組形成</h2><svg width="99pt" height="155pt"
+ viewBox="0.00 0.00 99.00 155.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 137)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#e2e8f0" stroke="#475569" d="M42,-36C42,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 42,0 42,0 48,0 54,-6 54,-12 54,-12 54,-24 54,-24 54,-30 48,-36 42,-36"/>
+<text text-anchor="middle" x="27" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">A</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#e2e8f0" stroke="#475569" d="M42,-119C42,-119 12,-119 12,-119 6,-119 0,-113 0,-107 0,-107 0,-95 0,-95 0,-89 6,-83 12,-83 12,-83 42,-83 42,-83 48,-83 54,-89 54,-95 54,-95 54,-107 54,-107 54,-113 48,-119 42,-119"/>
+<text text-anchor="middle" x="27" y="-98.2" font-family="Noto Sans CJK TC" font-size="11.00">B</text>
+</g>
+<!-- B&#45;&gt;A -->
+<g id="edge1" class="edge">
+<title>B&#45;&gt;A</title>
+<path fill="none" stroke="#64748b" d="M27,-82.82C27,-72.19 27,-58.31 27,-46.2"/>
+<polygon fill="none" stroke="#64748b" points="30.5,-46.15 27,-36.15 23.5,-46.15 30.5,-46.15"/>
+<text text-anchor="middle" x="45" y="-57" font-family="Noto Sans CJK TC" font-size="10.00">extends</text>
+</g>
+</g>
+</svg>
+</section><section id="component0"><h2>sys2</h2><h3>型別結構</h3><details open><summary>sys2.TaskType</summary><svg width="124pt" height="104pt"
+ viewBox="0.00 0.00 124.00 104.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 86)">
+<title>G</title>
+<!-- sys2.TaskType -->
+<g id="node1" class="node">
+<title>sys2.TaskType</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-45 1,-67 87,-67 87,-45 1,-45"/>
+<text text-anchor="start" x="6" y="-54.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">sys2.TaskType</text>
+<text text-anchor="start" x="6" y="-31.2" font-family="Noto Sans CJK TC" font-size="11.00">RESEARCH</text>
+<text text-anchor="start" x="6" y="-9.2" font-family="Noto Sans CJK TC" font-size="11.00">REVIEW</text>
+<polygon fill="none" stroke="#475569" points="0,0 0,-68 88,-68 88,0 0,0"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>sys2.Counter</summary><svg width="119pt" height="82pt"
+ viewBox="0.00 0.00 119.00 82.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 64)">
+<title>G</title>
+<!-- sys2.Counter -->
+<g id="node1" class="node">
+<title>sys2.Counter</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-23 1.5,-45 82.5,-45 82.5,-23 1.5,-23"/>
+<text text-anchor="start" x="6.5" y="-32.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">sys2.Counter</text>
+<text text-anchor="start" x="6.5" y="-9.2" font-family="Noto Sans CJK TC" font-size="11.00">value : Int</text>
+<polygon fill="none" stroke="#475569" points="0,0 0,-46 83,-46 83,0 0,0"/>
+</g>
+</g>
+</svg>
+</details><h3>有效成員</h3><table><tr><th>名稱</th><th>來源</th></tr><tr><td>sys2.TaskType</td><td>A</td></tr><tr><td>sys2.Counter</td><td>A</td></tr><tr><td>sys2.fun_add</td><td>A</td></tr><tr><td>sys2.echo_type</td><td>A</td></tr><tr><td>sys2.is_research</td><td>A</td></tr><tr><td>sys2.advance</td><td>A</td></tr><tr><td>sys2.fun_add2</td><td>B</td></tr></table><details open><summary>sys2.fun_add</summary><svg width="212pt" height="248pt"
+ viewBox="0.00 0.00 211.50 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 230)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="79" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="79" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M44.12,-56.92C51.19,-47.71 59.88,-36.4 66.81,-27.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="69.71,-29.34 73.03,-19.27 64.16,-25.07 69.71,-29.34"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M163.5,-93C163.5,-93 92.5,-93 92.5,-93 86.5,-93 80.5,-87 80.5,-81 80.5,-81 80.5,-69 80.5,-69 80.5,-63 86.5,-57 92.5,-57 92.5,-57 163.5,-57 163.5,-57 169.5,-57 175.5,-63 175.5,-69 175.5,-69 175.5,-81 175.5,-81 175.5,-87 169.5,-93 163.5,-93"/>
+<text text-anchor="middle" x="128" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return add(x, y)</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M114.61,-56.92C107.38,-47.71 98.52,-36.4 91.45,-27.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="94.02,-24.98 85.09,-19.27 88.51,-29.3 94.02,-24.98"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M158,-165C158,-165 98,-165 98,-165 92,-165 86,-159 86,-153 86,-153 86,-141 86,-141 86,-135 92,-129 98,-129 98,-129 158,-129 158,-129 164,-129 170,-135 170,-141 170,-141 170,-153 170,-153 170,-159 164,-165 158,-165"/>
+<text text-anchor="middle" x="128" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M128,-128.7C128,-120.98 128,-111.71 128,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="131.5,-103.1 128,-93.1 124.5,-103.1 131.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="128" cy="-206.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M128,-200.99C128,-195.33 128,-185.16 128,-175.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="131.5,-175.17 128,-165.17 124.5,-175.17 131.5,-175.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;x&quot;: &quot;Int&quot;,
+    &quot;y&quot;: &quot;Int&quot;
+  },
+  &quot;result&quot;: &quot;Int&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;op&quot;: [
+          &quot;add&quot;,
+          [
+            {
+              &quot;var&quot;: &quot;x&quot;
+            },
+            {
+              &quot;var&quot;: &quot;y&quot;
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}</pre></details></details><details open><summary>sys2.echo_type</summary><svg width="198pt" height="248pt"
+ viewBox="0.00 0.00 198.00 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 230)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="75" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="75" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M43.02,-56.92C49.37,-47.91 57.12,-36.9 63.4,-27.98"/>
+<polygon fill="#64748b" stroke="#64748b" points="66.4,-29.8 69.29,-19.61 60.67,-25.77 66.4,-29.8"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M147.5,-93C147.5,-93 92.5,-93 92.5,-93 86.5,-93 80.5,-87 80.5,-81 80.5,-81 80.5,-69 80.5,-69 80.5,-63 86.5,-57 92.5,-57 92.5,-57 147.5,-57 147.5,-57 153.5,-57 159.5,-63 159.5,-69 159.5,-69 159.5,-81 159.5,-81 159.5,-87 153.5,-93 147.5,-93"/>
+<text text-anchor="middle" x="120" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return value</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M107.7,-56.92C101.21,-47.91 93.29,-36.9 86.86,-27.98"/>
+<polygon fill="#64748b" stroke="#64748b" points="89.52,-25.68 80.84,-19.61 83.84,-29.77 89.52,-25.68"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M150,-165C150,-165 90,-165 90,-165 84,-165 78,-159 78,-153 78,-153 78,-141 78,-141 78,-135 84,-129 90,-129 90,-129 150,-129 150,-129 156,-129 162,-135 162,-141 162,-141 162,-153 162,-153 162,-159 156,-165 150,-165"/>
+<text text-anchor="middle" x="120" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M120,-128.7C120,-120.98 120,-111.71 120,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="123.5,-103.1 120,-93.1 116.5,-103.1 123.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="120" cy="-206.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M120,-200.99C120,-195.33 120,-185.16 120,-175.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="123.5,-175.17 120,-165.17 116.5,-175.17 123.5,-175.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;value&quot;: &quot;sys2.TaskType&quot;
+  },
+  &quot;result&quot;: &quot;sys2.TaskType&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;var&quot;: &quot;value&quot;
+      }
+    }
+  ]
+}</pre></details></details><details open><summary>sys2.is_research</summary><svg width="352pt" height="248pt"
+ viewBox="0.00 0.00 351.50 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 230)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="114" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="114" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M53.68,-56.92C67.58,-46.45 85.06,-33.29 97.62,-23.83"/>
+<polygon fill="#64748b" stroke="#64748b" points="99.89,-26.5 105.78,-17.69 95.68,-20.91 99.89,-26.5"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M303.5,-93C303.5,-93 92.5,-93 92.5,-93 86.5,-93 80.5,-87 80.5,-81 80.5,-81 80.5,-69 80.5,-69 80.5,-63 86.5,-57 92.5,-57 92.5,-57 303.5,-57 303.5,-57 309.5,-57 315.5,-63 315.5,-69 315.5,-69 315.5,-81 315.5,-81 315.5,-87 309.5,-93 303.5,-93"/>
+<text text-anchor="middle" x="198" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return eq(value, sys2.TaskType.RESEARCH)</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M175.05,-56.92C160.82,-46.34 142.89,-33 130.15,-23.52"/>
+<polygon fill="#64748b" stroke="#64748b" points="132.03,-20.56 121.92,-17.39 127.86,-26.17 132.03,-20.56"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M228,-165C228,-165 168,-165 168,-165 162,-165 156,-159 156,-153 156,-153 156,-141 156,-141 156,-135 162,-129 168,-129 168,-129 228,-129 228,-129 234,-129 240,-135 240,-141 240,-141 240,-153 240,-153 240,-159 234,-165 228,-165"/>
+<text text-anchor="middle" x="198" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M198,-128.7C198,-120.98 198,-111.71 198,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="201.5,-103.1 198,-93.1 194.5,-103.1 201.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="198" cy="-206.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M198,-200.99C198,-195.33 198,-185.16 198,-175.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="201.5,-175.17 198,-165.17 194.5,-175.17 201.5,-175.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;value&quot;: &quot;sys2.TaskType&quot;
+  },
+  &quot;result&quot;: &quot;Bool&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;op&quot;: [
+          &quot;eq&quot;,
+          [
+            {
+              &quot;var&quot;: &quot;value&quot;
+            },
+            {
+              &quot;enum&quot;: [
+                &quot;sys2.TaskType&quot;,
+                &quot;RESEARCH&quot;
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}</pre></details></details><details open><summary>sys2.advance</summary><svg width="518pt" height="500pt"
+ viewBox="0.00 0.00 517.69 500.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 482)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="252.94" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="252.94" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M238.94,-94C238.94,-94 200.94,-94 200.94,-94 194.94,-94 188.94,-88 188.94,-82 188.94,-82 188.94,-70 188.94,-70 188.94,-64 194.94,-58 200.94,-58 200.94,-58 238.94,-58 238.94,-58 244.94,-58 250.94,-64 250.94,-70 250.94,-70 250.94,-82 250.94,-82 250.94,-88 244.94,-94 238.94,-94"/>
+<text text-anchor="middle" x="219.94" y="-73.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M228.78,-57.98C233.39,-49.12 239.02,-38.29 243.68,-29.32"/>
+<polygon fill="#64748b" stroke="#64748b" points="246.93,-30.66 248.43,-20.17 240.71,-27.43 246.93,-30.66"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<polygon fill="#fef3c7" stroke="#475569" points="286.94,-177 91.95,-159 286.94,-141 481.93,-159 286.94,-177"/>
+<text text-anchor="middle" x="286.94" y="-156.2" font-family="Noto Sans CJK TC" font-size="11.00">eq(result.value, add(counter.value, delta))</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M283.04,-141.19C276.69,-113.86 264.17,-59.91 257.45,-30.96"/>
+<polygon fill="#64748b" stroke="#64748b" points="260.78,-29.82 255.11,-20.87 253.96,-31.4 260.78,-29.82"/>
+<text text-anchor="middle" x="275.94" y="-73.5" font-family="Noto Sans CJK TC" font-size="10.00">是</text>
+</g>
+<!-- n2&#45;&gt;n1 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#64748b" d="M273.7,-142C264.23,-130.54 251.29,-114.9 240.48,-101.83"/>
+<polygon fill="#64748b" stroke="#64748b" points="243.14,-99.56 234.07,-94.09 237.75,-104.02 243.14,-99.56"/>
+<text text-anchor="middle" x="261.94" y="-115" font-family="Noto Sans CJK TC" font-size="10.00">否</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M391.94,-260C391.94,-260 129.94,-260 129.94,-260 123.94,-260 117.94,-254 117.94,-248 117.94,-248 117.94,-236 117.94,-236 117.94,-230 123.94,-224 129.94,-224 129.94,-224 391.94,-224 391.94,-224 397.94,-224 403.94,-230 403.94,-236 403.94,-236 403.94,-248 403.94,-248 403.94,-254 397.94,-260 391.94,-260"/>
+<text text-anchor="middle" x="260.94" y="-239.2" font-family="Noto Sans CJK TC" font-size="11.00">return sys2.Counter{value=add(counter.value, delta)}</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M266.45,-223.82C269.95,-212.94 274.54,-198.64 278.48,-186.34"/>
+<polygon fill="#64748b" stroke="#64748b" points="281.89,-187.19 281.61,-176.6 275.22,-185.05 281.89,-187.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<polygon fill="#fef3c7" stroke="#475569" points="79.94,-343 0.06,-325 79.94,-307 159.82,-325 79.94,-343"/>
+<text text-anchor="middle" x="79.94" y="-322.2" font-family="Noto Sans CJK TC" font-size="11.00">not(lt(delta, 0))</text>
+</g>
+<!-- n4&#45;&gt;n1 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n1</title>
+<path fill="none" stroke="#64748b" d="M74.99,-307.95C65.55,-273.99 48.81,-193.66 82.94,-141 104.07,-108.4 146.55,-92.1 178.64,-84.16"/>
+<polygon fill="#64748b" stroke="#64748b" points="179.68,-87.51 188.65,-81.86 178.12,-80.68 179.68,-87.51"/>
+<text text-anchor="middle" x="69.94" y="-198" font-family="Noto Sans CJK TC" font-size="10.00">否</text>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M105.49,-312.57C133.46,-300.05 178.92,-279.71 213.47,-264.24"/>
+<polygon fill="#64748b" stroke="#64748b" points="215.21,-267.3 222.9,-260.02 212.35,-260.91 215.21,-267.3"/>
+<text text-anchor="middle" x="185.94" y="-281" font-family="Noto Sans CJK TC" font-size="10.00">是</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#eff6ff" stroke="#475569" d="M109.94,-416C109.94,-416 49.94,-416 49.94,-416 43.94,-416 37.94,-410 37.94,-404 37.94,-404 37.94,-392 37.94,-392 37.94,-386 43.94,-380 49.94,-380 49.94,-380 109.94,-380 109.94,-380 115.94,-380 121.94,-386 121.94,-392 121.94,-392 121.94,-404 121.94,-404 121.94,-410 115.94,-416 109.94,-416"/>
+<text text-anchor="middle" x="79.94" y="-395.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n5&#45;&gt;n4 -->
+<g id="edge8" class="edge">
+<title>n5&#45;&gt;n4</title>
+<path fill="none" stroke="#64748b" d="M79.94,-379.81C79.94,-371.79 79.94,-362.05 79.94,-353.07"/>
+<polygon fill="#64748b" stroke="#64748b" points="83.44,-353.03 79.94,-343.03 76.44,-353.03 83.44,-353.03"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<ellipse fill="#334155" stroke="#475569" cx="79.94" cy="-458.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n6&#45;&gt;n5 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n5</title>
+<path fill="none" stroke="#64748b" d="M79.94,-452.91C79.94,-447.11 79.94,-436.66 79.94,-426.5"/>
+<polygon fill="#64748b" stroke="#64748b" points="83.44,-426.21 79.94,-416.21 76.44,-426.21 83.44,-426.21"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;counter&quot;: &quot;sys2.Counter&quot;,
+    &quot;delta&quot;: &quot;Int&quot;
+  },
+  &quot;result&quot;: &quot;sys2.Counter&quot;,
+  &quot;requires&quot;: [
+    {
+      &quot;op&quot;: [
+        &quot;not&quot;,
+        [
+          {
+            &quot;op&quot;: [
+              &quot;lt&quot;,
+              [
+                {
+                  &quot;var&quot;: &quot;delta&quot;
+                },
+                {
+                  &quot;literal&quot;: 0
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  &quot;ensures&quot;: [
+    {
+      &quot;op&quot;: [
+        &quot;eq&quot;,
+        [
+          {
+            &quot;get&quot;: [
+              {
+                &quot;var&quot;: &quot;result&quot;
+              },
+              &quot;value&quot;
+            ]
+          },
+          {
+            &quot;op&quot;: [
+              &quot;add&quot;,
+              [
+                {
+                  &quot;get&quot;: [
+                    {
+                      &quot;var&quot;: &quot;counter&quot;
+                    },
+                    &quot;value&quot;
+                  ]
+                },
+                {
+                  &quot;var&quot;: &quot;delta&quot;
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;record&quot;: [
+          &quot;sys2.Counter&quot;,
+          {
+            &quot;value&quot;: {
+              &quot;op&quot;: [
+                &quot;add&quot;,
+                [
+                  {
+                    &quot;get&quot;: [
+                      {
+                        &quot;var&quot;: &quot;counter&quot;
+                      },
+                      &quot;value&quot;
+                    ]
+                  },
+                  {
+                    &quot;var&quot;: &quot;delta&quot;
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</pre></details></details><details open><summary>sys2.fun_add2</summary><svg width="250pt" height="248pt"
+ viewBox="0.00 0.00 250.00 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 230)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="89" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="89" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M46.85,-56.92C55.68,-47.4 66.58,-35.66 75.08,-26.5"/>
+<polygon fill="#64748b" stroke="#64748b" points="77.85,-28.66 82.09,-18.95 72.72,-23.9 77.85,-28.66"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M202,-93C202,-93 92,-93 92,-93 86,-93 80,-87 80,-81 80,-81 80,-69 80,-69 80,-63 86,-57 92,-57 92,-57 202,-57 202,-57 208,-57 214,-63 214,-69 214,-69 214,-81 214,-81 214,-87 208,-93 202,-93"/>
+<text text-anchor="middle" x="147" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return add(add(x, y), 2)</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M131.15,-56.92C122.32,-47.4 111.42,-35.66 102.92,-26.5"/>
+<polygon fill="#64748b" stroke="#64748b" points="105.28,-23.9 95.91,-18.95 100.15,-28.66 105.28,-23.9"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M177,-165C177,-165 117,-165 117,-165 111,-165 105,-159 105,-153 105,-153 105,-141 105,-141 105,-135 111,-129 117,-129 117,-129 177,-129 177,-129 183,-129 189,-135 189,-141 189,-141 189,-153 189,-153 189,-159 183,-165 177,-165"/>
+<text text-anchor="middle" x="147" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M147,-128.7C147,-120.98 147,-111.71 147,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="150.5,-103.1 147,-93.1 143.5,-103.1 150.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="147" cy="-206.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M147,-200.99C147,-195.33 147,-185.16 147,-175.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="150.5,-175.17 147,-165.17 143.5,-175.17 150.5,-175.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;x&quot;: &quot;Int&quot;,
+    &quot;y&quot;: &quot;Int&quot;
+  },
+  &quot;result&quot;: &quot;Int&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;op&quot;: [
+          &quot;add&quot;,
+          [
+            {
+              &quot;op&quot;: [
+                &quot;add&quot;,
+                [
+                  {
+                    &quot;var&quot;: &quot;x&quot;
+                  },
+                  {
+                    &quot;var&quot;: &quot;y&quot;
+                  }
+                ]
+              ]
+            },
+            {
+              &quot;literal&quot;: 2
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}</pre></details></details></section><section id="component1"><h2>sys1</h2><h3>有效成員</h3><table><tr><th>名稱</th><th>來源</th></tr><tr><td>sys1.fun_foo</td><td>B</td></tr><tr><td>sys1.fun_bar</td><td>B</td></tr><tr><td>sys1.B_in</td><td>B</td></tr><tr><td>sys1.advance</td><td>B</td></tr></table><details open><summary>sys1.fun_foo</summary><svg width="212pt" height="248pt"
+ viewBox="0.00 0.00 211.50 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 230)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="79" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="79" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M44.12,-56.92C51.19,-47.71 59.88,-36.4 66.81,-27.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="69.71,-29.34 73.03,-19.27 64.16,-25.07 69.71,-29.34"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M163.5,-93C163.5,-93 92.5,-93 92.5,-93 86.5,-93 80.5,-87 80.5,-81 80.5,-81 80.5,-69 80.5,-69 80.5,-63 86.5,-57 92.5,-57 92.5,-57 163.5,-57 163.5,-57 169.5,-57 175.5,-63 175.5,-69 175.5,-69 175.5,-81 175.5,-81 175.5,-87 169.5,-93 163.5,-93"/>
+<text text-anchor="middle" x="128" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return add(x, 1)</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M114.61,-56.92C107.38,-47.71 98.52,-36.4 91.45,-27.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="94.02,-24.98 85.09,-19.27 88.51,-29.3 94.02,-24.98"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M158,-165C158,-165 98,-165 98,-165 92,-165 86,-159 86,-153 86,-153 86,-141 86,-141 86,-135 92,-129 98,-129 98,-129 158,-129 158,-129 164,-129 170,-135 170,-141 170,-141 170,-153 170,-153 170,-159 164,-165 158,-165"/>
+<text text-anchor="middle" x="128" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M128,-128.7C128,-120.98 128,-111.71 128,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="131.5,-103.1 128,-93.1 124.5,-103.1 131.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="128" cy="-206.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M128,-200.99C128,-195.33 128,-185.16 128,-175.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="131.5,-175.17 128,-165.17 124.5,-175.17 131.5,-175.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;x&quot;: &quot;Int&quot;
+  },
+  &quot;result&quot;: &quot;Int&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;op&quot;: [
+          &quot;add&quot;,
+          [
+            {
+              &quot;var&quot;: &quot;x&quot;
+            },
+            {
+              &quot;literal&quot;: 1
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}</pre></details></details><details open><summary>sys1.fun_bar</summary><svg width="212pt" height="248pt"
+ viewBox="0.00 0.00 211.50 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 230)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="79" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="79" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M44.12,-56.92C51.19,-47.71 59.88,-36.4 66.81,-27.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="69.71,-29.34 73.03,-19.27 64.16,-25.07 69.71,-29.34"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M163.5,-93C163.5,-93 92.5,-93 92.5,-93 86.5,-93 80.5,-87 80.5,-81 80.5,-81 80.5,-69 80.5,-69 80.5,-63 86.5,-57 92.5,-57 92.5,-57 163.5,-57 163.5,-57 169.5,-57 175.5,-63 175.5,-69 175.5,-69 175.5,-81 175.5,-81 175.5,-87 169.5,-93 163.5,-93"/>
+<text text-anchor="middle" x="128" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return add(x, 2)</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M114.61,-56.92C107.38,-47.71 98.52,-36.4 91.45,-27.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="94.02,-24.98 85.09,-19.27 88.51,-29.3 94.02,-24.98"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M158,-165C158,-165 98,-165 98,-165 92,-165 86,-159 86,-153 86,-153 86,-141 86,-141 86,-135 92,-129 98,-129 98,-129 158,-129 158,-129 164,-129 170,-135 170,-141 170,-141 170,-153 170,-153 170,-159 164,-165 158,-165"/>
+<text text-anchor="middle" x="128" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M128,-128.7C128,-120.98 128,-111.71 128,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="131.5,-103.1 128,-93.1 124.5,-103.1 131.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="128" cy="-206.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M128,-200.99C128,-195.33 128,-185.16 128,-175.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="131.5,-175.17 128,-165.17 124.5,-175.17 131.5,-175.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;x&quot;: &quot;Int&quot;
+  },
+  &quot;result&quot;: &quot;Int&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;op&quot;: [
+          &quot;add&quot;,
+          [
+            {
+              &quot;var&quot;: &quot;x&quot;
+            },
+            {
+              &quot;literal&quot;: 2
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}</pre></details></details><details open><summary>sys1.B_in</summary><svg width="290pt" height="464pt"
+ viewBox="0.00 0.00 289.50 464.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 446)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="99" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="99" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M49.58,-56.92C60.4,-46.98 73.85,-34.62 83.99,-25.3"/>
+<polygon fill="#64748b" stroke="#64748b" points="86.6,-27.65 91.59,-18.31 81.86,-22.5 86.6,-27.65"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M241.5,-93C241.5,-93 92.5,-93 92.5,-93 86.5,-93 80.5,-87 80.5,-81 80.5,-81 80.5,-69 80.5,-69 80.5,-63 86.5,-57 92.5,-57 92.5,-57 241.5,-57 241.5,-57 247.5,-57 253.5,-63 253.5,-69 253.5,-69 253.5,-81 253.5,-81 253.5,-87 247.5,-93 241.5,-93"/>
+<text text-anchor="middle" x="167" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return sys2.fun_add2(x=c, y=z)</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M148.42,-56.92C137.6,-46.98 124.15,-34.62 114.01,-25.3"/>
+<polygon fill="#64748b" stroke="#64748b" points="116.14,-22.5 106.41,-18.31 111.4,-27.65 116.14,-22.5"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M229.5,-165C229.5,-165 104.5,-165 104.5,-165 98.5,-165 92.5,-159 92.5,-153 92.5,-153 92.5,-141 92.5,-141 92.5,-135 98.5,-129 104.5,-129 104.5,-129 229.5,-129 229.5,-129 235.5,-129 241.5,-135 241.5,-141 241.5,-141 241.5,-153 241.5,-153 241.5,-159 235.5,-165 229.5,-165"/>
+<text text-anchor="middle" x="167" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">c = sys2.fun_add(x=b, y=y)</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M167,-128.7C167,-120.98 167,-111.71 167,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="170.5,-103.1 167,-93.1 163.5,-103.1 170.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#eff6ff" stroke="#475569" d="M217.5,-237C217.5,-237 116.5,-237 116.5,-237 110.5,-237 104.5,-231 104.5,-225 104.5,-225 104.5,-213 104.5,-213 104.5,-207 110.5,-201 116.5,-201 116.5,-201 217.5,-201 217.5,-201 223.5,-201 229.5,-207 229.5,-213 229.5,-213 229.5,-225 229.5,-225 229.5,-231 223.5,-237 217.5,-237"/>
+<text text-anchor="middle" x="167" y="-216.2" font-family="Noto Sans CJK TC" font-size="11.00">b = sys1.fun_bar(x=a)</text>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M167,-200.7C167,-192.98 167,-183.71 167,-175.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="170.5,-175.1 167,-165.1 163.5,-175.1 170.5,-175.1"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#eff6ff" stroke="#475569" d="M216.5,-309C216.5,-309 117.5,-309 117.5,-309 111.5,-309 105.5,-303 105.5,-297 105.5,-297 105.5,-285 105.5,-285 105.5,-279 111.5,-273 117.5,-273 117.5,-273 216.5,-273 216.5,-273 222.5,-273 228.5,-279 228.5,-285 228.5,-285 228.5,-297 228.5,-297 228.5,-303 222.5,-309 216.5,-309"/>
+<text text-anchor="middle" x="167" y="-288.2" font-family="Noto Sans CJK TC" font-size="11.00">a = sys1.fun_foo(x=x)</text>
+</g>
+<!-- n5&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n4</title>
+<path fill="none" stroke="#64748b" d="M167,-272.7C167,-264.98 167,-255.71 167,-247.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="170.5,-247.1 167,-237.1 163.5,-247.1 170.5,-247.1"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#eff6ff" stroke="#475569" d="M197,-381C197,-381 137,-381 137,-381 131,-381 125,-375 125,-369 125,-369 125,-357 125,-357 125,-351 131,-345 137,-345 137,-345 197,-345 197,-345 203,-345 209,-351 209,-357 209,-357 209,-369 209,-369 209,-375 203,-381 197,-381"/>
+<text text-anchor="middle" x="167" y="-360.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n6&#45;&gt;n5 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n5</title>
+<path fill="none" stroke="#64748b" d="M167,-344.7C167,-336.98 167,-327.71 167,-319.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="170.5,-319.1 167,-309.1 163.5,-319.1 170.5,-319.1"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<ellipse fill="#334155" stroke="#475569" cx="167" cy="-422.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n7&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n7&#45;&gt;n6</title>
+<path fill="none" stroke="#64748b" d="M167,-416.99C167,-411.33 167,-401.16 167,-391.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="170.5,-391.17 167,-381.17 163.5,-391.17 170.5,-391.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;x&quot;: &quot;Int&quot;,
+    &quot;y&quot;: &quot;Int&quot;,
+    &quot;z&quot;: &quot;Int&quot;
+  },
+  &quot;result&quot;: &quot;Int&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;let&quot;: [
+        &quot;a&quot;,
+        {
+          &quot;call&quot;: [
+            &quot;sys1.fun_foo&quot;,
+            {
+              &quot;x&quot;: {
+                &quot;var&quot;: &quot;x&quot;
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      &quot;let&quot;: [
+        &quot;b&quot;,
+        {
+          &quot;call&quot;: [
+            &quot;sys1.fun_bar&quot;,
+            {
+              &quot;x&quot;: {
+                &quot;var&quot;: &quot;a&quot;
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      &quot;let&quot;: [
+        &quot;c&quot;,
+        {
+          &quot;call&quot;: [
+            &quot;sys2.fun_add&quot;,
+            {
+              &quot;x&quot;: {
+                &quot;var&quot;: &quot;b&quot;
+              },
+              &quot;y&quot;: {
+                &quot;var&quot;: &quot;y&quot;
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      &quot;return&quot;: {
+        &quot;call&quot;: [
+          &quot;sys2.fun_add2&quot;,
+          {
+            &quot;x&quot;: {
+              &quot;var&quot;: &quot;c&quot;
+            },
+            &quot;y&quot;: {
+              &quot;var&quot;: &quot;z&quot;
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</pre></details></details><details open><summary>sys1.advance</summary><svg width="390pt" height="248pt"
+ viewBox="0.00 0.00 390.00 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 230)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="124" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="124" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fee2e2" stroke="#475569" d="M50,-93C50,-93 12,-93 12,-93 6,-93 0,-87 0,-81 0,-81 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 50,-57 50,-57 56,-57 62,-63 62,-69 62,-69 62,-81 62,-81 62,-87 56,-93 50,-93"/>
+<text text-anchor="middle" x="31" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">契約失敗</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M56.41,-56.92C72.49,-46.11 92.84,-32.44 106.99,-22.93"/>
+<polygon fill="#64748b" stroke="#64748b" points="109.32,-25.58 115.67,-17.1 105.41,-19.77 109.32,-25.58"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M342,-93C342,-93 92,-93 92,-93 86,-93 80,-87 80,-81 80,-81 80,-69 80,-69 80,-63 86,-57 92,-57 92,-57 342,-57 342,-57 348,-57 354,-63 354,-69 354,-69 354,-81 354,-81 354,-87 348,-93 342,-93"/>
+<text text-anchor="middle" x="217" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">return sys2.advance(counter=counter, delta=delta)</text>
+</g>
+<!-- n2&#45;&gt;n0 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M191.59,-56.92C175.51,-46.11 155.16,-32.44 141.01,-22.93"/>
+<polygon fill="#64748b" stroke="#64748b" points="142.59,-19.77 132.33,-17.1 138.68,-25.58 142.59,-19.77"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M247,-165C247,-165 187,-165 187,-165 181,-165 175,-159 175,-153 175,-153 175,-141 175,-141 175,-135 181,-129 187,-129 187,-129 247,-129 247,-129 253,-129 259,-135 259,-141 259,-141 259,-153 259,-153 259,-159 253,-165 247,-165"/>
+<text text-anchor="middle" x="217" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M217,-128.7C217,-120.98 217,-111.71 217,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="220.5,-103.1 217,-93.1 213.5,-103.1 220.5,-103.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="217" cy="-206.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M217,-200.99C217,-195.33 217,-185.16 217,-175.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="220.5,-175.17 217,-165.17 213.5,-175.17 220.5,-175.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;counter&quot;: &quot;sys2.Counter&quot;,
+    &quot;delta&quot;: &quot;Int&quot;
+  },
+  &quot;result&quot;: &quot;sys2.Counter&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;call&quot;: [
+          &quot;sys2.advance&quot;,
+          {
+            &quot;counter&quot;: {
+              &quot;var&quot;: &quot;counter&quot;
+            },
+            &quot;delta&quot;: {
+              &quot;var&quot;: &quot;delta&quot;
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</pre></details></details></section></main></html>
