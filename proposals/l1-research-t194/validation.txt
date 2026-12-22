@@ -1,0 +1,43 @@
+test_bad_ast_rejected (test_system.MetaTests.test_bad_ast_rejected) ... ok
+test_count (test_system.MetaTests.test_count) ... ok
+test_cycle_rejected (test_system.MetaTests.test_cycle_rejected) ... ok
+test_duplicate_enum_rejected (test_system.MetaTests.test_duplicate_enum_rejected) ... ok
+test_example_checked (test_system.MetaTests.test_example_checked) ... ok
+test_mismatched_kind_rejected (test_system.MetaTests.test_mismatched_kind_rejected) ... ok
+test_missing_parent_rejected (test_system.MetaTests.test_missing_parent_rejected) ... ok
+test_self_execution (test_system.MetaTests.test_self_execution) ... ok
+test_self_structure (test_system.MetaTests.test_self_structure) ... ok
+test_bool_not_int (test_system.SystemTests.test_bool_not_int) ... ok
+test_branch (test_system.SystemTests.test_branch) ... ok
+test_branch_local_scope (test_system.SystemTests.test_branch_local_scope) ... ok
+test_budget (test_system.SystemTests.test_budget) ... ok
+test_closed_enum (test_system.SystemTests.test_closed_enum) ... ok
+test_composed_flow (test_system.SystemTests.test_composed_flow) ... ok
+test_contract_type (test_system.SystemTests.test_contract_type) ... ok
+test_cycle (test_system.SystemTests.test_cycle) ... ok
+test_duplicate_enum_value (test_system.SystemTests.test_duplicate_enum_value) ... ok
+test_duplicate_function (test_system.SystemTests.test_duplicate_function) ... ok
+test_enum_extension (test_system.SystemTests.test_enum_extension) ... ok
+test_explicit_state_transition (test_system.SystemTests.test_explicit_state_transition) ... ok
+test_extension_without_base (test_system.SystemTests.test_extension_without_base) ... ok
+test_fallthrough (test_system.SystemTests.test_fallthrough) ... ok
+test_inherited_contract (test_system.SystemTests.test_inherited_contract) ... ok
+test_inherited_function (test_system.SystemTests.test_inherited_function) ... ok
+test_inherited_predicate (test_system.SystemTests.test_inherited_predicate) ... ok
+test_input_fields (test_system.SystemTests.test_input_fields) ... ok
+test_missing_call_argument (test_system.SystemTests.test_missing_call_argument) ... ok
+test_missing_parent (test_system.SystemTests.test_missing_parent) ... ok
+test_origin (test_system.SystemTests.test_origin) ... ok
+test_parent_cannot_reference_child (test_system.SystemTests.test_parent_cannot_reference_child) ... ok
+test_parent_enum_unchanged (test_system.SystemTests.test_parent_enum_unchanged) ... ok
+test_parent_independent (test_system.SystemTests.test_parent_independent) ... ok
+test_parent_not_mutated (test_system.SystemTests.test_parent_not_mutated) ... ok
+test_postcondition (test_system.SystemTests.test_postcondition) ... ok
+test_precondition (test_system.SystemTests.test_precondition) ... ok
+test_wrong_argument_type (test_system.SystemTests.test_wrong_argument_type) ... ok
+test_wrong_return (test_system.SystemTests.test_wrong_return) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.101s
+
+OK
