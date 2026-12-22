@@ -1,0 +1,233 @@
+{
+  "contracts": {
+    "Need": {
+      "state": {
+        "stock": [
+          0,
+          1,
+          2
+        ]
+      },
+      "operations": {
+        "open": {
+          "inputs": {},
+          "result": [
+            0
+          ],
+          "pre": "True",
+          "post": "result == 0 and after_stock == before_stock"
+        },
+        "reserve": {
+          "inputs": {
+            "qty": [
+              0,
+              1,
+              2
+            ]
+          },
+          "result": [
+            0,
+            1,
+            2
+          ],
+          "pre": "arg_qty >= 1 and arg_qty <= before_stock",
+          "post": "result == arg_qty and after_stock == before_stock - arg_qty"
+        },
+        "close": {
+          "inputs": {},
+          "result": [
+            0
+          ],
+          "pre": "True",
+          "post": "result == 0 and after_stock == before_stock"
+        }
+      },
+      "protocol": {
+        "initial": "closed",
+        "transitions": [
+          [
+            "closed",
+            "open",
+            "open"
+          ],
+          [
+            "open",
+            "reserve",
+            "open"
+          ],
+          [
+            "open",
+            "close",
+            "closed"
+          ]
+        ]
+      }
+    },
+    "Supply": {
+      "state": {
+        "stock": [
+          0,
+          1,
+          2
+        ]
+      },
+      "operations": {
+        "open": {
+          "inputs": {},
+          "result": [
+            0
+          ],
+          "pre": "True",
+          "post": "result == 0 and after_stock == before_stock"
+        },
+        "reserve": {
+          "inputs": {
+            "qty": [
+              0,
+              1,
+              2
+            ]
+          },
+          "result": [
+            0,
+            1,
+            2
+          ],
+          "pre": "arg_qty >= 0 and arg_qty <= before_stock",
+          "post": "result == arg_qty and after_stock == before_stock - arg_qty"
+        },
+        "close": {
+          "inputs": {},
+          "result": [
+            0
+          ],
+          "pre": "True",
+          "post": "result == 0 and after_stock == before_stock"
+        }
+      },
+      "protocol": {
+        "initial": "closed",
+        "transitions": [
+          [
+            "closed",
+            "open",
+            "open"
+          ],
+          [
+            "open",
+            "reserve",
+            "open"
+          ],
+          [
+            "open",
+            "close",
+            "closed"
+          ]
+        ]
+      }
+    },
+    "OrderAPI": {
+      "state": {},
+      "operations": {
+        "buy": {
+          "inputs": {
+            "qty": [
+              0,
+              1,
+              2
+            ]
+          },
+          "result": [
+            0,
+            1,
+            2
+          ],
+          "pre": "arg_qty >= 1",
+          "post": "result == arg_qty"
+        }
+      },
+      "protocol": null
+    }
+  },
+  "modules": {
+    "Stock": {
+      "provides": {
+        "inventory": {
+          "contract": "Supply",
+          "view": {
+            "stock": "stock"
+          }
+        }
+      },
+      "requires": {},
+      "initial": {
+        "stock": 2
+      },
+      "bodies": {
+        "inventory.open": [
+          {
+            "return": "0"
+          }
+        ],
+        "inventory.reserve": [
+          {
+            "set": "stock",
+            "value": "local_stock - arg_qty"
+          },
+          {
+            "return": "arg_qty"
+          }
+        ],
+        "inventory.close": [
+          {
+            "return": "0"
+          }
+        ]
+      }
+    },
+    "Order": {
+      "provides": {
+        "order": {
+          "contract": "OrderAPI",
+          "view": {}
+        }
+      },
+      "requires": {
+        "inventory": "Need"
+      },
+      "initial": {},
+      "bodies": {
+        "order.buy": [
+          {
+            "call": "inventory.open",
+            "args": {},
+            "bind": "opened"
+          },
+          {
+            "call": "inventory.reserve",
+            "args": {
+              "qty": "arg_qty"
+            },
+            "bind": "reserved"
+          },
+          {
+            "call": "inventory.close",
+            "args": {},
+            "bind": "closed"
+          },
+          {
+            "return": "var_reserved"
+          }
+        ]
+      }
+    }
+  },
+  "bindings": [
+    [
+      "Order",
+      "inventory",
+      "Stock",
+      "inventory"
+    ]
+  ]
+}
