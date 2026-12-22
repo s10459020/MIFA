@@ -1,0 +1,13 @@
+test_budget (test_product.Tests.test_budget) ... ok
+test_composition (test_product.Tests.test_composition) ... ok
+test_link_rejects (test_product.Tests.test_link_rejects) ... ok
+test_modeled_composition_validation (test_product.Tests.test_modeled_composition_validation) ... ok
+test_rollback (test_product.Tests.test_rollback) ... ok
+test_self (test_product.Tests.test_self) ... ok
+test_self_rejects_signature (test_product.Tests.test_self_rejects_signature) ... ok
+test_uninitialized (test_product.Tests.test_uninitialized) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.031s
+
+OK

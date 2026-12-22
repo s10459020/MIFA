@@ -1,0 +1,33 @@
+{
+  "nodes": {
+    "let": {"fields":["target","value","next"],"meaning":"將求值結果寫入本行為的區域變數。"},
+    "set": {"fields":["target","value","next"],"meaning":"更新目前模組擁有的狀態欄位。"},
+    "branch": {"fields":["value","yes","no"],"meaning":"依布林結果選擇後續節點。"},
+    "call": {"fields":["port","operation","arguments","next"],"optional":["target"],"meaning":"透過已連接的需求介面呼叫提供端，並可將結果綁定至區域變數。"},
+    "return": {"fields":["value"],"meaning":"檢查結果型別並結束本次行為。"},
+    "fail": {"fields":["value"],"meaning":"中止呼叫並丟棄本次交易的狀態變更。"}
+  },
+  "expressions": {
+    "literal":"常值",
+    "var":"區域變數、輸入或目前模組狀態",
+    "record":"具名欄位的求值結果",
+    "op":"具名原始運算",
+    "all":"對集合中的每一項求布林值",
+    "count":"計算條件成立的項目數"
+  },
+  "operators": {"get":2,"has":2,"eq":2,"contains":2,"not":1,"keys":1,"values":1,"add":2,"sub":2,"lt":2,"and":null,"or":null},
+  "formation": [
+    "讀取模組與型別宣告",
+    "解析型別及行為作用域",
+    "核對提供介面與行為簽章",
+    "核對需求連接與介面相容性",
+    "驗證初始狀態並形成系統"
+  ],
+  "invocation": [
+    "核對輸入與狀態",
+    "進入行為節點",
+    "求值、分支、更新或透過介面呼叫",
+    "核對回傳型別與最終狀態",
+    "提交狀態並回傳結果"
+  ]
+}

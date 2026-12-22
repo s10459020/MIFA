@@ -1,0 +1,1530 @@
+{
+  "modules": {
+    "Model": {
+      "types": {
+        "System": {
+          "fields": {
+            "modules": "Map<Model::Module>",
+            "links": "List<Model::Link>"
+          }
+        },
+        "Module": {
+          "fields": {
+            "types": "Map<Model::Type>",
+            "provides": "Map<Model::Interface>",
+            "requires": "Map<Model::Interface>",
+            "behaviors": "Map<Model::Behavior>",
+            "state": "Map<Text>"
+          }
+        },
+        "Type": {
+          "fields": {
+            "fields?": "Map<Text>",
+            "values?": "List<Text>"
+          }
+        },
+        "Interface": {
+          "fields": {
+            "operations": "Map<Model::Signature>"
+          }
+        },
+        "Signature": {
+          "fields": {
+            "inputs": "Map<Text>",
+            "result": "Text"
+          }
+        },
+        "Behavior": {
+          "fields": {
+            "inputs": "Map<Text>",
+            "result": "Text",
+            "entry": "Text",
+            "locals": "Map<Text>",
+            "nodes": "Map<Model::Node>"
+          }
+        },
+        "Node": {
+          "fields": {
+            "kind": "Text",
+            "value?": "Model::Expr",
+            "target?": "Text",
+            "next?": "Text",
+            "yes?": "Text",
+            "no?": "Text",
+            "port?": "Text",
+            "operation?": "Text",
+            "arguments?": "Map<Model::Expr>"
+          }
+        },
+        "Expr": {
+          "fields": {
+            "kind": "Text",
+            "value?": "Any",
+            "name?": "Text",
+            "args?": "List<Model::Expr>",
+            "fields?": "Map<Model::Expr>",
+            "source?": "Model::Expr",
+            "test?": "Model::Expr"
+          }
+        },
+        "Link": {
+          "fields": {
+            "consumer": "Text",
+            "require": "Text",
+            "provider": "Text",
+            "provide": "Text"
+          }
+        }
+      },
+      "provides": {
+        "Validation": {
+          "operations": {
+            "check": {
+              "inputs": {
+                "system": "Model::System"
+              },
+              "result": "Bool"
+            }
+          }
+        }
+      },
+      "requires": {},
+      "behaviors": {
+        "check": {
+          "inputs": {
+            "system": "Model::System"
+          },
+          "result": "Bool",
+          "entry": "start",
+          "locals": {},
+          "nodes": {
+            "start": {
+              "kind": "return",
+              "value": {
+                "kind": "op",
+                "name": "and",
+                "args": [
+                  {
+                    "kind": "all",
+                    "source": {
+                      "kind": "op",
+                      "name": "values",
+                      "args": [
+                        {
+                          "kind": "op",
+                          "name": "get",
+                          "args": [
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "input"
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "system"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "literal",
+                              "value": "modules"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "name": "m",
+                    "test": {
+                      "kind": "op",
+                      "name": "and",
+                      "args": [
+                        {
+                          "kind": "all",
+                          "source": {
+                            "kind": "op",
+                            "name": "values",
+                            "args": [
+                              {
+                                "kind": "op",
+                                "name": "get",
+                                "args": [
+                                  {
+                                    "kind": "var",
+                                    "name": "m"
+                                  },
+                                  {
+                                    "kind": "literal",
+                                    "value": "types"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "name": "ty",
+                          "test": {
+                            "kind": "op",
+                            "name": "or",
+                            "args": [
+                              {
+                                "kind": "op",
+                                "name": "and",
+                                "args": [
+                                  {
+                                    "kind": "op",
+                                    "name": "has",
+                                    "args": [
+                                      {
+                                        "kind": "var",
+                                        "name": "ty"
+                                      },
+                                      {
+                                        "kind": "literal",
+                                        "value": "fields"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "op",
+                                    "name": "not",
+                                    "args": [
+                                      {
+                                        "kind": "op",
+                                        "name": "has",
+                                        "args": [
+                                          {
+                                            "kind": "var",
+                                            "name": "ty"
+                                          },
+                                          {
+                                            "kind": "literal",
+                                            "value": "values"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "op",
+                                "name": "and",
+                                "args": [
+                                  {
+                                    "kind": "op",
+                                    "name": "has",
+                                    "args": [
+                                      {
+                                        "kind": "var",
+                                        "name": "ty"
+                                      },
+                                      {
+                                        "kind": "literal",
+                                        "value": "values"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "op",
+                                    "name": "not",
+                                    "args": [
+                                      {
+                                        "kind": "op",
+                                        "name": "has",
+                                        "args": [
+                                          {
+                                            "kind": "var",
+                                            "name": "ty"
+                                          },
+                                          {
+                                            "kind": "literal",
+                                            "value": "fields"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "all",
+                          "source": {
+                            "kind": "op",
+                            "name": "values",
+                            "args": [
+                              {
+                                "kind": "op",
+                                "name": "get",
+                                "args": [
+                                  {
+                                    "kind": "var",
+                                    "name": "m"
+                                  },
+                                  {
+                                    "kind": "literal",
+                                    "value": "behaviors"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "name": "b",
+                          "test": {
+                            "kind": "op",
+                            "name": "and",
+                            "args": [
+                              {
+                                "kind": "op",
+                                "name": "contains",
+                                "args": [
+                                  {
+                                    "kind": "op",
+                                    "name": "keys",
+                                    "args": [
+                                      {
+                                        "kind": "op",
+                                        "name": "get",
+                                        "args": [
+                                          {
+                                            "kind": "var",
+                                            "name": "b"
+                                          },
+                                          {
+                                            "kind": "literal",
+                                            "value": "nodes"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "op",
+                                    "name": "get",
+                                    "args": [
+                                      {
+                                        "kind": "var",
+                                        "name": "b"
+                                      },
+                                      {
+                                        "kind": "literal",
+                                        "value": "entry"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "all",
+                                "source": {
+                                  "kind": "op",
+                                  "name": "values",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "var",
+                                          "name": "b"
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "nodes"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "name": "n",
+                                "test": {
+                                  "kind": "op",
+                                  "name": "or",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "and",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "contains",
+                                          "args": [
+                                            {
+                                              "kind": "literal",
+                                              "value": [
+                                                "return",
+                                                "fail"
+                                              ]
+                                            },
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "n"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "kind"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "has",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "n"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "value"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "op",
+                                      "name": "and",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "contains",
+                                          "args": [
+                                            {
+                                              "kind": "literal",
+                                              "value": [
+                                                "let",
+                                                "set",
+                                                "call"
+                                              ]
+                                            },
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "n"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "kind"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "has",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "n"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "next"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "contains",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "keys",
+                                              "args": [
+                                                {
+                                                  "kind": "op",
+                                                  "name": "get",
+                                                  "args": [
+                                                    {
+                                                      "kind": "var",
+                                                      "name": "b"
+                                                    },
+                                                    {
+                                                      "kind": "literal",
+                                                      "value": "nodes"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "n"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "next"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "op",
+                                      "name": "and",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "eq",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "n"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "kind"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "branch"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "has",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "n"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "yes"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "has",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "n"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "no"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "contains",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "keys",
+                                              "args": [
+                                                {
+                                                  "kind": "op",
+                                                  "name": "get",
+                                                  "args": [
+                                                    {
+                                                      "kind": "var",
+                                                      "name": "b"
+                                                    },
+                                                    {
+                                                      "kind": "literal",
+                                                      "value": "nodes"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "n"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "yes"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "contains",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "keys",
+                                              "args": [
+                                                {
+                                                  "kind": "op",
+                                                  "name": "get",
+                                                  "args": [
+                                                    {
+                                                      "kind": "var",
+                                                      "name": "b"
+                                                    },
+                                                    {
+                                                      "kind": "literal",
+                                                      "value": "nodes"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "n"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "no"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "all",
+                          "source": {
+                            "kind": "op",
+                            "name": "keys",
+                            "args": [
+                              {
+                                "kind": "op",
+                                "name": "get",
+                                "args": [
+                                  {
+                                    "kind": "var",
+                                    "name": "m"
+                                  },
+                                  {
+                                    "kind": "literal",
+                                    "value": "provides"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "name": "pn",
+                          "test": {
+                            "kind": "all",
+                            "source": {
+                              "kind": "op",
+                              "name": "keys",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "m"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "provides"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "var",
+                                          "name": "pn"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "operations"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "name": "on",
+                            "test": {
+                              "kind": "op",
+                              "name": "and",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "has",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "var",
+                                          "name": "m"
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "behaviors"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "var",
+                                      "name": "on"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "op",
+                                  "name": "eq",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "m"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "behaviors"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "var",
+                                              "name": "on"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "inputs"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "op",
+                                                  "name": "get",
+                                                  "args": [
+                                                    {
+                                                      "kind": "op",
+                                                      "name": "get",
+                                                      "args": [
+                                                        {
+                                                          "kind": "var",
+                                                          "name": "m"
+                                                        },
+                                                        {
+                                                          "kind": "literal",
+                                                          "value": "provides"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "var",
+                                                      "name": "pn"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "operations"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "var",
+                                              "name": "on"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "inputs"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "op",
+                                  "name": "eq",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "m"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "behaviors"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "var",
+                                              "name": "on"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "result"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "op",
+                                                  "name": "get",
+                                                  "args": [
+                                                    {
+                                                      "kind": "op",
+                                                      "name": "get",
+                                                      "args": [
+                                                        {
+                                                          "kind": "var",
+                                                          "name": "m"
+                                                        },
+                                                        {
+                                                          "kind": "literal",
+                                                          "value": "provides"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "var",
+                                                      "name": "pn"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "operations"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "var",
+                                              "name": "on"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "result"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "all",
+                    "source": {
+                      "kind": "op",
+                      "name": "get",
+                      "args": [
+                        {
+                          "kind": "op",
+                          "name": "get",
+                          "args": [
+                            {
+                              "kind": "var",
+                              "name": "input"
+                            },
+                            {
+                              "kind": "literal",
+                              "value": "system"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "literal",
+                          "value": "links"
+                        }
+                      ]
+                    },
+                    "name": "l",
+                    "test": {
+                      "kind": "op",
+                      "name": "and",
+                      "args": [
+                        {
+                          "kind": "op",
+                          "name": "has",
+                          "args": [
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "var",
+                                      "name": "input"
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "system"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "modules"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "l"
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "consumer"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "op",
+                          "name": "has",
+                          "args": [
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "var",
+                                      "name": "input"
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "system"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "modules"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "l"
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "provider"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "op",
+                          "name": "has",
+                          "args": [
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "input"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "system"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "modules"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "var",
+                                          "name": "l"
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "consumer"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "requires"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "l"
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "require"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "op",
+                          "name": "has",
+                          "args": [
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "input"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "system"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "modules"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "var",
+                                          "name": "l"
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "provider"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "provides"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "l"
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "provide"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "op",
+                          "name": "eq",
+                          "args": [
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "input"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "system"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "modules"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "l"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "consumer"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "requires"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "var",
+                                      "name": "l"
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "require"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "op",
+                                              "name": "get",
+                                              "args": [
+                                                {
+                                                  "kind": "var",
+                                                  "name": "input"
+                                                },
+                                                {
+                                                  "kind": "literal",
+                                                  "value": "system"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "modules"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "op",
+                                          "name": "get",
+                                          "args": [
+                                            {
+                                              "kind": "var",
+                                              "name": "l"
+                                            },
+                                            {
+                                              "kind": "literal",
+                                              "value": "provider"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "provides"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "var",
+                                      "name": "l"
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "provide"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "all",
+                    "source": {
+                      "kind": "op",
+                      "name": "keys",
+                      "args": [
+                        {
+                          "kind": "op",
+                          "name": "get",
+                          "args": [
+                            {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "input"
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "system"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "literal",
+                              "value": "modules"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "name": "mn",
+                    "test": {
+                      "kind": "all",
+                      "source": {
+                        "kind": "op",
+                        "name": "keys",
+                        "args": [
+                          {
+                            "kind": "op",
+                            "name": "get",
+                            "args": [
+                              {
+                                "kind": "op",
+                                "name": "get",
+                                "args": [
+                                  {
+                                    "kind": "op",
+                                    "name": "get",
+                                    "args": [
+                                      {
+                                        "kind": "op",
+                                        "name": "get",
+                                        "args": [
+                                          {
+                                            "kind": "var",
+                                            "name": "input"
+                                          },
+                                          {
+                                            "kind": "literal",
+                                            "value": "system"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "kind": "literal",
+                                        "value": "modules"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "kind": "var",
+                                    "name": "mn"
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "literal",
+                                "value": "requires"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "name": "rn",
+                      "test": {
+                        "kind": "op",
+                        "name": "eq",
+                        "args": [
+                          {
+                            "kind": "count",
+                            "source": {
+                              "kind": "op",
+                              "name": "get",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "get",
+                                  "args": [
+                                    {
+                                      "kind": "var",
+                                      "name": "input"
+                                    },
+                                    {
+                                      "kind": "literal",
+                                      "value": "system"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "links"
+                                }
+                              ]
+                            },
+                            "name": "edge",
+                            "test": {
+                              "kind": "op",
+                              "name": "and",
+                              "args": [
+                                {
+                                  "kind": "op",
+                                  "name": "eq",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "var",
+                                          "name": "edge"
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "consumer"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "var",
+                                      "name": "mn"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "op",
+                                  "name": "eq",
+                                  "args": [
+                                    {
+                                      "kind": "op",
+                                      "name": "get",
+                                      "args": [
+                                        {
+                                          "kind": "var",
+                                          "name": "edge"
+                                        },
+                                        {
+                                          "kind": "literal",
+                                          "value": "require"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "var",
+                                      "name": "rn"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "literal",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "links": []
+}
