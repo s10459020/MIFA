@@ -1,0 +1,371 @@
+{
+  "name": "MIFA",
+  "types": {
+    "Module": {
+      "visibility": "public",
+      "properties": {
+        "name": {
+          "type": "Text",
+          "visibility": "public"
+        },
+        "types": {
+          "type": "Map<Type>",
+          "visibility": "public"
+        },
+        "behaviors": {
+          "type": "Map<Behavior>",
+          "visibility": "public"
+        },
+        "constraints": {
+          "type": "Map<Constraint>",
+          "visibility": "public"
+        },
+        "operators": {
+          "type": "Map<Operator>",
+          "visibility": "public"
+        },
+        "relations": {
+          "type": "Map<Relation>",
+          "visibility": "public"
+        }
+      }
+    },
+    "Type": {
+      "visibility": "public",
+      "properties": {
+        "visibility": {
+          "type": "Text",
+          "enum": [
+            "public",
+            "private"
+          ],
+          "visibility": "public"
+        },
+        "properties": {
+          "type": "Map<Property>",
+          "visibility": "public"
+        },
+        "invariants": {
+          "type": "List<ConstraintRef>",
+          "optional": true,
+          "visibility": "public"
+        }
+      }
+    },
+    "Property": {
+      "visibility": "public",
+      "properties": {
+        "type": {
+          "type": "TypeRef",
+          "visibility": "public"
+        },
+        "visibility": {
+          "type": "Text",
+          "enum": [
+            "public",
+            "private"
+          ],
+          "visibility": "public"
+        },
+        "optional": {
+          "type": "Bool",
+          "optional": true,
+          "visibility": "public"
+        },
+        "enum": {
+          "type": "List<Text>",
+          "optional": true,
+          "visibility": "public"
+        }
+      }
+    },
+    "Behavior": {
+      "visibility": "public",
+      "properties": {
+        "visibility": {
+          "type": "Text",
+          "enum": [
+            "public",
+            "private"
+          ],
+          "visibility": "public"
+        },
+        "inputs": {
+          "type": "Map<Property>",
+          "visibility": "public"
+        },
+        "result": {
+          "type": "TypeRef",
+          "optional": true,
+          "visibility": "public"
+        },
+        "entry": {
+          "type": "Text",
+          "visibility": "public"
+        },
+        "nodes": {
+          "type": "Map<Node>",
+          "visibility": "public"
+        },
+        "requires": {
+          "type": "List<ConstraintRef>",
+          "optional": true,
+          "visibility": "public"
+        },
+        "ensures": {
+          "type": "List<ConstraintRef>",
+          "optional": true,
+          "visibility": "public"
+        }
+      }
+    },
+    "Constraint": {
+      "visibility": "public",
+      "properties": {
+        "visibility": {
+          "type": "Text",
+          "enum": [
+            "public",
+            "private"
+          ],
+          "visibility": "public"
+        },
+        "predicate": {
+          "type": "Expr",
+          "visibility": "public"
+        }
+      }
+    },
+    "Expr": {
+      "visibility": "public",
+      "properties": {
+        "kind": {
+          "type": "Text",
+          "enum": [
+            "literal",
+            "ref",
+            "get",
+            "call",
+            "list",
+            "related",
+            "incoming",
+            "all"
+          ],
+          "visibility": "public"
+        },
+        "value": {
+          "type": "Any",
+          "optional": true,
+          "visibility": "public"
+        },
+        "name": {
+          "type": "Text",
+          "optional": true,
+          "visibility": "public"
+        },
+        "args": {
+          "type": "List<Expr>",
+          "optional": true,
+          "visibility": "public"
+        },
+        "predicate": {
+          "type": "Expr",
+          "visibility": "public",
+          "optional": true
+        }
+      }
+    },
+    "Node": {
+      "visibility": "public",
+      "properties": {
+        "kind": {
+          "type": "Text",
+          "enum": [
+            "set",
+            "create",
+            "call",
+            "decision",
+            "return",
+            "link",
+            "unlink"
+          ],
+          "visibility": "public"
+        },
+        "next": {
+          "type": "Text",
+          "optional": true,
+          "visibility": "public"
+        },
+        "yes": {
+          "type": "Text",
+          "optional": true,
+          "visibility": "public"
+        },
+        "no": {
+          "type": "Text",
+          "optional": true,
+          "visibility": "public"
+        },
+        "value": {
+          "type": "Expr",
+          "optional": true,
+          "visibility": "public"
+        },
+        "target": {
+          "type": "Expr",
+          "optional": true,
+          "visibility": "public"
+        },
+        "type": {
+          "type": "TypeRef",
+          "optional": true,
+          "visibility": "public"
+        },
+        "fields": {
+          "type": "Map<Expr>",
+          "optional": true,
+          "visibility": "public"
+        },
+        "behavior": {
+          "type": "BehaviorRef",
+          "optional": true,
+          "visibility": "public"
+        },
+        "args": {
+          "type": "Map<Expr>",
+          "optional": true,
+          "visibility": "public"
+        },
+        "bind": {
+          "type": "Text",
+          "optional": true,
+          "visibility": "public"
+        },
+        "id": {
+          "type": "Expr",
+          "visibility": "public",
+          "optional": true
+        },
+        "relation": {
+          "type": "RelationRef",
+          "visibility": "public",
+          "optional": true
+        },
+        "source": {
+          "type": "Expr",
+          "visibility": "public",
+          "optional": true
+        }
+      }
+    },
+    "Operator": {
+      "visibility": "public",
+      "properties": {
+        "parameters": {
+          "type": "List<TypeRef>",
+          "visibility": "public"
+        },
+        "result": {
+          "type": "TypeRef",
+          "visibility": "public"
+        },
+        "variadic": {
+          "type": "Bool",
+          "visibility": "public",
+          "optional": true
+        }
+      }
+    },
+    "Relation": {
+      "visibility": "public",
+      "properties": {
+        "visibility": {
+          "type": "Text",
+          "visibility": "public",
+          "enum": [
+            "public",
+            "private"
+          ]
+        },
+        "source": {
+          "type": "TypeRef",
+          "visibility": "public"
+        },
+        "target": {
+          "type": "TypeRef",
+          "visibility": "public"
+        },
+        "source_min": {
+          "type": "Number",
+          "visibility": "public"
+        },
+        "source_max": {
+          "type": "Number",
+          "visibility": "public",
+          "optional": true
+        },
+        "target_min": {
+          "type": "Number",
+          "visibility": "public"
+        },
+        "target_max": {
+          "type": "Number",
+          "visibility": "public",
+          "optional": true
+        }
+      }
+    }
+  },
+  "behaviors": {},
+  "constraints": {},
+  "operators": {
+    "eq": {
+      "parameters": [
+        "Any",
+        "Any"
+      ],
+      "result": "Bool"
+    },
+    "gte": {
+      "parameters": [
+        "Number",
+        "Number"
+      ],
+      "result": "Bool"
+    },
+    "and": {
+      "parameters": [
+        "Bool"
+      ],
+      "result": "Bool",
+      "variadic": true
+    },
+    "or": {
+      "parameters": [
+        "Bool"
+      ],
+      "result": "Bool",
+      "variadic": true
+    },
+    "not": {
+      "parameters": [
+        "Bool"
+      ],
+      "result": "Bool"
+    },
+    "size": {
+      "parameters": [
+        "Any"
+      ],
+      "result": "Number"
+    },
+    "add": {
+      "parameters": [
+        "Number",
+        "Number"
+      ],
+      "result": "Number"
+    }
+  },
+  "relations": {}
+}
