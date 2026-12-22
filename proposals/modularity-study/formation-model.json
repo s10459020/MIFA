@@ -1,0 +1,159 @@
+{
+  "modules": {
+    "Stock": {
+      "state": {
+        "stock": "Int"
+      },
+      "contracts": {
+        "Inventory": {
+          "state": {
+            "stock": "Int"
+          },
+          "operations": {
+            "open": {
+              "inputs": {},
+              "result": "Int",
+              "pre": "True",
+              "post": "result == 0 and after_stock == before_stock"
+            },
+            "reserve": {
+              "inputs": {
+                "qty": "Int"
+              },
+              "result": "Int",
+              "pre": "arg_qty >= 1 and arg_qty <= before_stock",
+              "post": "result == arg_qty and after_stock == before_stock - arg_qty"
+            },
+            "close": {
+              "inputs": {},
+              "result": "Int",
+              "pre": "True",
+              "post": "result == 0 and after_stock == before_stock"
+            }
+          },
+          "protocol": {
+            "initial": "closed",
+            "transitions": [
+              {
+                "source": "closed",
+                "operation": "open",
+                "target": "open"
+              },
+              {
+                "source": "open",
+                "operation": "reserve",
+                "target": "open"
+              },
+              {
+                "source": "open",
+                "operation": "close",
+                "target": "closed"
+              }
+            ]
+          }
+        }
+      },
+      "provides": {
+        "inventory": {
+          "contract": "Stock::Inventory",
+          "view": {
+            "stock": "stock"
+          }
+        }
+      },
+      "behaviors": {
+        "inventory.open": {
+          "steps": [
+            {
+              "kind": "return",
+              "value": "0"
+            }
+          ]
+        },
+        "inventory.reserve": {
+          "steps": [
+            {
+              "kind": "set",
+              "target": "stock",
+              "value": "local_stock - arg_qty"
+            },
+            {
+              "kind": "return",
+              "value": "arg_qty"
+            }
+          ]
+        },
+        "inventory.close": {
+          "steps": [
+            {
+              "kind": "return",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    "Order": {
+      "contracts": {
+        "OrderAPI": {
+          "operations": {
+            "buy": {
+              "inputs": {
+                "qty": "Int"
+              },
+              "result": "Int",
+              "pre": "arg_qty >= 1",
+              "post": "result == arg_qty"
+            }
+          }
+        }
+      },
+      "provides": {
+        "order": {
+          "contract": "Order::OrderAPI"
+        }
+      },
+      "requires": {
+        "inventory": "Stock::Inventory"
+      },
+      "behaviors": {
+        "order.buy": {
+          "steps": [
+            {
+              "kind": "call",
+              "target": "inventory.open",
+              "args": {},
+              "bind": "opened"
+            },
+            {
+              "kind": "call",
+              "target": "inventory.reserve",
+              "args": {
+                "qty": "arg_qty"
+              },
+              "bind": "reserved"
+            },
+            {
+              "kind": "call",
+              "target": "inventory.close",
+              "args": {},
+              "bind": "closed"
+            },
+            {
+              "kind": "return",
+              "value": "var_reserved"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "bindings": [
+    {
+      "consumer": "Order",
+      "requires": "inventory",
+      "provider": "Stock",
+      "provides": "inventory"
+    }
+  ]
+}
