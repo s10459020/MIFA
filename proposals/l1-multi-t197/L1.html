@@ -1,0 +1,1657 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L1</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#1e293b;font:16px/1.6 system-ui,"Noto Sans CJK TC",sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}section,header{background:white;border-radius:14px;padding:22px;margin:14px 0}
+h1,h2,h3{line-height:1.3}nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#2563eb}svg{max-width:100%;height:auto;display:block;margin:14px auto}
+details{border:1px solid #cbd5e1;border-radius:8px;margin:10px 0;padding:10px}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;padding:12px}table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #e2e8f0;padding:6px}
+</style><main><header><h1>L1</h1><nav><a href="#component0">Meta</a></nav></header><section><h2>模組形成</h2><svg width="90pt" height="72pt"
+ viewBox="0.00 0.00 90.00 72.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 54)">
+<title>G</title>
+<!-- L1 -->
+<g id="node1" class="node">
+<title>L1</title>
+<path fill="#e2e8f0" stroke="#475569" d="M42,-36C42,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 42,0 42,0 48,0 54,-6 54,-12 54,-12 54,-24 54,-24 54,-30 48,-36 42,-36"/>
+<text text-anchor="middle" x="27" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">L1</text>
+</g>
+</g>
+</svg>
+</section><section id="component0"><h2>Meta</h2><h3>型別結構</h3><details open><summary>Meta.System</summary><svg width="201pt" height="154pt"
+ viewBox="0.00 0.00 201.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.System -->
+<g id="node1" class="node">
+<title>Meta.System</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-95 1.5,-117 164.5,-117 164.5,-95 1.5,-95"/>
+<text text-anchor="start" x="47.5" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.System</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">modules : Map&lt;Meta.Module&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 165,-118 165,-72 0,-72"/>
+</g>
+<!-- Meta.Module -->
+<g id="node2" class="node">
+<title>Meta.Module</title>
+<path fill="none" stroke="#94a3b8" d="M112,-36C112,-36 53,-36 53,-36 47,-36 41,-30 41,-24 41,-24 41,-12 41,-12 41,-6 47,0 53,0 53,0 112,0 112,0 118,0 124,-6 124,-12 124,-12 124,-24 124,-24 124,-30 118,-36 112,-36"/>
+<text text-anchor="middle" x="82.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Module</text>
+</g>
+<!-- Meta.System&#45;&gt;Meta.Module -->
+<g id="edge1" class="edge">
+<title>Meta.System&#45;&gt;Meta.Module</title>
+<path fill="none" stroke="#64748b" d="M82.5,-71.9C82.5,-63.88 82.5,-54.72 82.5,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="82.5,-36.18 87,-46.18 82.5,-41.18 82.5,-46.18 82.5,-46.18 82.5,-46.18 82.5,-41.18 78,-46.18 82.5,-36.18 82.5,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Module</summary><svg width="244pt" height="176pt"
+ viewBox="0.00 0.00 244.00 176.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 158)">
+<title>G</title>
+<!-- Meta.Module -->
+<g id="node1" class="node">
+<title>Meta.Module</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-117 1,-139 207,-139 207,-117 1,-117"/>
+<text text-anchor="start" x="68" y="-126.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Module</text>
+<text text-anchor="start" x="6" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">extends : List&lt;Text&gt;</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">components : Map&lt;Meta.Component&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-140 208,-140 208,-72 0,-72"/>
+</g>
+<!-- Meta.Component -->
+<g id="node2" class="node">
+<title>Meta.Component</title>
+<path fill="none" stroke="#94a3b8" d="M145,-36C145,-36 63,-36 63,-36 57,-36 51,-30 51,-24 51,-24 51,-12 51,-12 51,-6 57,0 63,0 63,0 145,0 145,0 151,0 157,-6 157,-12 157,-12 157,-24 157,-24 157,-30 151,-36 145,-36"/>
+<text text-anchor="middle" x="104" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Component</text>
+</g>
+<!-- Meta.Module&#45;&gt;Meta.Component -->
+<g id="edge1" class="edge">
+<title>Meta.Module&#45;&gt;Meta.Component</title>
+<path fill="none" stroke="#64748b" d="M104,-72C104,-63.56 104,-54.59 104,-46.47"/>
+<polygon fill="#64748b" stroke="#64748b" points="104,-36.4 108.5,-46.4 104,-41.4 104,-46.4 104,-46.4 104,-46.4 104,-41.4 99.5,-46.4 104,-36.4 104,-36.4"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Component</summary><svg width="264pt" height="176pt"
+ viewBox="0.00 0.00 263.50 176.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 158)">
+<title>G</title>
+<!-- Meta.Component -->
+<g id="node1" class="node">
+<title>Meta.Component</title>
+<polygon fill="#dbeafe" stroke="transparent" points="15,-117 15,-139 197,-139 197,-117 15,-117"/>
+<text text-anchor="start" x="59" y="-126.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Component</text>
+<text text-anchor="start" x="20" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">types : Map&lt;Meta.TypeDefinition&gt;</text>
+<text text-anchor="start" x="20" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">functions : Map&lt;Meta.Function&gt;</text>
+<polygon fill="none" stroke="#475569" points="14,-72 14,-140 198,-140 198,-72 14,-72"/>
+</g>
+<!-- Meta.Function -->
+<g id="node2" class="node">
+<title>Meta.Function</title>
+<path fill="none" stroke="#94a3b8" d="M78,-36C78,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 78,0 78,0 84,0 90,-6 90,-12 90,-12 90,-24 90,-24 90,-30 84,-36 78,-36"/>
+<text text-anchor="middle" x="45" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Function</text>
+</g>
+<!-- Meta.Component&#45;&gt;Meta.Function -->
+<g id="edge1" class="edge">
+<title>Meta.Component&#45;&gt;Meta.Function</title>
+<path fill="none" stroke="#64748b" d="M82.59,-72C76.14,-62.9 69.24,-53.18 63.14,-44.57"/>
+<polygon fill="#64748b" stroke="#64748b" points="57.34,-36.4 66.8,-41.96 60.24,-40.48 63.13,-44.56 63.13,-44.56 63.13,-44.56 60.24,-40.48 59.46,-47.16 57.34,-36.4 57.34,-36.4"/>
+</g>
+<!-- Meta.TypeDefinition -->
+<g id="node3" class="node">
+<title>Meta.TypeDefinition</title>
+<path fill="none" stroke="#94a3b8" d="M215.5,-36C215.5,-36 120.5,-36 120.5,-36 114.5,-36 108.5,-30 108.5,-24 108.5,-24 108.5,-12 108.5,-12 108.5,-6 114.5,0 120.5,0 120.5,0 215.5,0 215.5,0 221.5,0 227.5,-6 227.5,-12 227.5,-12 227.5,-24 227.5,-24 227.5,-30 221.5,-36 215.5,-36"/>
+<text text-anchor="middle" x="168" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.TypeDefinition</text>
+</g>
+<!-- Meta.Component&#45;&gt;Meta.TypeDefinition -->
+<g id="edge2" class="edge">
+<title>Meta.Component&#45;&gt;Meta.TypeDefinition</title>
+<path fill="none" stroke="#64748b" d="M129.79,-72C136.35,-62.9 143.36,-53.18 149.57,-44.57"/>
+<polygon fill="#64748b" stroke="#64748b" points="155.45,-36.4 153.26,-47.15 152.53,-40.46 149.61,-44.52 149.61,-44.52 149.61,-44.52 152.53,-40.46 145.96,-41.88 155.45,-36.4 155.45,-36.4"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Function</summary><svg width="252pt" height="264pt"
+ viewBox="0.00 0.00 252.00 264.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 246)">
+<title>G</title>
+<!-- Meta.Function -->
+<g id="node1" class="node">
+<title>Meta.Function</title>
+<polygon fill="#dbeafe" stroke="transparent" points="21,-205 21,-227 196,-227 196,-205 21,-205"/>
+<text text-anchor="start" x="69.5" y="-214.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Function</text>
+<text text-anchor="start" x="26" y="-191.2" font-family="Noto Sans CJK TC" font-size="11.00">inputs : Map&lt;Text&gt;</text>
+<text text-anchor="start" x="26" y="-169.2" font-family="Noto Sans CJK TC" font-size="11.00">result : Text</text>
+<text text-anchor="start" x="26" y="-147.2" font-family="Noto Sans CJK TC" font-size="11.00">requires : List&lt;Meta.Expression&gt;</text>
+<text text-anchor="start" x="26" y="-125.2" font-family="Noto Sans CJK TC" font-size="11.00">ensures : List&lt;Meta.Expression&gt;</text>
+<text text-anchor="start" x="26" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">body : List&lt;Meta.Statement&gt;</text>
+<text text-anchor="start" x="26" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">redefines : List&lt;Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="19.5,-72 19.5,-228 196.5,-228 196.5,-72 19.5,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M88,-36C88,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 88,0 88,0 94,0 100,-6 100,-12 100,-12 100,-24 100,-24 100,-30 94,-36 88,-36"/>
+<text text-anchor="middle" x="50" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Function&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Function&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M73.59,-71.88C69.41,-62.5 65.38,-53.47 61.87,-45.6"/>
+<polygon fill="#64748b" stroke="#64748b" points="57.73,-36.33 65.92,-43.63 59.77,-40.9 61.81,-45.46 61.81,-45.46 61.81,-45.46 59.77,-40.9 57.7,-47.3 57.73,-36.33 57.73,-36.33"/>
+</g>
+<!-- Meta.Statement -->
+<g id="node3" class="node">
+<title>Meta.Statement</title>
+<path fill="none" stroke="#94a3b8" d="M204,-36C204,-36 130,-36 130,-36 124,-36 118,-30 118,-24 118,-24 118,-12 118,-12 118,-6 124,0 130,0 130,0 204,0 204,0 210,0 216,-6 216,-12 216,-12 216,-24 216,-24 216,-30 210,-36 204,-36"/>
+<text text-anchor="middle" x="167" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Statement</text>
+</g>
+<!-- Meta.Function&#45;&gt;Meta.Statement -->
+<g id="edge2" class="edge">
+<title>Meta.Function&#45;&gt;Meta.Statement</title>
+<path fill="none" stroke="#64748b" d="M143,-71.88C147.26,-62.5 151.36,-53.47 154.93,-45.6"/>
+<polygon fill="#64748b" stroke="#64748b" points="159.13,-36.33 159.1,-47.3 157.07,-40.88 155,-45.44 155,-45.44 155,-45.44 157.07,-40.88 150.9,-43.58 159.13,-36.33 159.13,-36.33"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.TypeKind</summary><svg width="134pt" height="148pt"
+ viewBox="0.00 0.00 134.00 148.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130)">
+<title>G</title>
+<!-- Meta.TypeKind -->
+<g id="node1" class="node">
+<title>Meta.TypeKind</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-89 1,-111 97,-111 97,-89 1,-89"/>
+<text text-anchor="start" x="9" y="-98.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.TypeKind</text>
+<text text-anchor="start" x="6" y="-75.2" font-family="Noto Sans CJK TC" font-size="11.00">enum</text>
+<text text-anchor="start" x="6" y="-53.2" font-family="Noto Sans CJK TC" font-size="11.00">enum_extension</text>
+<text text-anchor="start" x="6" y="-31.2" font-family="Noto Sans CJK TC" font-size="11.00">record</text>
+<text text-anchor="start" x="6" y="-9.2" font-family="Noto Sans CJK TC" font-size="11.00">union</text>
+<polygon fill="none" stroke="#475569" points="0,0 0,-112 98,-112 98,0 0,0"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.TypeDefinition</summary><svg width="520pt" height="220pt"
+ viewBox="0.00 0.00 520.00 220.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 202)">
+<title>G</title>
+<!-- Meta.TypeDefinition -->
+<g id="node1" class="node">
+<title>Meta.TypeDefinition</title>
+<polygon fill="#dbeafe" stroke="transparent" points="193.5,-161 193.5,-183 312.5,-183 312.5,-161 193.5,-161"/>
+<text text-anchor="start" x="199" y="-170.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.TypeDefinition</text>
+<text text-anchor="start" x="198.5" y="-147.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.RecordType</text>
+<text text-anchor="start" x="198.5" y="-125.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.EnumType</text>
+<text text-anchor="start" x="198.5" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.EnumExtension</text>
+<text text-anchor="start" x="198.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.UnionType</text>
+<polygon fill="none" stroke="#475569" points="192,-72 192,-184 313,-184 313,-72 192,-72"/>
+</g>
+<!-- Meta.EnumExtension -->
+<g id="node2" class="node">
+<title>Meta.EnumExtension</title>
+<path fill="none" stroke="#94a3b8" d="M113,-36C113,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 113,0 113,0 119,0 125,-6 125,-12 125,-12 125,-24 125,-24 125,-30 119,-36 113,-36"/>
+<text text-anchor="middle" x="62.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.EnumExtension</text>
+</g>
+<!-- Meta.TypeDefinition&#45;&gt;Meta.EnumExtension -->
+<g id="edge1" class="edge">
+<title>Meta.TypeDefinition&#45;&gt;Meta.EnumExtension</title>
+<path fill="none" stroke="#64748b" d="M191.86,-92.53C162.23,-75.69 127.45,-55.92 101.41,-41.12"/>
+<polygon fill="#64748b" stroke="#64748b" points="92.59,-36.11 103.51,-37.14 96.94,-38.58 101.29,-41.05 101.29,-41.05 101.29,-41.05 96.94,-38.58 99.06,-44.96 92.59,-36.11 92.59,-36.11"/>
+</g>
+<!-- Meta.EnumType -->
+<g id="node3" class="node">
+<title>Meta.EnumType</title>
+<path fill="none" stroke="#94a3b8" d="M230,-36C230,-36 155,-36 155,-36 149,-36 143,-30 143,-24 143,-24 143,-12 143,-12 143,-6 149,0 155,0 155,0 230,0 230,0 236,0 242,-6 242,-12 242,-12 242,-24 242,-24 242,-30 236,-36 230,-36"/>
+<text text-anchor="middle" x="192.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.EnumType</text>
+</g>
+<!-- Meta.TypeDefinition&#45;&gt;Meta.EnumType -->
+<g id="edge2" class="edge">
+<title>Meta.TypeDefinition&#45;&gt;Meta.EnumType</title>
+<path fill="none" stroke="#64748b" d="M221.8,-71.73C216.66,-62.48 211.55,-53.28 207.07,-45.22"/>
+<polygon fill="#64748b" stroke="#64748b" points="202.13,-36.34 210.92,-42.89 204.56,-40.71 206.99,-45.08 206.99,-45.08 206.99,-45.08 204.56,-40.71 203.05,-47.26 202.13,-36.34 202.13,-36.34"/>
+</g>
+<!-- Meta.RecordType -->
+<g id="node4" class="node">
+<title>Meta.RecordType</title>
+<path fill="none" stroke="#94a3b8" d="M353,-36C353,-36 272,-36 272,-36 266,-36 260,-30 260,-24 260,-24 260,-12 260,-12 260,-6 266,0 272,0 272,0 353,0 353,0 359,0 365,-6 365,-12 365,-12 365,-24 365,-24 365,-30 359,-36 353,-36"/>
+<text text-anchor="middle" x="312.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.RecordType</text>
+</g>
+<!-- Meta.TypeDefinition&#45;&gt;Meta.RecordType -->
+<g id="edge3" class="edge">
+<title>Meta.TypeDefinition&#45;&gt;Meta.RecordType</title>
+<path fill="none" stroke="#64748b" d="M283.2,-71.73C288.34,-62.48 293.45,-53.28 297.93,-45.22"/>
+<polygon fill="#64748b" stroke="#64748b" points="302.87,-36.34 301.95,-47.26 300.44,-40.71 298.01,-45.08 298.01,-45.08 298.01,-45.08 300.44,-40.71 294.08,-42.89 302.87,-36.34 302.87,-36.34"/>
+</g>
+<!-- Meta.UnionType -->
+<g id="node5" class="node">
+<title>Meta.UnionType</title>
+<path fill="none" stroke="#94a3b8" d="M472,-36C472,-36 395,-36 395,-36 389,-36 383,-30 383,-24 383,-24 383,-12 383,-12 383,-6 389,0 395,0 395,0 472,0 472,0 478,0 484,-6 484,-12 484,-12 484,-24 484,-24 484,-30 478,-36 472,-36"/>
+<text text-anchor="middle" x="433.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.UnionType</text>
+</g>
+<!-- Meta.TypeDefinition&#45;&gt;Meta.UnionType -->
+<g id="edge4" class="edge">
+<title>Meta.TypeDefinition&#45;&gt;Meta.UnionType</title>
+<path fill="none" stroke="#64748b" d="M313.02,-90.89C340.54,-74.47 372.23,-55.56 396.2,-41.25"/>
+<polygon fill="#64748b" stroke="#64748b" points="404.99,-36.01 398.7,-45 400.69,-38.58 396.4,-41.14 396.4,-41.14 396.4,-41.14 400.69,-38.58 394.09,-37.27 404.99,-36.01 404.99,-36.01"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.RecordType</summary><svg width="153pt" height="176pt"
+ viewBox="0.00 0.00 153.00 176.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 158)">
+<title>G</title>
+<!-- Meta.RecordType -->
+<g id="node1" class="node">
+<title>Meta.RecordType</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-117 1.5,-139 116.5,-139 116.5,-117 1.5,-117"/>
+<text text-anchor="start" x="11.5" y="-126.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.RecordType</text>
+<text text-anchor="start" x="6.5" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">kind : Meta.TypeKind</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">fields : Map&lt;Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-140 117,-140 117,-72 0,-72"/>
+</g>
+<!-- Meta.TypeKind -->
+<g id="node2" class="node">
+<title>Meta.TypeKind</title>
+<path fill="none" stroke="#94a3b8" d="M92,-36C92,-36 25,-36 25,-36 19,-36 13,-30 13,-24 13,-24 13,-12 13,-12 13,-6 19,0 25,0 25,0 92,0 92,0 98,0 104,-6 104,-12 104,-12 104,-24 104,-24 104,-30 98,-36 92,-36"/>
+<text text-anchor="middle" x="58.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.TypeKind</text>
+</g>
+<!-- Meta.RecordType&#45;&gt;Meta.TypeKind -->
+<g id="edge1" class="edge">
+<title>Meta.RecordType&#45;&gt;Meta.TypeKind</title>
+<path fill="none" stroke="#64748b" d="M58.5,-72C58.5,-63.56 58.5,-54.59 58.5,-46.47"/>
+<polygon fill="#64748b" stroke="#64748b" points="58.5,-36.4 63,-46.4 58.5,-41.4 58.5,-46.4 58.5,-46.4 58.5,-46.4 58.5,-41.4 54,-46.4 58.5,-36.4 58.5,-36.4"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.EnumType</summary><svg width="153pt" height="198pt"
+ viewBox="0.00 0.00 153.00 198.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 180)">
+<title>G</title>
+<!-- Meta.EnumType -->
+<g id="node1" class="node">
+<title>Meta.EnumType</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-139 1.5,-161 116.5,-161 116.5,-139 1.5,-139"/>
+<text text-anchor="start" x="15" y="-148.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.EnumType</text>
+<text text-anchor="start" x="6.5" y="-125.2" font-family="Noto Sans CJK TC" font-size="11.00">kind : Meta.TypeKind</text>
+<text text-anchor="start" x="6.5" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">values : List&lt;Text&gt;</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">open : Bool</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-162 117,-162 117,-72 0,-72"/>
+</g>
+<!-- Meta.TypeKind -->
+<g id="node2" class="node">
+<title>Meta.TypeKind</title>
+<path fill="none" stroke="#94a3b8" d="M92,-36C92,-36 25,-36 25,-36 19,-36 13,-30 13,-24 13,-24 13,-12 13,-12 13,-6 19,0 25,0 25,0 92,0 92,0 98,0 104,-6 104,-12 104,-12 104,-24 104,-24 104,-30 98,-36 92,-36"/>
+<text text-anchor="middle" x="58.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.TypeKind</text>
+</g>
+<!-- Meta.EnumType&#45;&gt;Meta.TypeKind -->
+<g id="edge1" class="edge">
+<title>Meta.EnumType&#45;&gt;Meta.TypeKind</title>
+<path fill="none" stroke="#64748b" d="M58.5,-71.76C58.5,-63.1 58.5,-54.26 58.5,-46.36"/>
+<polygon fill="#64748b" stroke="#64748b" points="58.5,-36.26 63,-46.26 58.5,-41.26 58.5,-46.26 58.5,-46.26 58.5,-46.26 58.5,-41.26 54,-46.26 58.5,-36.26 58.5,-36.26"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.EnumExtension</summary><svg width="162pt" height="176pt"
+ viewBox="0.00 0.00 162.00 176.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 158)">
+<title>G</title>
+<!-- Meta.EnumExtension -->
+<g id="node1" class="node">
+<title>Meta.EnumExtension</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-117 1,-139 125,-139 125,-117 1,-117"/>
+<text text-anchor="start" x="6" y="-126.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.EnumExtension</text>
+<text text-anchor="start" x="6" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">kind : Meta.TypeKind</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">values : List&lt;Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-140 126,-140 126,-72 0,-72"/>
+</g>
+<!-- Meta.TypeKind -->
+<g id="node2" class="node">
+<title>Meta.TypeKind</title>
+<path fill="none" stroke="#94a3b8" d="M96.5,-36C96.5,-36 29.5,-36 29.5,-36 23.5,-36 17.5,-30 17.5,-24 17.5,-24 17.5,-12 17.5,-12 17.5,-6 23.5,0 29.5,0 29.5,0 96.5,0 96.5,0 102.5,0 108.5,-6 108.5,-12 108.5,-12 108.5,-24 108.5,-24 108.5,-30 102.5,-36 96.5,-36"/>
+<text text-anchor="middle" x="63" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.TypeKind</text>
+</g>
+<!-- Meta.EnumExtension&#45;&gt;Meta.TypeKind -->
+<g id="edge1" class="edge">
+<title>Meta.EnumExtension&#45;&gt;Meta.TypeKind</title>
+<path fill="none" stroke="#64748b" d="M63,-72C63,-63.56 63,-54.59 63,-46.47"/>
+<polygon fill="#64748b" stroke="#64748b" points="63,-36.4 67.5,-46.4 63,-41.4 63,-46.4 63,-46.4 63,-46.4 63,-41.4 58.5,-46.4 63,-36.4 63,-36.4"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.UnionType</summary><svg width="153pt" height="176pt"
+ viewBox="0.00 0.00 153.00 176.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 158)">
+<title>G</title>
+<!-- Meta.UnionType -->
+<g id="node1" class="node">
+<title>Meta.UnionType</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-117 1.5,-139 116.5,-139 116.5,-117 1.5,-117"/>
+<text text-anchor="start" x="15" y="-126.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.UnionType</text>
+<text text-anchor="start" x="6.5" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">kind : Meta.TypeKind</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">variants : List&lt;Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-140 117,-140 117,-72 0,-72"/>
+</g>
+<!-- Meta.TypeKind -->
+<g id="node2" class="node">
+<title>Meta.TypeKind</title>
+<path fill="none" stroke="#94a3b8" d="M92,-36C92,-36 25,-36 25,-36 19,-36 13,-30 13,-24 13,-24 13,-12 13,-12 13,-6 19,0 25,0 25,0 92,0 92,0 98,0 104,-6 104,-12 104,-12 104,-24 104,-24 104,-30 98,-36 92,-36"/>
+<text text-anchor="middle" x="58.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.TypeKind</text>
+</g>
+<!-- Meta.UnionType&#45;&gt;Meta.TypeKind -->
+<g id="edge1" class="edge">
+<title>Meta.UnionType&#45;&gt;Meta.TypeKind</title>
+<path fill="none" stroke="#64748b" d="M58.5,-72C58.5,-63.56 58.5,-54.59 58.5,-46.47"/>
+<polygon fill="#64748b" stroke="#64748b" points="58.5,-36.4 63,-46.4 58.5,-41.4 58.5,-46.4 58.5,-46.4 58.5,-46.4 58.5,-41.4 54,-46.4 58.5,-36.4 58.5,-36.4"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Expression</summary><svg width="1087pt" height="374pt"
+ viewBox="0.00 0.00 1086.50 374.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 356)">
+<title>G</title>
+<!-- Meta.Expression -->
+<g id="node1" class="node">
+<title>Meta.Expression</title>
+<polygon fill="#dbeafe" stroke="transparent" points="431,-315 431,-337 533,-337 533,-315 431,-315"/>
+<text text-anchor="start" x="438" y="-324.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Expression</text>
+<text text-anchor="start" x="436" y="-301.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Literal</text>
+<text text-anchor="start" x="436" y="-279.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Variable</text>
+<text text-anchor="start" x="436" y="-257.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.EnumValue</text>
+<text text-anchor="start" x="436" y="-235.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.RecordValue</text>
+<text text-anchor="start" x="436" y="-213.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Field</text>
+<text text-anchor="start" x="436" y="-191.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Call</text>
+<text text-anchor="start" x="436" y="-169.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Operator</text>
+<text text-anchor="start" x="436" y="-147.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Every</text>
+<text text-anchor="start" x="436" y="-125.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Is</text>
+<text text-anchor="start" x="436" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.As</text>
+<text text-anchor="start" x="436" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.ListValue</text>
+<polygon fill="none" stroke="#475569" points="430,-72 430,-338 534,-338 534,-72 430,-72"/>
+</g>
+<!-- Meta.As -->
+<g id="node2" class="node">
+<title>Meta.As</title>
+<path fill="none" stroke="#94a3b8" d="M44,-36C44,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 44,0 44,0 50,0 56,-6 56,-12 56,-12 56,-24 56,-24 56,-30 50,-36 44,-36"/>
+<text text-anchor="middle" x="28" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.As</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.As -->
+<g id="edge1" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.As</title>
+<path fill="none" stroke="#64748b" d="M429.99,-183.97C352.54,-153.93 202.22,-94.86 65.61,-36.18"/>
+<polygon fill="#64748b" stroke="#64748b" points="56.22,-32.13 67.18,-31.95 60.81,-34.11 65.4,-36.09 65.4,-36.09 65.4,-36.09 60.81,-34.11 63.63,-40.22 56.22,-32.13 56.22,-32.13"/>
+</g>
+<!-- Meta.Call -->
+<g id="node3" class="node">
+<title>Meta.Call</title>
+<path fill="none" stroke="#94a3b8" d="M125.5,-36C125.5,-36 86.5,-36 86.5,-36 80.5,-36 74.5,-30 74.5,-24 74.5,-24 74.5,-12 74.5,-12 74.5,-6 80.5,0 86.5,0 86.5,0 125.5,0 125.5,0 131.5,0 137.5,-6 137.5,-12 137.5,-12 137.5,-24 137.5,-24 137.5,-30 131.5,-36 125.5,-36"/>
+<text text-anchor="middle" x="106" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Call</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.Call -->
+<g id="edge2" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.Call</title>
+<path fill="none" stroke="#64748b" d="M429.72,-178.28C354.17,-141.11 216.02,-73.13 147.21,-39.28"/>
+<polygon fill="#64748b" stroke="#64748b" points="137.98,-34.73 148.94,-35.11 142.46,-36.94 146.95,-39.15 146.95,-39.15 146.95,-39.15 142.46,-36.94 144.96,-43.19 137.98,-34.73 137.98,-34.73"/>
+</g>
+<!-- Meta.EnumValue -->
+<g id="node4" class="node">
+<title>Meta.EnumValue</title>
+<path fill="none" stroke="#94a3b8" d="M246,-36C246,-36 168,-36 168,-36 162,-36 156,-30 156,-24 156,-24 156,-12 156,-12 156,-6 162,0 168,0 168,0 246,0 246,0 252,0 258,-6 258,-12 258,-12 258,-24 258,-24 258,-30 252,-36 246,-36"/>
+<text text-anchor="middle" x="207" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.EnumValue</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.EnumValue -->
+<g id="edge3" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.EnumValue</title>
+<path fill="none" stroke="#64748b" d="M429.95,-168.99C374.39,-131.61 288,-73.49 240.73,-41.69"/>
+<polygon fill="#64748b" stroke="#64748b" points="232.37,-36.07 243.18,-37.92 236.52,-38.86 240.67,-41.65 240.67,-41.65 240.67,-41.65 236.52,-38.86 238.16,-45.38 232.37,-36.07 232.37,-36.07"/>
+</g>
+<!-- Meta.Every -->
+<g id="node5" class="node">
+<title>Meta.Every</title>
+<path fill="none" stroke="#94a3b8" d="M337.5,-36C337.5,-36 288.5,-36 288.5,-36 282.5,-36 276.5,-30 276.5,-24 276.5,-24 276.5,-12 276.5,-12 276.5,-6 282.5,0 288.5,0 288.5,0 337.5,0 337.5,0 343.5,0 349.5,-6 349.5,-12 349.5,-12 349.5,-24 349.5,-24 349.5,-30 343.5,-36 337.5,-36"/>
+<text text-anchor="middle" x="313" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Every</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.Every -->
+<g id="edge4" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.Every</title>
+<path fill="none" stroke="#64748b" d="M429.92,-146.98C398.27,-112.35 359.49,-69.89 335.51,-43.64"/>
+<polygon fill="#64748b" stroke="#64748b" points="328.56,-36.04 338.63,-40.38 331.94,-39.73 335.31,-43.42 335.31,-43.42 335.31,-43.42 331.94,-39.73 331.99,-46.45 328.56,-36.04 328.56,-36.04"/>
+</g>
+<!-- Meta.Field -->
+<g id="node6" class="node">
+<title>Meta.Field</title>
+<path fill="none" stroke="#94a3b8" d="M424.5,-36C424.5,-36 379.5,-36 379.5,-36 373.5,-36 367.5,-30 367.5,-24 367.5,-24 367.5,-12 367.5,-12 367.5,-6 373.5,0 379.5,0 379.5,0 424.5,0 424.5,0 430.5,0 436.5,-6 436.5,-12 436.5,-12 436.5,-24 436.5,-24 436.5,-30 430.5,-36 424.5,-36"/>
+<text text-anchor="middle" x="402" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Field</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.Field -->
+<g id="edge5" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.Field</title>
+<path fill="none" stroke="#64748b" d="M429.98,-83.7C423.87,-69.58 418.18,-56.42 413.54,-45.69"/>
+<polygon fill="#64748b" stroke="#64748b" points="409.44,-36.21 417.54,-43.6 411.43,-40.8 413.41,-45.39 413.41,-45.39 413.41,-45.39 411.43,-40.8 409.28,-47.18 409.44,-36.21 409.44,-36.21"/>
+</g>
+<!-- Meta.Is -->
+<g id="node7" class="node">
+<title>Meta.Is</title>
+<path fill="none" stroke="#94a3b8" d="M497,-36C497,-36 467,-36 467,-36 461,-36 455,-30 455,-24 455,-24 455,-12 455,-12 455,-6 461,0 467,0 467,0 497,0 497,0 503,0 509,-6 509,-12 509,-12 509,-24 509,-24 509,-30 503,-36 497,-36"/>
+<text text-anchor="middle" x="482" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Is</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.Is -->
+<g id="edge6" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.Is</title>
+<path fill="none" stroke="#64748b" d="M482,-71.52C482,-62.44 482,-54 482,-46.66"/>
+<polygon fill="#64748b" stroke="#64748b" points="482,-36.41 486.5,-46.41 482,-41.41 482,-46.41 482,-46.41 482,-46.41 482,-41.41 477.5,-46.41 482,-36.41 482,-36.41"/>
+</g>
+<!-- Meta.ListValue -->
+<g id="node8" class="node">
+<title>Meta.ListValue</title>
+<path fill="none" stroke="#94a3b8" d="M606.5,-36C606.5,-36 539.5,-36 539.5,-36 533.5,-36 527.5,-30 527.5,-24 527.5,-24 527.5,-12 527.5,-12 527.5,-6 533.5,0 539.5,0 539.5,0 606.5,0 606.5,0 612.5,0 618.5,-6 618.5,-12 618.5,-12 618.5,-24 618.5,-24 618.5,-30 612.5,-36 606.5,-36"/>
+<text text-anchor="middle" x="573" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.ListValue</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.ListValue -->
+<g id="edge7" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.ListValue</title>
+<path fill="none" stroke="#64748b" d="M534.01,-98.26C543.72,-78.53 553.02,-59.62 560.1,-45.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="564.63,-36.03 564.25,-46.98 562.42,-40.51 560.21,-45 560.21,-45 560.21,-45 562.42,-40.51 556.17,-43.01 564.63,-36.03 564.63,-36.03"/>
+</g>
+<!-- Meta.Literal -->
+<g id="node9" class="node">
+<title>Meta.Literal</title>
+<path fill="none" stroke="#94a3b8" d="M701,-36C701,-36 649,-36 649,-36 643,-36 637,-30 637,-24 637,-24 637,-12 637,-12 637,-6 643,0 649,0 649,0 701,0 701,0 707,0 713,-6 713,-12 713,-12 713,-24 713,-24 713,-30 707,-36 701,-36"/>
+<text text-anchor="middle" x="675" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Literal</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.Literal -->
+<g id="edge8" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.Literal</title>
+<path fill="none" stroke="#64748b" d="M534.23,-153.94C571.74,-117.98 620.63,-71.11 649.82,-43.13"/>
+<polygon fill="#64748b" stroke="#64748b" points="657.16,-36.11 653.05,-46.27 653.55,-39.56 649.94,-43.02 649.94,-43.02 649.94,-43.02 653.55,-39.56 646.82,-39.78 657.16,-36.11 657.16,-36.11"/>
+</g>
+<!-- Meta.Operator -->
+<g id="node10" class="node">
+<title>Meta.Operator</title>
+<path fill="none" stroke="#94a3b8" d="M809,-36C809,-36 743,-36 743,-36 737,-36 731,-30 731,-24 731,-24 731,-12 731,-12 731,-6 737,0 743,0 743,0 809,0 809,0 815,0 821,-6 821,-12 821,-12 821,-24 821,-24 821,-30 815,-36 809,-36"/>
+<text text-anchor="middle" x="776" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Operator</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.Operator -->
+<g id="edge9" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.Operator</title>
+<path fill="none" stroke="#64748b" d="M534.22,-171.14C593.53,-133.82 688.72,-73.92 740.18,-41.54"/>
+<polygon fill="#64748b" stroke="#64748b" points="748.96,-36.01 742.9,-45.15 744.73,-38.68 740.5,-41.34 740.5,-41.34 740.5,-41.34 744.73,-38.68 738.1,-37.53 748.96,-36.01 748.96,-36.01"/>
+</g>
+<!-- Meta.RecordValue -->
+<g id="node11" class="node">
+<title>Meta.RecordValue</title>
+<path fill="none" stroke="#94a3b8" d="M935,-36C935,-36 851,-36 851,-36 845,-36 839,-30 839,-24 839,-24 839,-12 839,-12 839,-6 845,0 851,0 851,0 935,0 935,0 941,0 947,-6 947,-12 947,-12 947,-24 947,-24 947,-30 941,-36 935,-36"/>
+<text text-anchor="middle" x="893" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.RecordValue</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.RecordValue -->
+<g id="edge10" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.RecordValue</title>
+<path fill="none" stroke="#64748b" d="M534.05,-180.57C614.53,-144.35 767.95,-75.29 845.54,-40.36"/>
+<polygon fill="#64748b" stroke="#64748b" points="855.07,-36.07 847.8,-44.28 850.51,-38.13 845.95,-40.18 845.95,-40.18 845.95,-40.18 850.51,-38.13 844.1,-36.07 855.07,-36.07 855.07,-36.07"/>
+</g>
+<!-- Meta.Variable -->
+<g id="node12" class="node">
+<title>Meta.Variable</title>
+<path fill="none" stroke="#94a3b8" d="M1038.5,-36C1038.5,-36 977.5,-36 977.5,-36 971.5,-36 965.5,-30 965.5,-24 965.5,-24 965.5,-12 965.5,-12 965.5,-6 971.5,0 977.5,0 977.5,0 1038.5,0 1038.5,0 1044.5,0 1050.5,-6 1050.5,-12 1050.5,-12 1050.5,-24 1050.5,-24 1050.5,-30 1044.5,-36 1038.5,-36"/>
+<text text-anchor="middle" x="1008" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Variable</text>
+</g>
+<!-- Meta.Expression&#45;&gt;Meta.Variable -->
+<g id="edge11" class="edge">
+<title>Meta.Expression&#45;&gt;Meta.Variable</title>
+<path fill="none" stroke="#64748b" d="M534.36,-185.59C635.08,-150.16 854.74,-72.9 955.54,-37.45"/>
+<polygon fill="#64748b" stroke="#64748b" points="965.2,-34.05 957.26,-41.62 960.49,-35.71 955.77,-37.37 955.77,-37.37 955.77,-37.37 960.49,-35.71 954.28,-33.13 965.2,-34.05 965.2,-34.05"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Literal</summary><svg width="115pt" height="82pt"
+ viewBox="0.00 0.00 115.00 82.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 64)">
+<title>G</title>
+<!-- Meta.Literal -->
+<g id="node1" class="node">
+<title>Meta.Literal</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-23 1.5,-45 78.5,-45 78.5,-23 1.5,-23"/>
+<text text-anchor="start" x="6.5" y="-32.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Literal</text>
+<text text-anchor="start" x="6.5" y="-9.2" font-family="Noto Sans CJK TC" font-size="11.00">literal : Any</text>
+<polygon fill="none" stroke="#475569" points="0,0 0,-46 79,-46 79,0 0,0"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Variable</summary><svg width="124pt" height="82pt"
+ viewBox="0.00 0.00 124.00 82.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 64)">
+<title>G</title>
+<!-- Meta.Variable -->
+<g id="node1" class="node">
+<title>Meta.Variable</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-23 1,-45 87,-45 87,-23 1,-23"/>
+<text text-anchor="start" x="6" y="-32.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Variable</text>
+<text text-anchor="start" x="6" y="-9.2" font-family="Noto Sans CJK TC" font-size="11.00">var : Text</text>
+<polygon fill="none" stroke="#475569" points="0,0 0,-46 88,-46 88,0 0,0"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.EnumValue</summary><svg width="172pt" height="82pt"
+ viewBox="0.00 0.00 172.00 82.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 64)">
+<title>G</title>
+<!-- Meta.EnumValue -->
+<g id="node1" class="node">
+<title>Meta.EnumValue</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-23 1,-45 135,-45 135,-23 1,-23"/>
+<text text-anchor="start" x="21.5" y="-32.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.EnumValue</text>
+<text text-anchor="start" x="6" y="-9.2" font-family="Noto Sans CJK TC" font-size="11.00">enum : Tuple&lt;Text,Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,0 0,-46 136,-46 136,0 0,0"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.RecordValue</summary><svg width="272pt" height="154pt"
+ viewBox="0.00 0.00 272.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.RecordValue -->
+<g id="node1" class="node">
+<title>Meta.RecordValue</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-95 1,-117 235,-117 235,-95 1,-95"/>
+<text text-anchor="start" x="68" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.RecordValue</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">record : Tuple&lt;Text,Map&lt;Meta.Expression&gt;&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 236,-118 236,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M156,-36C156,-36 80,-36 80,-36 74,-36 68,-30 68,-24 68,-24 68,-12 68,-12 68,-6 74,0 80,0 80,0 156,0 156,0 162,0 168,-6 168,-12 168,-12 168,-24 168,-24 168,-30 162,-36 156,-36"/>
+<text text-anchor="middle" x="118" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.RecordValue&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.RecordValue&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M118,-71.9C118,-63.88 118,-54.72 118,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="118,-36.18 122.5,-46.18 118,-41.18 118,-46.18 118,-46.18 118,-46.18 118,-41.18 113.5,-46.18 118,-36.18 118,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Field</summary><svg width="220pt" height="154pt"
+ viewBox="0.00 0.00 220.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.Field -->
+<g id="node1" class="node">
+<title>Meta.Field</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-95 1,-117 183,-117 183,-95 1,-95"/>
+<text text-anchor="start" x="63" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Field</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">get : Tuple&lt;Meta.Expression,Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 184,-118 184,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M130,-36C130,-36 54,-36 54,-36 48,-36 42,-30 42,-24 42,-24 42,-12 42,-12 42,-6 48,0 54,0 54,0 130,0 130,0 136,0 142,-6 142,-12 142,-12 142,-24 142,-24 142,-30 136,-36 130,-36"/>
+<text text-anchor="middle" x="92" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Field&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Field&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M92,-71.9C92,-63.88 92,-54.72 92,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="92,-36.18 96.5,-46.18 92,-41.18 92,-46.18 92,-46.18 92,-46.18 92,-41.18 87.5,-46.18 92,-36.18 92,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Call</summary><svg width="256pt" height="154pt"
+ viewBox="0.00 0.00 256.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.Call -->
+<g id="node1" class="node">
+<title>Meta.Call</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-95 1,-117 219,-117 219,-95 1,-95"/>
+<text text-anchor="start" x="83.5" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Call</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">call : Tuple&lt;Text,Map&lt;Meta.Expression&gt;&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 220,-118 220,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M148,-36C148,-36 72,-36 72,-36 66,-36 60,-30 60,-24 60,-24 60,-12 60,-12 60,-6 66,0 72,0 72,0 148,0 148,0 154,0 160,-6 160,-12 160,-12 160,-24 160,-24 160,-30 154,-36 148,-36"/>
+<text text-anchor="middle" x="110" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Call&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Call&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M110,-71.9C110,-63.88 110,-54.72 110,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="110,-36.18 114.5,-46.18 110,-41.18 110,-46.18 110,-46.18 110,-46.18 110,-41.18 105.5,-46.18 110,-36.18 110,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Operator</summary><svg width="249pt" height="154pt"
+ viewBox="0.00 0.00 249.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.Operator -->
+<g id="node1" class="node">
+<title>Meta.Operator</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-95 1.5,-117 212.5,-117 212.5,-95 1.5,-95"/>
+<text text-anchor="start" x="67.5" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Operator</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">op : Tuple&lt;Text,List&lt;Meta.Expression&gt;&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 213,-118 213,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M144.5,-36C144.5,-36 68.5,-36 68.5,-36 62.5,-36 56.5,-30 56.5,-24 56.5,-24 56.5,-12 56.5,-12 56.5,-6 62.5,0 68.5,0 68.5,0 144.5,0 144.5,0 150.5,0 156.5,-6 156.5,-12 156.5,-12 156.5,-24 156.5,-24 156.5,-30 150.5,-36 144.5,-36"/>
+<text text-anchor="middle" x="106.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Operator&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Operator&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M106.5,-71.9C106.5,-63.88 106.5,-54.72 106.5,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="106.5,-36.18 111,-46.18 106.5,-41.18 106.5,-46.18 106.5,-46.18 106.5,-46.18 106.5,-41.18 102,-46.18 106.5,-36.18 106.5,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.ListValue</summary><svg width="251pt" height="154pt"
+ viewBox="0.00 0.00 251.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.ListValue -->
+<g id="node1" class="node">
+<title>Meta.ListValue</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-95 1.5,-117 214.5,-117 214.5,-95 1.5,-95"/>
+<text text-anchor="start" x="67.5" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.ListValue</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">list : Tuple&lt;Text,List&lt;Meta.Expression&gt;&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 215,-118 215,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M145.5,-36C145.5,-36 69.5,-36 69.5,-36 63.5,-36 57.5,-30 57.5,-24 57.5,-24 57.5,-12 57.5,-12 57.5,-6 63.5,0 69.5,0 69.5,0 145.5,0 145.5,0 151.5,0 157.5,-6 157.5,-12 157.5,-12 157.5,-24 157.5,-24 157.5,-30 151.5,-36 145.5,-36"/>
+<text text-anchor="middle" x="107.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.ListValue&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.ListValue&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M107.5,-71.9C107.5,-63.88 107.5,-54.72 107.5,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="107.5,-36.18 112,-46.18 107.5,-41.18 107.5,-46.18 107.5,-46.18 107.5,-46.18 107.5,-41.18 103,-46.18 107.5,-36.18 107.5,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Every</summary><svg width="301pt" height="154pt"
+ viewBox="0.00 0.00 301.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.Every -->
+<g id="node1" class="node">
+<title>Meta.Every</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-95 1.5,-117 264.5,-117 264.5,-95 1.5,-95"/>
+<text text-anchor="start" x="102" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Every</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">all : Tuple&lt;Meta.Expression,Text,Meta.Expression&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 265,-118 265,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M170.5,-36C170.5,-36 94.5,-36 94.5,-36 88.5,-36 82.5,-30 82.5,-24 82.5,-24 82.5,-12 82.5,-12 82.5,-6 88.5,0 94.5,0 94.5,0 170.5,0 170.5,0 176.5,0 182.5,-6 182.5,-12 182.5,-12 182.5,-24 182.5,-24 182.5,-30 176.5,-36 170.5,-36"/>
+<text text-anchor="middle" x="132.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Every&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Every&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M132.5,-71.9C132.5,-63.88 132.5,-54.72 132.5,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="132.5,-36.18 137,-46.18 132.5,-41.18 132.5,-46.18 132.5,-46.18 132.5,-46.18 132.5,-41.18 128,-46.18 132.5,-36.18 132.5,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Is</summary><svg width="211pt" height="154pt"
+ viewBox="0.00 0.00 211.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.Is -->
+<g id="node1" class="node">
+<title>Meta.Is</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1.5,-95 1.5,-117 174.5,-117 174.5,-95 1.5,-95"/>
+<text text-anchor="start" x="68" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Is</text>
+<text text-anchor="start" x="6.5" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">is : Tuple&lt;Meta.Expression,Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 175,-118 175,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M125.5,-36C125.5,-36 49.5,-36 49.5,-36 43.5,-36 37.5,-30 37.5,-24 37.5,-24 37.5,-12 37.5,-12 37.5,-6 43.5,0 49.5,0 49.5,0 125.5,0 125.5,0 131.5,0 137.5,-6 137.5,-12 137.5,-12 137.5,-24 137.5,-24 137.5,-30 131.5,-36 125.5,-36"/>
+<text text-anchor="middle" x="87.5" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Is&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Is&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M87.5,-71.9C87.5,-63.88 87.5,-54.72 87.5,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="87.5,-36.18 92,-46.18 87.5,-41.18 87.5,-46.18 87.5,-46.18 87.5,-46.18 87.5,-41.18 83,-46.18 87.5,-36.18 87.5,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.As</summary><svg width="214pt" height="154pt"
+ viewBox="0.00 0.00 214.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.As -->
+<g id="node1" class="node">
+<title>Meta.As</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-95 1,-117 177,-117 177,-95 1,-95"/>
+<text text-anchor="start" x="67" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.As</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">as : Tuple&lt;Meta.Expression,Text&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 178,-118 178,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M127,-36C127,-36 51,-36 51,-36 45,-36 39,-30 39,-24 39,-24 39,-12 39,-12 39,-6 45,0 51,0 51,0 127,0 127,0 133,0 139,-6 139,-12 139,-12 139,-24 139,-24 139,-30 133,-36 127,-36"/>
+<text text-anchor="middle" x="89" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.As&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.As&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M89,-71.9C89,-63.88 89,-54.72 89,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="89,-36.18 93.5,-46.18 89,-41.18 89,-46.18 89,-46.18 89,-46.18 89,-41.18 84.5,-46.18 89,-36.18 89,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Statement</summary><svg width="268pt" height="198pt"
+ viewBox="0.00 0.00 268.00 198.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 180)">
+<title>G</title>
+<!-- Meta.Statement -->
+<g id="node1" class="node">
+<title>Meta.Statement</title>
+<polygon fill="#dbeafe" stroke="transparent" points="54,-139 54,-161 152,-161 152,-139 54,-139"/>
+<text text-anchor="start" x="59" y="-148.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Statement</text>
+<text text-anchor="start" x="59" y="-125.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Let</text>
+<text text-anchor="start" x="59" y="-103.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Return</text>
+<text text-anchor="start" x="59" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.If</text>
+<polygon fill="none" stroke="#475569" points="53,-72 53,-162 153,-162 153,-72 53,-72"/>
+</g>
+<!-- Meta.If -->
+<g id="node2" class="node">
+<title>Meta.If</title>
+<path fill="none" stroke="#94a3b8" d="M42,-36C42,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 42,0 42,0 48,0 54,-6 54,-12 54,-12 54,-24 54,-24 54,-30 48,-36 42,-36"/>
+<text text-anchor="middle" x="27" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.If</text>
+</g>
+<!-- Meta.Statement&#45;&gt;Meta.If -->
+<g id="edge1" class="edge">
+<title>Meta.Statement&#45;&gt;Meta.If</title>
+<path fill="none" stroke="#64748b" d="M68.34,-71.76C60.94,-62.31 53.37,-52.65 46.76,-44.22"/>
+<polygon fill="#64748b" stroke="#64748b" points="40.52,-36.26 50.23,-41.35 43.6,-40.19 46.69,-44.13 46.69,-44.13 46.69,-44.13 43.6,-40.19 43.15,-46.9 40.52,-36.26 40.52,-36.26"/>
+</g>
+<!-- Meta.Let -->
+<g id="node3" class="node">
+<title>Meta.Let</title>
+<path fill="none" stroke="#94a3b8" d="M121.5,-36C121.5,-36 84.5,-36 84.5,-36 78.5,-36 72.5,-30 72.5,-24 72.5,-24 72.5,-12 72.5,-12 72.5,-6 78.5,0 84.5,0 84.5,0 121.5,0 121.5,0 127.5,0 133.5,-6 133.5,-12 133.5,-12 133.5,-24 133.5,-24 133.5,-30 127.5,-36 121.5,-36"/>
+<text text-anchor="middle" x="103" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Let</text>
+</g>
+<!-- Meta.Statement&#45;&gt;Meta.Let -->
+<g id="edge2" class="edge">
+<title>Meta.Statement&#45;&gt;Meta.Let</title>
+<path fill="none" stroke="#64748b" d="M103,-71.76C103,-63.1 103,-54.26 103,-46.36"/>
+<polygon fill="#64748b" stroke="#64748b" points="103,-36.26 107.5,-46.26 103,-41.26 103,-46.26 103,-46.26 103,-46.26 103,-41.26 98.5,-46.26 103,-36.26 103,-36.26"/>
+</g>
+<!-- Meta.Return -->
+<g id="node4" class="node">
+<title>Meta.Return</title>
+<path fill="none" stroke="#94a3b8" d="M220,-36C220,-36 164,-36 164,-36 158,-36 152,-30 152,-24 152,-24 152,-12 152,-12 152,-6 158,0 164,0 164,0 220,0 220,0 226,0 232,-6 232,-12 232,-12 232,-24 232,-24 232,-30 226,-36 220,-36"/>
+<text text-anchor="middle" x="192" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Return</text>
+</g>
+<!-- Meta.Statement&#45;&gt;Meta.Return -->
+<g id="edge3" class="edge">
+<title>Meta.Statement&#45;&gt;Meta.Return</title>
+<path fill="none" stroke="#64748b" d="M143.59,-71.76C152.44,-62.12 161.49,-52.25 169.34,-43.7"/>
+<polygon fill="#64748b" stroke="#64748b" points="176.17,-36.26 172.72,-46.67 172.79,-39.94 169.41,-43.62 169.41,-43.62 169.41,-43.62 172.79,-39.94 166.09,-40.58 176.17,-36.26 176.17,-36.26"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Let</summary><svg width="218pt" height="154pt"
+ viewBox="0.00 0.00 218.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.Let -->
+<g id="node1" class="node">
+<title>Meta.Let</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-95 1,-117 181,-117 181,-95 1,-95"/>
+<text text-anchor="start" x="67" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Let</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">let : Tuple&lt;Text,Meta.Expression&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 182,-118 182,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M129,-36C129,-36 53,-36 53,-36 47,-36 41,-30 41,-24 41,-24 41,-12 41,-12 41,-6 47,0 53,0 53,0 129,0 129,0 135,0 141,-6 141,-12 141,-12 141,-24 141,-24 141,-30 135,-36 129,-36"/>
+<text text-anchor="middle" x="91" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Let&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Let&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M91,-71.9C91,-63.88 91,-54.72 91,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="91,-36.18 95.5,-46.18 91,-41.18 91,-46.18 91,-46.18 91,-46.18 91,-41.18 86.5,-46.18 91,-36.18 91,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.Return</summary><svg width="172pt" height="154pt"
+ viewBox="0.00 0.00 172.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.Return -->
+<g id="node1" class="node">
+<title>Meta.Return</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-95 1,-117 135,-117 135,-95 1,-95"/>
+<text text-anchor="start" x="34.5" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.Return</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">return : Meta.Expression</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 136,-118 136,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M106,-36C106,-36 30,-36 30,-36 24,-36 18,-30 18,-24 18,-24 18,-12 18,-12 18,-6 24,0 30,0 30,0 106,0 106,0 112,0 118,-6 118,-12 118,-12 118,-24 118,-24 118,-30 112,-36 106,-36"/>
+<text text-anchor="middle" x="68" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.Return&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.Return&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M68,-71.9C68,-63.88 68,-54.72 68,-46.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="68,-36.18 72.5,-46.18 68,-41.18 68,-46.18 68,-46.18 68,-46.18 68,-41.18 63.5,-46.18 68,-36.18 68,-36.18"/>
+</g>
+</g>
+</svg>
+</details><details open><summary>Meta.If</summary><svg width="416pt" height="154pt"
+ viewBox="0.00 0.00 416.00 154.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<title>G</title>
+<!-- Meta.If -->
+<g id="node1" class="node">
+<title>Meta.If</title>
+<polygon fill="#dbeafe" stroke="transparent" points="1,-95 1,-117 379,-117 379,-95 1,-95"/>
+<text text-anchor="start" x="170.5" y="-104.2" font-family="Noto Sans CJK TC" font-weight="bold" font-size="11.00">Meta.If</text>
+<text text-anchor="start" x="6" y="-81.2" font-family="Noto Sans CJK TC" font-size="11.00">if : Tuple&lt;Meta.Expression,List&lt;Meta.Statement&gt;,List&lt;Meta.Statement&gt;&gt;</text>
+<polygon fill="none" stroke="#475569" points="0,-72 0,-118 380,-118 380,-72 0,-72"/>
+</g>
+<!-- Meta.Expression -->
+<g id="node2" class="node">
+<title>Meta.Expression</title>
+<path fill="none" stroke="#94a3b8" d="M170,-36C170,-36 94,-36 94,-36 88,-36 82,-30 82,-24 82,-24 82,-12 82,-12 82,-6 88,0 94,0 94,0 170,0 170,0 176,0 182,-6 182,-12 182,-12 182,-24 182,-24 182,-30 176,-36 170,-36"/>
+<text text-anchor="middle" x="132" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Expression</text>
+</g>
+<!-- Meta.If&#45;&gt;Meta.Expression -->
+<g id="edge1" class="edge">
+<title>Meta.If&#45;&gt;Meta.Expression</title>
+<path fill="none" stroke="#64748b" d="M172.91,-71.9C166.23,-63.26 158.52,-53.29 151.61,-44.36"/>
+<polygon fill="#64748b" stroke="#64748b" points="145.29,-36.18 154.97,-41.34 148.35,-40.14 151.41,-44.09 151.41,-44.09 151.41,-44.09 148.35,-40.14 147.85,-46.85 145.29,-36.18 145.29,-36.18"/>
+</g>
+<!-- Meta.Statement -->
+<g id="node3" class="node">
+<title>Meta.Statement</title>
+<path fill="none" stroke="#94a3b8" d="M286,-36C286,-36 212,-36 212,-36 206,-36 200,-30 200,-24 200,-24 200,-12 200,-12 200,-6 206,0 212,0 212,0 286,0 286,0 292,0 298,-6 298,-12 298,-12 298,-24 298,-24 298,-30 292,-36 286,-36"/>
+<text text-anchor="middle" x="249" y="-15.2" font-family="Noto Sans CJK TC" font-size="11.00">Meta.Statement</text>
+</g>
+<!-- Meta.If&#45;&gt;Meta.Statement -->
+<g id="edge2" class="edge">
+<title>Meta.If&#45;&gt;Meta.Statement</title>
+<path fill="none" stroke="#64748b" d="M207.38,-71.9C214.25,-63.17 222.19,-53.09 229.27,-44.08"/>
+<polygon fill="#64748b" stroke="#64748b" points="235.48,-36.18 232.84,-46.82 232.39,-40.11 229.3,-44.04 229.3,-44.04 229.3,-44.04 232.39,-40.11 225.76,-41.26 235.48,-36.18 235.48,-36.18"/>
+</g>
+</g>
+</svg>
+</details><h3>有效成員</h3><table><tr><th>名稱</th><th>來源</th></tr><tr><td>Meta.System</td><td>L1</td></tr><tr><td>Meta.Module</td><td>L1</td></tr><tr><td>Meta.Component</td><td>L1</td></tr><tr><td>Meta.Function</td><td>L1</td></tr><tr><td>Meta.TypeKind</td><td>L1</td></tr><tr><td>Meta.TypeDefinition</td><td>L1</td></tr><tr><td>Meta.RecordType</td><td>L1</td></tr><tr><td>Meta.EnumType</td><td>L1</td></tr><tr><td>Meta.EnumExtension</td><td>L1</td></tr><tr><td>Meta.UnionType</td><td>L1</td></tr><tr><td>Meta.Expression</td><td>L1</td></tr><tr><td>Meta.Literal</td><td>L1</td></tr><tr><td>Meta.Variable</td><td>L1</td></tr><tr><td>Meta.EnumValue</td><td>L1</td></tr><tr><td>Meta.RecordValue</td><td>L1</td></tr><tr><td>Meta.Field</td><td>L1</td></tr><tr><td>Meta.Call</td><td>L1</td></tr><tr><td>Meta.Operator</td><td>L1</td></tr><tr><td>Meta.ListValue</td><td>L1</td></tr><tr><td>Meta.Every</td><td>L1</td></tr><tr><td>Meta.Is</td><td>L1</td></tr><tr><td>Meta.As</td><td>L1</td></tr><tr><td>Meta.Statement</td><td>L1</td></tr><tr><td>Meta.Let</td><td>L1</td></tr><tr><td>Meta.Return</td><td>L1</td></tr><tr><td>Meta.If</td><td>L1</td></tr><tr><td>Meta.acyclic</td><td>L1</td></tr><tr><td>Meta.check</td><td>L1</td></tr><tr><td>Meta.component_count</td><td>L1</td></tr></table><h3>Meta.TypeKind 的值來源</h3><table><tr><th>值</th><th>來源</th></tr><tr><td>enum</td><td>L1</td></tr><tr><td>enum_extension</td><td>L1</td></tr><tr><td>record</td><td>L1</td></tr><tr><td>union</td><td>L1</td></tr></table><details open><summary>Meta.acyclic</summary><svg width="690pt" height="515pt"
+ viewBox="0.00 0.00 690.05 515.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 497)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="292.55" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="292.55" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#eff6ff" stroke="#475569" d="M322.55,-94C322.55,-94 262.55,-94 262.55,-94 256.55,-94 250.55,-88 250.55,-82 250.55,-82 250.55,-70 250.55,-70 250.55,-64 256.55,-58 262.55,-58 262.55,-58 322.55,-58 322.55,-58 328.55,-58 334.55,-64 334.55,-70 334.55,-70 334.55,-82 334.55,-82 334.55,-88 328.55,-94 322.55,-94"/>
+<text text-anchor="middle" x="292.55" y="-73.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查回傳型別</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M292.55,-57.98C292.55,-49.81 292.55,-39.96 292.55,-31.44"/>
+<polygon fill="#64748b" stroke="#64748b" points="296.05,-31.25 292.55,-21.25 289.05,-31.25 296.05,-31.25"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M87.05,-221C87.05,-221 36.05,-221 36.05,-221 30.05,-221 24.05,-215 24.05,-209 24.05,-209 24.05,-197 24.05,-197 24.05,-191 30.05,-185 36.05,-185 36.05,-185 87.05,-185 87.05,-185 93.05,-185 99.05,-191 99.05,-197 99.05,-197 99.05,-209 99.05,-209 99.05,-215 93.05,-221 87.05,-221"/>
+<text text-anchor="middle" x="61.55" y="-200.2" font-family="Noto Sans CJK TC" font-size="11.00">return false</text>
+</g>
+<!-- n2&#45;&gt;n1 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#64748b" d="M30.81,-184.94C24.66,-180 19.03,-174.01 15.55,-167 8.45,-152.66 5.38,-143.35 15.55,-131 43.47,-97.12 168.02,-84.21 240.24,-79.52"/>
+<polygon fill="#64748b" stroke="#64748b" points="240.74,-82.99 250.5,-78.88 240.31,-76.01 240.74,-82.99"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M548.55,-167C548.55,-167 36.55,-167 36.55,-167 30.55,-167 24.55,-161 24.55,-155 24.55,-155 24.55,-143 24.55,-143 24.55,-137 30.55,-131 36.55,-131 36.55,-131 548.55,-131 548.55,-131 554.55,-131 560.55,-137 560.55,-143 560.55,-143 560.55,-155 560.55,-155 560.55,-161 554.55,-167 548.55,-167"/>
+<text text-anchor="middle" x="292.55" y="-146.2" font-family="Noto Sans CJK TC" font-size="11.00">return all(parent in at(model.modules, cursor).extends, Meta.acyclic(model=model, cursor=parent, …</text>
+</g>
+<!-- n3&#45;&gt;n1 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n1</title>
+<path fill="none" stroke="#64748b" d="M292.55,-130.81C292.55,-122.79 292.55,-113.05 292.55,-104.07"/>
+<polygon fill="#64748b" stroke="#64748b" points="296.05,-104.03 292.55,-94.03 289.05,-104.03 296.05,-104.03"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#eff6ff" stroke="#475569" d="M642.05,-167C642.05,-167 591.05,-167 591.05,-167 585.05,-167 579.05,-161 579.05,-155 579.05,-155 579.05,-143 579.05,-143 579.05,-137 585.05,-131 591.05,-131 591.05,-131 642.05,-131 642.05,-131 648.05,-131 654.05,-137 654.05,-143 654.05,-143 654.05,-155 654.05,-155 654.05,-161 648.05,-167 642.05,-167"/>
+<text text-anchor="middle" x="616.55" y="-146.2" font-family="Noto Sans CJK TC" font-size="11.00">return false</text>
+</g>
+<!-- n4&#45;&gt;n1 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n1</title>
+<path fill="none" stroke="#64748b" d="M579.01,-133.84C575.83,-132.82 572.65,-131.86 569.55,-131 492.42,-109.67 400.96,-93.58 344.84,-84.72"/>
+<polygon fill="#64748b" stroke="#64748b" points="345.21,-81.23 334.79,-83.15 344.13,-88.15 345.21,-81.23"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<polygon fill="#fef3c7" stroke="#475569" points="292.55,-275 155.72,-257 292.55,-239 429.39,-257 292.55,-275"/>
+<text text-anchor="middle" x="292.55" y="-254.2" font-family="Noto Sans CJK TC" font-size="11.00">has(model.modules, cursor)</text>
+</g>
+<!-- n5&#45;&gt;n3 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M292.55,-238.97C292.55,-222.38 292.55,-196.88 292.55,-177.43"/>
+<polygon fill="#64748b" stroke="#64748b" points="296.05,-177.34 292.55,-167.34 289.05,-177.34 296.05,-177.34"/>
+<text text-anchor="middle" x="297.55" y="-200.5" font-family="Noto Sans CJK TC" font-size="10.00">是</text>
+</g>
+<!-- n5&#45;&gt;n4 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n4</title>
+<path fill="none" stroke="#64748b" d="M331.24,-244.06C383.08,-227.94 478.16,-198.02 569.23,-167.05"/>
+<polygon fill="#64748b" stroke="#64748b" points="570.55,-170.3 578.89,-163.76 568.29,-163.67 570.55,-170.3"/>
+<text text-anchor="middle" x="513.55" y="-200.5" font-family="Noto Sans CJK TC" font-size="10.00">否</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<polygon fill="#fef3c7" stroke="#475569" points="110.55,-358 -0.05,-340 110.55,-322 221.16,-340 110.55,-358"/>
+<text text-anchor="middle" x="110.55" y="-337.2" font-family="Noto Sans CJK TC" font-size="11.00">contains(seen, cursor)</text>
+</g>
+<!-- n6&#45;&gt;n2 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M104.64,-322.72C96.38,-299.96 81.28,-258.35 71.33,-230.94"/>
+<polygon fill="#64748b" stroke="#64748b" points="74.5,-229.4 67.8,-221.19 67.92,-231.79 74.5,-229.4"/>
+<text text-anchor="middle" x="102.55" y="-296" font-family="Noto Sans CJK TC" font-size="10.00">是</text>
+</g>
+<!-- n6&#45;&gt;n5 -->
+<g id="edge8" class="edge">
+<title>n6&#45;&gt;n5</title>
+<path fill="none" stroke="#64748b" d="M138.59,-326.52C169.4,-312.81 219.09,-290.7 253.65,-275.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="255.26,-278.43 262.97,-271.17 252.41,-272.03 255.26,-278.43"/>
+<text text-anchor="middle" x="216.55" y="-296" font-family="Noto Sans CJK TC" font-size="10.00">否</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#eff6ff" stroke="#475569" d="M140.55,-431C140.55,-431 80.55,-431 80.55,-431 74.55,-431 68.55,-425 68.55,-419 68.55,-419 68.55,-407 68.55,-407 68.55,-401 74.55,-395 80.55,-395 80.55,-395 140.55,-395 140.55,-395 146.55,-395 152.55,-401 152.55,-407 152.55,-407 152.55,-419 152.55,-419 152.55,-425 146.55,-431 140.55,-431"/>
+<text text-anchor="middle" x="110.55" y="-410.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n7&#45;&gt;n6 -->
+<g id="edge10" class="edge">
+<title>n7&#45;&gt;n6</title>
+<path fill="none" stroke="#64748b" d="M110.55,-394.81C110.55,-386.79 110.55,-377.05 110.55,-368.07"/>
+<polygon fill="#64748b" stroke="#64748b" points="114.05,-368.03 110.55,-358.03 107.05,-368.03 114.05,-368.03"/>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<ellipse fill="#334155" stroke="#475569" cx="110.55" cy="-473.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n8&#45;&gt;n7 -->
+<g id="edge9" class="edge">
+<title>n8&#45;&gt;n7</title>
+<path fill="none" stroke="#64748b" d="M110.55,-467.91C110.55,-462.11 110.55,-451.66 110.55,-441.5"/>
+<polygon fill="#64748b" stroke="#64748b" points="114.05,-441.21 110.55,-431.21 107.05,-441.21 114.05,-441.21"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;model&quot;: &quot;Meta.System&quot;,
+    &quot;cursor&quot;: &quot;Text&quot;,
+    &quot;seen&quot;: &quot;List&lt;Text&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Bool&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;if&quot;: [
+        {
+          &quot;op&quot;: [
+            &quot;contains&quot;,
+            [
+              {
+                &quot;var&quot;: &quot;seen&quot;
+              },
+              {
+                &quot;var&quot;: &quot;cursor&quot;
+              }
+            ]
+          ]
+        },
+        [
+          {
+            &quot;return&quot;: {
+              &quot;literal&quot;: false
+            }
+          }
+        ],
+        [
+          {
+            &quot;if&quot;: [
+              {
+                &quot;op&quot;: [
+                  &quot;has&quot;,
+                  [
+                    {
+                      &quot;get&quot;: [
+                        {
+                          &quot;var&quot;: &quot;model&quot;
+                        },
+                        &quot;modules&quot;
+                      ]
+                    },
+                    {
+                      &quot;var&quot;: &quot;cursor&quot;
+                    }
+                  ]
+                ]
+              },
+              [
+                {
+                  &quot;return&quot;: {
+                    &quot;all&quot;: [
+                      {
+                        &quot;get&quot;: [
+                          {
+                            &quot;op&quot;: [
+                              &quot;at&quot;,
+                              [
+                                {
+                                  &quot;get&quot;: [
+                                    {
+                                      &quot;var&quot;: &quot;model&quot;
+                                    },
+                                    &quot;modules&quot;
+                                  ]
+                                },
+                                {
+                                  &quot;var&quot;: &quot;cursor&quot;
+                                }
+                              ]
+                            ]
+                          },
+                          &quot;extends&quot;
+                        ]
+                      },
+                      &quot;parent&quot;,
+                      {
+                        &quot;call&quot;: [
+                          &quot;Meta.acyclic&quot;,
+                          {
+                            &quot;model&quot;: {
+                              &quot;var&quot;: &quot;model&quot;
+                            },
+                            &quot;cursor&quot;: {
+                              &quot;var&quot;: &quot;parent&quot;
+                            },
+                            &quot;seen&quot;: {
+                              &quot;op&quot;: [
+                                &quot;append&quot;,
+                                [
+                                  {
+                                    &quot;var&quot;: &quot;seen&quot;
+                                  },
+                                  {
+                                    &quot;var&quot;: &quot;cursor&quot;
+                                  }
+                                ]
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              [
+                {
+                  &quot;return&quot;: {
+                    &quot;literal&quot;: false
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  &quot;redefines&quot;: []
+}</pre></details></details><details open><summary>Meta.check</summary><svg width="573pt" height="320pt"
+ viewBox="0.00 0.00 573.00 320.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 302)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="268.5" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="268.5" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#eff6ff" stroke="#475569" d="M298.5,-93C298.5,-93 238.5,-93 238.5,-93 232.5,-93 226.5,-87 226.5,-81 226.5,-81 226.5,-69 226.5,-69 226.5,-63 232.5,-57 238.5,-57 238.5,-57 298.5,-57 298.5,-57 304.5,-57 310.5,-63 310.5,-69 310.5,-69 310.5,-81 310.5,-81 310.5,-87 304.5,-93 298.5,-93"/>
+<text text-anchor="middle" x="268.5" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查回傳型別</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M268.5,-56.92C268.5,-49.07 268.5,-39.7 268.5,-31.52"/>
+<polygon fill="#64748b" stroke="#64748b" points="272,-31.35 268.5,-21.35 265,-31.35 272,-31.35"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M525,-165C525,-165 12,-165 12,-165 6,-165 0,-159 0,-153 0,-153 0,-141 0,-141 0,-135 6,-129 12,-129 12,-129 525,-129 525,-129 531,-129 537,-135 537,-141 537,-141 537,-153 537,-153 537,-159 531,-165 525,-165"/>
+<text text-anchor="middle" x="268.5" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">return and(all(m in values(model.modules), and(unique(m.extends), all(c in values(m.components), …</text>
+</g>
+<!-- n2&#45;&gt;n1 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#64748b" d="M268.5,-128.7C268.5,-120.98 268.5,-111.71 268.5,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="272,-103.1 268.5,-93.1 265,-103.1 272,-103.1"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M298.5,-237C298.5,-237 238.5,-237 238.5,-237 232.5,-237 226.5,-231 226.5,-225 226.5,-225 226.5,-213 226.5,-213 226.5,-207 232.5,-201 238.5,-201 238.5,-201 298.5,-201 298.5,-201 304.5,-201 310.5,-207 310.5,-213 310.5,-213 310.5,-225 310.5,-225 310.5,-231 304.5,-237 298.5,-237"/>
+<text text-anchor="middle" x="268.5" y="-216.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M268.5,-200.7C268.5,-192.98 268.5,-183.71 268.5,-175.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="272,-175.1 268.5,-165.1 265,-175.1 272,-175.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="268.5" cy="-278.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M268.5,-272.99C268.5,-267.33 268.5,-257.16 268.5,-247.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="272,-247.17 268.5,-237.17 265,-247.17 272,-247.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;model&quot;: &quot;Meta.System&quot;
+  },
+  &quot;result&quot;: &quot;Bool&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;op&quot;: [
+          &quot;and&quot;,
+          [
+            {
+              &quot;all&quot;: [
+                {
+                  &quot;op&quot;: [
+                    &quot;values&quot;,
+                    [
+                      {
+                        &quot;get&quot;: [
+                          {
+                            &quot;var&quot;: &quot;model&quot;
+                          },
+                          &quot;modules&quot;
+                        ]
+                      }
+                    ]
+                  ]
+                },
+                &quot;m&quot;,
+                {
+                  &quot;op&quot;: [
+                    &quot;and&quot;,
+                    [
+                      {
+                        &quot;op&quot;: [
+                          &quot;unique&quot;,
+                          [
+                            {
+                              &quot;get&quot;: [
+                                {
+                                  &quot;var&quot;: &quot;m&quot;
+                                },
+                                &quot;extends&quot;
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        &quot;all&quot;: [
+                          {
+                            &quot;op&quot;: [
+                              &quot;values&quot;,
+                              [
+                                {
+                                  &quot;get&quot;: [
+                                    {
+                                      &quot;var&quot;: &quot;m&quot;
+                                    },
+                                    &quot;components&quot;
+                                  ]
+                                }
+                              ]
+                            ]
+                          },
+                          &quot;c&quot;,
+                          {
+                            &quot;all&quot;: [
+                              {
+                                &quot;op&quot;: [
+                                  &quot;values&quot;,
+                                  [
+                                    {
+                                      &quot;get&quot;: [
+                                        {
+                                          &quot;var&quot;: &quot;c&quot;
+                                        },
+                                        &quot;types&quot;
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              },
+                              &quot;t&quot;,
+                              {
+                                &quot;op&quot;: [
+                                  &quot;or&quot;,
+                                  [
+                                    {
+                                      &quot;op&quot;: [
+                                        &quot;and&quot;,
+                                        [
+                                          {
+                                            &quot;is&quot;: [
+                                              {
+                                                &quot;var&quot;: &quot;t&quot;
+                                              },
+                                              &quot;Meta.RecordType&quot;
+                                            ]
+                                          },
+                                          {
+                                            &quot;op&quot;: [
+                                              &quot;eq&quot;,
+                                              [
+                                                {
+                                                  &quot;get&quot;: [
+                                                    {
+                                                      &quot;as&quot;: [
+                                                        {
+                                                          &quot;var&quot;: &quot;t&quot;
+                                                        },
+                                                        &quot;Meta.RecordType&quot;
+                                                      ]
+                                                    },
+                                                    &quot;kind&quot;
+                                                  ]
+                                                },
+                                                {
+                                                  &quot;enum&quot;: [
+                                                    &quot;Meta.TypeKind&quot;,
+                                                    &quot;record&quot;
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          }
+                                        ]
+                                      ]
+                                    },
+                                    {
+                                      &quot;op&quot;: [
+                                        &quot;and&quot;,
+                                        [
+                                          {
+                                            &quot;is&quot;: [
+                                              {
+                                                &quot;var&quot;: &quot;t&quot;
+                                              },
+                                              &quot;Meta.EnumType&quot;
+                                            ]
+                                          },
+                                          {
+                                            &quot;op&quot;: [
+                                              &quot;eq&quot;,
+                                              [
+                                                {
+                                                  &quot;get&quot;: [
+                                                    {
+                                                      &quot;as&quot;: [
+                                                        {
+                                                          &quot;var&quot;: &quot;t&quot;
+                                                        },
+                                                        &quot;Meta.EnumType&quot;
+                                                      ]
+                                                    },
+                                                    &quot;kind&quot;
+                                                  ]
+                                                },
+                                                {
+                                                  &quot;enum&quot;: [
+                                                    &quot;Meta.TypeKind&quot;,
+                                                    &quot;enum&quot;
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          },
+                                          {
+                                            &quot;op&quot;: [
+                                              &quot;unique&quot;,
+                                              [
+                                                {
+                                                  &quot;get&quot;: [
+                                                    {
+                                                      &quot;as&quot;: [
+                                                        {
+                                                          &quot;var&quot;: &quot;t&quot;
+                                                        },
+                                                        &quot;Meta.EnumType&quot;
+                                                      ]
+                                                    },
+                                                    &quot;values&quot;
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          }
+                                        ]
+                                      ]
+                                    },
+                                    {
+                                      &quot;op&quot;: [
+                                        &quot;and&quot;,
+                                        [
+                                          {
+                                            &quot;is&quot;: [
+                                              {
+                                                &quot;var&quot;: &quot;t&quot;
+                                              },
+                                              &quot;Meta.EnumExtension&quot;
+                                            ]
+                                          },
+                                          {
+                                            &quot;op&quot;: [
+                                              &quot;eq&quot;,
+                                              [
+                                                {
+                                                  &quot;get&quot;: [
+                                                    {
+                                                      &quot;as&quot;: [
+                                                        {
+                                                          &quot;var&quot;: &quot;t&quot;
+                                                        },
+                                                        &quot;Meta.EnumExtension&quot;
+                                                      ]
+                                                    },
+                                                    &quot;kind&quot;
+                                                  ]
+                                                },
+                                                {
+                                                  &quot;enum&quot;: [
+                                                    &quot;Meta.TypeKind&quot;,
+                                                    &quot;enum_extension&quot;
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          },
+                                          {
+                                            &quot;op&quot;: [
+                                              &quot;unique&quot;,
+                                              [
+                                                {
+                                                  &quot;get&quot;: [
+                                                    {
+                                                      &quot;as&quot;: [
+                                                        {
+                                                          &quot;var&quot;: &quot;t&quot;
+                                                        },
+                                                        &quot;Meta.EnumExtension&quot;
+                                                      ]
+                                                    },
+                                                    &quot;values&quot;
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          }
+                                        ]
+                                      ]
+                                    },
+                                    {
+                                      &quot;op&quot;: [
+                                        &quot;and&quot;,
+                                        [
+                                          {
+                                            &quot;is&quot;: [
+                                              {
+                                                &quot;var&quot;: &quot;t&quot;
+                                              },
+                                              &quot;Meta.UnionType&quot;
+                                            ]
+                                          },
+                                          {
+                                            &quot;op&quot;: [
+                                              &quot;eq&quot;,
+                                              [
+                                                {
+                                                  &quot;get&quot;: [
+                                                    {
+                                                      &quot;as&quot;: [
+                                                        {
+                                                          &quot;var&quot;: &quot;t&quot;
+                                                        },
+                                                        &quot;Meta.UnionType&quot;
+                                                      ]
+                                                    },
+                                                    &quot;kind&quot;
+                                                  ]
+                                                },
+                                                {
+                                                  &quot;enum&quot;: [
+                                                    &quot;Meta.TypeKind&quot;,
+                                                    &quot;union&quot;
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          },
+                                          {
+                                            &quot;op&quot;: [
+                                              &quot;unique&quot;,
+                                              [
+                                                {
+                                                  &quot;get&quot;: [
+                                                    {
+                                                      &quot;as&quot;: [
+                                                        {
+                                                          &quot;var&quot;: &quot;t&quot;
+                                                        },
+                                                        &quot;Meta.UnionType&quot;
+                                                      ]
+                                                    },
+                                                    &quot;variants&quot;
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;all&quot;: [
+                {
+                  &quot;op&quot;: [
+                    &quot;keys&quot;,
+                    [
+                      {
+                        &quot;get&quot;: [
+                          {
+                            &quot;var&quot;: &quot;model&quot;
+                          },
+                          &quot;modules&quot;
+                        ]
+                      }
+                    ]
+                  ]
+                },
+                &quot;cursor&quot;,
+                {
+                  &quot;call&quot;: [
+                    &quot;Meta.acyclic&quot;,
+                    {
+                      &quot;model&quot;: {
+                        &quot;var&quot;: &quot;model&quot;
+                      },
+                      &quot;cursor&quot;: {
+                        &quot;var&quot;: &quot;cursor&quot;
+                      },
+                      &quot;seen&quot;: {
+                        &quot;list&quot;: [
+                          &quot;Text&quot;,
+                          []
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  &quot;redefines&quot;: []
+}</pre></details></details><details open><summary>Meta.component_count</summary><svg width="218pt" height="320pt"
+ viewBox="0.00 0.00 218.00 320.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 302)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#334155" stroke="#475569" cx="91" cy="-10.5" rx="6.5" ry="6.5"/>
+<ellipse fill="none" stroke="#475569" cx="91" cy="-10.5" rx="10.5" ry="10.5"/>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#eff6ff" stroke="#475569" d="M121,-93C121,-93 61,-93 61,-93 55,-93 49,-87 49,-81 49,-81 49,-69 49,-69 49,-63 55,-57 61,-57 61,-57 121,-57 121,-57 127,-57 133,-63 133,-69 133,-69 133,-81 133,-81 133,-87 127,-93 121,-93"/>
+<text text-anchor="middle" x="91" y="-72.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查回傳型別</text>
+</g>
+<!-- n1&#45;&gt;n0 -->
+<g id="edge1" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#64748b" d="M91,-56.92C91,-49.07 91,-39.7 91,-31.52"/>
+<polygon fill="#64748b" stroke="#64748b" points="94.5,-31.35 91,-21.35 87.5,-31.35 94.5,-31.35"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff6ff" stroke="#475569" d="M170,-165C170,-165 12,-165 12,-165 6,-165 0,-159 0,-153 0,-153 0,-141 0,-141 0,-135 6,-129 12,-129 12,-129 170,-129 170,-129 176,-129 182,-135 182,-141 182,-141 182,-153 182,-153 182,-159 176,-165 170,-165"/>
+<text text-anchor="middle" x="91" y="-144.2" font-family="Noto Sans CJK TC" font-size="11.00">return len(module.components)</text>
+</g>
+<!-- n2&#45;&gt;n1 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#64748b" d="M91,-128.7C91,-120.98 91,-111.71 91,-103.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="94.5,-103.1 91,-93.1 87.5,-103.1 94.5,-103.1"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff6ff" stroke="#475569" d="M121,-237C121,-237 61,-237 61,-237 55,-237 49,-231 49,-225 49,-225 49,-213 49,-213 49,-207 55,-201 61,-201 61,-201 121,-201 121,-201 127,-201 133,-207 133,-213 133,-213 133,-225 133,-225 133,-231 127,-237 121,-237"/>
+<text text-anchor="middle" x="91" y="-216.2" font-family="Noto Sans CJK TC" font-size="11.00">檢查輸入型別</text>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#64748b" d="M91,-200.7C91,-192.98 91,-183.71 91,-175.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="94.5,-175.1 91,-165.1 87.5,-175.1 94.5,-175.1"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#334155" stroke="#475569" cx="91" cy="-278.5" rx="5.5" ry="5.5"/>
+</g>
+<!-- n4&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n3</title>
+<path fill="none" stroke="#64748b" d="M91,-272.99C91,-267.33 91,-257.16 91,-247.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="94.5,-247.17 91,-237.17 87.5,-247.17 94.5,-247.17"/>
+</g>
+</g>
+</svg>
+<details><summary>函式宣告</summary><pre>{
+  &quot;inputs&quot;: {
+    &quot;module&quot;: &quot;Meta.Module&quot;
+  },
+  &quot;result&quot;: &quot;Int&quot;,
+  &quot;requires&quot;: [],
+  &quot;ensures&quot;: [],
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: {
+        &quot;op&quot;: [
+          &quot;len&quot;,
+          [
+            {
+              &quot;get&quot;: [
+                {
+                  &quot;var&quot;: &quot;module&quot;
+                },
+                &quot;components&quot;
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  &quot;redefines&quot;: []
+}</pre></details></details></section></main></html>

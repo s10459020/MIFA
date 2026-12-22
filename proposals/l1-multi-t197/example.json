@@ -1,0 +1,452 @@
+{
+  "modules": {
+    "Base": {
+      "extends": [],
+      "components": {
+        "sys2": {
+          "types": {
+            "TaskType": {
+              "kind": "enum",
+              "values": [
+                "RESEARCH"
+              ],
+              "open": true
+            },
+            "Counter": {
+              "kind": "record",
+              "fields": {
+                "value": "Int"
+              }
+            }
+          },
+          "functions": {
+            "fun_add": {
+              "inputs": {
+                "x": "Int",
+                "y": "Int"
+              },
+              "result": "Int",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "add",
+                      [
+                        {
+                          "var": "x"
+                        },
+                        {
+                          "var": "y"
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            },
+            "echo_type": {
+              "inputs": {
+                "value": "sys2.TaskType"
+              },
+              "result": "sys2.TaskType",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "var": "value"
+                  }
+                }
+              ],
+              "redefines": []
+            },
+            "is_research": {
+              "inputs": {
+                "value": "sys2.TaskType"
+              },
+              "result": "Bool",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "eq",
+                      [
+                        {
+                          "var": "value"
+                        },
+                        {
+                          "enum": [
+                            "sys2.TaskType",
+                            "RESEARCH"
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            },
+            "advance": {
+              "inputs": {
+                "counter": "sys2.Counter",
+                "delta": "Int"
+              },
+              "result": "sys2.Counter",
+              "requires": [
+                {
+                  "op": [
+                    "not",
+                    [
+                      {
+                        "op": [
+                          "lt",
+                          [
+                            {
+                              "var": "delta"
+                            },
+                            {
+                              "literal": 0
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "ensures": [
+                {
+                  "op": [
+                    "eq",
+                    [
+                      {
+                        "get": [
+                          {
+                            "var": "result"
+                          },
+                          "value"
+                        ]
+                      },
+                      {
+                        "op": [
+                          "add",
+                          [
+                            {
+                              "get": [
+                                {
+                                  "var": "counter"
+                                },
+                                "value"
+                              ]
+                            },
+                            {
+                              "var": "delta"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "body": [
+                {
+                  "return": {
+                    "record": [
+                      "sys2.Counter",
+                      {
+                        "value": {
+                          "op": [
+                            "add",
+                            [
+                              {
+                                "get": [
+                                  {
+                                    "var": "counter"
+                                  },
+                                  "value"
+                                ]
+                              },
+                              {
+                                "var": "delta"
+                              }
+                            ]
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            }
+          }
+        }
+      }
+    },
+    "A": {
+      "extends": [
+        "Base"
+      ],
+      "components": {
+        "sys1": {
+          "types": {},
+          "functions": {
+            "fun_foo": {
+              "inputs": {
+                "x": "Int"
+              },
+              "result": "Int",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "add",
+                      [
+                        {
+                          "var": "x"
+                        },
+                        {
+                          "literal": 1
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            },
+            "fun_bar": {
+              "inputs": {
+                "x": "Int"
+              },
+              "result": "Int",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "add",
+                      [
+                        {
+                          "var": "x"
+                        },
+                        {
+                          "literal": 2
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            }
+          }
+        },
+        "sys2": {
+          "types": {
+            "TaskType": {
+              "kind": "enum_extension",
+              "values": [
+                "IMPLEMENTATION"
+              ]
+            }
+          },
+          "functions": {}
+        }
+      }
+    },
+    "B": {
+      "extends": [
+        "Base"
+      ],
+      "components": {
+        "sys2": {
+          "types": {
+            "TaskType": {
+              "kind": "enum_extension",
+              "values": [
+                "REVIEW"
+              ]
+            }
+          },
+          "functions": {
+            "fun_add2": {
+              "inputs": {
+                "x": "Int",
+                "y": "Int"
+              },
+              "result": "Int",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "add",
+                      [
+                        {
+                          "op": [
+                            "add",
+                            [
+                              {
+                                "var": "x"
+                              },
+                              {
+                                "var": "y"
+                              }
+                            ]
+                          ]
+                        },
+                        {
+                          "literal": 2
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            }
+          }
+        }
+      }
+    },
+    "C": {
+      "extends": [
+        "A",
+        "B"
+      ],
+      "components": {
+        "sys2": {
+          "types": {
+            "TaskType": {
+              "kind": "enum_extension",
+              "values": [
+                "REPLAN"
+              ]
+            }
+          },
+          "functions": {}
+        },
+        "sys4": {
+          "types": {},
+          "functions": {
+            "run": {
+              "inputs": {
+                "x": "Int",
+                "y": "Int",
+                "z": "Int"
+              },
+              "result": "Int",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "let": [
+                    "a",
+                    {
+                      "call": [
+                        "sys1.fun_foo",
+                        {
+                          "x": {
+                            "var": "x"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "let": [
+                    "b",
+                    {
+                      "call": [
+                        "sys1.fun_bar",
+                        {
+                          "x": {
+                            "var": "a"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "let": [
+                    "c",
+                    {
+                      "call": [
+                        "sys2.fun_add",
+                        {
+                          "x": {
+                            "var": "b"
+                          },
+                          "y": {
+                            "var": "y"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "return": {
+                    "call": [
+                      "sys2.fun_add2",
+                      {
+                        "x": {
+                          "var": "c"
+                        },
+                        "y": {
+                          "var": "z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            },
+            "advance": {
+              "inputs": {
+                "counter": "sys2.Counter",
+                "delta": "Int"
+              },
+              "result": "sys2.Counter",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "call": [
+                      "sys2.advance",
+                      {
+                        "counter": {
+                          "var": "counter"
+                        },
+                        "delta": {
+                          "var": "delta"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

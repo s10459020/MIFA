@@ -1,0 +1,23 @@
+{
+  "shared_function": {
+    "status": "PASS_FINITE",
+    "accepted": 9,
+    "skipped": 0,
+    "violations": [],
+    "unknown": []
+  },
+  "redefinition_A": {
+    "status": "PASS_FINITE",
+    "accepted": 2,
+    "skipped": 1,
+    "violations": [],
+    "unknown": []
+  },
+  "redefinition_B": {
+    "status": "PASS_FINITE",
+    "accepted": 2,
+    "skipped": 1,
+    "violations": [],
+    "unknown": []
+  }
+}

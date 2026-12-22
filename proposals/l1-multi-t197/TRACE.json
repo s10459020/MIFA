@@ -1,0 +1,81 @@
+[
+  {
+    "kind": "call",
+    "caller": null,
+    "path": "sys4.run",
+    "inputs": {
+      "x": 1,
+      "y": 2,
+      "z": 3
+    },
+    "origin": "C"
+  },
+  {
+    "kind": "call",
+    "caller": "sys4.run",
+    "path": "sys1.fun_foo",
+    "inputs": {
+      "x": 1
+    },
+    "origin": "A"
+  },
+  {
+    "kind": "return",
+    "caller": "sys4.run",
+    "path": "sys1.fun_foo",
+    "result": 2
+  },
+  {
+    "kind": "call",
+    "caller": "sys4.run",
+    "path": "sys1.fun_bar",
+    "inputs": {
+      "x": 2
+    },
+    "origin": "A"
+  },
+  {
+    "kind": "return",
+    "caller": "sys4.run",
+    "path": "sys1.fun_bar",
+    "result": 4
+  },
+  {
+    "kind": "call",
+    "caller": "sys4.run",
+    "path": "sys2.fun_add",
+    "inputs": {
+      "x": 4,
+      "y": 2
+    },
+    "origin": "Base"
+  },
+  {
+    "kind": "return",
+    "caller": "sys4.run",
+    "path": "sys2.fun_add",
+    "result": 6
+  },
+  {
+    "kind": "call",
+    "caller": "sys4.run",
+    "path": "sys2.fun_add2",
+    "inputs": {
+      "x": 6,
+      "y": 3
+    },
+    "origin": "B"
+  },
+  {
+    "kind": "return",
+    "caller": "sys4.run",
+    "path": "sys2.fun_add2",
+    "result": 11
+  },
+  {
+    "kind": "return",
+    "caller": null,
+    "path": "sys4.run",
+    "result": 11
+  }
+]

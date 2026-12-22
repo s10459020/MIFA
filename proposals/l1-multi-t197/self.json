@@ -1,0 +1,728 @@
+{
+  "modules": {
+    "L1": {
+      "extends": [],
+      "components": {
+        "Meta": {
+          "types": {
+            "System": {
+              "kind": "record",
+              "fields": {
+                "modules": "Map<Meta.Module>"
+              }
+            },
+            "Module": {
+              "kind": "record",
+              "fields": {
+                "extends": "List<Text>",
+                "components": "Map<Meta.Component>"
+              }
+            },
+            "Component": {
+              "kind": "record",
+              "fields": {
+                "types": "Map<Meta.TypeDefinition>",
+                "functions": "Map<Meta.Function>"
+              }
+            },
+            "Function": {
+              "kind": "record",
+              "fields": {
+                "inputs": "Map<Text>",
+                "result": "Text",
+                "requires": "List<Meta.Expression>",
+                "ensures": "List<Meta.Expression>",
+                "body": "List<Meta.Statement>",
+                "redefines": "List<Text>"
+              }
+            },
+            "TypeKind": {
+              "kind": "enum",
+              "values": [
+                "record",
+                "enum",
+                "enum_extension",
+                "union"
+              ],
+              "open": false
+            },
+            "TypeDefinition": {
+              "kind": "union",
+              "variants": [
+                "Meta.RecordType",
+                "Meta.EnumType",
+                "Meta.EnumExtension",
+                "Meta.UnionType"
+              ]
+            },
+            "RecordType": {
+              "kind": "record",
+              "fields": {
+                "kind": "Meta.TypeKind",
+                "fields": "Map<Text>"
+              }
+            },
+            "EnumType": {
+              "kind": "record",
+              "fields": {
+                "kind": "Meta.TypeKind",
+                "values": "List<Text>",
+                "open": "Bool"
+              }
+            },
+            "EnumExtension": {
+              "kind": "record",
+              "fields": {
+                "kind": "Meta.TypeKind",
+                "values": "List<Text>"
+              }
+            },
+            "UnionType": {
+              "kind": "record",
+              "fields": {
+                "kind": "Meta.TypeKind",
+                "variants": "List<Text>"
+              }
+            },
+            "Expression": {
+              "kind": "union",
+              "variants": [
+                "Meta.Literal",
+                "Meta.Variable",
+                "Meta.EnumValue",
+                "Meta.RecordValue",
+                "Meta.Field",
+                "Meta.Call",
+                "Meta.Operator",
+                "Meta.Every",
+                "Meta.Is",
+                "Meta.As",
+                "Meta.ListValue"
+              ]
+            },
+            "Literal": {
+              "kind": "record",
+              "fields": {
+                "literal": "Any"
+              }
+            },
+            "Variable": {
+              "kind": "record",
+              "fields": {
+                "var": "Text"
+              }
+            },
+            "EnumValue": {
+              "kind": "record",
+              "fields": {
+                "enum": "Tuple<Text,Text>"
+              }
+            },
+            "RecordValue": {
+              "kind": "record",
+              "fields": {
+                "record": "Tuple<Text,Map<Meta.Expression>>"
+              }
+            },
+            "Field": {
+              "kind": "record",
+              "fields": {
+                "get": "Tuple<Meta.Expression,Text>"
+              }
+            },
+            "Call": {
+              "kind": "record",
+              "fields": {
+                "call": "Tuple<Text,Map<Meta.Expression>>"
+              }
+            },
+            "Operator": {
+              "kind": "record",
+              "fields": {
+                "op": "Tuple<Text,List<Meta.Expression>>"
+              }
+            },
+            "ListValue": {
+              "kind": "record",
+              "fields": {
+                "list": "Tuple<Text,List<Meta.Expression>>"
+              }
+            },
+            "Every": {
+              "kind": "record",
+              "fields": {
+                "all": "Tuple<Meta.Expression,Text,Meta.Expression>"
+              }
+            },
+            "Is": {
+              "kind": "record",
+              "fields": {
+                "is": "Tuple<Meta.Expression,Text>"
+              }
+            },
+            "As": {
+              "kind": "record",
+              "fields": {
+                "as": "Tuple<Meta.Expression,Text>"
+              }
+            },
+            "Statement": {
+              "kind": "union",
+              "variants": [
+                "Meta.Let",
+                "Meta.Return",
+                "Meta.If"
+              ]
+            },
+            "Let": {
+              "kind": "record",
+              "fields": {
+                "let": "Tuple<Text,Meta.Expression>"
+              }
+            },
+            "Return": {
+              "kind": "record",
+              "fields": {
+                "return": "Meta.Expression"
+              }
+            },
+            "If": {
+              "kind": "record",
+              "fields": {
+                "if": "Tuple<Meta.Expression,List<Meta.Statement>,List<Meta.Statement>>"
+              }
+            }
+          },
+          "functions": {
+            "acyclic": {
+              "inputs": {
+                "model": "Meta.System",
+                "cursor": "Text",
+                "seen": "List<Text>"
+              },
+              "result": "Bool",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "if": [
+                    {
+                      "op": [
+                        "contains",
+                        [
+                          {
+                            "var": "seen"
+                          },
+                          {
+                            "var": "cursor"
+                          }
+                        ]
+                      ]
+                    },
+                    [
+                      {
+                        "return": {
+                          "literal": false
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "if": [
+                          {
+                            "op": [
+                              "has",
+                              [
+                                {
+                                  "get": [
+                                    {
+                                      "var": "model"
+                                    },
+                                    "modules"
+                                  ]
+                                },
+                                {
+                                  "var": "cursor"
+                                }
+                              ]
+                            ]
+                          },
+                          [
+                            {
+                              "return": {
+                                "all": [
+                                  {
+                                    "get": [
+                                      {
+                                        "op": [
+                                          "at",
+                                          [
+                                            {
+                                              "get": [
+                                                {
+                                                  "var": "model"
+                                                },
+                                                "modules"
+                                              ]
+                                            },
+                                            {
+                                              "var": "cursor"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      "extends"
+                                    ]
+                                  },
+                                  "parent",
+                                  {
+                                    "call": [
+                                      "Meta.acyclic",
+                                      {
+                                        "model": {
+                                          "var": "model"
+                                        },
+                                        "cursor": {
+                                          "var": "parent"
+                                        },
+                                        "seen": {
+                                          "op": [
+                                            "append",
+                                            [
+                                              {
+                                                "var": "seen"
+                                              },
+                                              {
+                                                "var": "cursor"
+                                              }
+                                            ]
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "return": {
+                                "literal": false
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "redefines": []
+            },
+            "check": {
+              "inputs": {
+                "model": "Meta.System"
+              },
+              "result": "Bool",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "and",
+                      [
+                        {
+                          "all": [
+                            {
+                              "op": [
+                                "values",
+                                [
+                                  {
+                                    "get": [
+                                      {
+                                        "var": "model"
+                                      },
+                                      "modules"
+                                    ]
+                                  }
+                                ]
+                              ]
+                            },
+                            "m",
+                            {
+                              "op": [
+                                "and",
+                                [
+                                  {
+                                    "op": [
+                                      "unique",
+                                      [
+                                        {
+                                          "get": [
+                                            {
+                                              "var": "m"
+                                            },
+                                            "extends"
+                                          ]
+                                        }
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "all": [
+                                      {
+                                        "op": [
+                                          "values",
+                                          [
+                                            {
+                                              "get": [
+                                                {
+                                                  "var": "m"
+                                                },
+                                                "components"
+                                              ]
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      "c",
+                                      {
+                                        "all": [
+                                          {
+                                            "op": [
+                                              "values",
+                                              [
+                                                {
+                                                  "get": [
+                                                    {
+                                                      "var": "c"
+                                                    },
+                                                    "types"
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          },
+                                          "t",
+                                          {
+                                            "op": [
+                                              "or",
+                                              [
+                                                {
+                                                  "op": [
+                                                    "and",
+                                                    [
+                                                      {
+                                                        "is": [
+                                                          {
+                                                            "var": "t"
+                                                          },
+                                                          "Meta.RecordType"
+                                                        ]
+                                                      },
+                                                      {
+                                                        "op": [
+                                                          "eq",
+                                                          [
+                                                            {
+                                                              "get": [
+                                                                {
+                                                                  "as": [
+                                                                    {
+                                                                      "var": "t"
+                                                                    },
+                                                                    "Meta.RecordType"
+                                                                  ]
+                                                                },
+                                                                "kind"
+                                                              ]
+                                                            },
+                                                            {
+                                                              "enum": [
+                                                                "Meta.TypeKind",
+                                                                "record"
+                                                              ]
+                                                            }
+                                                          ]
+                                                        ]
+                                                      }
+                                                    ]
+                                                  ]
+                                                },
+                                                {
+                                                  "op": [
+                                                    "and",
+                                                    [
+                                                      {
+                                                        "is": [
+                                                          {
+                                                            "var": "t"
+                                                          },
+                                                          "Meta.EnumType"
+                                                        ]
+                                                      },
+                                                      {
+                                                        "op": [
+                                                          "eq",
+                                                          [
+                                                            {
+                                                              "get": [
+                                                                {
+                                                                  "as": [
+                                                                    {
+                                                                      "var": "t"
+                                                                    },
+                                                                    "Meta.EnumType"
+                                                                  ]
+                                                                },
+                                                                "kind"
+                                                              ]
+                                                            },
+                                                            {
+                                                              "enum": [
+                                                                "Meta.TypeKind",
+                                                                "enum"
+                                                              ]
+                                                            }
+                                                          ]
+                                                        ]
+                                                      },
+                                                      {
+                                                        "op": [
+                                                          "unique",
+                                                          [
+                                                            {
+                                                              "get": [
+                                                                {
+                                                                  "as": [
+                                                                    {
+                                                                      "var": "t"
+                                                                    },
+                                                                    "Meta.EnumType"
+                                                                  ]
+                                                                },
+                                                                "values"
+                                                              ]
+                                                            }
+                                                          ]
+                                                        ]
+                                                      }
+                                                    ]
+                                                  ]
+                                                },
+                                                {
+                                                  "op": [
+                                                    "and",
+                                                    [
+                                                      {
+                                                        "is": [
+                                                          {
+                                                            "var": "t"
+                                                          },
+                                                          "Meta.EnumExtension"
+                                                        ]
+                                                      },
+                                                      {
+                                                        "op": [
+                                                          "eq",
+                                                          [
+                                                            {
+                                                              "get": [
+                                                                {
+                                                                  "as": [
+                                                                    {
+                                                                      "var": "t"
+                                                                    },
+                                                                    "Meta.EnumExtension"
+                                                                  ]
+                                                                },
+                                                                "kind"
+                                                              ]
+                                                            },
+                                                            {
+                                                              "enum": [
+                                                                "Meta.TypeKind",
+                                                                "enum_extension"
+                                                              ]
+                                                            }
+                                                          ]
+                                                        ]
+                                                      },
+                                                      {
+                                                        "op": [
+                                                          "unique",
+                                                          [
+                                                            {
+                                                              "get": [
+                                                                {
+                                                                  "as": [
+                                                                    {
+                                                                      "var": "t"
+                                                                    },
+                                                                    "Meta.EnumExtension"
+                                                                  ]
+                                                                },
+                                                                "values"
+                                                              ]
+                                                            }
+                                                          ]
+                                                        ]
+                                                      }
+                                                    ]
+                                                  ]
+                                                },
+                                                {
+                                                  "op": [
+                                                    "and",
+                                                    [
+                                                      {
+                                                        "is": [
+                                                          {
+                                                            "var": "t"
+                                                          },
+                                                          "Meta.UnionType"
+                                                        ]
+                                                      },
+                                                      {
+                                                        "op": [
+                                                          "eq",
+                                                          [
+                                                            {
+                                                              "get": [
+                                                                {
+                                                                  "as": [
+                                                                    {
+                                                                      "var": "t"
+                                                                    },
+                                                                    "Meta.UnionType"
+                                                                  ]
+                                                                },
+                                                                "kind"
+                                                              ]
+                                                            },
+                                                            {
+                                                              "enum": [
+                                                                "Meta.TypeKind",
+                                                                "union"
+                                                              ]
+                                                            }
+                                                          ]
+                                                        ]
+                                                      },
+                                                      {
+                                                        "op": [
+                                                          "unique",
+                                                          [
+                                                            {
+                                                              "get": [
+                                                                {
+                                                                  "as": [
+                                                                    {
+                                                                      "var": "t"
+                                                                    },
+                                                                    "Meta.UnionType"
+                                                                  ]
+                                                                },
+                                                                "variants"
+                                                              ]
+                                                            }
+                                                          ]
+                                                        ]
+                                                      }
+                                                    ]
+                                                  ]
+                                                }
+                                              ]
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "op": [
+                                "keys",
+                                [
+                                  {
+                                    "get": [
+                                      {
+                                        "var": "model"
+                                      },
+                                      "modules"
+                                    ]
+                                  }
+                                ]
+                              ]
+                            },
+                            "cursor",
+                            {
+                              "call": [
+                                "Meta.acyclic",
+                                {
+                                  "model": {
+                                    "var": "model"
+                                  },
+                                  "cursor": {
+                                    "var": "cursor"
+                                  },
+                                  "seen": {
+                                    "list": [
+                                      "Text",
+                                      []
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            },
+            "component_count": {
+              "inputs": {
+                "module": "Meta.Module"
+              },
+              "result": "Int",
+              "requires": [],
+              "ensures": [],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "len",
+                      [
+                        {
+                          "get": [
+                            {
+                              "var": "module"
+                            },
+                            "components"
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
