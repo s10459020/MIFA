@@ -1,0 +1,178 @@
+{
+  "modules": {
+    "Core": {
+      "types": {
+        "Field": {
+          "fields": {
+            "type": {
+              "type": "Text"
+            },
+            "optional": {
+              "type": "Bool",
+              "optional": true
+            }
+          }
+        },
+        "Type": {
+          "fields": {
+            "fields": {
+              "type": "Map<Core::Field>"
+            }
+          }
+        },
+        "Operation": {
+          "fields": {
+            "inputs": {
+              "type": "Map<Text>"
+            },
+            "result": {
+              "type": "Text"
+            },
+            "pre": {
+              "type": "Text",
+              "optional": true
+            },
+            "post": {
+              "type": "Text",
+              "optional": true
+            }
+          }
+        },
+        "Transition": {
+          "fields": {
+            "source": {
+              "type": "Text"
+            },
+            "operation": {
+              "type": "Text"
+            },
+            "target": {
+              "type": "Text"
+            }
+          }
+        },
+        "Protocol": {
+          "fields": {
+            "initial": {
+              "type": "Text"
+            },
+            "transitions": {
+              "type": "List<Core::Transition>"
+            }
+          }
+        },
+        "Contract": {
+          "fields": {
+            "state": {
+              "type": "Map<Text>",
+              "optional": true
+            },
+            "operations": {
+              "type": "Map<Core::Operation>"
+            },
+            "protocol": {
+              "type": "Core::Protocol",
+              "optional": true
+            }
+          }
+        },
+        "Endpoint": {
+          "fields": {
+            "contract": {
+              "type": "Text"
+            },
+            "view": {
+              "type": "Map<Text>",
+              "optional": true
+            }
+          }
+        },
+        "Step": {
+          "fields": {
+            "kind": {
+              "type": "Text"
+            },
+            "target": {
+              "type": "Text",
+              "optional": true
+            },
+            "value": {
+              "type": "Text",
+              "optional": true
+            },
+            "args": {
+              "type": "Map<Text>",
+              "optional": true
+            },
+            "bind": {
+              "type": "Text",
+              "optional": true
+            }
+          }
+        },
+        "Behavior": {
+          "fields": {
+            "steps": {
+              "type": "List<Core::Step>"
+            }
+          }
+        },
+        "Module": {
+          "fields": {
+            "types": {
+              "type": "Map<Core::Type>",
+              "optional": true
+            },
+            "contracts": {
+              "type": "Map<Core::Contract>",
+              "optional": true
+            },
+            "state": {
+              "type": "Map<Text>",
+              "optional": true
+            },
+            "provides": {
+              "type": "Map<Core::Endpoint>",
+              "optional": true
+            },
+            "requires": {
+              "type": "Map<Text>",
+              "optional": true
+            },
+            "behaviors": {
+              "type": "Map<Core::Behavior>",
+              "optional": true
+            }
+          }
+        },
+        "Binding": {
+          "fields": {
+            "consumer": {
+              "type": "Text"
+            },
+            "requires": {
+              "type": "Text"
+            },
+            "provider": {
+              "type": "Text"
+            },
+            "provides": {
+              "type": "Text"
+            }
+          }
+        },
+        "Model": {
+          "fields": {
+            "modules": {
+              "type": "Map<Core::Module>"
+            },
+            "bindings": {
+              "type": "List<Core::Binding>"
+            }
+          }
+        }
+      }
+    }
+  },
+  "bindings": []
+}
