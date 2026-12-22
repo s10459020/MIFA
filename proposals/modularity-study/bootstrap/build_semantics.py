@@ -571,3 +571,64 @@ defs['valid_contract']['body']=bothkeys(mode_ok,
     bothkeys(all_map(g(contract_at,'operations'),'mode_operation',
                      context(operations=g(contract_at,'operations'),table=mode)),old_contract))
 Path(__file__).with_name('semantics.json').write_text(json.dumps(defs,ensure_ascii=False,separators=(',',':'))+'\n')
+
+# Structured control flow is expanded into the remaining instruction sequence.
+xs,ys=V('xs','ys')
+defs['append']=fn(['xs','ys'],cond(p('empty',xs),ys,
+    p('cons',p('head',xs),call('append',p('tail',xs),ys))))
+branch=cond(evaluate_step(g(step,'test')),g(step,'then'),g(step,'else'))
+continue_with=lambda seq:call('steps',call('append',seq,tail),model,st,mod,args,variables,dvar)
+loop=cond(evaluate_step(g(step,'test')),
+    continue_with(call('append',g(step,'body'),p('cons',step,lit([])))),
+    call('steps',tail,model,st,mod,args,variables,dvar))
+extended=cond(eq(kind,lit('if')),continue_with(branch),
+         cond(eq(kind,lit('while')),loop,step_logic))
+defs['steps']['body']=cond(p('empty',steps),fail('missing return'),
+    let('step',p('head',steps),extended))
+defs['steps']['body']=defs['steps']['body']
+# A return exits the current operation, including nested branches and loops.
+# Replace the return branch in the original step logic.
+import copy
+def replace_return(node):
+    if isinstance(node,dict):
+        if node==step_return:
+            return put(put(lit({}),lit('state'),st),lit('value'),evaluate_step(g(step,'value')))
+        return {k:replace_return(v) for k,v in node.items()}
+    if isinstance(node,list): return [replace_return(v) for v in node]
+    return node
+defs['steps']['body']=replace_return(defs['steps']['body'])
+Path(__file__).with_name('semantics.json').write_text(json.dumps(defs,ensure_ascii=False,separators=(',',':'))+'\n')
+
+# Validate all control branches before execution. Loops may execute zero times.
+seqv,sv=V('sequence','step')
+sc=var('scope')
+sk=g(sv,'kind')
+present=lambda k:has(sv,k)
+nested=lambda k:call('valid_steps',g(sv,k),sc,dvar)
+req=p('get',g(g(sc,'module'),'requires'),g(sv,'port'))
+reqcontract=p('get',g(g(sc,'model'),'contracts'),req)
+call_valid=bothkeys(present('port'),bothkeys(present('operation'),
+    bothkeys(present('args'),bothkeys(present('bind'),
+      call('contains',p('keys',g(reqcontract,'operations')),g(sv,'operation'))))))
+step_valid=cond(eq(sk,lit('return')),present('value'),
+    cond(eq(sk,lit('set')),bothkeys(present('target'),present('value')),
+    cond(eq(sk,lit('call')),call_valid,
+    cond(eq(sk,lit('if')),bothkeys(present('test'),bothkeys(nested('then'),nested('else'))),
+    cond(eq(sk,lit('while')),bothkeys(present('test'),nested('body')),lit(False))))))
+return_path=cond(eq(sk,lit('return')),lit(True),
+    cond(eq(sk,lit('if')),bothkeys(call('returns',g(sv,'then')),call('returns',g(sv,'else'))),lit(False)))
+defs.update({
+ 'valid_step':fn(['step','scope','defs'],step_valid),
+ 'valid_steps':fn(['sequence','scope','defs'],cond(eq(p('kind',seqv),lit('list')),
+    cond(p('empty',seqv),lit(True),bothkeys(call('valid_step',p('head',seqv),sc,dvar),
+                                        call('valid_steps',p('tail',seqv),sc,dvar))),lit(False))),
+ 'returns':fn(['sequence'],cond(p('empty',seqv),lit(False),
+    let('step',p('head',seqv),cond(return_path,lit(True),call('returns',p('tail',seqv)))))),
+ 'valid_body':fn(['key','context','defs'],let('sequence',p('get',g(ctx,'bodies'),key),
+    bothkeys(call('valid_steps',var('sequence'),g(ctx,'scope'),dvar),call('returns',var('sequence')))))
+})
+defs['valid_port']['body']=lets([
+ ('endpoint_spec',endpoint_v),('contract_spec',contract_v),('body_spec',body_v)],
+ bothkeys(same_keys(g(var('contract_spec'),'operations'),var('body_spec')),
+          all_map(var('body_spec'),'valid_body',context(bodies=var('body_spec'),scope=ctx))))
+Path(__file__).with_name('semantics.json').write_text(json.dumps(defs,ensure_ascii=False,separators=(',',':'))+'\n')
