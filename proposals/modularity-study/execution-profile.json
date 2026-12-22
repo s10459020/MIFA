@@ -1,0 +1,4 @@
+{
+  "domains": {"Int": [0, 1, 2]},
+  "initial": {"Stock": {"stock": 2}, "Order": {}}
+}
