@@ -1,0 +1,33 @@
+{
+  "contracts": {
+    "Total": {"inputs": ["int"], "output": "int", "conditions": "nonnegative"},
+    "Quote": {"inputs": ["int"], "output": "int", "conditions": "nonnegative"}
+  },
+  "modules": {
+    "Price": {
+      "provides": {"total": "Total"},
+      "requires": {},
+      "initial": {"calls": 0},
+      "bodies": {
+        "total": [
+          {"set": "calls", "value": {"add": [{"local": "calls"}, 1]}},
+          {"return": {"multiply": [{"input": 0}, 2]}}
+        ]
+      }
+    },
+    "Order": {
+      "provides": {"quote": "Quote"},
+      "requires": {"total": "Total"},
+      "initial": {},
+      "bodies": {
+        "quote": [
+          {"call": "total", "args": [{"input": 0}], "bind": "n"},
+          {"return": {"add": [{"variable": "n"}, 1]}}
+        ]
+      }
+    }
+  },
+  "bindings": [
+    {"consumer": "Order", "requires": "total", "provider": "Price", "provides": "total"}
+  ]
+}
