@@ -14,3 +14,4 @@ if out.exists():
 out.mkdir(parents=True)
 (out / 'index.html').write_text(render_reader(root), encoding='utf-8')
 shutil.copytree(root / 'framework/current', out / 'framework/current')
+shutil.copy2(root / 'docs/formation.html', out / 'formation.html')

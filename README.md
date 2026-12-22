@@ -1,19 +1,32 @@
-# MIFA L1 重整候選
+# MIFA
 
-此分支為審查候選。正式採用與版本標記待核可。
+MIFA L1 定義模組形成與執行的系統模型。正式規範與自述可由下列入口閱讀。
 
-## 來源與責任
+- [L1 模組化系統規範](framework/formation/SPEC.md)
+- [L1 自述模型](framework/formation/self.json)
+- [L1 結構與行為視圖](https://s10459020.github.io/MIFA/formation.html)
+- [現行規範閱讀器](https://s10459020.github.io/MIFA/)
 
-- `framework/current/principles.json` 保存 L1 規則。版本由 Git 發布標記識別，發布狀態由發布流程管理。
-- `framework/current/l1.schema.json` 驗證 L1 形狀。模組由 `modules/` 探索，名稱與父依賴由各模組宣告。
-- 表達式、效果與型別建構子的簽章以 `parameters` 有序列宣告名稱、型別及選用性。位置參數順序直接取此序列。
-- 閱讀器由 Schema 產生類別與關聯視圖。帶有 `x-uml-activity` 的順序欄位產生活動順序圖。圖表保留原始定義，未宣告的分支不予推導。
-- 驗證器在記憶體內建立檢查用投影；投影不保存於規範。
+## 形成與現行表示
 
-## 遷移
+`framework/formation/system.py` 形成有效系統並執行函式。多來源合併、顯式重定義、型別與契約規則由此實現。來源圖檢查由 `source_graph.py` 共用。
 
-舊版 L1 的 version、status、modules、structure 與 representation 欄位移除。簽章 inputs、order、optional 合併為 parameters。L2 文件維持原樣。舊版讀取器及驗證器需同步更新。
+`framework/current/` 保存現行資料與流程表示。其全域 ID 表示採新增定義與引用，來源圖與形成核心共用。具備名稱重定義或列舉擴充需求的模型使用 L1 構件表示。兩種表示的界線詳見形成規範第 9 節。
 
 ## 驗證
 
-執行 `python3 tools/validate_l1.py`、`python3 -m unittest discover -s tools -p 'test_*.py'` 與 `node tools/test_reader.cjs`。以 `python3 tools/build_reader.py <新目錄>` 建置網站。
+需要 Python 3.10 以上、jsonschema 與 Node.js。重新產生 L1 HTML 視圖另需 Graphviz 的 dot。
+
+```sh
+python tools/validate_l1.py
+python -m unittest discover -s tools -p 'test_*.py'
+node tools/test_reader.cjs
+cd framework/formation
+python -m unittest -q
+python cli.py check self.json
+python verify_contracts.py
+cd ../..
+python framework/formation/reader.py framework/formation/self.json L1 docs/formation.html
+```
+
+有限契約審查僅涵蓋指定輸入域。完整自我解譯與 UML／fUML 合規認證仍在規範所列邊界之外。

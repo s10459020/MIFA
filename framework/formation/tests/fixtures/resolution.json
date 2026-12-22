@@ -1,0 +1,234 @@
+{
+  "modules": {
+    "A": {
+      "extends": [],
+      "components": {
+        "math": {
+          "types": {},
+          "functions": {
+            "calc": {
+              "inputs": {
+                "x": "Int"
+              },
+              "result": "Int",
+              "requires": [
+                {
+                  "op": [
+                    "not",
+                    [
+                      {
+                        "op": [
+                          "lt",
+                          [
+                            {
+                              "var": "x"
+                            },
+                            {
+                              "literal": 0
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "ensures": [
+                {
+                  "op": [
+                    "not",
+                    [
+                      {
+                        "op": [
+                          "lt",
+                          [
+                            {
+                              "var": "result"
+                            },
+                            {
+                              "literal": 0
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "body": [
+                {
+                  "return": {
+                    "var": "x"
+                  }
+                }
+              ],
+              "redefines": []
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "extends": [],
+      "components": {
+        "math": {
+          "types": {},
+          "functions": {
+            "calc": {
+              "inputs": {
+                "x": "Int"
+              },
+              "result": "Int",
+              "requires": [
+                {
+                  "op": [
+                    "not",
+                    [
+                      {
+                        "op": [
+                          "lt",
+                          [
+                            {
+                              "var": "x"
+                            },
+                            {
+                              "literal": 0
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "ensures": [
+                {
+                  "op": [
+                    "not",
+                    [
+                      {
+                        "op": [
+                          "lt",
+                          [
+                            {
+                              "var": "result"
+                            },
+                            {
+                              "literal": 0
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "add",
+                      [
+                        {
+                          "var": "x"
+                        },
+                        {
+                          "literal": 1
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": []
+            }
+          }
+        }
+      }
+    },
+    "C": {
+      "extends": [
+        "A",
+        "B"
+      ],
+      "components": {
+        "math": {
+          "types": {},
+          "functions": {
+            "calc": {
+              "inputs": {
+                "x": "Int"
+              },
+              "result": "Int",
+              "requires": [
+                {
+                  "op": [
+                    "not",
+                    [
+                      {
+                        "op": [
+                          "lt",
+                          [
+                            {
+                              "var": "x"
+                            },
+                            {
+                              "literal": 0
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "ensures": [
+                {
+                  "op": [
+                    "not",
+                    [
+                      {
+                        "op": [
+                          "lt",
+                          [
+                            {
+                              "var": "result"
+                            },
+                            {
+                              "literal": 0
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "body": [
+                {
+                  "return": {
+                    "op": [
+                      "add",
+                      [
+                        {
+                          "var": "x"
+                        },
+                        {
+                          "literal": 2
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "redefines": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,12 @@
 """Read authoritative L1 and discover L2 files. Projections exist only in memory."""
 import json
+from pathlib import Path
+import sys
+
+ROOT = str(Path(__file__).resolve().parents[1])
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from framework.formation.source_graph import source_order
 
 
 def module_paths(current):
@@ -8,23 +15,11 @@ def module_paths(current):
     by_name = {v['module']: k for k, v in files.items()}
     if len(by_name) != len(files):
         raise ValueError('duplicate module name')
-    ordered, visiting, visited = [], set(), set()
-    def visit(path):
-        if path in visiting:
-            raise ValueError('module dependency cycle')
-        if path in visited:
-            return
-        visiting.add(path)
-        for parent in files[path]['parents']:
-            if parent not in by_name:
-                raise ValueError('missing parent: ' + parent)
-            visit(by_name[parent])
-        visiting.remove(path)
-        visited.add(path)
-        ordered.append(path)
-    for path in sorted(files, reverse=True):
-        visit(path)
-    return ordered
+    # The same source-graph rules govern the formation core and this binding.
+    graph = {name: files[path]["parents"] for name, path in by_name.items()}
+    names = source_order(graph, [files[p]["module"] for p in sorted(files, reverse=True)])
+    return [by_name[name] for name in names]
+
 
 
 def expand_signatures(l1):
@@ -66,17 +61,3 @@ def collapse_projection(l1):
     return raw
 
 
-def collapse_projection(l1):
-    """Convert a checker projection back to the stored form for schema tests."""
-    from copy import deepcopy
-    raw = deepcopy(l1)
-    raw.pop('modules', None)
-    for group in (raw['types']['constructors'], raw['expressions'], raw['effects']):
-        for sig in group.values():
-            inputs = sig.pop('inputs')
-            order = sig.pop('order', list(inputs))
-            optional = sig.pop('optional', [])
-            sig['parameters'] = [dict(name=n, type=inputs.get(n),
-                                      **({'optional': True} if n in optional else {}))
-                                 for n in order]
-    return raw

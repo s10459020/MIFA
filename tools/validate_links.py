@@ -1,6 +1,7 @@
 """Static checks of L2 references against the current L1 declarations."""
 import re
 from signature_rules import bind_arguments
+from l1_source import source_order
 
 
 def validate_module_sections(module):
@@ -113,28 +114,12 @@ def validate_links(l1, modules):
                     expression(where, arg, available)
 
     for m in modules:
-        chain, seen, visiting = [], set(), set()
-        def visit(name):
-            if name in visiting:
-                fail(m["module"], "parent cycle")
-                return
-            if name in seen:
-                return
-            if name not in by_name:
-                fail(m["module"], f"missing parent {name}")
-                return
-            mod = by_name[name]
-            parents = mod.get("parents")
-            if not isinstance(parents, list) or len(parents) != len(set(parents)):
-                fail(name, "parents must be a unique list")
-                return
-            visiting.add(name)
-            for parent in parents:
-                visit(parent)
-            visiting.remove(name)
-            seen.add(name)
-            chain.append(mod)
-        visit(m["module"])
+        graph = {name: mod.get("parents") for name, mod in by_name.items()}
+        try:
+            chain = [by_name[name] for name in source_order(graph, [m["module"]])]
+        except ValueError as exc:
+            fail(m["module"], str(exc))
+            chain = []
         # A declared parent must contribute a definition or function actually used here.
         used = set()
         def collect(value):
@@ -158,11 +143,14 @@ def validate_links(l1, modules):
                             collect({k: v for k, v in entry.items() if k != "id"})
         for parent in m.get("parents", []):
             if parent in by_name:
-                supplied = {x["id"] for group in (
-                    by_name[parent]["definition"]["elements"],
-                    by_name[parent]["definition"]["relations"],
-                    by_name[parent]["function"]["operations"])
-                    for x in group}
+                try:
+                    sources = [by_name[name] for name in source_order(graph, [parent])]
+                except ValueError as exc:
+                    fail(m["module"], str(exc))
+                    sources = []
+                supplied = {x["id"] for source in sources for group in (
+                    source["definition"]["elements"], source["definition"]["relations"],
+                    source["function"]["operations"]) for x in group}
                 if not supplied & used:
                     fail(m["module"], f"parent {parent} has no used element or function")
         available = {entry["id"] for mod in chain for group in (

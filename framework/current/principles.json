@@ -2,14 +2,14 @@
   "inheritance": {
     "parent": {
       "root": "empty_list",
-      "order": "ordered_postorder_unique",
+      "order": "source_before_child_unique",
       "missing": "reject",
       "cycle": "reject"
     },
     "definitions": {
       "identity": "global",
       "inherit": "retain_id",
-      "child": "add_only",
+      "child": "add_only_in_current_binding",
       "references": "effective_same_kind"
     }
   },
@@ -572,7 +572,7 @@
   "module_rules": {
     "ownership": "每個 L2 Element、Relation、Function、Constraint 定義及其屬性與流程節點歸屬於所屬模組。定義只宣告一次，其他模組透過繼承引用。現行模組目錄僅包含清單宣告的模組。",
     "responsibility": "每個模組及其功能須說明單一責任與必要性。新增或修改時審查與既有能力是否重疊；可由既有功能合法組合者優先重用。保留相似功能須說明不同責任或條件。",
-    "composition": "跨模組使用須透過有效父模組的同種類引用；依實際使用宣告父模組，禁止循環。流程呼叫遵守准入、輸入與限制，flow_only 功能僅能由允許的流程呼叫。",
+    "composition": "現行表示以父模組來源圖形成有效定義，共同來源依 ID 保留一次。來源順序不提供優先權。構件限定名稱、列舉擴充與函式重定義的形成語意依 framework/formation/SPEC.md。流程呼叫遵守准入、輸入與限制，flow_only 功能僅能由允許的流程呼叫。",
     "review": "驗證器拒絕未宣告模組、重複定義 ID、無效引用及循環。責任與語意重疊由審查者核對用途、輸入、效果及限制，記錄判定與理由。"
   }
 }
