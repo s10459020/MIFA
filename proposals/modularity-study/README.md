@@ -78,10 +78,11 @@ sequenceDiagram
 
 ```sh
 python3 simulation.py
+python3 -m unittest discover -v
 python3 runner.py
 ```
 
-`model.json` 保存 R3 的宣告模型，`runner.py` 載入並執行，`simulation.py` 提供執行核心及測試。正常案例回傳 7，呼叫順序為 Order.quote、Price.total，Price.calls 由 0 變成 1。10 項測試涵蓋組合、缺少連接、重複連接、契約不符、端點錯誤、前置條件、回滾、未宣告需求、缺少實現及型別錯誤。
+`model.json` 保存 R3 的宣告模型，`runner.py` 載入並執行，`simulation.py` 提供執行核心及測試。正常案例回傳 7，呼叫順序為 Order.quote、Price.total，Price.calls 由 0 變成 1。另有 `test_model.py` 的 5 項宣告模型測試。10 項核心測試涵蓋組合、缺少連接、重複連接、契約不符、端點錯誤、前置條件、回滾、未宣告需求、缺少實現及型別錯誤。
 
 ## 尚待研究
 
