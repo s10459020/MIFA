@@ -31,9 +31,9 @@ scenario={
     'open':{'pre':'always','post':'zero'},
     'reserve':{'pre':'reserve_pre','post':'reserve_post'},
     'close':{'pre':'always','post':'zero'}},
-    'transitions':{'closed':{'open':'open'},'open':{'reserve':'open','close':'closed'}}},
+    'initial':'closed','transitions':{'closed':{'open':'open'},'open':{'reserve':'open','close':'closed'}}},
    'Order':{'operations':{'buy':{'pre':'buy_pre','post':'buy_post'}},
-            'transitions':{'ready':{'buy':'ready'}}}},
+            'initial':'ready','transitions':{'ready':{'buy':'ready'}}}},
   'modules':{
    'Stock':{'provides':{'inventory':{'contract':'Inventory','view':{'stock':'stock'}}},
             'requires':{},'bodies':{'inventory':{
