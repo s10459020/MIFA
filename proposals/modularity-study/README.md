@@ -92,3 +92,115 @@ python3 integrated.py
 - [OMG fUML 1.5](https://www.omg.org/spec/FUML/) 定義 UML 子集的執行語意。
 
 候選借用上述概念。尚未通過任何完整標準的合規驗證。
+
+## T186 自述與形成驗證 R7
+
+### 驗證結果
+
+`self-model.json` 使用自身的 Core::Model 與型別定義描述結構。啟動檢查器以這份定義驗證模型本身及 `formation-model.json`。12 個型別都可由根型別到達。此結果證明結構可自述，尚未證明執行器能以自身規範執行自己。
+
+形成案例包含庫存提供端、訂單需求端、行為與連接。`formation_run.py` 將模型轉為有限執行模型，使用獨立的 `execution-profile.json` 提供測試域及初始狀態。執行得到庫存變化與呼叫軌跡。刻意修改行為效果時，結構檢查可通過，執行後置條件會拒絕。
+
+### 精簡結果
+
+- 無公開狀態的契約與端點可省略空狀態及映射。
+- 不儲存依賴清單，從連接推導。
+- 行為實現以端點與操作名稱定位，避免另存重複對照。
+- 執行初始值及有限測試域放在測試設定，與 L1 定義分離。
+
+### 模型結構
+
+<!-- self-view:start -->
+```mermaid
+classDiagram
+    class Core_Behavior {
+    }
+    class Core_Binding {
+        +Text consumer
+        +Text requires
+        +Text provider
+        +Text provides
+    }
+    class Core_Contract {
+        +Map~Text~ state
+    }
+    class Core_Endpoint {
+        +Text contract
+        +Map~Text~ view
+    }
+    class Core_Field {
+        +Text type
+        +Bool optional
+    }
+    class Core_Model {
+    }
+    class Core_Module {
+        +Map~Text~ state
+        +Map~Text~ requires
+    }
+    class Core_Operation {
+        +Map~Text~ inputs
+        +Text result
+        +Text pre
+        +Text post
+    }
+    class Core_Protocol {
+        +Text initial
+    }
+    class Core_Step {
+        +Text kind
+        +Text target
+        +Text value
+        +Map~Text~ args
+        +Text bind
+    }
+    class Core_Transition {
+        +Text source
+        +Text operation
+        +Text target
+    }
+    class Core_Type {
+    }
+    Core_Behavior "1" *-- "*" Core_Step : steps
+    Core_Contract "1" *-- "*" Core_Operation : operations
+    Core_Contract "1" *-- "0..1" Core_Protocol : protocol
+    Core_Model "1" *-- "*" Core_Module : modules
+    Core_Model "1" *-- "*" Core_Binding : bindings
+    Core_Module "1" *-- "*" Core_Type : types
+    Core_Module "1" *-- "*" Core_Contract : contracts
+    Core_Module "1" *-- "*" Core_Endpoint : provides
+    Core_Module "1" *-- "*" Core_Behavior : behaviors
+    Core_Protocol "1" *-- "*" Core_Transition : transitions
+    Core_Type "1" *-- "*" Core_Field : fields
+```
+<!-- self-view:end -->
+
+### 模組連接
+
+<!-- composition-view:start -->
+```mermaid
+classDiagram
+    class Stock
+    class Order
+    Order ..> Stock : inventory
+```
+<!-- composition-view:end -->
+
+視圖由 `self_views.py` 從模型產生。圖中的依賴來自連接。
+
+### 完整性界線
+
+54 項測試通過。測試包含自述、缺少定義、錯誤歸屬映射、未宣告需求、缺少或重複連接、遺漏實現與執行違約。可到達性可找出未使用的型別，無法單憑結構判定語意冗餘或責任內聚性。
+
+自述檢查依賴 Python 啟動檢查器。行為運算、條件求值及連接驗證仍由執行器實作。尚未完成 L1 對自身執行語意的完整描述與自我執行，也尚未驗證一般型別、完整控制流程及現行 L2 遷移。不能認列 L1 已完整。
+
+### 重現
+
+```sh
+python3 self_check.py
+python3 formation_run.py
+python3 self_views.py
+python3 -m unittest discover -v
+```
+
+`build_self.py` 產生研究用模型檔。正式採用前需統一模型與執行語意，並依核可流程更新 L1。
