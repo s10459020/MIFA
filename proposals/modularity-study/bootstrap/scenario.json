@@ -1,0 +1,825 @@
+{
+  "model": {
+    "contracts": {
+      "Inventory": {
+        "operations": {
+          "open": {
+            "pre": "always",
+            "post": "zero"
+          },
+          "reserve": {
+            "pre": "reserve_pre",
+            "post": "reserve_post"
+          },
+          "close": {
+            "pre": "always",
+            "post": "zero"
+          }
+        },
+        "transitions": {
+          "closed": {
+            "open": "open"
+          },
+          "open": {
+            "reserve": "open",
+            "close": "closed"
+          }
+        }
+      },
+      "Order": {
+        "operations": {
+          "buy": {
+            "pre": "buy_pre",
+            "post": "buy_post"
+          }
+        },
+        "transitions": {
+          "ready": {
+            "buy": "ready"
+          }
+        }
+      }
+    },
+    "modules": {
+      "Stock": {
+        "provides": {
+          "inventory": {
+            "contract": "Inventory",
+            "view": {
+              "stock": "stock"
+            }
+          }
+        },
+        "requires": {},
+        "bodies": {
+          "inventory": {
+            "open": [
+              {
+                "kind": "return",
+                "value": {
+                  "kind": "lit",
+                  "value": 0
+                }
+              }
+            ],
+            "reserve": [
+              {
+                "kind": "set",
+                "target": "stock",
+                "value": {
+                  "kind": "prim",
+                  "name": {
+                    "kind": "lit",
+                    "value": "sub"
+                  },
+                  "args": {
+                    "kind": "arguments",
+                    "items": [
+                      {
+                        "kind": "prim",
+                        "name": {
+                          "kind": "lit",
+                          "value": "get"
+                        },
+                        "args": {
+                          "kind": "arguments",
+                          "items": [
+                            {
+                              "kind": "var",
+                              "name": "local"
+                            },
+                            {
+                              "kind": "lit",
+                              "value": "stock"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "kind": "prim",
+                        "name": {
+                          "kind": "lit",
+                          "value": "get"
+                        },
+                        "args": {
+                          "kind": "arguments",
+                          "items": [
+                            {
+                              "kind": "var",
+                              "name": "args"
+                            },
+                            {
+                              "kind": "lit",
+                              "value": "qty"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "value": {
+                  "kind": "prim",
+                  "name": {
+                    "kind": "lit",
+                    "value": "get"
+                  },
+                  "args": {
+                    "kind": "arguments",
+                    "items": [
+                      {
+                        "kind": "var",
+                        "name": "args"
+                      },
+                      {
+                        "kind": "lit",
+                        "value": "qty"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "close": [
+              {
+                "kind": "return",
+                "value": {
+                  "kind": "lit",
+                  "value": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Order": {
+        "provides": {
+          "order": {
+            "contract": "Order",
+            "view": {}
+          }
+        },
+        "requires": {
+          "inventory": "Inventory"
+        },
+        "bodies": {
+          "order": {
+            "buy": [
+              {
+                "kind": "call",
+                "port": "inventory",
+                "operation": "open",
+                "args": {
+                  "kind": "lit",
+                  "value": {}
+                },
+                "bind": "opened"
+              },
+              {
+                "kind": "call",
+                "port": "inventory",
+                "operation": "reserve",
+                "args": {
+                  "kind": "prim",
+                  "name": {
+                    "kind": "lit",
+                    "value": "put"
+                  },
+                  "args": {
+                    "kind": "arguments",
+                    "items": [
+                      {
+                        "kind": "lit",
+                        "value": {}
+                      },
+                      {
+                        "kind": "lit",
+                        "value": "qty"
+                      },
+                      {
+                        "kind": "prim",
+                        "name": {
+                          "kind": "lit",
+                          "value": "get"
+                        },
+                        "args": {
+                          "kind": "arguments",
+                          "items": [
+                            {
+                              "kind": "var",
+                              "name": "args"
+                            },
+                            {
+                              "kind": "lit",
+                              "value": "qty"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "bind": "reserved"
+              },
+              {
+                "kind": "call",
+                "port": "inventory",
+                "operation": "close",
+                "args": {
+                  "kind": "lit",
+                  "value": {}
+                },
+                "bind": "closed"
+              },
+              {
+                "kind": "return",
+                "value": {
+                  "kind": "prim",
+                  "name": {
+                    "kind": "lit",
+                    "value": "get"
+                  },
+                  "args": {
+                    "kind": "arguments",
+                    "items": [
+                      {
+                        "kind": "var",
+                        "name": "vars"
+                      },
+                      {
+                        "kind": "lit",
+                        "value": "reserved"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bindings": {
+      "Stock": {},
+      "Order": {
+        "inventory": {
+          "module": "Stock",
+          "port": "inventory"
+        }
+      }
+    }
+  },
+  "state": {
+    "data": {
+      "Stock": {
+        "stock": 2
+      },
+      "Order": {}
+    },
+    "sessions": {
+      "Stock": {
+        "inventory": "closed"
+      },
+      "Order": {
+        "order": "ready"
+      }
+    }
+  },
+  "predicates": {
+    "always": {
+      "params": [
+        "before",
+        "args"
+      ],
+      "body": {
+        "kind": "lit",
+        "value": true
+      }
+    },
+    "zero": {
+      "params": [
+        "before",
+        "args",
+        "after",
+        "result"
+      ],
+      "body": {
+        "kind": "if",
+        "test": {
+          "kind": "prim",
+          "name": {
+            "kind": "lit",
+            "value": "eq"
+          },
+          "args": {
+            "kind": "arguments",
+            "items": [
+              {
+                "kind": "var",
+                "name": "result"
+              },
+              {
+                "kind": "lit",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "then": {
+          "kind": "prim",
+          "name": {
+            "kind": "lit",
+            "value": "eq"
+          },
+          "args": {
+            "kind": "arguments",
+            "items": [
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "get"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "var",
+                      "name": "after"
+                    },
+                    {
+                      "kind": "lit",
+                      "value": "stock"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "get"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "var",
+                      "name": "before"
+                    },
+                    {
+                      "kind": "lit",
+                      "value": "stock"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "else": {
+          "kind": "lit",
+          "value": false
+        }
+      }
+    },
+    "reserve_pre": {
+      "params": [
+        "before",
+        "args"
+      ],
+      "body": {
+        "kind": "if",
+        "test": {
+          "kind": "prim",
+          "name": {
+            "kind": "lit",
+            "value": "lt"
+          },
+          "args": {
+            "kind": "arguments",
+            "items": [
+              {
+                "kind": "lit",
+                "value": 0
+              },
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "get"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "var",
+                      "name": "args"
+                    },
+                    {
+                      "kind": "lit",
+                      "value": "qty"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "then": {
+          "kind": "if",
+          "test": {
+            "kind": "prim",
+            "name": {
+              "kind": "lit",
+              "value": "lt"
+            },
+            "args": {
+              "kind": "arguments",
+              "items": [
+                {
+                  "kind": "prim",
+                  "name": {
+                    "kind": "lit",
+                    "value": "get"
+                  },
+                  "args": {
+                    "kind": "arguments",
+                    "items": [
+                      {
+                        "kind": "var",
+                        "name": "args"
+                      },
+                      {
+                        "kind": "lit",
+                        "value": "qty"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "lit",
+                  "value": 3
+                }
+              ]
+            }
+          },
+          "then": {
+            "kind": "if",
+            "test": {
+              "kind": "prim",
+              "name": {
+                "kind": "lit",
+                "value": "lt"
+              },
+              "args": {
+                "kind": "arguments",
+                "items": [
+                  {
+                    "kind": "prim",
+                    "name": {
+                      "kind": "lit",
+                      "value": "sub"
+                    },
+                    "args": {
+                      "kind": "arguments",
+                      "items": [
+                        {
+                          "kind": "prim",
+                          "name": {
+                            "kind": "lit",
+                            "value": "get"
+                          },
+                          "args": {
+                            "kind": "arguments",
+                            "items": [
+                              {
+                                "kind": "var",
+                                "name": "before"
+                              },
+                              {
+                                "kind": "lit",
+                                "value": "stock"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "prim",
+                          "name": {
+                            "kind": "lit",
+                            "value": "get"
+                          },
+                          "args": {
+                            "kind": "arguments",
+                            "items": [
+                              {
+                                "kind": "var",
+                                "name": "args"
+                              },
+                              {
+                                "kind": "lit",
+                                "value": "qty"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "lit",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            "then": {
+              "kind": "lit",
+              "value": false
+            },
+            "else": {
+              "kind": "lit",
+              "value": true
+            }
+          },
+          "else": {
+            "kind": "lit",
+            "value": false
+          }
+        },
+        "else": {
+          "kind": "lit",
+          "value": false
+        }
+      }
+    },
+    "reserve_post": {
+      "params": [
+        "before",
+        "args",
+        "after",
+        "result"
+      ],
+      "body": {
+        "kind": "if",
+        "test": {
+          "kind": "prim",
+          "name": {
+            "kind": "lit",
+            "value": "eq"
+          },
+          "args": {
+            "kind": "arguments",
+            "items": [
+              {
+                "kind": "var",
+                "name": "result"
+              },
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "get"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "var",
+                      "name": "args"
+                    },
+                    {
+                      "kind": "lit",
+                      "value": "qty"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "then": {
+          "kind": "prim",
+          "name": {
+            "kind": "lit",
+            "value": "eq"
+          },
+          "args": {
+            "kind": "arguments",
+            "items": [
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "get"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "var",
+                      "name": "after"
+                    },
+                    {
+                      "kind": "lit",
+                      "value": "stock"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "sub"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "prim",
+                      "name": {
+                        "kind": "lit",
+                        "value": "get"
+                      },
+                      "args": {
+                        "kind": "arguments",
+                        "items": [
+                          {
+                            "kind": "var",
+                            "name": "before"
+                          },
+                          {
+                            "kind": "lit",
+                            "value": "stock"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "prim",
+                      "name": {
+                        "kind": "lit",
+                        "value": "get"
+                      },
+                      "args": {
+                        "kind": "arguments",
+                        "items": [
+                          {
+                            "kind": "var",
+                            "name": "args"
+                          },
+                          {
+                            "kind": "lit",
+                            "value": "qty"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "else": {
+          "kind": "lit",
+          "value": false
+        }
+      }
+    },
+    "buy_pre": {
+      "params": [
+        "before",
+        "args"
+      ],
+      "body": {
+        "kind": "if",
+        "test": {
+          "kind": "prim",
+          "name": {
+            "kind": "lit",
+            "value": "lt"
+          },
+          "args": {
+            "kind": "arguments",
+            "items": [
+              {
+                "kind": "lit",
+                "value": 0
+              },
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "get"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "var",
+                      "name": "args"
+                    },
+                    {
+                      "kind": "lit",
+                      "value": "qty"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "then": {
+          "kind": "prim",
+          "name": {
+            "kind": "lit",
+            "value": "lt"
+          },
+          "args": {
+            "kind": "arguments",
+            "items": [
+              {
+                "kind": "prim",
+                "name": {
+                  "kind": "lit",
+                  "value": "get"
+                },
+                "args": {
+                  "kind": "arguments",
+                  "items": [
+                    {
+                      "kind": "var",
+                      "name": "args"
+                    },
+                    {
+                      "kind": "lit",
+                      "value": "qty"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "lit",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "else": {
+          "kind": "lit",
+          "value": false
+        }
+      }
+    },
+    "buy_post": {
+      "params": [
+        "before",
+        "args",
+        "after",
+        "result"
+      ],
+      "body": {
+        "kind": "prim",
+        "name": {
+          "kind": "lit",
+          "value": "eq"
+        },
+        "args": {
+          "kind": "arguments",
+          "items": [
+            {
+              "kind": "var",
+              "name": "result"
+            },
+            {
+              "kind": "prim",
+              "name": {
+                "kind": "lit",
+                "value": "get"
+              },
+              "args": {
+                "kind": "arguments",
+                "items": [
+                  {
+                    "kind": "var",
+                    "name": "args"
+                  },
+                  {
+                    "kind": "lit",
+                    "value": "qty"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
