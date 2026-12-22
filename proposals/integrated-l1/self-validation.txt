@@ -1,0 +1,3 @@
+Starting full self interpretation
+{"result": true, "steps": 886041886, "seconds": 831.91}
+model_sha256 f9ad177c8d55d9a025b1e164867c7c16c89207eeb13f67d2f3bd30e1d4b026f6

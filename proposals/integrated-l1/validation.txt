@@ -1,0 +1,21 @@
+test_all_primitive_operations_match_legacy (test_candidate.CandidateTests.test_all_primitive_operations_match_legacy) ... ok
+test_command_resolution (test_candidate.CandidateTests.test_command_resolution) ... ok
+test_dependency_cycle_and_cardinality (test_candidate.CandidateTests.test_dependency_cycle_and_cardinality) ... ok
+test_flow_cannot_complete_another_task (test_candidate.CandidateTests.test_flow_cannot_complete_another_task) ... ok
+test_flow_task_lifecycle (test_candidate.CandidateTests.test_flow_task_lifecycle) ... ok
+test_flow_unknown_and_scope (test_candidate.CandidateTests.test_flow_unknown_and_scope) ... ok
+test_foreign_write_rejected (test_candidate.CandidateTests.test_foreign_write_rejected) ... ok
+test_model_self_description_and_static (test_candidate.CandidateTests.test_model_self_description_and_static) ... ok
+test_note_merge (test_candidate.CandidateTests.test_note_merge) ... ok
+test_outcome_replan_composition (test_candidate.CandidateTests.test_outcome_replan_composition) ... ok
+test_progress_and_empty_result (test_candidate.CandidateTests.test_progress_and_empty_result) ... ok
+test_query_and_flow_guard (test_candidate.CandidateTests.test_query_and_flow_guard) ... ok
+test_reconciliation_flow_inside_task (test_candidate.CandidateTests.test_reconciliation_flow_inside_task) ... ok
+test_rejections_and_atomicity (test_candidate.CandidateTests.test_rejections_and_atomicity) ... ok
+test_unreachable_graph_field_rejected (test_candidate.CandidateTests.test_unreachable_graph_field_rejected) ... ok
+test_unreachable_invalid_expressions_rejected (test_candidate.CandidateTests.test_unreachable_invalid_expressions_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 30.664s
+
+OK
