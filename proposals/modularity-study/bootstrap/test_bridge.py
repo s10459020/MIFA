@@ -51,13 +51,13 @@ class BridgeTests(unittest.TestCase):
         def workload():
             k=Kernel(self.defs,10000000); a=self.args(1)
             meta=load_source('self-model.json')
-            k.call('valid_value',[{'kind':'ref','name':'Core::Model'},meta,structural_schema(meta),self.defs])
+            k.call('validate_source',[meta,meta,self.defs])
             k.call('execute',a)
             k.call('eval',[self.defs['execute']['body'],dict(zip(self.defs['execute']['params'],a)),self.defs])
             try: k.call('execute',self.args(0))
             except Fault: pass
             return set(k.used)
-        basis={'get','put','keys','empty','head','tail','cons','eq','lt','sub','fail','kind'}
+        basis={'get','put','keys','empty','head','tail','cons','eq','lt','sub','fail','kind','chars','join'}
         self.assertEqual(workload(),basis)
         for removed in basis:
             def disabled(name,args):
