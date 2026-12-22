@@ -78,7 +78,8 @@ def translate(source,profile,definitions):
                     transitions.setdefault(t['source'],{})[t['operation']]=t['target']
             else:
                 transitions={'ready':{op:'ready' for op in operations}}
-            contracts[ref]={'operations':operations,'transitions':transitions}
+            contracts[ref]={'operations':operations,'transitions':transitions,
+                            'initial':c.get('protocol',{}).get('initial','ready')}
         bodies={}
         for name,body in mod.get('behaviors',{}).items():
             port,op=name.split('.')
@@ -109,8 +110,13 @@ def translate(source,profile,definitions):
 
 def load_formation(definitions):
     from self_check import load,check_model
+    from .kernel import Kernel
     model=load('formation-model.json')
-    check_model(model,load('self-model.json'))
+    meta=load('self-model.json')
+    if not Kernel(definitions,20000000).call('validate_source',[model,meta,definitions]):
+        raise ValueError('invalid source structure')
+    # Independent reference check for comparison with the semantic model.
+    check_model(model,meta)
     return translate(model,load('execution-profile.json'),definitions)
 
 def structural_schema(meta):
