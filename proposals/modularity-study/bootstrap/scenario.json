@@ -16,6 +16,7 @@
             "post": "zero"
           }
         },
+        "initial": "closed",
         "transitions": {
           "closed": {
             "open": "open"
@@ -33,6 +34,7 @@
             "post": "buy_post"
           }
         },
+        "initial": "ready",
         "transitions": {
           "ready": {
             "buy": "ready"
