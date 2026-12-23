@@ -5,6 +5,7 @@ from l1_source import load_projection, source_order
 from validate_l1 import CURRENT
 from validate_links import validate_links
 from framework.formation.system import System, ModelError
+from framework.formation.document import read as read_document
 
 
 class FormationIntegration(unittest.TestCase):
@@ -42,7 +43,7 @@ class FormationIntegration(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertIn('href="./formation.html"', (root / "docs/index.html").read_text())
         self.assertIn("<svg", (root / "docs/formation.html").read_text())
-        model = json.loads((root / "framework/formation/self.json").read_text())
+        model = read_document(root / "framework/formation/self.yaml")
         self.assertTrue(System(model["modules"], "L1").call("Meta.check", {"model": model}))
 
 

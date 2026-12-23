@@ -3,9 +3,10 @@ import json
 import re
 from pathlib import Path
 from system import System, typ_parts
+from document import read as read_document
 D=Path(__file__).parent
 
-def read(n): return json.loads(((D/(n+".json")) if n=="self" else (D/"tests"/"fixtures"/(n+".json"))).read_text())
+def read(n): return read_document((D/"self.yaml") if n=="self" else (D/"tests"/"fixtures"/(n+".json")))
 def safe(s): return str(s).replace('"',"#quot;").replace("\n"," ").replace("`","#96;")
 def expr(e):
  k,v=next(iter(e.items()))
@@ -39,6 +40,8 @@ def flow(f):
     n=node("return "+expr(v));edge(n,result_check)
    elif kind=="let":
     n=node(v[0]+" = "+expr(v[1]));edge(n,next_node)
+   elif kind in ("perform","verify"):
+    n=node(kind+" "+v["bind"]+" · "+v["capability"]);edge(n,next_node)
    else:
     yes=block(v[1],next_node);no=block(v[2],next_node)
     n=node(expr(v[0]),True);edge(n,yes,"是");edge(n,no,"否")
@@ -69,8 +72,8 @@ def meta_view():
  groups=[
   ("模型結構",["System","Module","Component","Function","TypeDefinition","RecordType","EnumType","EnumExtension","UnionType","TypeKind"]),
   ("運算式",["Expression","Literal","Variable","EnumValue","RecordValue","Field","Call","Operator","Every","Is","As","ListValue"]),
-  ("敘述",["Statement","Let","Return","If"])]
- out=["# L1 自述視圖","","由 self.json 產生。欄位型別使用 L1 型別語法。","","## 模組與型別"]
+  ("敘述",["Statement","Let","Return","If","Perform","PerformSpec","Verify","VerifySpec"])]
+ out=["# L1 自述視圖","","由 self.yaml 產生。欄位型別使用 L1 型別語法。","","## 模組與型別"]
  for title, names in groups:
   out+=["","### "+title,"","\x60\x60\x60mermaid","classDiagram"]
   for n in names:

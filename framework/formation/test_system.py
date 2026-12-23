@@ -5,13 +5,14 @@ from pathlib import Path
 from unittest.mock import patch
 import reader
 from system import System, ModelError
+from document import read as read_document
 from audit import audit
 from execution_trace import TracedSystem, markdown
 
 D=Path(__file__).parent
 def read(n):
- path = D/(n+".json") if n=="self" else D/"tests"/"fixtures"/(n+".json")
- return json.loads(path.read_text(encoding="utf-8"))
+ path = D/"self.yaml" if n=="self" else D/"tests"/"fixtures"/(n+".json")
+ return read_document(path)
 def fn(inputs,result,*body,redefines=(),requires=(),ensures=()):
     return dict(inputs=inputs,result=result,body=list(body),redefines=list(redefines),
                 requires=list(requires),ensures=list(ensures))
@@ -94,11 +95,15 @@ class FormationTests(unittest.TestCase):
   s=self.form()
   self.assertEqual(s.enum_origins["sys2.TaskType"],
    {"RESEARCH":"Base","IMPLEMENTATION":"A","REVIEW":"B","REPLAN":"C"})
-  self.assertEqual(s.call("sys2.echo_type",dict(value="REVIEW")),"REVIEW")
+  self.assertEqual(s.call("sys2.echo_type",dict(value="RESEARCH")),"RESEARCH")
+  with self.assertRaisesRegex(ModelError,"input domain"):
+   s.call("sys2.echo_type",dict(value="REVIEW"))
  def test_parent_enum_is_unchanged(self):
   with self.assertRaisesRegex(ModelError,"input type"):self.form("A").call("sys2.echo_type",dict(value="REVIEW"))
  def test_inherited_predicate(self):
-  self.assertFalse(self.form().call("sys2.is_research",dict(value="REPLAN")))
+  self.assertTrue(self.form().call("sys2.is_research",dict(value="RESEARCH")))
+  with self.assertRaisesRegex(ModelError,"input domain"):
+   self.form().call("sys2.is_research",dict(value="REPLAN"))
  def test_shared_extension_deduplicated(self):
   self.mods["D"]=dict(extends=["C","A"],components={})
   s=self.form("D");self.assertEqual(s.enum_origins["sys2.TaskType"]["IMPLEMENTATION"],"A")
@@ -182,6 +187,9 @@ class FormationTests(unittest.TestCase):
   self.mods={"A":mod(functions={"ok":fn({},"Bool",ret(lit(True))),
        "f":constant(1,requires=[call("sys.ok")])}),
    "C":mod(["A"],functions={"ok":fn({},"Bool",ret(lit(False)),redefines=["A"])})}
+  result=audit(self.form("A"),self.form("C"),"sys.f",{})
+  self.assertEqual(result["status"],"PASS_FINITE")
+  self.mods["C"]["components"]["sys"]["functions"]["f"]=constant(1,requires=[call("sys.ok")],redefines=["A"])
   result=audit(self.form("A"),self.form("C"),"sys.f",{})
   self.assertEqual(result["status"],"FAIL")
   self.assertIn("precondition",result["violations"][0]["reason"])

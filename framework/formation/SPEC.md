@@ -47,7 +47,7 @@
 
 函式的 redefines 列出本次取代的有效宣告來源。集合須與合併後仍有競爭的來源完全一致。重定義須保留所有來源函式的輸入、結果型別與前後條件表示。新函式的 redefines 為空序列。型別重定義與隱含優先順序留待額外需求驗證。
 
-契約表示一致是一項保守的靜態門檻。契約運算式若呼叫其他函式，其意義可能隨有效系統改變。相容性須另以來源與形成後的行為證據核對。audit.py 在明列的有限輸入域比較來源契約與形成後結果，產生 PASS_FINITE、FAIL 或 UNKNOWN。一般值域的完整行為證明尚未提供。
+契約表示一致是一項保守的靜態門檻。每個來源的契約在其宣告模組形成的系統中求值。適用來源的前後條件均須成立。輸入不屬於祖先型別範圍時，該祖先契約不適用。繼承函式仍接受其宣告來源的輸入範圍。擴充值須由重定義函式處理。函式本體的呼叫依所選有效系統解析。契約與本體的行為相容性須另以來源與形成後的行為證據核對。audit.py 在明列的有限輸入域比較來源契約與形成後結果，產生 PASS_FINITE、FAIL 或 UNKNOWN。一般值域的完整行為證明尚未提供。
 
 ## 4. 值、函式與執行
 
@@ -64,21 +64,37 @@
 
 函式包含 inputs、result、requires、ensures、body 與 redefines。前條件可讀輸入，後條件可讀輸入及保留名稱 result。呼叫依序解析名稱、核對輸入、檢查前條件、執行區塊、檢查結果型別及後條件。條件失敗回報錯誤。函式的 let 名稱在區塊內有效，if 分支名稱僅在該分支有效，所有路徑須回傳。
 
-運算式包括 literal、var、enum、record、get、call、op、all、list、is 與 as。敘述包括 let、if 與 return。原始運算包括 add、sub、lt、eq、not、and、or、len、unique、contains、append、keys、values、has、at 與 coalesce。and、or、all 依序短路求值。其他運算先求各運算元。at 缺鍵時回報錯誤。eq 比較值的型別與結構。
+運算式包括 literal、var、enum、record、get、call、op、all、list、is 與 as。敘述包括 let、if、return、perform 與 verify。原始運算包括 add、sub、lt、eq、not、and、or、len、unique、contains、append、keys、values、has、at 與 coalesce。and、or、all 依序短路求值。其他運算先求各運算元。at 缺鍵時回報錯誤。eq 比較值的型別與結構。
 
 對系統外部的呼叫者，函式的限定名稱、輸入、結果與前後條件構成可觀察契約。函式的 body 定義內部執行流程。有效系統中的函式均可由執行入口按限定名稱呼叫。獨立的可見性與外部協定可依後續需求擴充。
 
-函式以值傳遞狀態。需要變更時，將前態作為輸入並回傳後態。參考執行器限制呼叫深度與執行預算。持久化、並行、非同步與外部副作用需要額外協定，位於本規範範圍之外。
+函式以值傳遞狀態。需要變更時，將前態作為輸入並回傳後態。參考執行器限制呼叫深度與執行預算。持久化、並行、非同步與外部交易需要額外協定。
+
+### 敘述性工作與驗收
+
+perform 以 bind 建立區域結果，capability 指定宿主授予的工作能力，instruction 描述工作，args 將具名運算式轉為輸入，result 指向結果記錄型別。結果記錄恰含 tag 與 value。tag 為封閉列舉 done、failed、unknown，value 為 Text。done 表示取得工作資料。流程依結果與需求決定後續行為。
+
+verify 以 bind 建立區域結果，capability 指定獨立授權的檢驗能力，criteria 為非空且不重複的判準文字序列，target 為待驗運算式，context 為具名背景運算式映射。result 指向 tag 為封閉列舉 pass、fail、unknown 且 value 為 Text 的記錄型別。
+
+執行器先檢查本次呼叫授權。工作能力未授予時回傳 failed，檢驗能力未授予時回傳 unknown，兩者均略過引數求值及派送。工作處理器接收指令與輸入副本。工作回覆無效或派送後發生例外時回傳 unknown。外部效果可能已發生，執行器不自動重試。
+
+檢驗者接收 target、context、criteria 的副本，回傳 target、context、checks。前兩者須與本次請求同型且等值。checks 對每項判準恰有一筆 criterion、verdict、evidence。verdict 為 pass、fail 或 unknown，evidence 含非空白的 reference 與 finding。格式錯誤、資料錯配、判準缺漏或重複、檢驗者失敗時回傳 unknown。有效檢查有 fail 時回傳 fail，否則有 unknown 時回傳 unknown，全部 pass 時回傳 pass。value 保存依判準順序排列的檢查記錄。
+
+宿主負責限制操作範圍、核實證據來源及適用性，並確認判定有依據。執行器核對結構與值綁定。跨程序證明與語意正確性需要可信的外部驗證。
+
+形成時推導每個函式可到達的工作及檢驗能力，包含間接呼叫與所有分支。後代的有效能力集合須為每個直接來源中同名函式有效集合的子集。工作與檢驗能力分別計算。契約運算式及其可到達函式不得執行 perform 或 verify。能力名稱相容仍須由宿主核對實際操作範圍。
 
 ## 5. 模型表示
 
-JSON 根物件的 modules 將模組名稱對應至宣告。模組宣告含 extends 字串序列及 components 映射。構件宣告含 types 與 functions 映射。型別宣告 kind 為 record、enum、union 或 enum_extension，分別保存 fields、values 與 open、variants 或新增 values。
+YAML 根映射的 modules 將模組名稱對應至宣告。模組宣告含 extends 字串序列及 components 映射。構件宣告含 types 與 functions 映射。型別宣告 kind 為 record、enum、union 或 enum_extension，分別保存 fields、values 與 open、variants 或新增 values。
 
-運算式與敘述使用單鍵物件。例如 `{"call":["sys2.fun_add",{"x":{"var":"a"},"y":{"var":"b"}}]}` 表示呼叫。函式的 redefines 保存來源名稱序列。完整結構由 self.json 自述，語意由本規範及 system.py 的參考執行器實現。
+模型以 YAML 維護。讀取器拒絕重複鍵、別名、錨點及明示標籤。JSON 測試模型亦可由相同讀取入口載入。
+
+運算式與敘述使用單鍵物件。例如 `{"call":["sys2.fun_add",{"x":{"var":"a"},"y":{"var":"b"}}]}` 表示呼叫。函式的 redefines 保存來源名稱序列。完整結構由 self.yaml 自述，語意由本規範及 system.py 的參考執行器實現。
 
 ## 6. 自述與視圖
 
-self.json 使用同一語法描述模組、構件、型別、函式、運算式與敘述。Meta.check 實際執行結構、型別宣告形狀、來源重複、缺失與循環檢查。它的父鏈檢查採每條路徑的已訪問集合，共同祖先可由不同路徑到達。
+self.yaml 使用同一語法描述模組、構件、型別、函式、運算式與敘述。Meta.check 實際執行結構、型別宣告形狀、來源重複、缺失與循環檢查。它的父鏈檢查採每條路徑的已訪問集合，共同祖先可由不同路徑到達。
 
 完整形成檢查由參考核心執行，包含成員衝突、重定義、名稱解析、型別、作用域及回傳路徑。Meta.check 通過後仍須執行形成檢查。完整核心的自我解譯尚未實現。
 
@@ -98,6 +114,11 @@ SELF-VIEW.md 與 EXAMPLE-VIEW.md 從模型產生結構及行為視圖。離線 H
 | 來源循環、缺失或重複 | 拒絕形成 |
 | 交換來源順序 | 有效定義一致 |
 | 自述與代表模型 | 自述檢查與完整形成分別驗證 |
+| 直接來源已縮減能力，後代再次擴張 | 拒絕形成 |
+| 工作授權嘗試作為檢驗授權 | 檢驗回傳 unknown |
+| 證據空白、錯配或判準缺漏 | 檢驗回傳 unknown |
+| 檢驗有效且含失敗判準 | 回傳 fail |
+| 有外部能力的函式缺乏可信行為證據 | 有限契約審查回報 UNKNOWN |
 
 有限審查通過只涵蓋提供的輸入域。預算不足或無可接受案例時回報 UNKNOWN。有限審查結果須連同輸入域與限制保存。
 
@@ -107,8 +128,8 @@ SELF-VIEW.md 與 EXAMPLE-VIEW.md 從模型產生結構及行為視圖。離線 H
 
 ## 9. 與現行規範表示的關係
 
-本文件與 self.json 定義獨立的模組形成產品。現行資料表示位於 framework/current，使用全域定義 ID 與直接父模組清單。其來源圖由同一 source_graph.py 驗證，並以 ID 保留共同來源的定義身分。現行表示採用新增定義與引用，未提供函式重定義或列舉擴充的語法。具備這些能力的模型以本規範的構件限定名稱、redefines 與 enum_extension 表示。
+本文件與 self.yaml 定義獨立的模組形成產品。現行資料表示位於 framework/current，使用全域定義 ID 與直接父模組清單。其來源圖由同一 source_graph.py 驗證，並以 ID 保留共同來源的定義身分。現行表示採用新增定義與引用，未提供函式重定義或列舉擴充的語法。具備這些能力的模型以本規範的構件限定名稱、redefines 與 enum_extension 表示。
 
-形成核心由 system.py 執行。source_graph.py 驗證來源圖，system.py 合併成員、解析名稱並檢查型別與契約。審查結果以指定有限域為界。self.json 的 Meta.check 驗證可自述的結構條件，完整形成與靜態檢查由核心執行。HTML 視圖由 reader.py 依形成結果產生。
+形成核心由 system.py 執行。source_graph.py 驗證來源圖，system.py 合併成員、解析名稱並檢查型別與契約。審查結果以指定有限域為界。self.yaml 的 Meta.check 驗證可自述的結構條件，完整形成與靜態檢查由核心執行。HTML 視圖由 reader.py 依形成結果產生。
 
-測試用模型位於 tests/fixtures，供形成與契約反例驗證。正式自述來源為 self.json。
+測試用模型位於 tests/fixtures，供形成與契約反例驗證。正式自述來源為 self.yaml。

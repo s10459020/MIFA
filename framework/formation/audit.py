@@ -24,6 +24,9 @@ def audit(parent, child, path, domains, budget=100000):
             skipped+=1
             continue
         accepted+=1
+        if child.capabilities[path]:
+            unknown.append({"input":args,"reason":"external capability requires trusted evidence"})
+            continue
         try:
             value=child.call(path,args,budget)
         except ModelError as e:

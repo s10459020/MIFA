@@ -2,10 +2,9 @@ import argparse
 import json
 from pathlib import Path
 from system import System, ModelError
+from document import read
 
 D = Path(__file__).parent
-def read(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 def main():
     p=argparse.ArgumentParser(description="MIFA L1 formation interpreter")

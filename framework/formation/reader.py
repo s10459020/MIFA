@@ -5,6 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 from system import System, typ_parts
+from document import read
 from views import expr, type_refs
 
 def q(x): return json.dumps(str(x),ensure_ascii=False)
@@ -76,6 +77,8 @@ def activity(f):
                 n=node("return "+expr(v));edge(n,result_check)
             elif k=="let":
                 n=node(v[0]+" = "+expr(v[1]));edge(n,current)
+            elif k in ("perform", "verify"):
+                n=node(k+" "+v["bind"]+" · "+v["capability"]);edge(n,current)
             else:
                 a=block(v[1],current);b=block(v[2],current)
                 n=node(expr(v[0]),"diamond",'style=filled, fillcolor="#fef3c7"')
@@ -133,6 +136,6 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("model");p.add_argument("module");p.add_argument("output")
     a=p.parse_args()
-    model=json.loads(Path(a.model).read_text(encoding="utf-8"))
+    model=read(a.model)
     Path(a.output).write_text(render(model,a.module),encoding="utf-8")
 if __name__=="__main__": main()

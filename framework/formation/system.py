@@ -1,6 +1,7 @@
 """Reference interpreter for the MIFA L1 research candidate."""
 from copy import deepcopy
 import re
+import json
 try:
     from .source_graph import source_order
 except ImportError:
@@ -73,6 +74,8 @@ class System:
         snapshot = self._form(selected, [])
         self._install(snapshot)
         self.lineage = list(snapshot["lineage"])
+        self.capabilities = snapshot["capabilities"]
+        self._contract_systems = {self.selected: self}
 
     def _install(self, snapshot):
         self.components = {c: {"types": {}, "functions": {}} for c in sorted(snapshot["components"])}
@@ -177,6 +180,10 @@ class System:
         result["lineage"].append(selected)
         self._install(result)
         self._validate()
+        result["capabilities"] = self._capabilities()
+        for parent in inherited:
+            for path, ceiling in parent["capabilities"].items():
+                require(result["capabilities"][path] <= ceiling, "inherited capability expansion " + path)
         self._snapshots[selected] = result
         return result
 
@@ -252,6 +259,57 @@ class System:
                             "contract type " + path)
                 returns = self.check_block(f["body"], dict(f["inputs"]), f["result"])
                 require(returns, "function can fall through " + path)
+        caps = self._capabilities()
+        for c in self.components.values():
+            for path, f in c["functions"].items():
+                for clause in f["requires"] + f["ensures"]:
+                    require(not any(caps[p] for p in self._expression_calls(clause)),
+                            "delegated operation in contract " + path)
+
+    def _expression_calls(self, expression):
+        k, v = next(iter(expression.items()))
+        if k == "call":
+            return {v[0]}.union(*(self._expression_calls(x) for x in v[1].values()))
+        if k in ("get", "is", "as"): return self._expression_calls(v[0])
+        if k == "all": return self._expression_calls(v[0]) | self._expression_calls(v[2])
+        if k == "record": items = v[1].values()
+        elif k in ("op", "list"): items = v[1]
+        else: return set()
+        return set().union(*(self._expression_calls(x) for x in items))
+
+    def _capabilities(self):
+        def block(statements):
+            calls, caps = set(), set()
+            for statement in statements:
+                k, v = next(iter(statement.items()))
+                if k == "let": calls.update(self._expression_calls(v[1]))
+                elif k == "return": calls.update(self._expression_calls(v))
+                elif k == "if":
+                    calls.update(self._expression_calls(v[0]))
+                    for branch in v[1:]:
+                        c, e = block(branch); calls.update(c); caps.update(e)
+                elif k in ("perform", "verify"):
+                    caps.add((k, v["capability"]))
+                    expressions = list(v["args"].values()) if k == "perform" else [
+                        v["target"], *v["context"].values()]
+                    for ex in expressions: calls.update(self._expression_calls(ex))
+            return calls, caps
+        graph, caps = {}, {}
+        for component in self.components.values():
+            for path, f in component["functions"].items():
+                graph[path], caps[path] = block(f["body"])
+        while True:
+            updated = {p: caps[p].union(*(caps[q] for q in calls)) for p, calls in graph.items()}
+            if updated == caps: return caps
+            caps = updated
+
+    def _effect_result_type(self, t, tags):
+        d = self.lookup("types", t)
+        require(d["kind"] == "record" and set(d["fields"]) == {"tag", "value"}
+                and d["fields"]["value"] == "Text", "effect result shape")
+        tag = self.lookup("types", d["fields"]["tag"])
+        require(tag["kind"] == "enum" and not tag["open"] and set(tag["values"]) == set(tags),
+                "effect result tags")
 
     def expr_type(self, e, scope):
         require(type(e) is dict and len(e) == 1, "expression shape")
@@ -376,6 +434,27 @@ class System:
                 n, ex = v
                 require(name(n) not in scope, "duplicate local " + n)
                 scope[n] = self.expr_type(ex, scope)
+            elif k in ("perform", "verify"):
+                fields = ({"bind", "capability", "instruction", "args", "result"} if k == "perform"
+                          else {"bind", "capability", "criteria", "target", "context", "result"})
+                require(type(v) is dict and set(v) == fields, k + " shape")
+                n = name(v["bind"])
+                require(n not in scope, "duplicate local " + n)
+                split_path(v["capability"])
+                self._effect_result_type(v["result"], ("done", "failed", "unknown") if k == "perform"
+                                         else ("pass", "fail", "unknown"))
+                if k == "perform":
+                    require(type(v["instruction"]) is str and v["instruction"].strip(), "empty instruction")
+                    expressions = v["args"]
+                else:
+                    criteria = v["criteria"]
+                    require(type(criteria) is list and criteria and all(type(c) is str and c.strip() for c in criteria)
+                            and unique(criteria), "verification criteria")
+                    self.expr_type(v["target"], scope)
+                    expressions = v["context"]
+                require(type(expressions) is dict and all(type(key) is str for key in expressions), "effect arguments")
+                for ex in expressions.values(): self.expr_type(ex, scope)
+                scope[n] = v["result"]
             elif k == "return":
                 require(self.assignable(self.expr_type(v, scope), result), "return type")
                 terminated = True
@@ -389,8 +468,8 @@ class System:
                 raise ModelError("unknown statement " + k)
         return terminated
 
-    def call(self, path, inputs, budget=100000):
-        fuel = [budget]
+    def call(self, path, inputs, budget=100000, handlers=None, verifiers=None):
+        fuel = [budget, dict(handlers or {}), dict(verifiers or {})]
         try:
             return self._call(path, inputs, fuel, 0)
         except (KeyError, TypeError, IndexError, RecursionError) as e:
@@ -407,11 +486,27 @@ class System:
         require(set(inputs) == set(f["inputs"]), "input fields " + path)
         for n, t in f["inputs"].items():
             require(self.valid(inputs[n], t), "input type " + n)
-        require(all(self._eval(x, inputs, fuel, depth) for x in f["requires"]), "precondition " + path)
+        origin = self.origins["functions", path]
+        entry = self._snapshots[self.selected]["functions"][path]
+        applicable = []
+        for source in sorted(entry["supersedes"] | {origin}):
+            if source not in self._contract_systems:
+                self._contract_systems[source] = System(self.declarations, source)
+            anchor = self._contract_systems[source]
+            contract = anchor.lookup("functions", path)
+            in_domain = set(inputs) == set(contract["inputs"]) and all(
+                anchor.valid(inputs[n], t) for n, t in contract["inputs"].items())
+            if not in_domain and source != origin: continue
+            require(in_domain, "input domain " + path)
+            require(all(anchor._eval(x, inputs, fuel, depth) for x in contract["requires"]),
+                    "precondition " + path)
+            applicable.append((anchor, contract))
         value = self._block(f["body"], deepcopy(inputs), fuel, depth)
+        for anchor, contract in applicable:
+            require(anchor.valid(value, contract["result"]), "source result type " + path)
+            require(all(anchor._eval(x, {**inputs, "result": value}, fuel, depth)
+                        for x in contract["ensures"]), "postcondition " + path)
         require(self.valid(value, f["result"]), "result type " + path)
-        require(all(self._eval(x, {**inputs, "result":value}, fuel, depth) for x in f["ensures"]),
-                "postcondition " + path)
         return value
 
     def _block(self, body, scope, fuel, depth):
@@ -421,6 +516,33 @@ class System:
             if k == "let":
                 n, ex = v
                 scope[n] = self._eval(ex, scope, fuel, depth)
+            elif k == "perform":
+                handler = fuel[1].get(v["capability"])
+                if handler is None:
+                    value = {"tag": "failed", "value": "capability_denied"}
+                else:
+                    args = {n: self._eval(v["args"][n], scope, fuel, depth) for n in sorted(v["args"])}
+                    try:
+                        value = handler(v["instruction"], deepcopy(args))
+                        value = deepcopy(value) if self.valid(value, v["result"]) else {
+                            "tag": "unknown", "value": "invalid_host_response"}
+                    except Exception:
+                        value = {"tag": "unknown", "value": "host_failure_after_dispatch"}
+                scope[v["bind"]] = value
+            elif k == "verify":
+                verifier = fuel[2].get(v["capability"])
+                if verifier is None:
+                    value = {"tag": "unknown", "value": "verifier_denied"}
+                else:
+                    request = {"target": self._eval(v["target"], scope, fuel, depth),
+                               "context": {n: self._eval(v["context"][n], scope, fuel, depth)
+                                           for n in sorted(v["context"])},
+                               "criteria": list(v["criteria"])}
+                    try:
+                        value = self._verify_response(request, verifier(deepcopy(request)))
+                    except Exception:
+                        value = {"tag": "unknown", "value": "verifier_failure"}
+                scope[v["bind"]] = value
             elif k == "return":
                 return self._eval(v, scope, fuel, depth)
             elif k == "if":
@@ -430,6 +552,28 @@ class System:
                 if result is not _NO_RETURN:
                     return result
         return _NO_RETURN
+
+    @staticmethod
+    def _verify_response(request, response):
+        unknown = {"tag": "unknown", "value": "invalid_or_unbound_evidence"}
+        if type(response) is not dict or set(response) != {"target", "context", "checks"}: return unknown
+        if not equal_values(request["target"], response["target"]): return unknown
+        if not equal_values(request["context"], response["context"]): return unknown
+        if type(response["checks"]) is not list: return unknown
+        checks = {}
+        for item in response["checks"]:
+            if type(item) is not dict or set(item) != {"criterion", "verdict", "evidence"}: return unknown
+            criterion, verdict, evidence = item["criterion"], item["verdict"], item["evidence"]
+            if type(criterion) is not str or criterion in checks or criterion not in request["criteria"]: return unknown
+            if type(verdict) is not str or verdict not in ("pass", "fail", "unknown"): return unknown
+            if type(evidence) is not dict or set(evidence) != {"reference", "finding"}: return unknown
+            if any(type(x) is not str or not x.strip() for x in evidence.values()): return unknown
+            checks[criterion] = item
+        if set(checks) != set(request["criteria"]): return unknown
+        ordered = [checks[c] for c in request["criteria"]]
+        verdicts = {c["verdict"] for c in ordered}
+        tag = "fail" if "fail" in verdicts else "unknown" if "unknown" in verdicts else "pass"
+        return {"tag": tag, "value": json.dumps(ordered, ensure_ascii=False, sort_keys=True)}
 
     def _eval(self, e, scope, fuel, depth):
         self._tick(fuel)

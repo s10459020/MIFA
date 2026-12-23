@@ -3,7 +3,7 @@
 MIFA L1 定義模組形成與執行的系統模型。正式規範與自述可由下列入口閱讀。
 
 - [L1 模組化系統規範](framework/formation/SPEC.md)
-- [L1 自述模型](framework/formation/self.json)
+- [L1 自述模型](framework/formation/self.yaml)
 - [L1 結構與行為視圖](https://s10459020.github.io/MIFA/formation.html)
 - [現行規範閱讀器](https://s10459020.github.io/MIFA/)
 
@@ -15,7 +15,7 @@ MIFA L1 定義模組形成與執行的系統模型。正式規範與自述可由
 
 ## 驗證
 
-需要 Python 3.10 以上、jsonschema 與 Node.js。重新產生 L1 HTML 視圖另需 Graphviz 的 dot。
+需要 Python 3.10 以上、PyYAML、jsonschema 與 Node.js。重新產生 L1 HTML 視圖另需 Graphviz 的 dot。
 
 ```sh
 python tools/validate_l1.py
@@ -23,10 +23,10 @@ python -m unittest discover -s tools -p 'test_*.py'
 node tools/test_reader.cjs
 cd framework/formation
 python -m unittest -q
-python cli.py check self.json
+python cli.py check self.yaml
 python verify_contracts.py
 cd ../..
-python framework/formation/reader.py framework/formation/self.json L1 docs/formation.html
+python framework/formation/reader.py framework/formation/self.yaml L1 docs/formation.html
 ```
 
 有限契約審查僅涵蓋指定輸入域。完整自我解譯與 UML／fUML 合規認證仍在規範所列邊界之外。
