@@ -1,0 +1,16 @@
+kind: module
+name: A
+extends: [Base]
+types:
+  math.Kind:
+    kind: enum_extension
+    values: [Y]
+functions:
+  math.twice:
+    inputs: {x: Int}
+    result: Int
+    requires: []
+    ensures: []
+    redefines: []
+    body:
+      - return: {call: {name: math.add, args: {x: {var: x}, y: {var: x}}}}

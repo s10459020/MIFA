@@ -1,0 +1,63 @@
+title: MIFA L1 敘述性行為研究候選
+basis: T201 YAML 系統構建候選
+purpose: 讓流程在固定的型別、權限與驗收規則下，容納由執行者解讀的工作敘述。
+authority:
+  schema: schema.yaml
+  semantics: rules.yaml
+  reference: engine.py
+  evidence:
+    - test_engine.py
+    - test_delegation.py
+design:
+  primitive: |
+    新增 perform 敘述，接受能力名稱、工作指令、具名輸入及結果型別。
+    指令為執行者的工作說明。執行器透過本次呼叫授予的宿主能力派送。
+  result: |
+    結果型別為具名聯集，具有 done、failed、unknown 三個標籤。
+    done 使用指定的資料型別；failed 與 unknown 使用文字說明。
+    done 表示工作回傳資料，資料是否符合業務目的由後續檢驗判定。
+  verification: |
+    可用既有純運算及條件檢查結果。需要語意判斷時，可呼叫另行授權的檢驗能力，
+    取得判定與證據，再由流程處理通過、失敗或無法判定。
+    範例僅在 pass 且證據文字非空時接受。證據內容的充分性仍取決於可信檢驗者。
+  inheritance: |
+    形成時推導每個函式可到達的能力名稱。後代不可擴大任一來源的能力集合，
+    包含間接名稱解析造成的擴張。契約運算式不可到達 perform。
+  authority: |
+    宿主決定每次呼叫的能力、作用範圍與實際權限。能力名稱只界定可呼叫的入口。
+    宿主須驗證操作及資料範圍，並按需要限制時間、成本與外部副作用。
+    指令文字不授予權限。參考執行器接受顯式傳入的能力處理器。
+  failure: |
+    能力未授予時不求值引數、不派送該工作，回傳 failed。
+    已派送後發生例外或無效回覆時回傳 unknown。
+    failed 不代表沒有部分效果。呼叫失敗或預算耗盡也可能發生於外部效果之後。
+    執行器不自動重試。需重試的流程須另有可信的結果查核與防重複機制。
+example:
+  source: examples/research.yaml
+  flow:
+    - design.draft 依目標產生設計文字。
+    - review.check 根據目標與設計提供判定及證據。
+    - 流程檢查判定與證據，回傳 accepted、rejected 或 undetermined。
+  simulated_host: demo.py
+  observed:
+    pass: accepted
+    fail: rejected
+    unknown: undetermined
+    denied: undetermined
+validation:
+  command:
+    - python cli.py check
+    - python demo.py
+    - python -m unittest discover -s . -p 'test_*.py' -v
+  tests_passed: 49
+  coverage: |
+    包含 T201 形成及執行案例、能力拒絕、錯誤回覆、派送後失敗、未知結果、
+    驗收分支、契約純度、繼承與間接能力擴張。
+  evidence_limit: |
+    測試使用本機模擬處理器。範例檢驗器僅檢查指定文字項目。
+    尚未接入真實 AI 或外部服務，未證明任意自然語言指令的遵循程度。
+limits:
+  - 一般語意正確性、檢驗者獨立性與證據充分性需要可信驗收設計及實證。
+  - 能力名稱的相容不保證操作範圍或效果相容。宿主仍須執行授權限制。
+  - 宿主超時、持久化、外部交易、冪等及恢復協定尚未標準化。
+  - 現行資料尚未遷移驗證，正式 L1 維持原狀。

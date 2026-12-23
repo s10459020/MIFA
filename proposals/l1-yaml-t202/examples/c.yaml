@@ -1,0 +1,18 @@
+kind: module
+name: C
+extends: [A, B]
+types:
+  calc.Result:
+    kind: union
+    variants: {ok: math.Point, failed: Text}
+functions:
+  calc.run:
+    inputs: {x: Int, y: Int}
+    result: Int
+    requires: []
+    ensures: []
+    redefines: []
+    body:
+      - let: [sum, {call: {name: math.add, args: {x: {var: x}, y: {var: y}}}}]
+      - let: [double, {call: {name: math.twice, args: {x: {var: sum}}}}]
+      - return: {call: {name: math.offset, args: {x: {var: double}}}}

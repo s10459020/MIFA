@@ -1,0 +1,24 @@
+kind: module
+name: Counter
+extends: []
+types:
+  counter.State:
+    kind: record
+    fields: {count: Int}
+functions:
+  counter.step:
+    inputs: {state: counter.State, delta: Int}
+    result: counter.State
+    requires: []
+    ensures:
+      - op:
+          - eq
+          - field: [{var: result}, count]
+          - op: [add, {field: [{var: state}, count]}, {var: delta}]
+    redefines: []
+    body:
+      - return:
+          record:
+            type: counter.State
+            fields:
+              count: {op: [add, {field: [{var: state}, count]}, {var: delta}]}

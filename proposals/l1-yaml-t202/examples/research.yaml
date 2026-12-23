@@ -1,0 +1,67 @@
+kind: module
+name: Research
+extends: []
+types:
+  work.DraftAttempt:
+    kind: union
+    variants: {done: Text, failed: Text, unknown: Text}
+  review.Verdict:
+    kind: enum
+    values: [pass, fail, unknown]
+    open: false
+  review.Report:
+    kind: record
+    fields: {verdict: review.Verdict, evidence: Text}
+  review.Attempt:
+    kind: union
+    variants: {done: review.Report, failed: Text, unknown: Text}
+  work.Decision:
+    kind: union
+    variants: {accepted: Text, rejected: Text, undetermined: Text}
+functions:
+  research.design:
+    inputs: {goal: Text}
+    result: work.Decision
+    requires: []
+    ensures: []
+    redefines: []
+    body:
+      - perform:
+          bind: draft
+          capability: design.draft
+          instruction: 根據目標提出設計，說明必要構件及其行為。
+          args: {goal: {var: goal}}
+          result: work.DraftAttempt
+      - if:
+          condition: {is: [{var: draft}, done]}
+          then:
+            - let: [text, {unwrap: [{var: draft}, done]}]
+            - perform:
+                bind: review
+                capability: review.check
+                instruction: 依目標核對設計的必要構件與行為，提供判定及具體證據。證據不足時回報 unknown。
+                args: {goal: {var: goal}, design: {var: text}}
+                result: review.Attempt
+            - if:
+                condition: {is: [{var: review}, done]}
+                then:
+                  - let: [report, {unwrap: [{var: review}, done]}]
+                  - if:
+                      condition:
+                        op:
+                          - and
+                          - op: [eq, {field: [{var: report}, verdict]}, {enum: [review.Verdict, pass]}]
+                          - op: [lt, {literal: 0}, {op: [len, {field: [{var: report}, evidence]}]}]
+                      then:
+                        - return: {variant: {type: work.Decision, tag: accepted, value: {var: text}}}
+                      else:
+                        - if:
+                            condition: {op: [eq, {field: [{var: report}, verdict]}, {enum: [review.Verdict, fail]}]}
+                            then:
+                              - return: {variant: {type: work.Decision, tag: rejected, value: {field: [{var: report}, evidence]}}}
+                            else:
+                              - return: {variant: {type: work.Decision, tag: undetermined, value: {literal: review_unconfirmed}}}
+                else:
+                  - return: {variant: {type: work.Decision, tag: undetermined, value: {literal: review_unavailable}}}
+          else:
+            - return: {variant: {type: work.Decision, tag: undetermined, value: {literal: draft_unavailable}}}
