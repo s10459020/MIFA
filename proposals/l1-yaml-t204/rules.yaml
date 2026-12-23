@@ -1,0 +1,121 @@
+kind: rules
+formation:
+  sources: acyclic_unique
+  identity: origin_category_name
+  order: independent
+  conflict: reject_unless_explicit
+  redefinition: all_maximal_origins_exact_contract
+execution:
+  binding: selected_system
+  contracts: declaration_system
+  failure: propagate
+  values: immutable
+  perform: host_capability
+  verify: host_verifier_bound
+semantics:
+  serialization: |
+    文件使用 UTF-8 YAML。規範文件由同一份 schema.yaml 驗證。
+    解析器接受字串、十進位整數、true、false、null、序列及字串鍵映射。
+    其他純量按字串處理。重複鍵、錨點、別名及顯式標籤均拒絕。
+    外部輸入的值使用相同純量規則。映射的鍵順序不影響系統語意。
+  formation: |
+    一個 module 宣告名稱、直接來源、型別與函式。extends 可包含零至多個來源。
+    模組名與區域名符合 [A-Za-z_][A-Za-z_0-9]*。成員名由兩個此類名稱以點分隔。
+    命名型別與函式各自使用成員名；輸入名稱不得為 result。
+    形成系統時先形成每個來源；來源須存在且不得循環。名稱在各自類別中唯一。
+    成員名稱採 namespace.member；型別與函式分開查找。
+    同一原始定義經多條路徑到達時只保留一次。不同來源各自定義同名成員時，
+    型別衝突會拒絕形成。函式的較新明確重定義取代其祖先定義。
+    多個互不取代的函式定義必須由當前模組明確重定義。
+    redefines 列出所有仍有效的直接定義來源模組，順序無意義。
+    重定義須保留 inputs、result、requires、ensures 的相同宣告。
+    開放列舉可透過 enum_extension 增加值。相同原始值沿多路徑到達可合併，
+    由不同模組各自新增的同名值會衝突。其他型別定義不可重定義。
+    所有來源都須能獨立形成有效系統。形成結果由宣告決定，來源排列不影響結果。
+  types: |
+    基本型別為 Text、Int、Bool、Null。Int 為任意精度整數。
+    List<T> 是有序值序列，Map<T> 是字串到 T 的映射。
+    命名型別可為 record、enum 或 union。record 的欄位須完整且恰好符合宣告。
+    enum 的值為宣告中的字串。union 的值為含 tag 與 value 的映射，
+    tag 選擇 variants 中的型別。型別名稱可前向參照。
+    具有循環型別參照的值須為有限資料，執行器設有驗證深度上限。
+  functions: |
+    函式宣告輸入名稱與型別、結果型別、前置與後置條件、重定義來源及本體。
+    形成本體時檢查名稱、型別、參數、可達性及所有路徑的回傳。
+    let 建立區域名稱，不可重複宣告。if 的兩個分支具有各自的區域範圍。
+    call 以當前選定系統解析函式名稱。繼承而來的本體也使用該系統的有效定義。
+  contracts: |
+    呼叫時先驗證有效定義的輸入與前置條件，再執行本體並檢查結果與後置條件。
+    每個條件在其宣告模組形成的系統中求值。重定義保留祖先的契約責任。
+    若輸入落在某祖先的型別範圍，該祖先的前置與後置條件亦須成立。
+    新增的列舉值若不屬於祖先輸入範圍，只由有效定義的契約約束。
+    繼承函式的原始定義仍接受其宣告系統的輸入範圍。要處理新增值，須在擴充模組重定義該函式。
+    回傳值須符合所有適用來源的結果型別與有效系統的結果型別。
+    此規則進行執行期檢查，無法證明任意函式的契約相容性。
+  execution: |
+    literal 與 var 分別產生純量與讀取區域值。field 讀取 record 欄位。
+    record、list、map、variant、enum 建立對應型別的值。
+    is 比對 union 標籤。unwrap 取得指定標籤的值，標籤不符時失敗。
+    call 依引數名稱的 Unicode 碼點順序求值，再呼叫選定系統中的函式。
+    record 與 map 的項目亦依鍵排序求值。序列與運算引數保留宣告順序。
+    let、perform、verify、return、if 依序執行。if 僅執行選中的分支。
+    值採不可變語意。運算產生新值，呼叫不改動傳入值。
+    狀態轉移以輸入值與回傳值表示。模型沒有隱含的全域狀態。
+    perform 透過宿主明確授予的能力執行敘述性工作。其外部效果由宿主控制。
+    其他運算式不直接產生外部效果。呼叫的函式可包含 perform 或 verify。
+  failure: |
+    無效來源、衝突、型別錯誤或缺少回傳會阻止系統形成。
+    無效輸入、契約失敗、缺少映射鍵、索引越界及標籤不符會使呼叫失敗。
+    perform 的 failed、unknown 是可分支處理的值。資源耗盡可能發生於外部效果之後，
+    呼叫端須依可信外部證據確認結果，避免以執行錯誤推定沒有執行。
+    失敗向呼叫端傳遞。參考執行器以例外區分形成、執行及資源上限錯誤。
+    執行步數、呼叫深度與值驗證深度均有限制，耗盡時回報限制錯誤。
+  operators: |
+    op 的首項為運算名稱，其餘為運算式。型別依下列規則檢查。
+    add、sub、lt 接受兩個 Int，分別回傳整數和、差與小於比較。
+    eq 接受相同型別的兩值，依值比較，回傳 Bool。
+    and、or 接受至少兩個 Bool，由左至右短路求值。not 接受一個 Bool。
+    len 接受 Text、List 或 Map，回傳長度。Text 以 Unicode 碼點計數。
+    keys 接受 Map，回傳依 Unicode 碼點順序排序的 List<Text>。
+    has、at 接受 Map 與 Text 鍵，分別回傳是否存在及對應值。
+    put 接受 Map、Text 鍵及元素型別的值，回傳新增或取代鍵的映射。
+    append 接受 List 與元素型別的值，回傳尾端加入該值的新序列。
+    index 接受 List 與 Int，從零開始索引，負值及越界均失敗。
+  delegation: |
+    perform 是函式本體中的敘述。bind 建立區域名稱，capability 指定宿主能力，
+    instruction 描述工作，args 傳入具型別的值，result 指向具名聯集型別。
+    該聯集恰有 done、failed、unknown 三個標籤。done 可為指定型別，
+    failed 與 unknown 的值為文字。結果以 tag、value 表示。
+    執行器先核對本次呼叫是否授予該能力，通過後依名稱排序求值引數。
+    宿主處理器須依可信政策核對作用範圍，再執行工作。
+    參考執行器只呼叫本次傳入的能力處理器。未授予能力時回傳 failed，
+    且不呼叫處理器。處理器回傳須符合宣告型別。
+    處理器例外或回傳無效時回傳 unknown，因為外部效果可能已發生。
+    failed 表示已知工作失敗，並不保證沒有部分外部效果。
+    unknown 表示結果無法確定。任何分支均由流程決定後續處理，執行器不自動重試。
+    契約運算式及其可到達的函式本體不得執行 perform 或 verify。
+    此限制以靜態呼叫圖保守檢查，避免契約檢查造成外部效果。
+    文字指令無法授予額外權限。宿主須依可信政策限制資料與實際操作。
+    驗收可使用純運算或另行授權的 verify。通過與否依流程明確判定。
+    形成程序推導每個函式可到達的能力名稱集合，包含間接呼叫與所有分支。
+    perform 與 verify 的能力屬於不同類別。
+    繼承函式及重定義後的函式不得擴大任一來源的能力集合。
+    此規則也檢查名稱重新解析造成的間接能力擴張。名稱集合無法證明操作語意相容。
+  verification: |
+    verify 接受 bind、capability、criteria、target、context 及 result。
+    criteria 為非空且不重複的判準文字序列，各項不可僅含空白。
+    target 為待驗值，context 為具名的驗收背景值。result 為具有 pass、fail、
+    unknown 標籤且各分支為 Text 的具名聯集。
+    執行器先檢查本次呼叫是否授予該檢驗能力。未授予時回傳 unknown。
+    授予後求值 target 與 context，將其與 criteria 的副本交給可信檢驗者。
+    檢驗者回傳 target、context、checks。前兩者須與本次輸入完全同型且等值。
+    checks 含每項判準恰好一筆記錄，每筆包含 criterion、verdict、evidence。
+    verdict 為 pass、fail 或 unknown。evidence 含 reference、finding，兩者須有非空白文字。
+    缺漏、重複、額外判準、值不符、格式錯誤或檢驗者失敗時回傳 unknown。
+    結構及綁定有效時，有 fail 則回傳 fail，否則有 unknown 則回傳 unknown，
+    全部為 pass 才回傳 pass。結果文字包含依判準排列的檢查記錄。
+    宿主須授予可信且適用的檢驗者，並核實 evidence.reference 指向的證據、
+    證據適用於本次產物及背景，且 finding 支持判定。參考執行器檢查結構與值綁定，
+    不自行查證外部證據的真實性。此結果不構成可移轉的簽章證明。
+    流程依結果決定後續行為。執行器不自動將 perform 的 done 視為驗收通過。
+    需要跨程序保存或重用證據時，由宿主另行提供可驗證的保存及查核協定。

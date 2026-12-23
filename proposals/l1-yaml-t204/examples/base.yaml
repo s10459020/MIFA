@@ -1,0 +1,20 @@
+kind: module
+name: Base
+extends: []
+types:
+  math.Kind:
+    kind: enum
+    values: [X]
+    open: true
+  math.Point:
+    kind: record
+    fields: {x: Int, y: Int}
+functions:
+  math.add:
+    inputs: {x: Int, y: Int}
+    result: Int
+    requires: []
+    ensures: []
+    redefines: []
+    body:
+      - return: {op: [add, {var: x}, {var: y}]}

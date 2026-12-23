@@ -1,0 +1,54 @@
+kind: module
+name: Research
+extends: []
+types:
+  work.DraftAttempt:
+    kind: union
+    variants: {done: Text, failed: Text, unknown: Text}
+  review.Decision:
+    kind: union
+    variants: {pass: Text, fail: Text, unknown: Text}
+  work.Decision:
+    kind: union
+    variants: {accepted: Text, rejected: Text, undetermined: Text}
+functions:
+  research.design:
+    inputs: {goal: Text}
+    result: work.Decision
+    requires: []
+    ensures: []
+    redefines: []
+    body:
+      - perform:
+          bind: draft
+          capability: design.draft
+          instruction: 根據目標提出設計，說明必要構件及其行為。
+          args: {goal: {var: goal}}
+          result: work.DraftAttempt
+      - if:
+          condition: {is: [{var: draft}, done]}
+          then:
+            - let: [text, {unwrap: [{var: draft}, done]}]
+            - verify:
+                bind: review
+                capability: review.check
+                criteria:
+                  - 涵蓋目標要求
+                  - 說明必要構件的責任
+                  - 說明流程與失敗處理
+                target: {var: text}
+                context: {goal: {var: goal}}
+                result: review.Decision
+            - if:
+                condition: {is: [{var: review}, pass]}
+                then:
+                  - return: {variant: {type: work.Decision, tag: accepted, value: {var: text}}}
+                else:
+                  - if:
+                      condition: {is: [{var: review}, fail]}
+                      then:
+                        - return: {variant: {type: work.Decision, tag: rejected, value: {unwrap: [{var: review}, fail]}}}
+                      else:
+                        - return: {variant: {type: work.Decision, tag: undetermined, value: {unwrap: [{var: review}, unknown]}}}
+          else:
+            - return: {variant: {type: work.Decision, tag: undetermined, value: {literal: draft_unavailable}}}

@@ -1,0 +1,56 @@
+title: MIFA L1 敘述性行為與驗收候選
+basis: T202 候選與 T203 審查
+purpose: 在明確的能力界線及驗收流程內，容納執行者解讀的工作敘述。
+authority:
+  schema: schema.yaml
+  semantics: rules.yaml
+  reference: engine.py
+  evidence:
+    - test_engine.py
+    - test_delegation.py
+    - test_verification.py
+design:
+  delegation: |
+    perform 透過本次呼叫授予的宿主能力執行工作敘述。
+    結果為 done、failed、unknown 的具名聯集。done 表示取得資料，流程負責後續驗收。
+  verification: |
+    verify 使用獨立授權的檢驗能力，傳入待驗值、背景與非空判準。
+    回覆須綁定相同型別及值的待驗資料與背景，每項判準恰有一筆判定及非空證據來源與發現。
+    缺漏、重複、錯配或無法取得有效回覆時為 unknown。有效回覆依 fail、unknown、pass 的順序判定。
+    流程仍須明確決定各結果如何承接。
+  inheritance: |
+    形成時推導每個函式可到達的能力集合，區分工作與檢驗能力。
+    後代的有效集合須為每個直接來源有效集合的子集，包含間接呼叫與名稱重新解析。
+    契約及其可到達的函式不得執行 perform 或 verify。
+  authority: |
+    宿主授予本次呼叫的工作及檢驗能力，分別提供處理器與可信檢驗者。
+    宿主負責核實實際操作範圍、證據來源、適用性及判定依據。名稱與文字本身不授權操作。
+  failure: |
+    未授予能力時不求值其引數或派送。工作回覆無效或派送後例外時為 unknown。
+    外部效果可能已發生，執行器不自動重試。預算耗盡也可能發生於外部效果之後。
+example:
+  source: examples/research.yaml
+  simulated_host: demo.py
+  flow:
+    - design.draft 依目標提出設計。
+    - review.check 依各項判準回傳綁定的檢查記錄。
+    - 流程依檢驗結果回傳 accepted、rejected 或 undetermined。
+validation:
+  command:
+    - python cli.py check
+    - python demo.py
+    - python -m unittest discover -s . -p 'test_*.py' -v
+  tests_passed: 61
+  coverage: |
+    涵蓋形成、執行、能力拒絕、派送後例外、契約純度、繼承及間接能力擴張。
+    反例包含來源能力縮減後再次擴張、工作與檢驗權限混用、證據空白、
+    待驗資料或背景錯配、判準缺漏與重複、檢驗失敗及未知結果。
+  evidence_limit: |
+    使用本機模擬宿主。範例檢驗者僅檢查指定詞項。
+    執行器核對回覆結構及資料綁定，無法自行證明外部證據真實或語意判斷正確。
+limits:
+  - 宿主須提供可信且適用的檢驗者，並核實證據來源、內容與判定。非空文字本身不足以證明結果。
+  - 能力名稱相容無法證明操作範圍或效果相容，須由宿主限制。
+  - 流程作者須將驗收結果連接至後續行為，執行器不會自動阻止所有未驗收的流程。
+  - 尚未標準化外部交易、持久化、重試及恢復協定。跨程序證據須另行驗證。
+  - 尚未接入真實 AI 或外部服務，亦未遷移現行資料。正式 L1 維持原狀。
