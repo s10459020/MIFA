@@ -1,0 +1,2807 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>Model view</title>
+    <style>body{font:16px/1.6 system-ui;max-width:1100px;margin:2em auto;padding:0 1em;color:#172033}svg{max-width:100%;height:auto}pre{overflow:auto;background:#f2f5f9;padding:1em}details{border:1px solid #ccd4df;margin:.6em 0;padding:.7em}summary{cursor:pointer;font-weight:600}</style>
+    <h1>Outcome</h1><nav><a href="#sources">模組來源</a> · <a href="#types">型別與關係</a> · <a href="#functions">函式與流程</a></nav>
+    <h2 id="sources">模組來源</h2><svg width="173pt" height="218pt"
+ viewBox="0.00 0.00 172.50 218.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 214)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-214 168.5,-214 168.5,4 -4,4"/>
+<!-- Feedback -->
+<g id="node1" class="node">
+<title>Feedback</title>
+<polygon fill="none" stroke="black" points="79,-210 0,-210 0,-174 79,-174 79,-210"/>
+<text text-anchor="middle" x="39.5" y="-188.3" font-family="sans-serif" font-size="14.00">Feedback</text>
+</g>
+<!-- Plan -->
+<g id="node3" class="node">
+<title>Plan</title>
+<polygon fill="none" stroke="black" points="110.5,-123 56.5,-123 56.5,-87 110.5,-87 110.5,-123"/>
+<text text-anchor="middle" x="83.5" y="-101.3" font-family="sans-serif" font-size="14.00">Plan</text>
+</g>
+<!-- Feedback&#45;&gt;Plan -->
+<g id="edge3" class="edge">
+<title>Feedback&#45;&gt;Plan</title>
+<path fill="none" stroke="black" d="M36.85,-173.95C36.07,-163.87 36.51,-151.13 41.5,-141 43.44,-137.07 46.04,-133.43 49,-130.08"/>
+<polygon fill="black" stroke="black" points="51.71,-132.33 56.44,-122.85 46.83,-127.32 51.71,-132.33"/>
+<text text-anchor="middle" x="70" y="-144.8" font-family="Times,serif" font-size="14.00">extends</text>
+</g>
+<!-- Outcome -->
+<g id="node2" class="node">
+<title>Outcome</title>
+<polygon fill="none" stroke="black" points="122.5,-36 44.5,-36 44.5,0 122.5,0 122.5,-36"/>
+<text text-anchor="middle" x="83.5" y="-14.3" font-family="sans-serif" font-size="14.00">Outcome</text>
+</g>
+<!-- Plan&#45;&gt;Outcome -->
+<g id="edge1" class="edge">
+<title>Plan&#45;&gt;Outcome</title>
+<path fill="none" stroke="black" d="M83.5,-86.8C83.5,-75.16 83.5,-59.55 83.5,-46.24"/>
+<polygon fill="black" stroke="black" points="87,-46.18 83.5,-36.18 80,-46.18 87,-46.18"/>
+<text text-anchor="middle" x="112" y="-57.8" font-family="Times,serif" font-size="14.00">extends</text>
+</g>
+<!-- Project -->
+<g id="node4" class="node">
+<title>Project</title>
+<polygon fill="none" stroke="black" points="158.5,-210 96.5,-210 96.5,-174 158.5,-174 158.5,-210"/>
+<text text-anchor="middle" x="127.5" y="-188.3" font-family="sans-serif" font-size="14.00">Project</text>
+</g>
+<!-- Project&#45;&gt;Plan -->
+<g id="edge2" class="edge">
+<title>Project&#45;&gt;Plan</title>
+<path fill="none" stroke="black" d="M118.6,-173.8C112.39,-161.82 104.01,-145.62 96.99,-132.06"/>
+<polygon fill="black" stroke="black" points="100.1,-130.45 92.39,-123.18 93.88,-133.67 100.1,-130.45"/>
+<text text-anchor="middle" x="136" y="-144.8" font-family="Times,serif" font-size="14.00">extends</text>
+</g>
+</g>
+</svg>
+<h2 id="types">型別與關係</h2><details><summary>Feedback.Feedback</summary><svg width="153pt" height="76pt"
+ viewBox="0.00 0.00 153.00 76.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 72)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-72 149,-72 149,4 -4,4"/>
+<!-- Feedback.Feedback -->
+<g id="node1" class="node">
+<title>Feedback.Feedback</title>
+<polygon fill="none" stroke="black" points="145,-68 0,-68 0,0 145,0 145,-68"/>
+<text text-anchor="middle" x="72.5" y="-52.8" font-family="sans-serif" font-size="14.00">Feedback.Feedback</text>
+<text text-anchor="middle" x="72.5" y="-37.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="72.5" y="-22.8" font-family="sans-serif" font-size="14.00">content: Text</text>
+<text text-anchor="middle" x="72.5" y="-7.8" font-family="sans-serif" font-size="14.00">context: Text?</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Feedback.Issue</summary><svg width="126pt" height="76pt"
+ viewBox="0.00 0.00 126.00 76.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 72)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-72 122,-72 122,4 -4,4"/>
+<!-- Feedback.Issue -->
+<g id="node1" class="node">
+<title>Feedback.Issue</title>
+<polygon fill="none" stroke="black" points="118,-68 0,-68 0,0 118,0 118,-68"/>
+<text text-anchor="middle" x="59" y="-52.8" font-family="sans-serif" font-size="14.00">Feedback.Issue</text>
+<text text-anchor="middle" x="59" y="-37.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="59" y="-22.8" font-family="sans-serif" font-size="14.00">title: Text</text>
+<text text-anchor="middle" x="59" y="-7.8" font-family="sans-serif" font-size="14.00">content: Text</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Project.Project_state</summary><svg width="199pt" height="150pt"
+ viewBox="0.00 0.00 199.00 150.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 146)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-146 195,-146 195,4 -4,4"/>
+<!-- Project.Project_state -->
+<g id="node1" class="node">
+<title>Project.Project_state</title>
+<polygon fill="none" stroke="black" points="171,-38 20,-38 20,0 171,0 171,-38"/>
+<text text-anchor="middle" x="95.5" y="-22.8" font-family="sans-serif" font-size="14.00">Project.Project_state</text>
+<text text-anchor="middle" x="95.5" y="-7.8" font-family="sans-serif" font-size="14.00">ACTIVE, CLOSED</text>
+</g>
+<!-- Project.Project -->
+<g id="node2" class="node">
+<title>Project.Project</title>
+<polygon fill="none" stroke="black" points="191,-142 0,-142 0,-89 191,-89 191,-142"/>
+<text text-anchor="middle" x="95.5" y="-126.8" font-family="sans-serif" font-size="14.00">Project.Project</text>
+<text text-anchor="middle" x="95.5" y="-111.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="95.5" y="-96.8" font-family="sans-serif" font-size="14.00">state: Project.Project_state</text>
+</g>
+<!-- Project.Project&#45;&gt;Project.Project_state -->
+<g id="edge1" class="edge">
+<title>Project.Project&#45;&gt;Project.Project_state</title>
+<path fill="none" stroke="black" d="M95.5,-88.68C95.5,-76.13 95.5,-61.01 95.5,-48.17"/>
+<polygon fill="black" stroke="black" points="99,-48.01 95.5,-38.01 92,-48.01 99,-48.01"/>
+<text text-anchor="middle" x="114" y="-59.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Project.Project</summary><svg width="199pt" height="150pt"
+ viewBox="0.00 0.00 199.00 150.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 146)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-146 195,-146 195,4 -4,4"/>
+<!-- Project.Project -->
+<g id="node1" class="node">
+<title>Project.Project</title>
+<polygon fill="none" stroke="black" points="191,-142 0,-142 0,-89 191,-89 191,-142"/>
+<text text-anchor="middle" x="95.5" y="-126.8" font-family="sans-serif" font-size="14.00">Project.Project</text>
+<text text-anchor="middle" x="95.5" y="-111.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="95.5" y="-96.8" font-family="sans-serif" font-size="14.00">state: Project.Project_state</text>
+</g>
+<!-- Project.Project_state -->
+<g id="node2" class="node">
+<title>Project.Project_state</title>
+<polygon fill="none" stroke="black" points="171,-38 20,-38 20,0 171,0 171,-38"/>
+<text text-anchor="middle" x="95.5" y="-22.8" font-family="sans-serif" font-size="14.00">Project.Project_state</text>
+<text text-anchor="middle" x="95.5" y="-7.8" font-family="sans-serif" font-size="14.00">ACTIVE, CLOSED</text>
+</g>
+<!-- Project.Project&#45;&gt;Project.Project_state -->
+<g id="edge1" class="edge">
+<title>Project.Project&#45;&gt;Project.Project_state</title>
+<path fill="none" stroke="black" d="M95.5,-88.68C95.5,-76.13 95.5,-61.01 95.5,-48.17"/>
+<polygon fill="black" stroke="black" points="99,-48.01 95.5,-38.01 92,-48.01 99,-48.01"/>
+<text text-anchor="middle" x="114" y="-59.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Plan.Task_state</summary><svg width="280pt" height="195pt"
+ viewBox="0.00 0.00 280.00 195.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 191)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-191 276,-191 276,4 -4,4"/>
+<!-- Plan.Task_state -->
+<g id="node1" class="node">
+<title>Plan.Task_state</title>
+<polygon fill="none" stroke="black" points="272,-38 0,-38 0,0 272,0 272,-38"/>
+<text text-anchor="middle" x="136" y="-22.8" font-family="sans-serif" font-size="14.00">Plan.Task_state</text>
+<text text-anchor="middle" x="136" y="-7.8" font-family="sans-serif" font-size="14.00">PENDING, ACTIVE, DONE, TERMINATED</text>
+</g>
+<!-- Plan.Task -->
+<g id="node2" class="node">
+<title>Plan.Task</title>
+<polygon fill="none" stroke="black" points="214,-187 58,-187 58,-89 214,-89 214,-187"/>
+<text text-anchor="middle" x="136" y="-171.8" font-family="sans-serif" font-size="14.00">Plan.Task</text>
+<text text-anchor="middle" x="136" y="-156.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="136" y="-141.8" font-family="sans-serif" font-size="14.00">purpose: Text</text>
+<text text-anchor="middle" x="136" y="-126.8" font-family="sans-serif" font-size="14.00">state: Plan.Task_state</text>
+<text text-anchor="middle" x="136" y="-111.8" font-family="sans-serif" font-size="14.00">note: Text?</text>
+<text text-anchor="middle" x="136" y="-96.8" font-family="sans-serif" font-size="14.00">type: Plan.Task_type</text>
+</g>
+<!-- Plan.Task&#45;&gt;Plan.Task_state -->
+<g id="edge1" class="edge">
+<title>Plan.Task&#45;&gt;Plan.Task_state</title>
+<path fill="none" stroke="black" d="M136,-88.74C136,-75.05 136,-60.59 136,-48.48"/>
+<polygon fill="black" stroke="black" points="139.5,-48.12 136,-38.12 132.5,-48.12 139.5,-48.12"/>
+<text text-anchor="middle" x="154.5" y="-59.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Plan.Task_type</summary><svg width="459pt" height="195pt"
+ viewBox="0.00 0.00 459.00 195.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 191)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-191 455,-191 455,4 -4,4"/>
+<!-- Plan.Task_type -->
+<g id="node1" class="node">
+<title>Plan.Task_type</title>
+<polygon fill="none" stroke="black" points="451,-38 0,-38 0,0 451,0 451,-38"/>
+<text text-anchor="middle" x="225.5" y="-22.8" font-family="sans-serif" font-size="14.00">Plan.Task_type</text>
+<text text-anchor="middle" x="225.5" y="-7.8" font-family="sans-serif" font-size="14.00">RESEARCH, IMPLEMENTATION, RECONCILIATION, REPLAN, REVIEW</text>
+</g>
+<!-- Plan.Task -->
+<g id="node2" class="node">
+<title>Plan.Task</title>
+<polygon fill="none" stroke="black" points="303.5,-187 147.5,-187 147.5,-89 303.5,-89 303.5,-187"/>
+<text text-anchor="middle" x="225.5" y="-171.8" font-family="sans-serif" font-size="14.00">Plan.Task</text>
+<text text-anchor="middle" x="225.5" y="-156.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="225.5" y="-141.8" font-family="sans-serif" font-size="14.00">purpose: Text</text>
+<text text-anchor="middle" x="225.5" y="-126.8" font-family="sans-serif" font-size="14.00">state: Plan.Task_state</text>
+<text text-anchor="middle" x="225.5" y="-111.8" font-family="sans-serif" font-size="14.00">note: Text?</text>
+<text text-anchor="middle" x="225.5" y="-96.8" font-family="sans-serif" font-size="14.00">type: Plan.Task_type</text>
+</g>
+<!-- Plan.Task&#45;&gt;Plan.Task_type -->
+<g id="edge1" class="edge">
+<title>Plan.Task&#45;&gt;Plan.Task_type</title>
+<path fill="none" stroke="black" d="M225.5,-88.74C225.5,-75.05 225.5,-60.59 225.5,-48.48"/>
+<polygon fill="black" stroke="black" points="229,-48.12 225.5,-38.12 222,-48.12 229,-48.12"/>
+<text text-anchor="middle" x="241.5" y="-59.8" font-family="Times,serif" font-size="14.00">type</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Plan.Task</summary><svg width="935pt" height="225pt"
+ viewBox="0.00 0.00 935.00 225.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 221)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-221 931,-221 931,4 -4,4"/>
+<!-- Plan.Task -->
+<g id="node1" class="node">
+<title>Plan.Task</title>
+<polygon fill="none" stroke="black" points="594,-217 438,-217 438,-119 594,-119 594,-217"/>
+<text text-anchor="middle" x="516" y="-201.8" font-family="sans-serif" font-size="14.00">Plan.Task</text>
+<text text-anchor="middle" x="516" y="-186.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="516" y="-171.8" font-family="sans-serif" font-size="14.00">purpose: Text</text>
+<text text-anchor="middle" x="516" y="-156.8" font-family="sans-serif" font-size="14.00">state: Plan.Task_state</text>
+<text text-anchor="middle" x="516" y="-141.8" font-family="sans-serif" font-size="14.00">note: Text?</text>
+<text text-anchor="middle" x="516" y="-126.8" font-family="sans-serif" font-size="14.00">type: Plan.Task_type</text>
+</g>
+<!-- Plan.Task&#45;&gt;Plan.Task -->
+<g id="edge3" class="edge">
+<title>Plan.Task&#45;&gt;Plan.Task</title>
+<path fill="none" stroke="black" d="M594.35,-180.31C604.94,-178.25 612,-174.14 612,-168 612,-164.06 609.1,-160.97 604.24,-158.71"/>
+<polygon fill="black" stroke="black" points="604.93,-155.26 594.35,-155.69 602.89,-161.95 604.93,-155.26"/>
+<text text-anchor="middle" x="693.5" y="-164.3" font-family="Times,serif" font-size="14.00">Plan.dependencies 0..*</text>
+</g>
+<!-- Plan.Task_state -->
+<g id="node2" class="node">
+<title>Plan.Task_state</title>
+<polygon fill="none" stroke="black" points="272,-53 0,-53 0,-15 272,-15 272,-53"/>
+<text text-anchor="middle" x="136" y="-37.8" font-family="sans-serif" font-size="14.00">Plan.Task_state</text>
+<text text-anchor="middle" x="136" y="-22.8" font-family="sans-serif" font-size="14.00">PENDING, ACTIVE, DONE, TERMINATED</text>
+</g>
+<!-- Plan.Task&#45;&gt;Plan.Task_state -->
+<g id="edge1" class="edge">
+<title>Plan.Task&#45;&gt;Plan.Task_state</title>
+<path fill="none" stroke="black" d="M437.72,-139.81C366.63,-115.12 263.18,-79.18 197.76,-56.45"/>
+<polygon fill="black" stroke="black" points="198.59,-53.04 188,-53.06 196.29,-59.65 198.59,-53.04"/>
+<text text-anchor="middle" x="344.5" y="-89.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+<!-- Plan.Task_type -->
+<g id="node3" class="node">
+<title>Plan.Task_type</title>
+<polygon fill="none" stroke="black" points="741.5,-53 290.5,-53 290.5,-15 741.5,-15 741.5,-53"/>
+<text text-anchor="middle" x="516" y="-37.8" font-family="sans-serif" font-size="14.00">Plan.Task_type</text>
+<text text-anchor="middle" x="516" y="-22.8" font-family="sans-serif" font-size="14.00">RESEARCH, IMPLEMENTATION, RECONCILIATION, REPLAN, REVIEW</text>
+</g>
+<!-- Plan.Task&#45;&gt;Plan.Task_type -->
+<g id="edge2" class="edge">
+<title>Plan.Task&#45;&gt;Plan.Task_type</title>
+<path fill="none" stroke="black" d="M516,-118.97C516,-100.4 516,-79.78 516,-63.62"/>
+<polygon fill="black" stroke="black" points="519.5,-63.23 516,-53.23 512.5,-63.23 519.5,-63.23"/>
+<text text-anchor="middle" x="532" y="-89.8" font-family="Times,serif" font-size="14.00">type</text>
+</g>
+<!-- Plan.Check -->
+<g id="node4" class="node">
+<title>Plan.Check</title>
+<polygon fill="none" stroke="black" points="927,-68 759,-68 759,0 927,0 927,-68"/>
+<text text-anchor="middle" x="843" y="-52.8" font-family="sans-serif" font-size="14.00">Plan.Check</text>
+<text text-anchor="middle" x="843" y="-37.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="843" y="-22.8" font-family="sans-serif" font-size="14.00">title: Text</text>
+<text text-anchor="middle" x="843" y="-7.8" font-family="sans-serif" font-size="14.00">state: Plan.Check_state</text>
+</g>
+<!-- Plan.Task&#45;&gt;Plan.Check -->
+<g id="edge4" class="edge">
+<title>Plan.Task&#45;&gt;Plan.Check</title>
+<path fill="none" stroke="black" d="M594.32,-135.38C641.63,-116.29 702.13,-91.86 751.62,-71.89"/>
+<polygon fill="black" stroke="black" points="753.08,-75.07 761.04,-68.09 750.46,-68.58 753.08,-75.07"/>
+<text text-anchor="middle" x="766" y="-89.8" font-family="Times,serif" font-size="14.00">Plan.checks 0..*</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Plan.Check_state</summary><svg width="176pt" height="165pt"
+ viewBox="0.00 0.00 176.00 165.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 161)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-161 172,-161 172,4 -4,4"/>
+<!-- Plan.Check_state -->
+<g id="node1" class="node">
+<title>Plan.Check_state</title>
+<polygon fill="none" stroke="black" points="148,-38 20,-38 20,0 148,0 148,-38"/>
+<text text-anchor="middle" x="84" y="-22.8" font-family="sans-serif" font-size="14.00">Plan.Check_state</text>
+<text text-anchor="middle" x="84" y="-7.8" font-family="sans-serif" font-size="14.00">OPEN, DONE</text>
+</g>
+<!-- Plan.Check -->
+<g id="node2" class="node">
+<title>Plan.Check</title>
+<polygon fill="none" stroke="black" points="168,-157 0,-157 0,-89 168,-89 168,-157"/>
+<text text-anchor="middle" x="84" y="-141.8" font-family="sans-serif" font-size="14.00">Plan.Check</text>
+<text text-anchor="middle" x="84" y="-126.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="84" y="-111.8" font-family="sans-serif" font-size="14.00">title: Text</text>
+<text text-anchor="middle" x="84" y="-96.8" font-family="sans-serif" font-size="14.00">state: Plan.Check_state</text>
+</g>
+<!-- Plan.Check&#45;&gt;Plan.Check_state -->
+<g id="edge1" class="edge">
+<title>Plan.Check&#45;&gt;Plan.Check_state</title>
+<path fill="none" stroke="black" d="M84,-88.88C84,-75.84 84,-61 84,-48.45"/>
+<polygon fill="black" stroke="black" points="87.5,-48.11 84,-38.11 80.5,-48.11 87.5,-48.11"/>
+<text text-anchor="middle" x="102.5" y="-59.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Plan.Check</summary><svg width="430pt" height="314pt"
+ viewBox="0.00 0.00 430.00 314.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 310)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-310 426,-310 426,4 -4,4"/>
+<!-- Plan.Check -->
+<g id="node1" class="node">
+<title>Plan.Check</title>
+<polygon fill="none" stroke="black" points="261,-157 93,-157 93,-89 261,-89 261,-157"/>
+<text text-anchor="middle" x="177" y="-141.8" font-family="sans-serif" font-size="14.00">Plan.Check</text>
+<text text-anchor="middle" x="177" y="-126.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="177" y="-111.8" font-family="sans-serif" font-size="14.00">title: Text</text>
+<text text-anchor="middle" x="177" y="-96.8" font-family="sans-serif" font-size="14.00">state: Plan.Check_state</text>
+</g>
+<!-- Plan.Check_state -->
+<g id="node2" class="node">
+<title>Plan.Check_state</title>
+<polygon fill="none" stroke="black" points="241,-38 113,-38 113,0 241,0 241,-38"/>
+<text text-anchor="middle" x="177" y="-22.8" font-family="sans-serif" font-size="14.00">Plan.Check_state</text>
+<text text-anchor="middle" x="177" y="-7.8" font-family="sans-serif" font-size="14.00">OPEN, DONE</text>
+</g>
+<!-- Plan.Check&#45;&gt;Plan.Check_state -->
+<g id="edge1" class="edge">
+<title>Plan.Check&#45;&gt;Plan.Check_state</title>
+<path fill="none" stroke="black" d="M177,-88.88C177,-75.84 177,-61 177,-48.45"/>
+<polygon fill="black" stroke="black" points="180.5,-48.11 177,-38.11 173.5,-48.11 180.5,-48.11"/>
+<text text-anchor="middle" x="195.5" y="-59.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+<!-- Plan.Task -->
+<g id="node3" class="node">
+<title>Plan.Task</title>
+<polygon fill="none" stroke="black" points="156,-306 0,-306 0,-208 156,-208 156,-306"/>
+<text text-anchor="middle" x="78" y="-290.8" font-family="sans-serif" font-size="14.00">Plan.Task</text>
+<text text-anchor="middle" x="78" y="-275.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="78" y="-260.8" font-family="sans-serif" font-size="14.00">purpose: Text</text>
+<text text-anchor="middle" x="78" y="-245.8" font-family="sans-serif" font-size="14.00">state: Plan.Task_state</text>
+<text text-anchor="middle" x="78" y="-230.8" font-family="sans-serif" font-size="14.00">note: Text?</text>
+<text text-anchor="middle" x="78" y="-215.8" font-family="sans-serif" font-size="14.00">type: Plan.Task_type</text>
+</g>
+<!-- Plan.Task&#45;&gt;Plan.Check -->
+<g id="edge2" class="edge">
+<title>Plan.Task&#45;&gt;Plan.Check</title>
+<path fill="none" stroke="black" d="M114.02,-207.97C124.46,-194.05 135.76,-178.98 145.88,-165.5"/>
+<polygon fill="black" stroke="black" points="148.8,-167.43 152,-157.33 143.2,-163.23 148.8,-167.43"/>
+<text text-anchor="middle" x="194" y="-178.8" font-family="Times,serif" font-size="14.00">Plan.checks 0..*</text>
+</g>
+<!-- Outcome.Target -->
+<g id="node4" class="node">
+<title>Outcome.Target</title>
+<polygon fill="none" stroke="black" points="377.5,-298.5 174.5,-298.5 174.5,-215.5 377.5,-215.5 377.5,-298.5"/>
+<text text-anchor="middle" x="276" y="-283.3" font-family="sans-serif" font-size="14.00">Outcome.Target</text>
+<text text-anchor="middle" x="276" y="-268.3" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="276" y="-253.3" font-family="sans-serif" font-size="14.00">criteria: Text</text>
+<text text-anchor="middle" x="276" y="-238.3" font-family="sans-serif" font-size="14.00">weight: PositiveInt</text>
+<text text-anchor="middle" x="276" y="-223.3" font-family="sans-serif" font-size="14.00">state: Outcome.Target_state</text>
+</g>
+<!-- Outcome.Target&#45;&gt;Plan.Check -->
+<g id="edge3" class="edge">
+<title>Outcome.Target&#45;&gt;Plan.Check</title>
+<path fill="none" stroke="black" d="M270.86,-215.17C267.65,-201.46 262.45,-186.69 254,-175 251.21,-171.14 248.04,-167.49 244.6,-164.05"/>
+<polygon fill="black" stroke="black" points="246.96,-161.47 237.22,-157.3 242.23,-166.63 246.96,-161.47"/>
+<text text-anchor="middle" x="341.5" y="-178.8" font-family="Times,serif" font-size="14.00">Outcome.evidence 0..*</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Outcome.Aspect</summary><svg width="260pt" height="195pt"
+ viewBox="0.00 0.00 259.50 195.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 191)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-191 255.5,-191 255.5,4 -4,4"/>
+<!-- Outcome.Aspect -->
+<g id="node1" class="node">
+<title>Outcome.Aspect</title>
+<polygon fill="none" stroke="black" points="164.5,-187 38.5,-187 38.5,-134 164.5,-134 164.5,-187"/>
+<text text-anchor="middle" x="101.5" y="-171.8" font-family="sans-serif" font-size="14.00">Outcome.Aspect</text>
+<text text-anchor="middle" x="101.5" y="-156.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="101.5" y="-141.8" font-family="sans-serif" font-size="14.00">title: Text</text>
+</g>
+<!-- Outcome.Target -->
+<g id="node2" class="node">
+<title>Outcome.Target</title>
+<polygon fill="none" stroke="black" points="203,-83 0,-83 0,0 203,0 203,-83"/>
+<text text-anchor="middle" x="101.5" y="-67.8" font-family="sans-serif" font-size="14.00">Outcome.Target</text>
+<text text-anchor="middle" x="101.5" y="-52.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="101.5" y="-37.8" font-family="sans-serif" font-size="14.00">criteria: Text</text>
+<text text-anchor="middle" x="101.5" y="-22.8" font-family="sans-serif" font-size="14.00">weight: PositiveInt</text>
+<text text-anchor="middle" x="101.5" y="-7.8" font-family="sans-serif" font-size="14.00">state: Outcome.Target_state</text>
+</g>
+<!-- Outcome.Aspect&#45;&gt;Outcome.Target -->
+<g id="edge1" class="edge">
+<title>Outcome.Aspect&#45;&gt;Outcome.Target</title>
+<path fill="none" stroke="black" d="M101.5,-133.82C101.5,-121.92 101.5,-107.32 101.5,-93.33"/>
+<polygon fill="black" stroke="black" points="105,-93.29 101.5,-83.29 98,-93.29 105,-93.29"/>
+<text text-anchor="middle" x="176.5" y="-104.8" font-family="Times,serif" font-size="14.00">Outcome.targets 0..*</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Outcome.Target_state</summary><svg width="211pt" height="180pt"
+ viewBox="0.00 0.00 211.00 180.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 176)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-176 207,-176 207,4 -4,4"/>
+<!-- Outcome.Target_state -->
+<g id="node1" class="node">
+<title>Outcome.Target_state</title>
+<polygon fill="none" stroke="black" points="182.5,-38 20.5,-38 20.5,0 182.5,0 182.5,-38"/>
+<text text-anchor="middle" x="101.5" y="-22.8" font-family="sans-serif" font-size="14.00">Outcome.Target_state</text>
+<text text-anchor="middle" x="101.5" y="-7.8" font-family="sans-serif" font-size="14.00">OPEN, DONE</text>
+</g>
+<!-- Outcome.Target -->
+<g id="node2" class="node">
+<title>Outcome.Target</title>
+<polygon fill="none" stroke="black" points="203,-172 0,-172 0,-89 203,-89 203,-172"/>
+<text text-anchor="middle" x="101.5" y="-156.8" font-family="sans-serif" font-size="14.00">Outcome.Target</text>
+<text text-anchor="middle" x="101.5" y="-141.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="101.5" y="-126.8" font-family="sans-serif" font-size="14.00">criteria: Text</text>
+<text text-anchor="middle" x="101.5" y="-111.8" font-family="sans-serif" font-size="14.00">weight: PositiveInt</text>
+<text text-anchor="middle" x="101.5" y="-96.8" font-family="sans-serif" font-size="14.00">state: Outcome.Target_state</text>
+</g>
+<!-- Outcome.Target&#45;&gt;Outcome.Target_state -->
+<g id="edge1" class="edge">
+<title>Outcome.Target&#45;&gt;Outcome.Target_state</title>
+<path fill="none" stroke="black" d="M101.5,-88.73C101.5,-75.28 101.5,-60.62 101.5,-48.31"/>
+<polygon fill="black" stroke="black" points="105,-48.19 101.5,-38.19 98,-48.19 105,-48.19"/>
+<text text-anchor="middle" x="120" y="-59.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+</g>
+</svg>
+</details><details><summary>Outcome.Target</summary><svg width="395pt" height="314pt"
+ viewBox="0.00 0.00 395.00 314.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 310)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-310 391,-310 391,4 -4,4"/>
+<!-- Outcome.Target -->
+<g id="node1" class="node">
+<title>Outcome.Target</title>
+<polygon fill="none" stroke="black" points="273.5,-202 70.5,-202 70.5,-119 273.5,-119 273.5,-202"/>
+<text text-anchor="middle" x="172" y="-186.8" font-family="sans-serif" font-size="14.00">Outcome.Target</text>
+<text text-anchor="middle" x="172" y="-171.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="172" y="-156.8" font-family="sans-serif" font-size="14.00">criteria: Text</text>
+<text text-anchor="middle" x="172" y="-141.8" font-family="sans-serif" font-size="14.00">weight: PositiveInt</text>
+<text text-anchor="middle" x="172" y="-126.8" font-family="sans-serif" font-size="14.00">state: Outcome.Target_state</text>
+</g>
+<!-- Outcome.Target_state -->
+<g id="node2" class="node">
+<title>Outcome.Target_state</title>
+<polygon fill="none" stroke="black" points="162,-53 0,-53 0,-15 162,-15 162,-53"/>
+<text text-anchor="middle" x="81" y="-37.8" font-family="sans-serif" font-size="14.00">Outcome.Target_state</text>
+<text text-anchor="middle" x="81" y="-22.8" font-family="sans-serif" font-size="14.00">OPEN, DONE</text>
+</g>
+<!-- Outcome.Target&#45;&gt;Outcome.Target_state -->
+<g id="edge1" class="edge">
+<title>Outcome.Target&#45;&gt;Outcome.Target_state</title>
+<path fill="none" stroke="black" d="M142.2,-118.73C128.43,-99.89 112.47,-78.06 100.3,-61.41"/>
+<polygon fill="black" stroke="black" points="103.04,-59.23 94.32,-53.22 97.39,-63.36 103.04,-59.23"/>
+<text text-anchor="middle" x="148.5" y="-89.8" font-family="Times,serif" font-size="14.00">state</text>
+</g>
+<!-- Plan.Check -->
+<g id="node4" class="node">
+<title>Plan.Check</title>
+<polygon fill="none" stroke="black" points="348,-68 180,-68 180,0 348,0 348,-68"/>
+<text text-anchor="middle" x="264" y="-52.8" font-family="sans-serif" font-size="14.00">Plan.Check</text>
+<text text-anchor="middle" x="264" y="-37.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="264" y="-22.8" font-family="sans-serif" font-size="14.00">title: Text</text>
+<text text-anchor="middle" x="264" y="-7.8" font-family="sans-serif" font-size="14.00">state: Plan.Check_state</text>
+</g>
+<!-- Outcome.Target&#45;&gt;Plan.Check -->
+<g id="edge3" class="edge">
+<title>Outcome.Target&#45;&gt;Plan.Check</title>
+<path fill="none" stroke="black" d="M202.12,-118.73C212.11,-105.23 223.22,-90.18 233.25,-76.61"/>
+<polygon fill="black" stroke="black" points="236.21,-78.5 239.33,-68.38 230.58,-74.34 236.21,-78.5"/>
+<text text-anchor="middle" x="306.5" y="-89.8" font-family="Times,serif" font-size="14.00">Outcome.evidence 0..*</text>
+</g>
+<!-- Outcome.Aspect -->
+<g id="node3" class="node">
+<title>Outcome.Aspect</title>
+<polygon fill="none" stroke="black" points="235,-306 109,-306 109,-253 235,-253 235,-306"/>
+<text text-anchor="middle" x="172" y="-290.8" font-family="sans-serif" font-size="14.00">Outcome.Aspect</text>
+<text text-anchor="middle" x="172" y="-275.8" font-family="sans-serif" font-size="14.00">id: ID</text>
+<text text-anchor="middle" x="172" y="-260.8" font-family="sans-serif" font-size="14.00">title: Text</text>
+</g>
+<!-- Outcome.Aspect&#45;&gt;Outcome.Target -->
+<g id="edge2" class="edge">
+<title>Outcome.Aspect&#45;&gt;Outcome.Target</title>
+<path fill="none" stroke="black" d="M172,-252.82C172,-240.92 172,-226.32 172,-212.33"/>
+<polygon fill="black" stroke="black" points="175.5,-212.29 172,-202.29 168.5,-212.29 175.5,-212.29"/>
+<text text-anchor="middle" x="247" y="-223.8" font-family="Times,serif" font-size="14.00">Outcome.targets 0..*</text>
+</g>
+</g>
+</svg>
+</details><h2 id="functions">函式與流程</h2><details><summary>Outcome.calculate_progress</summary><p>進度為 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。查詢不寫入 Target。</p><svg width="842pt" height="44pt"
+ viewBox="0.00 0.00 842.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 838,-40 838,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="834,-36 0,-36 0,0 834,0 834,-36"/>
+<text text-anchor="middle" x="417" y="-14.3" font-family="sans-serif" font-size="14.00">return percent(sum(&#39;Outcome.targets&#39;, input.a, &#39;weight&#39;, &quot;(item.state == &#39;DONE&#39;)&quot;), sum(&#39;Outcome.targets&#39;, input.a, &#39;weight&#39;))</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;a&quot;: &quot;Ref&lt;Outcome.Aspect&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Number?&quot;,
+  &quot;description&quot;: &quot;進度為 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。查詢不寫入 Target。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: &quot;percent(sum(&#x27;Outcome.targets&#x27;, input.a, &#x27;weight&#x27;, \&quot;(item.state == &#x27;DONE&#x27;)\&quot;), sum(&#x27;Outcome.targets&#x27;, input.a, &#x27;weight&#x27;))&quot;
+    }
+  ]
+}</pre></details><details><summary>Feedback.add_issue</summary><p>建立統整後的主題。</p><svg width="196pt" height="44pt"
+ viewBox="0.00 0.00 196.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 192,-40 192,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="188,-36 0,-36 0,0 188,0 188,-36"/>
+<text text-anchor="middle" x="94" y="-14.3" font-family="sans-serif" font-size="14.00">create Feedback.Issue as i</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;id&quot;: &quot;ID&quot;,
+    &quot;title&quot;: &quot;Text&quot;,
+    &quot;content&quot;: &quot;Text&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;建立統整後的主題。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;create&quot;: {
+        &quot;type&quot;: &quot;Feedback.Issue&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;input.id&quot;,
+          &quot;title&quot;: &quot;input.title&quot;,
+          &quot;content&quot;: &quot;input.content&quot;
+        },
+        &quot;bind&quot;: &quot;i&quot;
+      }
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(nonblank(input.title) and nonblank(input.content))&quot;
+  ],
+  &quot;visibility&quot;: &quot;flow&quot;
+}</pre></details><details><summary>Plan.terminate_task</summary><p>終止時保留既有 Section 歷史與已執行事實，並記錄終止原因。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。</p><svg width="250pt" height="116pt"
+ viewBox="0.00 0.00 250.00 116.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-112 246,-112 246,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="204.5,-108 37.5,-108 37.5,-72 204.5,-72 204.5,-108"/>
+<text text-anchor="middle" x="121" y="-86.3" font-family="sans-serif" font-size="14.00">t.state = &#39;TERMINATED&#39;</text>
+</g>
+<!-- 1 -->
+<g id="node2" class="node">
+<title>1</title>
+<polygon fill="none" stroke="black" points="242,-36 0,-36 0,0 242,0 242,-36"/>
+<text text-anchor="middle" x="121" y="-14.3" font-family="sans-serif" font-size="14.00">t.note = merge(t.note, input.note)</text>
+</g>
+<!-- 0&#45;&gt;1 -->
+<g id="edge1" class="edge">
+<title>0&#45;&gt;1</title>
+<path fill="none" stroke="black" d="M121,-71.7C121,-63.98 121,-54.71 121,-46.11"/>
+<polygon fill="black" stroke="black" points="124.5,-46.1 121,-36.1 117.5,-46.1 124.5,-46.1"/>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;note&quot;: &quot;Text&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;終止時保留既有 Section 歷史與已執行事實，並記錄終止原因。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;t.state&quot;,
+        &quot;&#x27;TERMINATED&#x27;&quot;
+      ]
+    },
+    {
+      &quot;set&quot;: [
+        &quot;t.note&quot;,
+        &quot;merge(t.note, input.note)&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(((t.state == &#x27;PENDING&#x27;) or (t.state == &#x27;ACTIVE&#x27;)) and nonblank(input.note))&quot;
+  ]
+}</pre></details><details><summary>Plan.link_check</summary><p>將檢核項目連結至待執行任務。</p><svg width="223pt" height="44pt"
+ viewBox="0.00 0.00 223.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 219,-40 219,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="215,-36 0,-36 0,0 215,0 215,-36"/>
+<text text-anchor="middle" x="107.5" y="-14.3" font-family="sans-serif" font-size="14.00">link [&#39;Plan.checks&#39;, &#39;t&#39;, &#39;input.c&#39;]</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;c&quot;: &quot;Ref&lt;Plan.Check&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;將檢核項目連結至待執行任務。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;link&quot;: [
+        &quot;Plan.checks&quot;,
+        &quot;t&quot;,
+        &quot;input.c&quot;
+      ]
+    }
+  ]
+}</pre></details><details><summary>Outcome.outcome_planning</summary><p>成果導向規劃。依成果證據判斷計畫缺口，必要時組合 Plan 的 F023，再核對承接。無 Target 或證據不足時停止並保留未知。計畫覆蓋不代表成果完成，不自動認列 Target 或清除 Issue。</p><svg width="1916pt" height="559pt"
+ viewBox="0.00 0.00 1915.79 559.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 555)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-555 1911.79,-555 1911.79,4 -4,4"/>
+<!-- N001 -->
+<g id="node1" class="node">
+<title>N001</title>
+<polygon fill="none" stroke="black" points="941,-551 777,-551 777,-515 941,-515 941,-551"/>
+<text text-anchor="middle" x="859" y="-529.3" font-family="sans-serif" font-size="14.00">N001 · read_outcomes</text>
+</g>
+<!-- N002 -->
+<g id="node2" class="node">
+<title>N002</title>
+<polygon fill="none" stroke="black" points="859,-464 0,-426 859,-388 1718,-426 859,-464"/>
+<text text-anchor="middle" x="859" y="-429.8" font-family="sans-serif" font-size="14.00">N002 · assess_coverage</text>
+<text text-anchor="middle" x="859" y="-414.8" font-family="sans-serif" font-size="14.00">依 Aspect、Target 判定條件、相關 Check 證據與現行 Task 承接，判斷成果缺口。無 Target 或證據不足時保留未知。只檢視，不認列成果。</text>
+</g>
+<!-- N001&#45;&gt;N002 -->
+<g id="edge1" class="edge">
+<title>N001&#45;&gt;N002</title>
+<path fill="none" stroke="black" d="M859,-514.66C859,-503.69 859,-488.94 859,-474.66"/>
+<polygon fill="black" stroke="black" points="862.5,-474.41 859,-464.41 855.5,-474.41 862.5,-474.41"/>
+<text text-anchor="middle" x="875" y="-485.8" font-family="Times,serif" font-size="14.00">next</text>
+</g>
+<!-- N003 -->
+<g id="node3" class="node">
+<title>N003</title>
+<polygon fill="none" stroke="black" points="1228.5,-337 1097.5,-337 1097.5,-301 1228.5,-301 1228.5,-337"/>
+<text text-anchor="middle" x="1163" y="-315.3" font-family="sans-serif" font-size="14.00">N003 · plan_work</text>
+</g>
+<!-- N002&#45;&gt;N003 -->
+<g id="edge2" class="edge">
+<title>N002&#45;&gt;N003</title>
+<path fill="none" stroke="black" d="M954.35,-392.07C1003.3,-375.16 1061.39,-355.09 1103.84,-340.43"/>
+<polygon fill="black" stroke="black" points="1105.15,-343.68 1113.46,-337.11 1102.86,-337.07 1105.15,-343.68"/>
+<text text-anchor="middle" x="1081" y="-358.8" font-family="Times,serif" font-size="14.00">change</text>
+</g>
+<!-- N006 -->
+<g id="node6" class="node">
+<title>N006</title>
+<ellipse fill="none" stroke="black" cx="556" cy="-18" rx="96.38" ry="18"/>
+<text text-anchor="middle" x="556" y="-14.3" font-family="sans-serif" font-size="14.00">N006 · done · DONE</text>
+</g>
+<!-- N002&#45;&gt;N006 -->
+<g id="edge3" class="edge">
+<title>N002&#45;&gt;N006</title>
+<path fill="none" stroke="black" d="M614.69,-398.75C533.32,-383.04 463,-358.36 463,-320 463,-320 463,-320 463,-124 463,-88.67 492.88,-59.66 518.76,-41.15"/>
+<polygon fill="black" stroke="black" points="521.06,-43.82 527.34,-35.28 517.11,-38.04 521.06,-43.82"/>
+<text text-anchor="middle" x="491.5" y="-228.3" font-family="Times,serif" font-size="14.00">covered</text>
+</g>
+<!-- N007 -->
+<g id="node7" class="node">
+<title>N007</title>
+<ellipse fill="none" stroke="black" cx="1770" cy="-18" rx="137.58" ry="18"/>
+<text text-anchor="middle" x="1770" y="-14.3" font-family="sans-serif" font-size="14.00">N007 · unknown · UNKNOWN</text>
+</g>
+<!-- N002&#45;&gt;N007 -->
+<g id="edge4" class="edge">
+<title>N002&#45;&gt;N007</title>
+<path fill="none" stroke="black" d="M1383.59,-411.18C1613.5,-397.8 1832,-371.53 1832,-320 1832,-320 1832,-320 1832,-124 1832,-93.3 1812.1,-63.69 1794.85,-43.78"/>
+<polygon fill="black" stroke="black" points="1797.24,-41.2 1787.93,-36.13 1792.04,-45.89 1797.24,-41.2"/>
+<text text-anchor="middle" x="1864.5" y="-228.3" font-family="Times,serif" font-size="14.00">unknown</text>
+</g>
+<!-- N008 -->
+<g id="node8" class="node">
+<title>N008</title>
+<ellipse fill="none" stroke="black" cx="976" cy="-18" rx="122.38" ry="18"/>
+<text text-anchor="middle" x="976" y="-14.3" font-family="sans-serif" font-size="14.00">N008 · blocked · BLOCKED</text>
+</g>
+<!-- N002&#45;&gt;N008 -->
+<g id="edge5" class="edge">
+<title>N002&#45;&gt;N008</title>
+<path fill="none" stroke="black" d="M691.11,-395.32C621.2,-378.04 556,-353.06 556,-320 556,-320 556,-320 556,-124 556,-105.51 560.11,-97.95 575,-87 618.97,-54.66 756.08,-36.58 857.8,-27.33"/>
+<polygon fill="black" stroke="black" points="858.19,-30.81 867.84,-26.44 857.57,-23.84 858.19,-30.81"/>
+<text text-anchor="middle" x="583.5" y="-228.3" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N004 -->
+<g id="node4" class="node">
+<title>N004</title>
+<polygon fill="none" stroke="black" points="1245,-250 1081,-250 1081,-214 1245,-214 1245,-250"/>
+<text text-anchor="middle" x="1163" y="-228.3" font-family="sans-serif" font-size="14.00">N004 · read_outcomes</text>
+</g>
+<!-- N003&#45;&gt;N004 -->
+<g id="edge6" class="edge">
+<title>N003&#45;&gt;N004</title>
+<path fill="none" stroke="black" d="M1163,-300.8C1163,-289.16 1163,-273.55 1163,-260.24"/>
+<polygon fill="black" stroke="black" points="1166.5,-260.18 1163,-250.18 1159.5,-260.18 1166.5,-260.18"/>
+<text text-anchor="middle" x="1190.5" y="-271.8" font-family="Times,serif" font-size="14.00">success</text>
+</g>
+<!-- N003&#45;&gt;N007 -->
+<g id="edge7" class="edge">
+<title>N003&#45;&gt;N007</title>
+<path fill="none" stroke="black" d="M1228.71,-309.88C1367.16,-291.39 1681.83,-241.53 1751,-163 1779.3,-130.87 1778.42,-78.01 1774.61,-46.05"/>
+<polygon fill="black" stroke="black" points="1778.07,-45.51 1773.25,-36.08 1771.14,-46.46 1778.07,-45.51"/>
+<text text-anchor="middle" x="1753.5" y="-184.8" font-family="Times,serif" font-size="14.00">failure</text>
+</g>
+<!-- N005 -->
+<g id="node5" class="node">
+<title>N005</title>
+<polygon fill="none" stroke="black" points="1163,-163 584,-125 1163,-87 1742,-125 1163,-163"/>
+<text text-anchor="middle" x="1163" y="-128.8" font-family="sans-serif" font-size="14.00">N005 · verify_coverage</text>
+<text text-anchor="middle" x="1163" y="-113.8" font-family="sans-serif" font-size="14.00">核對新計畫是否承接成果缺口；尚有缺口時停止並保留未承接事項，避免無進展重複規劃。</text>
+</g>
+<!-- N004&#45;&gt;N005 -->
+<g id="edge8" class="edge">
+<title>N004&#45;&gt;N005</title>
+<path fill="none" stroke="black" d="M1163,-213.66C1163,-202.69 1163,-187.94 1163,-173.66"/>
+<polygon fill="black" stroke="black" points="1166.5,-173.41 1163,-163.41 1159.5,-173.41 1166.5,-173.41"/>
+<text text-anchor="middle" x="1179" y="-184.8" font-family="Times,serif" font-size="14.00">next</text>
+</g>
+<!-- N005&#45;&gt;N006 -->
+<g id="edge9" class="edge">
+<title>N005&#45;&gt;N006</title>
+<path fill="none" stroke="black" d="M1007.86,-97.16C888.4,-76.5 728.26,-48.8 634.2,-32.53"/>
+<polygon fill="black" stroke="black" points="634.64,-29.05 624.19,-30.79 633.44,-35.95 634.64,-29.05"/>
+<text text-anchor="middle" x="869.5" y="-57.8" font-family="Times,serif" font-size="14.00">covered</text>
+</g>
+<!-- N005&#45;&gt;N007 -->
+<g id="edge11" class="edge">
+<title>N005&#45;&gt;N007</title>
+<path fill="none" stroke="black" d="M1318.14,-97.16C1432.97,-77.3 1585.39,-50.93 1680.58,-34.47"/>
+<polygon fill="black" stroke="black" points="1681.21,-37.91 1690.46,-32.76 1680.01,-31.01 1681.21,-37.91"/>
+<text text-anchor="middle" x="1588.5" y="-57.8" font-family="Times,serif" font-size="14.00">unknown</text>
+</g>
+<!-- N005&#45;&gt;N008 -->
+<g id="edge10" class="edge">
+<title>N005&#45;&gt;N008</title>
+<path fill="none" stroke="black" d="M1103.83,-90.78C1074.54,-74.33 1040.03,-54.95 1014.26,-40.48"/>
+<polygon fill="black" stroke="black" points="1015.96,-37.42 1005.53,-35.58 1012.53,-43.53 1015.96,-37.42"/>
+<text text-anchor="middle" x="1099.5" y="-57.8" font-family="Times,serif" font-size="14.00">remaining</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;purpose&quot;: &quot;Text&quot;
+  },
+  &quot;result&quot;: &quot;FlowResult&quot;,
+  &quot;description&quot;: &quot;成果導向規劃。依成果證據判斷計畫缺口，必要時組合 Plan 的 F023，再核對承接。無 Target 或證據不足時停止並保留未知。計畫覆蓋不代表成果完成，不自動認列 Target 或清除 Issue。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;flow&quot;: {
+        &quot;entry&quot;: &quot;N001&quot;,
+        &quot;steps&quot;: {
+          &quot;N001&quot;: {
+            &quot;name&quot;: &quot;read_outcomes&quot;,
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;sources&quot;: [
+              &quot;Outcome.Aspect&quot;,
+              &quot;Outcome.Target&quot;,
+              &quot;Plan.Check&quot;,
+              &quot;Outcome.targets&quot;,
+              &quot;Outcome.evidence&quot;,
+              &quot;Plan.Task&quot;,
+              &quot;Plan.dependencies&quot;,
+              &quot;Plan.checks&quot;
+            ],
+            &quot;next&quot;: &quot;N002&quot;,
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N002&quot;: {
+            &quot;name&quot;: &quot;assess_coverage&quot;,
+            &quot;branches&quot;: {
+              &quot;change&quot;: &quot;N003&quot;,
+              &quot;covered&quot;: &quot;N006&quot;,
+              &quot;unknown&quot;: &quot;N007&quot;,
+              &quot;blocked&quot;: &quot;N008&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;依 Aspect、Target 判定條件、相關 Check 證據與現行 Task 承接，判斷成果缺口。無 Target 或證據不足時保留未知。只檢視，不認列成果。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N003&quot;: {
+            &quot;name&quot;: &quot;plan_work&quot;,
+            &quot;allowed&quot;: [
+              &quot;Plan.planning&quot;
+            ],
+            &quot;success&quot;: &quot;N004&quot;,
+            &quot;failure&quot;: &quot;N007&quot;,
+            &quot;kind&quot;: &quot;call&quot;,
+            &quot;description&quot;: &quot;以本次目的呼叫 F023，交由 Plan 依其准入、核可與限制規劃 Task、Check 及依賴。&quot;
+          },
+          &quot;N004&quot;: {
+            &quot;name&quot;: &quot;read_outcomes&quot;,
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;sources&quot;: [
+              &quot;Outcome.Aspect&quot;,
+              &quot;Outcome.Target&quot;,
+              &quot;Plan.Check&quot;,
+              &quot;Outcome.targets&quot;,
+              &quot;Outcome.evidence&quot;,
+              &quot;Plan.Task&quot;,
+              &quot;Plan.dependencies&quot;,
+              &quot;Plan.checks&quot;
+            ],
+            &quot;next&quot;: &quot;N005&quot;,
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N005&quot;: {
+            &quot;name&quot;: &quot;verify_coverage&quot;,
+            &quot;branches&quot;: {
+              &quot;covered&quot;: &quot;N006&quot;,
+              &quot;remaining&quot;: &quot;N008&quot;,
+              &quot;unknown&quot;: &quot;N007&quot;
+            },
+            &quot;kind&quot;: &quot;verify&quot;,
+            &quot;verify&quot;: {
+              &quot;capability&quot;: &quot;flow.verify&quot;,
+              &quot;target&quot;: &quot;effective_state&quot;,
+              &quot;criteria&quot;: [
+                &quot;核對新計畫是否承接成果缺口；尚有缺口時停止並保留未承接事項，避免無進展重複規劃。&quot;
+              ]
+            }
+          },
+          &quot;N006&quot;: {
+            &quot;name&quot;: &quot;done&quot;,
+            &quot;result&quot;: &quot;DONE&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N007&quot;: {
+            &quot;name&quot;: &quot;unknown&quot;,
+            &quot;result&quot;: &quot;UNKNOWN&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N008&quot;: {
+            &quot;name&quot;: &quot;blocked&quot;,
+            &quot;result&quot;: &quot;BLOCKED&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          }
+        }
+      }
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;nonblank(input.purpose)&quot;
+  ]
+}</pre></details><details><summary>Plan.revise_task</summary><p>修訂待執行任務的目的與 Type。</p><svg width="198pt" height="116pt"
+ viewBox="0.00 0.00 198.00 116.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-112 194,-112 194,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="190,-108 0,-108 0,-72 190,-72 190,-108"/>
+<text text-anchor="middle" x="95" y="-86.3" font-family="sans-serif" font-size="14.00">t.purpose = input.purpose</text>
+</g>
+<!-- 1 -->
+<g id="node2" class="node">
+<title>1</title>
+<polygon fill="none" stroke="black" points="164.5,-36 25.5,-36 25.5,0 164.5,0 164.5,-36"/>
+<text text-anchor="middle" x="95" y="-14.3" font-family="sans-serif" font-size="14.00">t.type = input.type</text>
+</g>
+<!-- 0&#45;&gt;1 -->
+<g id="edge1" class="edge">
+<title>0&#45;&gt;1</title>
+<path fill="none" stroke="black" d="M95,-71.7C95,-63.98 95,-54.71 95,-46.11"/>
+<polygon fill="black" stroke="black" points="98.5,-46.1 95,-36.1 91.5,-46.1 98.5,-46.1"/>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;purpose&quot;: &quot;Text&quot;,
+    &quot;type&quot;: &quot;Plan.Task_type&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;修訂待執行任務的目的與 Type。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;t.purpose&quot;,
+        &quot;input.purpose&quot;
+      ]
+    },
+    {
+      &quot;set&quot;: [
+        &quot;t.type&quot;,
+        &quot;input.type&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;((t.state == &#x27;PENDING&#x27;) and nonblank(input.purpose))&quot;
+  ]
+}</pre></details><details><summary>Plan.complete_check</summary><p>依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。</p><svg width="130pt" height="44pt"
+ viewBox="0.00 0.00 130.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 126,-40 126,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="122,-36 0,-36 0,0 122,0 122,-36"/>
+<text text-anchor="middle" x="61" y="-14.3" font-family="sans-serif" font-size="14.00">c.state = &#39;DONE&#39;</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;c&quot;: &quot;Ref&lt;Plan.Check&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;c.state&quot;,
+        &quot;&#x27;DONE&#x27;&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(c.state == &#x27;OPEN&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Feedback.remove_issue</summary><p>確認處理完成且無須保留後移除。</p><svg width="74pt" height="44pt"
+ viewBox="0.00 0.00 74.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 70,-40 70,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="66,-36 0,-36 0,0 66,0 66,-36"/>
+<text text-anchor="middle" x="33" y="-14.3" font-family="sans-serif" font-size="14.00">delete i</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;i&quot;: &quot;Ref&lt;Feedback.Issue&gt;&quot;,
+    &quot;confirmed&quot;: &quot;Bool&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;確認處理完成且無須保留後移除。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;delete&quot;: &quot;i&quot;
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(input.confirmed == true)&quot;
+  ]
+}</pre></details><details><summary>Outcome.register_check</summary><p>將 Check 連結至 Target，供成果判定使用。</p><svg width="268pt" height="44pt"
+ viewBox="0.00 0.00 268.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 264,-40 264,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="260,-36 0,-36 0,0 260,0 260,-36"/>
+<text text-anchor="middle" x="130" y="-14.3" font-family="sans-serif" font-size="14.00">link [&#39;Outcome.evidence&#39;, &#39;t&#39;, &#39;input.c&#39;]</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Outcome.Target&gt;&quot;,
+    &quot;c&quot;: &quot;Ref&lt;Plan.Check&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;將 Check 連結至 Target，供成果判定使用。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;link&quot;: [
+        &quot;Outcome.evidence&quot;,
+        &quot;t&quot;,
+        &quot;input.c&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(t.state == &#x27;OPEN&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Outcome.add_target</summary><p>建立 OPEN Target，記錄判定條件與權重，並連結所屬 Aspect。</p><svg width="259pt" height="116pt"
+ viewBox="0.00 0.00 259.00 116.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-112 255,-112 255,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="223,-108 28,-108 28,-72 223,-72 223,-108"/>
+<text text-anchor="middle" x="125.5" y="-86.3" font-family="sans-serif" font-size="14.00">create Outcome.Target as t</text>
+</g>
+<!-- 1 -->
+<g id="node2" class="node">
+<title>1</title>
+<polygon fill="none" stroke="black" points="251,-36 0,-36 0,0 251,0 251,-36"/>
+<text text-anchor="middle" x="125.5" y="-14.3" font-family="sans-serif" font-size="14.00">link [&#39;Outcome.targets&#39;, &#39;input.a&#39;, &#39;t&#39;]</text>
+</g>
+<!-- 0&#45;&gt;1 -->
+<g id="edge1" class="edge">
+<title>0&#45;&gt;1</title>
+<path fill="none" stroke="black" d="M125.5,-71.7C125.5,-63.98 125.5,-54.71 125.5,-46.11"/>
+<polygon fill="black" stroke="black" points="129,-46.1 125.5,-36.1 122,-46.1 129,-46.1"/>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;a&quot;: &quot;Ref&lt;Outcome.Aspect&gt;&quot;,
+    &quot;id&quot;: &quot;ID&quot;,
+    &quot;criteria&quot;: &quot;Text&quot;,
+    &quot;weight&quot;: &quot;PositiveInt&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;建立 OPEN Target，記錄判定條件與權重，並連結所屬 Aspect。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;create&quot;: {
+        &quot;type&quot;: &quot;Outcome.Target&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;input.id&quot;,
+          &quot;criteria&quot;: &quot;input.criteria&quot;,
+          &quot;weight&quot;: &quot;input.weight&quot;,
+          &quot;state&quot;: &quot;&#x27;OPEN&#x27;&quot;
+        },
+        &quot;bind&quot;: &quot;t&quot;
+      }
+    },
+    {
+      &quot;link&quot;: [
+        &quot;Outcome.targets&quot;,
+        &quot;input.a&quot;,
+        &quot;t&quot;
+      ]
+    }
+  ]
+}</pre></details><details><summary>Outcome.complete_target</summary><p>認列 OPEN Target。成果成立由呼叫者依目標判定。</p><svg width="128pt" height="44pt"
+ viewBox="0.00 0.00 128.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 124,-40 124,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="120,-36 0,-36 0,0 120,0 120,-36"/>
+<text text-anchor="middle" x="60" y="-14.3" font-family="sans-serif" font-size="14.00">t.state = &#39;DONE&#39;</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Outcome.Target&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;認列 OPEN Target。成果成立由呼叫者依目標判定。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;t.state&quot;,
+        &quot;&#x27;DONE&#x27;&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(t.state == &#x27;OPEN&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Plan.start_task</summary><p>在前置任務完成後將 PENDING 任務設為 ACTIVE。</p><svg width="133pt" height="44pt"
+ viewBox="0.00 0.00 133.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 129,-40 129,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="125,-36 0,-36 0,0 125,0 125,-36"/>
+<text text-anchor="middle" x="62.5" y="-14.3" font-family="sans-serif" font-size="14.00">t.state = &#39;ACTIVE&#39;</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;在前置任務完成後將 PENDING 任務設為 ACTIVE。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;t.state&quot;,
+        &quot;&#x27;ACTIVE&#x27;&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;((t.state == &#x27;PENDING&#x27;) and all(&#x27;Plan.dependencies&#x27;, t, \&quot;(item.state == &#x27;DONE&#x27;)\&quot;))&quot;
+  ]
+}</pre></details><details><summary>Plan.add_check</summary><p>建立 OPEN 檢核項目。</p><svg width="170pt" height="44pt"
+ viewBox="0.00 0.00 170.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 166,-40 166,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="162,-36 0,-36 0,0 162,0 162,-36"/>
+<text text-anchor="middle" x="81" y="-14.3" font-family="sans-serif" font-size="14.00">create Plan.Check as c</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;id&quot;: &quot;ID&quot;,
+    &quot;title&quot;: &quot;Text&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;建立 OPEN 檢核項目。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;create&quot;: {
+        &quot;type&quot;: &quot;Plan.Check&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;input.id&quot;,
+          &quot;title&quot;: &quot;input.title&quot;,
+          &quot;state&quot;: &quot;&#x27;OPEN&#x27;&quot;
+        },
+        &quot;bind&quot;: &quot;c&quot;
+      }
+    }
+  ]
+}</pre></details><details><summary>Outcome.add_aspect</summary><p>建立 Aspect，記錄其 ID 與標題。</p><svg width="208pt" height="44pt"
+ viewBox="0.00 0.00 208.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 204,-40 204,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="200,-36 0,-36 0,0 200,0 200,-36"/>
+<text text-anchor="middle" x="100" y="-14.3" font-family="sans-serif" font-size="14.00">create Outcome.Aspect as a</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;id&quot;: &quot;ID&quot;,
+    &quot;title&quot;: &quot;Text&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;建立 Aspect，記錄其 ID 與標題。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;create&quot;: {
+        &quot;type&quot;: &quot;Outcome.Aspect&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;input.id&quot;,
+          &quot;title&quot;: &quot;input.title&quot;
+        },
+        &quot;bind&quot;: &quot;a&quot;
+      }
+    }
+  ]
+}</pre></details><details><summary>Plan.reopen_check</summary><p>將 DONE 檢核項目重新設為 OPEN。</p><svg width="127pt" height="44pt"
+ viewBox="0.00 0.00 127.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 123,-40 123,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="119,-36 0,-36 0,0 119,0 119,-36"/>
+<text text-anchor="middle" x="59.5" y="-14.3" font-family="sans-serif" font-size="14.00">c.state = &#39;OPEN&#39;</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;c&quot;: &quot;Ref&lt;Plan.Check&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;將 DONE 檢核項目重新設為 OPEN。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;c.state&quot;,
+        &quot;&#x27;OPEN&#x27;&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(c.state == &#x27;DONE&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Feedback.get_issues</summary><p>唯讀取得 Issue 集合，供 REPLAN 使用。</p><svg width="229pt" height="44pt"
+ viewBox="0.00 0.00 229.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 225,-40 225,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="221,-36 0,-36 0,0 221,0 221,-36"/>
+<text text-anchor="middle" x="110.5" y="-14.3" font-family="sans-serif" font-size="14.00">return collect(&#39;Feedback.Issue&#39;)</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {},
+  &quot;result&quot;: &quot;List&lt;Ref&lt;Feedback.Issue&gt;&gt;&quot;,
+  &quot;description&quot;: &quot;唯讀取得 Issue 集合，供 REPLAN 使用。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;return&quot;: &quot;collect(&#x27;Feedback.Issue&#x27;)&quot;
+    }
+  ],
+  &quot;visibility&quot;: &quot;flow&quot;
+}</pre></details><details><summary>Project.init_project</summary><p>建立 ACTIVE 專案，記錄專案 ID。</p><svg width="195pt" height="44pt"
+ viewBox="0.00 0.00 195.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 191,-40 191,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="187,-36 0,-36 0,0 187,0 187,-36"/>
+<text text-anchor="middle" x="93.5" y="-14.3" font-family="sans-serif" font-size="14.00">create Project.Project as p</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;id&quot;: &quot;ID&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;建立 ACTIVE 專案，記錄專案 ID。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;create&quot;: {
+        &quot;type&quot;: &quot;Project.Project&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;input.id&quot;,
+          &quot;state&quot;: &quot;&#x27;ACTIVE&#x27;&quot;
+        },
+        &quot;bind&quot;: &quot;p&quot;
+      }
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(size(&#x27;Project.Project&#x27;) == 0)&quot;
+  ]
+}</pre></details><details><summary>Plan.complete_task</summary><p>完成前核對交付及關聯 Check。未提供 note 時保留原值；提供時須保留既有 Section 歷史與已執行事實。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。</p><svg width="250pt" height="116pt"
+ viewBox="0.00 0.00 250.00 116.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-112 246,-112 246,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="181,-108 61,-108 61,-72 181,-72 181,-108"/>
+<text text-anchor="middle" x="121" y="-86.3" font-family="sans-serif" font-size="14.00">t.state = &#39;DONE&#39;</text>
+</g>
+<!-- 1 -->
+<g id="node2" class="node">
+<title>1</title>
+<polygon fill="none" stroke="black" points="242,-36 0,-36 0,0 242,0 242,-36"/>
+<text text-anchor="middle" x="121" y="-14.3" font-family="sans-serif" font-size="14.00">t.note = merge(t.note, input.note)</text>
+</g>
+<!-- 0&#45;&gt;1 -->
+<g id="edge1" class="edge">
+<title>0&#45;&gt;1</title>
+<path fill="none" stroke="black" d="M121,-71.7C121,-63.98 121,-54.71 121,-46.11"/>
+<polygon fill="black" stroke="black" points="124.5,-46.1 121,-36.1 117.5,-46.1 124.5,-46.1"/>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;note&quot;: &quot;Text?&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;完成前核對交付及關聯 Check。未提供 note 時保留原值；提供時須保留既有 Section 歷史與已執行事實。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;t.state&quot;,
+        &quot;&#x27;DONE&#x27;&quot;
+      ]
+    },
+    {
+      &quot;set&quot;: [
+        &quot;t.note&quot;,
+        &quot;merge(t.note, input.note)&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;((t.state == &#x27;ACTIVE&#x27;) and all(&#x27;Plan.checks&#x27;, t, \&quot;(item.state == &#x27;DONE&#x27;)\&quot;))&quot;
+  ],
+  &quot;visibility&quot;: &quot;flow&quot;
+}</pre></details><details><summary>Plan.planning</summary><p>REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。 先核對近期脈絡；需更新時提出原因與內容，取得使用者核可後保存前版及原因，未核可不得進入重新編排。無須更新則保留原脈絡。核對未完成工作與依賴，保留已執行事實；無須變更可完成規劃。</p><svg width="1338pt" height="940pt"
+ viewBox="0.00 0.00 1338.00 940.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 936)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-936 1334,-936 1334,4 -4,4"/>
+<!-- N008 -->
+<g id="node1" class="node">
+<title>N008</title>
+<polygon fill="none" stroke="black" points="877,-932 785,-932 785,-896 877,-896 877,-932"/>
+<text text-anchor="middle" x="831" y="-910.3" font-family="sans-serif" font-size="14.00">N008 · read</text>
+</g>
+<!-- N029 -->
+<g id="node8" class="node">
+<title>N029</title>
+<polygon fill="none" stroke="black" points="388,-845 137,-807 388,-769 639,-807 388,-845"/>
+<text text-anchor="middle" x="388" y="-810.8" font-family="sans-serif" font-size="14.00">N029 · direction</text>
+<text text-anchor="middle" x="388" y="-795.8" font-family="sans-serif" font-size="14.00">方向有衝突或疑慮時先與使用者討論。</text>
+</g>
+<!-- N008&#45;&gt;N029 -->
+<g id="edge1" class="edge">
+<title>N008&#45;&gt;N029</title>
+<path fill="none" stroke="black" d="M784.84,-902.06C716.42,-885.84 586.21,-854.98 493.61,-833.03"/>
+<polygon fill="black" stroke="black" points="494.18,-829.57 483.65,-830.67 492.57,-836.38 494.18,-829.57"/>
+<text text-anchor="middle" x="691" y="-866.8" font-family="Times,serif" font-size="14.00">next</text>
+</g>
+<!-- N009 -->
+<g id="node2" class="node">
+<title>N009</title>
+<polygon fill="none" stroke="black" points="1051,-337 888,-299 1051,-261 1214,-299 1051,-337"/>
+<text text-anchor="middle" x="1051" y="-302.8" font-family="sans-serif" font-size="14.00">N009 · decide</text>
+<text text-anchor="middle" x="1051" y="-287.8" font-family="sans-serif" font-size="14.00">依目前資料判定 decide</text>
+</g>
+<!-- N010 -->
+<g id="node3" class="node">
+<title>N010</title>
+<polygon fill="none" stroke="black" points="1302,-210 1204,-210 1204,-174 1302,-174 1302,-210"/>
+<text text-anchor="middle" x="1253" y="-188.3" font-family="sans-serif" font-size="14.00">N010 · apply</text>
+</g>
+<!-- N009&#45;&gt;N010 -->
+<g id="edge2" class="edge">
+<title>N009&#45;&gt;N010</title>
+<path fill="none" stroke="black" d="M1100.16,-272.45C1134.06,-254.82 1178.66,-231.64 1210.93,-214.87"/>
+<polygon fill="black" stroke="black" points="1212.84,-217.82 1220.1,-210.1 1209.61,-211.61 1212.84,-217.82"/>
+<text text-anchor="middle" x="1207" y="-231.8" font-family="Times,serif" font-size="14.00">change</text>
+</g>
+<!-- N012 -->
+<g id="node5" class="node">
+<title>N012</title>
+<ellipse fill="none" stroke="black" cx="1090" cy="-192" rx="96.38" ry="18"/>
+<text text-anchor="middle" x="1090" y="-188.3" font-family="sans-serif" font-size="14.00">N012 · done · DONE</text>
+</g>
+<!-- N009&#45;&gt;N012 -->
+<g id="edge3" class="edge">
+<title>N009&#45;&gt;N012</title>
+<path fill="none" stroke="black" d="M1063.66,-263.91C1068.98,-249.59 1075.07,-233.19 1080.06,-219.76"/>
+<polygon fill="black" stroke="black" points="1083.42,-220.76 1083.62,-210.16 1076.86,-218.32 1083.42,-220.76"/>
+<text text-anchor="middle" x="1093.5" y="-231.8" font-family="Times,serif" font-size="14.00">done</text>
+</g>
+<!-- N013 -->
+<g id="node6" class="node">
+<title>N013</title>
+<ellipse fill="none" stroke="black" cx="407" cy="-192" rx="122.38" ry="18"/>
+<text text-anchor="middle" x="407" y="-188.3" font-family="sans-serif" font-size="14.00">N013 · blocked · BLOCKED</text>
+</g>
+<!-- N009&#45;&gt;N013 -->
+<g id="edge4" class="edge">
+<title>N009&#45;&gt;N013</title>
+<path fill="none" stroke="black" d="M957.36,-282.73C833.51,-262.54 616.8,-227.21 495.56,-207.44"/>
+<polygon fill="black" stroke="black" points="495.99,-203.96 485.56,-205.81 494.87,-210.87 495.99,-203.96"/>
+<text text-anchor="middle" x="736.5" y="-231.8" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N010&#45;&gt;N008 -->
+<g id="edge5" class="edge">
+<title>N010&#45;&gt;N008</title>
+<path fill="none" stroke="black" d="M1258.9,-210.23C1265.41,-230.85 1275,-266.52 1275,-298 1275,-808 1275,-808 1275,-808 1275,-886.79 1006.84,-906.53 887.32,-911.42"/>
+<polygon fill="black" stroke="black" points="887.12,-907.93 877.26,-911.81 887.39,-914.92 887.12,-907.93"/>
+<text text-anchor="middle" x="1302.5" y="-549.3" font-family="Times,serif" font-size="14.00">success</text>
+</g>
+<!-- N011 -->
+<g id="node4" class="node">
+<title>N011</title>
+<polygon fill="none" stroke="black" points="984,-123 874,-123 874,-87 984,-87 984,-123"/>
+<text text-anchor="middle" x="929" y="-101.3" font-family="sans-serif" font-size="14.00">N011 · refresh</text>
+</g>
+<!-- N010&#45;&gt;N011 -->
+<g id="edge6" class="edge">
+<title>N010&#45;&gt;N011</title>
+<path fill="none" stroke="black" d="M1203.99,-176.5C1200.95,-175.65 1197.93,-174.8 1195,-174 1126.63,-155.25 1047.91,-135.33 993.95,-121.93"/>
+<polygon fill="black" stroke="black" points="994.72,-118.52 984.17,-119.51 993.03,-125.31 994.72,-118.52"/>
+<text text-anchor="middle" x="1145.5" y="-144.8" font-family="Times,serif" font-size="14.00">failure</text>
+</g>
+<!-- N011&#45;&gt;N009 -->
+<g id="edge7" class="edge">
+<title>N011&#45;&gt;N009</title>
+<path fill="none" stroke="black" d="M926.5,-123.02C924.18,-144.64 923.03,-182.45 938,-210 950.63,-233.24 972.26,-252.35 993.24,-266.76"/>
+<polygon fill="black" stroke="black" points="991.58,-269.86 1001.85,-272.45 995.44,-264.02 991.58,-269.86"/>
+<text text-anchor="middle" x="961.5" y="-188.3" font-family="Times,serif" font-size="14.00">known</text>
+</g>
+<!-- N014 -->
+<g id="node7" class="node">
+<title>N014</title>
+<ellipse fill="none" stroke="black" cx="842" cy="-18" rx="137.58" ry="18"/>
+<text text-anchor="middle" x="842" y="-14.3" font-family="sans-serif" font-size="14.00">N014 · unknown · UNKNOWN</text>
+</g>
+<!-- N011&#45;&gt;N014 -->
+<g id="edge8" class="edge">
+<title>N011&#45;&gt;N014</title>
+<path fill="none" stroke="black" d="M911.39,-86.8C898.57,-74.27 881.04,-57.14 866.8,-43.23"/>
+<polygon fill="black" stroke="black" points="868.88,-40.37 859.28,-35.89 863.99,-45.38 868.88,-40.37"/>
+<text text-anchor="middle" x="922.5" y="-57.8" font-family="Times,serif" font-size="14.00">unknown</text>
+</g>
+<!-- N029&#45;&gt;N013 -->
+<g id="edge11" class="edge">
+<title>N029&#45;&gt;N013</title>
+<path fill="none" stroke="black" d="M388,-768.81C388,-743.95 388,-710.51 388,-681 388,-681 388,-681 388,-298 388,-271.22 394.06,-241.2 399.33,-220.14"/>
+<polygon fill="black" stroke="black" points="402.77,-220.85 401.91,-210.29 395.99,-219.08 402.77,-220.85"/>
+<text text-anchor="middle" x="415.5" y="-485.8" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N031 -->
+<g id="node9" class="node">
+<title>N031</title>
+<polygon fill="none" stroke="black" points="180,-718 0,-680 180,-642 360,-680 180,-718"/>
+<text text-anchor="middle" x="180" y="-683.8" font-family="sans-serif" font-size="14.00">N031 · discussion</text>
+<text text-anchor="middle" x="180" y="-668.8" font-family="sans-serif" font-size="14.00">討論收束後重新核對方向。</text>
+</g>
+<!-- N029&#45;&gt;N031 -->
+<g id="edge10" class="edge">
+<title>N029&#45;&gt;N031</title>
+<path fill="none" stroke="black" d="M266.3,-787.38C243.44,-779.26 221.31,-767.63 204,-751 197.13,-744.4 192.22,-735.74 188.72,-726.78"/>
+<polygon fill="black" stroke="black" points="191.95,-725.39 185.45,-717.02 185.31,-727.62 191.95,-725.39"/>
+<text text-anchor="middle" x="230.5" y="-739.8" font-family="Times,serif" font-size="14.00">discuss</text>
+</g>
+<!-- N030 -->
+<g id="node10" class="node">
+<title>N030</title>
+<polygon fill="none" stroke="black" points="750,-718 556,-680 750,-642 944,-680 750,-718"/>
+<text text-anchor="middle" x="750" y="-683.8" font-family="sans-serif" font-size="14.00">N030 · context_need</text>
+<text text-anchor="middle" x="750" y="-668.8" font-family="sans-serif" font-size="14.00">核對近期脈絡是否需要更新。</text>
+</g>
+<!-- N029&#45;&gt;N030 -->
+<g id="edge9" class="edge">
+<title>N029&#45;&gt;N030</title>
+<path fill="none" stroke="black" d="M462.57,-780.25C523.57,-759.19 609.59,-729.49 671.61,-708.07"/>
+<polygon fill="black" stroke="black" points="673.04,-711.28 681.35,-704.71 670.75,-704.66 673.04,-711.28"/>
+<text text-anchor="middle" x="608" y="-739.8" font-family="Times,serif" font-size="14.00">clear</text>
+</g>
+<!-- N031&#45;&gt;N013 -->
+<g id="edge13" class="edge">
+<title>N031&#45;&gt;N013</title>
+<path fill="none" stroke="black" d="M205.52,-647.11C222.23,-623 241,-588.29 241,-554 241,-554 241,-554 241,-298 241,-251.93 287.22,-225.25 330.89,-210.31"/>
+<polygon fill="black" stroke="black" points="332.01,-213.63 340.44,-207.21 329.85,-206.97 332.01,-213.63"/>
+<text text-anchor="middle" x="270" y="-422.3" font-family="Times,serif" font-size="14.00">pending</text>
+</g>
+<!-- N031&#45;&gt;N029 -->
+<g id="edge12" class="edge">
+<title>N031&#45;&gt;N029</title>
+<path fill="none" stroke="black" d="M225.74,-708.49C256.43,-726.93 297.12,-751.38 330.07,-771.19"/>
+<polygon fill="black" stroke="black" points="328.33,-774.23 338.71,-776.38 331.94,-768.23 328.33,-774.23"/>
+<text text-anchor="middle" x="333" y="-739.8" font-family="Times,serif" font-size="14.00">confirmed</text>
+</g>
+<!-- N030&#45;&gt;N009 -->
+<g id="edge14" class="edge">
+<title>N030&#45;&gt;N009</title>
+<path fill="none" stroke="black" d="M869.28,-665.33C984.58,-644.59 1149.95,-592.77 1207,-464 1220.68,-433.12 1224.03,-417.17 1207,-388 1189.95,-358.8 1159.23,-338.53 1129.54,-324.87"/>
+<polygon fill="black" stroke="black" points="1130.93,-321.66 1120.37,-320.84 1128.12,-328.07 1130.93,-321.66"/>
+<text text-anchor="middle" x="1214" y="-485.8" font-family="Times,serif" font-size="14.00">keep</text>
+</g>
+<!-- N032 -->
+<g id="node11" class="node">
+<title>N032</title>
+<polygon fill="none" stroke="black" points="750,-591 442,-553 750,-515 1058,-553 750,-591"/>
+<text text-anchor="middle" x="750" y="-556.8" font-family="sans-serif" font-size="14.00">N032 · approval</text>
+<text text-anchor="middle" x="750" y="-541.8" font-family="sans-serif" font-size="14.00">核對使用者對具體更新內容與原因的核可證據。</text>
+</g>
+<!-- N030&#45;&gt;N032 -->
+<g id="edge15" class="edge">
+<title>N030&#45;&gt;N032</title>
+<path fill="none" stroke="black" d="M750,-641.83C750,-629.1 750,-614.68 750,-601.26"/>
+<polygon fill="black" stroke="black" points="753.5,-601.24 750,-591.24 746.5,-601.24 753.5,-601.24"/>
+<text text-anchor="middle" x="775" y="-612.8" font-family="Times,serif" font-size="14.00">update</text>
+</g>
+<!-- N032&#45;&gt;N013 -->
+<g id="edge17" class="edge">
+<title>N032&#45;&gt;N013</title>
+<path fill="none" stroke="black" d="M625.52,-530.27C552.25,-514.86 469.29,-492 445,-464 413.72,-427.95 408.13,-281.53 407.18,-220.22"/>
+<polygon fill="black" stroke="black" points="410.68,-220.09 407.05,-210.13 403.68,-220.18 410.68,-220.09"/>
+<text text-anchor="middle" x="445" y="-358.8" font-family="Times,serif" font-size="14.00">pending</text>
+</g>
+<!-- N033 -->
+<g id="node12" class="node">
+<title>N033</title>
+<polygon fill="none" stroke="black" points="826,-464 454,-426 826,-388 1198,-426 826,-464"/>
+<text text-anchor="middle" x="826" y="-429.8" font-family="sans-serif" font-size="14.00">N033 · context_saved</text>
+<text text-anchor="middle" x="826" y="-414.8" font-family="sans-serif" font-size="14.00">核對新脈絡、前版與原因已保存；未知時停止並重新讀取。</text>
+</g>
+<!-- N032&#45;&gt;N033 -->
+<g id="edge16" class="edge">
+<title>N032&#45;&gt;N033</title>
+<path fill="none" stroke="black" d="M770.97,-517.51C779.71,-503.14 789.97,-486.26 799.24,-471.01"/>
+<polygon fill="black" stroke="black" points="802.37,-472.61 804.57,-462.24 796.39,-468.97 802.37,-472.61"/>
+<text text-anchor="middle" x="828" y="-485.8" font-family="Times,serif" font-size="14.00">confirmed</text>
+</g>
+<!-- N033&#45;&gt;N009 -->
+<g id="edge18" class="edge">
+<title>N033&#45;&gt;N009</title>
+<path fill="none" stroke="black" d="M882.49,-393.62C916.9,-374.5 960.71,-350.16 995.03,-331.1"/>
+<polygon fill="black" stroke="black" points="996.94,-334.03 1003.99,-326.12 993.55,-327.92 996.94,-334.03"/>
+<text text-anchor="middle" x="974.5" y="-358.8" font-family="Times,serif" font-size="14.00">known</text>
+</g>
+<!-- N033&#45;&gt;N014 -->
+<g id="edge19" class="edge">
+<title>N033&#45;&gt;N014</title>
+<path fill="none" stroke="black" d="M826,-387.81C826,-362.95 826,-329.51 826,-300 826,-300 826,-300 826,-104 826,-84.41 830.15,-62.72 834.23,-46.15"/>
+<polygon fill="black" stroke="black" points="837.72,-46.64 836.85,-36.08 830.94,-44.88 837.72,-46.64"/>
+<text text-anchor="middle" x="858.5" y="-188.3" font-family="Times,serif" font-size="14.00">unknown</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;purpose&quot;: &quot;Text&quot;
+  },
+  &quot;result&quot;: &quot;FlowResult&quot;,
+  &quot;description&quot;: &quot;REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。 先核對近期脈絡；需更新時提出原因與內容，取得使用者核可後保存前版及原因，未核可不得進入重新編排。無須更新則保留原脈絡。核對未完成工作與依賴，保留已執行事實；無須變更可完成規劃。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;flow&quot;: {
+        &quot;entry&quot;: &quot;N008&quot;,
+        &quot;steps&quot;: {
+          &quot;N008&quot;: {
+            &quot;next&quot;: &quot;N029&quot;,
+            &quot;sources&quot;: [
+              &quot;Project.Project&quot;,
+              &quot;Plan.Task&quot;,
+              &quot;Plan.Check&quot;,
+              &quot;Plan.dependencies&quot;,
+              &quot;Plan.checks&quot;,
+              &quot;Feedback.Issue&quot;
+            ],
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;name&quot;: &quot;read&quot;,
+            &quot;allowed&quot;: [
+              &quot;Feedback.get_issues&quot;
+            ],
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N009&quot;: {
+            &quot;branches&quot;: {
+              &quot;change&quot;: &quot;N010&quot;,
+              &quot;done&quot;: &quot;N012&quot;,
+              &quot;blocked&quot;: &quot;N013&quot;
+            },
+            &quot;name&quot;: &quot;decide&quot;,
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;依目前資料判定 decide&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N010&quot;: {
+            &quot;allowed&quot;: [
+              &quot;Plan.add_task&quot;,
+              &quot;Plan.revise_task&quot;,
+              &quot;Plan.terminate_task&quot;,
+              &quot;Plan.link_dep&quot;,
+              &quot;Plan.unlink_dep&quot;,
+              &quot;Plan.add_check&quot;,
+              &quot;Plan.link_check&quot;,
+              &quot;Plan.unlink_check&quot;
+            ],
+            &quot;success&quot;: &quot;N008&quot;,
+            &quot;failure&quot;: &quot;N011&quot;,
+            &quot;name&quot;: &quot;apply&quot;,
+            &quot;kind&quot;: &quot;call&quot;,
+            &quot;conditions&quot;: {
+              &quot;Plan.link_check&quot;: &quot;(t.state == &#x27;PENDING&#x27;)&quot;,
+              &quot;Plan.unlink_check&quot;: &quot;(t.state == &#x27;PENDING&#x27;)&quot;
+            }
+          },
+          &quot;N011&quot;: {
+            &quot;branches&quot;: {
+              &quot;known&quot;: &quot;N009&quot;,
+              &quot;unknown&quot;: &quot;N014&quot;
+            },
+            &quot;sources&quot;: [
+              &quot;Project.Project&quot;,
+              &quot;Plan.Task&quot;,
+              &quot;Plan.Check&quot;,
+              &quot;Plan.dependencies&quot;,
+              &quot;Plan.checks&quot;,
+              &quot;Feedback.Issue&quot;
+            ],
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;name&quot;: &quot;refresh&quot;,
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N012&quot;: {
+            &quot;result&quot;: &quot;DONE&quot;,
+            &quot;name&quot;: &quot;done&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N013&quot;: {
+            &quot;result&quot;: &quot;BLOCKED&quot;,
+            &quot;name&quot;: &quot;blocked&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N014&quot;: {
+            &quot;result&quot;: &quot;UNKNOWN&quot;,
+            &quot;name&quot;: &quot;unknown&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N029&quot;: {
+            &quot;name&quot;: &quot;direction&quot;,
+            &quot;branches&quot;: {
+              &quot;clear&quot;: &quot;N030&quot;,
+              &quot;discuss&quot;: &quot;N031&quot;,
+              &quot;blocked&quot;: &quot;N013&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;方向有衝突或疑慮時先與使用者討論。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N031&quot;: {
+            &quot;name&quot;: &quot;discussion&quot;,
+            &quot;branches&quot;: {
+              &quot;confirmed&quot;: &quot;N029&quot;,
+              &quot;pending&quot;: &quot;N013&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;討論收束後重新核對方向。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N030&quot;: {
+            &quot;name&quot;: &quot;context_need&quot;,
+            &quot;branches&quot;: {
+              &quot;keep&quot;: &quot;N009&quot;,
+              &quot;update&quot;: &quot;N032&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;核對近期脈絡是否需要更新。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N032&quot;: {
+            &quot;name&quot;: &quot;approval&quot;,
+            &quot;branches&quot;: {
+              &quot;confirmed&quot;: &quot;N033&quot;,
+              &quot;pending&quot;: &quot;N013&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;核對使用者對具體更新內容與原因的核可證據。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N033&quot;: {
+            &quot;name&quot;: &quot;context_saved&quot;,
+            &quot;branches&quot;: {
+              &quot;known&quot;: &quot;N009&quot;,
+              &quot;unknown&quot;: &quot;N014&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;核對新脈絡、前版與原因已保存；未知時停止並重新讀取。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          }
+        }
+      }
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;nonblank(input.purpose)&quot;
+  ],
+  &quot;visibility&quot;: &quot;flow&quot;
+}</pre></details><details><summary>Plan.execute_task</summary><p>依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。 Task 共通流程先讀取目的、規則與 Check；PENDING 依 F019／C013 啟動，ACTIVE 接續。依 Type 執行主任務，核對交付與 Check 後才依 F020 完成。結果未知先重新讀取，仍未知則停止。Section 按需產生，核對所屬 Task 目的與適用規則、執行、核對並保存結果；不限時序因果，獨立且符合准入的工作可並行。S001 預設直接處理完整目標，僅有分節價值時新增 Section。Temp 是無正式 Task 編號的臨時任務，仍須有目的、完成條件並遵守適用 Type 與 Section 規則；必要時保存接續位置。 Section 結束核對並追加本節結果，同一 Section 不重複追加；結尾依 L1 guidance 推薦，預告不建立 Section。暫停 Task 保留原因、目前 Section 與接續條件，未獲接續指示不得執行。 執行前核對暫停原因、Section 與接續條件；Temp 完成後依使用者指示及原任務准入決定返回。</p><svg width="4142pt" height="813pt"
+ viewBox="0.00 0.00 4141.50 813.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 809)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-809 4137.5,-809 4137.5,4 -4,4"/>
+<!-- N015 -->
+<g id="node1" class="node">
+<title>N015</title>
+<polygon fill="none" stroke="black" points="3728.5,-805 3636.5,-805 3636.5,-769 3728.5,-769 3728.5,-805"/>
+<text text-anchor="middle" x="3682.5" y="-783.3" font-family="sans-serif" font-size="14.00">N015 · read</text>
+</g>
+<!-- N034 -->
+<g id="node15" class="node">
+<title>N034</title>
+<polygon fill="none" stroke="black" points="3682.5,-718 3231.5,-680 3682.5,-642 4133.5,-680 3682.5,-718"/>
+<text text-anchor="middle" x="3682.5" y="-683.8" font-family="sans-serif" font-size="14.00">N034 · suspension</text>
+<text text-anchor="middle" x="3682.5" y="-668.8" font-family="sans-serif" font-size="14.00">核對暫停紀錄；解除暫停須有使用者接續指示並符合保存的接續條件。</text>
+</g>
+<!-- N015&#45;&gt;N034 -->
+<g id="edge1" class="edge">
+<title>N015&#45;&gt;N034</title>
+<path fill="none" stroke="black" d="M3682.5,-768.66C3682.5,-757.69 3682.5,-742.94 3682.5,-728.66"/>
+<polygon fill="black" stroke="black" points="3686,-728.41 3682.5,-718.41 3679,-728.41 3686,-728.41"/>
+<text text-anchor="middle" x="3698.5" y="-739.8" font-family="Times,serif" font-size="14.00">next</text>
+</g>
+<!-- N016 -->
+<g id="node2" class="node">
+<title>N016</title>
+<polygon fill="none" stroke="black" points="2765.5,-591 2476.5,-553 2765.5,-515 3054.5,-553 2765.5,-591"/>
+<text text-anchor="middle" x="2765.5" y="-556.8" font-family="sans-serif" font-size="14.00">N016 · type</text>
+<text text-anchor="middle" x="2765.5" y="-541.8" font-family="sans-serif" font-size="14.00">依 ACTIVE Task 的主要 Type 選擇工作方法。</text>
+</g>
+<!-- N017 -->
+<g id="node3" class="node">
+<title>N017</title>
+<polygon fill="none" stroke="black" points="691.5,-464 263.5,-426 691.5,-388 1119.5,-426 691.5,-464"/>
+<text text-anchor="middle" x="691.5" y="-429.8" font-family="sans-serif" font-size="14.00">N017 · research</text>
+<text text-anchor="middle" x="691.5" y="-414.8" font-family="sans-serif" font-size="14.00">依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。</text>
+</g>
+<!-- N016&#45;&gt;N017 -->
+<g id="edge2" class="edge">
+<title>N016&#45;&gt;N017</title>
+<path fill="none" stroke="black" d="M2575.51,-539.94C2341.85,-525.29 1933.07,-500.28 1582.5,-482 1405.23,-472.76 1360.69,-474.66 1183.5,-464 1097.02,-458.8 1002.08,-451.93 918.86,-445.53"/>
+<polygon fill="black" stroke="black" points="919.01,-442.03 908.77,-444.75 918.48,-449.01 919.01,-442.03"/>
+<text text-anchor="middle" x="1885" y="-485.8" font-family="Times,serif" font-size="14.00">RESEARCH</text>
+</g>
+<!-- N018 -->
+<g id="node4" class="node">
+<title>N018</title>
+<polygon fill="none" stroke="black" points="3196.5,-464 2831.5,-426 3196.5,-388 3561.5,-426 3196.5,-464"/>
+<text text-anchor="middle" x="3196.5" y="-429.8" font-family="sans-serif" font-size="14.00">N018 · implementation</text>
+<text text-anchor="middle" x="3196.5" y="-414.8" font-family="sans-serif" font-size="14.00">依 task_types.IMPLEMENTATION 執行合法修改及驗證。</text>
+</g>
+<!-- N016&#45;&gt;N018 -->
+<g id="edge3" class="edge">
+<title>N016&#45;&gt;N018</title>
+<path fill="none" stroke="black" d="M2853.5,-526.48C2922.77,-506.39 3019.49,-478.34 3092.58,-457.14"/>
+<polygon fill="black" stroke="black" points="3093.64,-460.48 3102.27,-454.33 3091.69,-453.75 3093.64,-460.48"/>
+<text text-anchor="middle" x="3077" y="-485.8" font-family="Times,serif" font-size="14.00">IMPLEMENTATION</text>
+</g>
+<!-- N019 -->
+<g id="node5" class="node">
+<title>N019</title>
+<polygon fill="none" stroke="black" points="246,-444 123,-444 123,-408 246,-408 246,-444"/>
+<text text-anchor="middle" x="184.5" y="-422.3" font-family="sans-serif" font-size="14.00">N019 · reconcile</text>
+</g>
+<!-- N016&#45;&gt;N019 -->
+<g id="edge4" class="edge">
+<title>N016&#45;&gt;N019</title>
+<path fill="none" stroke="black" d="M2503.36,-549.45C1903.68,-542.68 467.05,-520.69 254.5,-464 242.26,-460.73 229.75,-455.02 218.76,-449.05"/>
+<polygon fill="black" stroke="black" points="220.35,-445.93 209.93,-444.02 216.89,-452.01 220.35,-445.93"/>
+<text text-anchor="middle" x="584.5" y="-485.8" font-family="Times,serif" font-size="14.00">RECONCILIATION</text>
+</g>
+<!-- N020 -->
+<g id="node6" class="node">
+<title>N020</title>
+<polygon fill="none" stroke="black" points="105,-444 0,-444 0,-408 105,-408 105,-444"/>
+<text text-anchor="middle" x="52.5" y="-422.3" font-family="sans-serif" font-size="14.00">N020 · replan</text>
+</g>
+<!-- N016&#45;&gt;N020 -->
+<g id="edge5" class="edge">
+<title>N016&#45;&gt;N020</title>
+<path fill="none" stroke="black" d="M2495.84,-550.44C1951.64,-546.54 738.67,-533.89 324.5,-497 229.96,-488.58 202.66,-496.56 113.5,-464 103.55,-460.37 93.45,-455.03 84.39,-449.54"/>
+<polygon fill="black" stroke="black" points="86.06,-446.45 75.74,-444.05 82.31,-452.36 86.06,-446.45"/>
+<text text-anchor="middle" x="355.5" y="-485.8" font-family="Times,serif" font-size="14.00">REPLAN</text>
+</g>
+<!-- N025 -->
+<g id="node12" class="node">
+<title>N025</title>
+<ellipse fill="none" stroke="black" cx="2866.5" cy="-105" rx="122.38" ry="18"/>
+<text text-anchor="middle" x="2866.5" y="-101.3" font-family="sans-serif" font-size="14.00">N025 · blocked · BLOCKED</text>
+</g>
+<!-- N016&#45;&gt;N025 -->
+<g id="edge6" class="edge">
+<title>N016&#45;&gt;N025</title>
+<path fill="none" stroke="black" d="M2989.02,-544.39C3229.53,-533.84 3583.46,-510.56 3625.5,-464 3648.14,-438.93 3644.78,-415.73 3625.5,-388 3482.14,-181.8 3169.22,-126.06 2993.22,-111.2"/>
+<polygon fill="black" stroke="black" points="2993.38,-107.7 2983.13,-110.38 2992.81,-114.68 2993.38,-107.7"/>
+<text text-anchor="middle" x="3608" y="-315.3" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N028 -->
+<g id="node14" class="node">
+<title>N028</title>
+<polygon fill="none" stroke="black" points="1956.5,-464 1192.5,-426 1956.5,-388 2720.5,-426 1956.5,-464"/>
+<text text-anchor="middle" x="1956.5" y="-429.8" font-family="sans-serif" font-size="14.00">N028 · review</text>
+<text text-anchor="middle" x="1956.5" y="-414.8" font-family="sans-serif" font-size="14.00">核對原始目標與近期脈絡，整理已做、在做與待做工作，提交發現與建議。使用建議更新脈絡或規劃前須取得使用者核可。</text>
+</g>
+<!-- N016&#45;&gt;N028 -->
+<g id="edge7" class="edge">
+<title>N016&#45;&gt;N028</title>
+<path fill="none" stroke="black" d="M2635.97,-531.99C2504.3,-511.64 2298.82,-479.89 2148.28,-456.63"/>
+<polygon fill="black" stroke="black" points="2148.41,-453.11 2137.99,-455.04 2147.34,-460.03 2148.41,-453.11"/>
+<text text-anchor="middle" x="2440" y="-485.8" font-family="Times,serif" font-size="14.00">REVIEW</text>
+</g>
+<!-- N017&#45;&gt;N017 -->
+<g id="edge8" class="edge">
+<title>N017&#45;&gt;N017</title>
+<path fill="none" stroke="black" d="M989.29,-437.57C1073.12,-437.07 1137.5,-433.21 1137.5,-426 1137.5,-419.08 1078.29,-415.25 999.5,-414.51"/>
+<polygon fill="black" stroke="black" points="999.32,-411.01 989.29,-414.43 999.26,-418.01 999.32,-411.01"/>
+<text text-anchor="middle" x="1156" y="-422.3" font-family="Times,serif" font-size="14.00">more</text>
+</g>
+<!-- N021 -->
+<g id="node7" class="node">
+<title>N021</title>
+<polygon fill="none" stroke="black" points="1085.5,-337 985.5,-337 985.5,-301 1085.5,-301 1085.5,-337"/>
+<text text-anchor="middle" x="1035.5" y="-315.3" font-family="sans-serif" font-size="14.00">N021 · verify</text>
+</g>
+<!-- N017&#45;&gt;N021 -->
+<g id="edge9" class="edge">
+<title>N017&#45;&gt;N021</title>
+<path fill="none" stroke="black" d="M785.5,-396.31C846.05,-377.83 922.96,-354.35 975.38,-338.35"/>
+<polygon fill="black" stroke="black" points="976.66,-341.62 985.2,-335.35 974.62,-334.92 976.66,-341.62"/>
+<text text-anchor="middle" x="935" y="-358.8" font-family="Times,serif" font-size="14.00">ready</text>
+</g>
+<!-- N017&#45;&gt;N025 -->
+<g id="edge10" class="edge">
+<title>N017&#45;&gt;N025</title>
+<path fill="none" stroke="black" d="M911.25,-407.5C996.26,-400.99 1094.39,-393.78 1183.5,-388 1818.9,-346.78 2003.09,-444.18 2609.5,-250 2697.36,-221.87 2789,-161.89 2835.47,-128.91"/>
+<polygon fill="black" stroke="black" points="2837.79,-131.55 2843.88,-122.89 2833.71,-125.86 2837.79,-131.55"/>
+<text text-anchor="middle" x="2569" y="-271.8" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N018&#45;&gt;N018 -->
+<g id="edge11" class="edge">
+<title>N018&#45;&gt;N018</title>
+<path fill="none" stroke="black" d="M3450.64,-437.58C3523.4,-437.13 3579.5,-433.27 3579.5,-426 3579.5,-419.07 3528.53,-415.24 3460.76,-414.51"/>
+<polygon fill="black" stroke="black" points="3460.67,-411.01 3450.64,-414.42 3460.61,-418.01 3460.67,-411.01"/>
+<text text-anchor="middle" x="3598" y="-422.3" font-family="Times,serif" font-size="14.00">more</text>
+</g>
+<!-- N018&#45;&gt;N021 -->
+<g id="edge12" class="edge">
+<title>N018&#45;&gt;N021</title>
+<path fill="none" stroke="black" d="M3015.9,-406.78C2943.96,-400.05 2860.38,-392.88 2784.5,-388 2123.3,-345.48 1319.65,-326.06 1095.85,-321.24"/>
+<polygon fill="black" stroke="black" points="1095.71,-317.73 1085.64,-321.02 1095.56,-324.73 1095.71,-317.73"/>
+<text text-anchor="middle" x="2471" y="-358.8" font-family="Times,serif" font-size="14.00">ready</text>
+</g>
+<!-- N018&#45;&gt;N025 -->
+<g id="edge13" class="edge">
+<title>N018&#45;&gt;N025</title>
+<path fill="none" stroke="black" d="M3161.81,-391.46C3094.98,-326.86 2949.83,-186.56 2891.51,-130.18"/>
+<polygon fill="black" stroke="black" points="2893.82,-127.54 2884.19,-123.1 2888.95,-132.57 2893.82,-127.54"/>
+<text text-anchor="middle" x="3074" y="-271.8" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N019&#45;&gt;N021 -->
+<g id="edge14" class="edge">
+<title>N019&#45;&gt;N021</title>
+<path fill="none" stroke="black" d="M210.68,-407.95C223.4,-400.53 239.2,-392.51 254.5,-388 288.96,-377.85 797.98,-338.17 975.2,-324.59"/>
+<polygon fill="black" stroke="black" points="975.69,-328.06 985.39,-323.81 975.16,-321.09 975.69,-328.06"/>
+<text text-anchor="middle" x="598" y="-358.8" font-family="Times,serif" font-size="14.00">success</text>
+</g>
+<!-- N026 -->
+<g id="node13" class="node">
+<title>N026</title>
+<ellipse fill="none" stroke="black" cx="1222.5" cy="-18" rx="137.58" ry="18"/>
+<text text-anchor="middle" x="1222.5" y="-14.3" font-family="sans-serif" font-size="14.00">N026 · unknown · UNKNOWN</text>
+</g>
+<!-- N019&#45;&gt;N026 -->
+<g id="edge15" class="edge">
+<title>N019&#45;&gt;N026</title>
+<path fill="none" stroke="black" d="M210.93,-407.95C235.88,-389.56 269.5,-357.76 269.5,-320 269.5,-320 269.5,-320 269.5,-104 269.5,-63.69 817.52,-35.64 1082.41,-24.43"/>
+<polygon fill="black" stroke="black" points="1082.64,-27.93 1092.49,-24.01 1082.35,-20.93 1082.64,-27.93"/>
+<text text-anchor="middle" x="293" y="-208.3" font-family="Times,serif" font-size="14.00">failure</text>
+</g>
+<!-- N020&#45;&gt;N021 -->
+<g id="edge16" class="edge">
+<title>N020&#45;&gt;N021</title>
+<path fill="none" stroke="black" d="M75.4,-407.99C86.39,-400.67 100.06,-392.73 113.5,-388 219.22,-350.81 251.9,-365.26 363.5,-355 588.51,-334.32 857.1,-324.91 974.99,-321.55"/>
+<polygon fill="black" stroke="black" points="975.35,-325.04 985.24,-321.26 975.15,-318.04 975.35,-325.04"/>
+<text text-anchor="middle" x="391" y="-358.8" font-family="Times,serif" font-size="14.00">success</text>
+</g>
+<!-- N020&#45;&gt;N026 -->
+<g id="edge17" class="edge">
+<title>N020&#45;&gt;N026</title>
+<path fill="none" stroke="black" d="M59.74,-407.88C67.73,-387.38 79.5,-351.81 79.5,-320 79.5,-320 79.5,-320 79.5,-104 79.5,-54.49 770.53,-30.58 1077.98,-22.4"/>
+<polygon fill="black" stroke="black" points="1078.4,-25.89 1088.3,-22.12 1078.21,-18.89 1078.4,-25.89"/>
+<text text-anchor="middle" x="103" y="-208.3" font-family="Times,serif" font-size="14.00">failure</text>
+</g>
+<!-- N022 -->
+<g id="node8" class="node">
+<title>N022</title>
+<polygon fill="none" stroke="black" points="1854.5,-250 1108.5,-212 1854.5,-174 2600.5,-212 1854.5,-250"/>
+<text text-anchor="middle" x="1854.5" y="-215.8" font-family="sans-serif" font-size="14.00">N022 · assess</text>
+<text text-anchor="middle" x="1854.5" y="-200.8" font-family="sans-serif" font-size="14.00">核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。</text>
+</g>
+<!-- N021&#45;&gt;N022 -->
+<g id="edge18" class="edge">
+<title>N021&#45;&gt;N022</title>
+<path fill="none" stroke="black" d="M1085.81,-311.55C1193.17,-297.79 1450.2,-264.83 1637.58,-240.81"/>
+<polygon fill="black" stroke="black" points="1638.09,-244.27 1647.57,-239.53 1637.2,-237.33 1638.09,-244.27"/>
+<text text-anchor="middle" x="1436.5" y="-271.8" font-family="Times,serif" font-size="14.00">next</text>
+</g>
+<!-- N022&#45;&gt;N016 -->
+<g id="edge20" class="edge">
+<title>N022&#45;&gt;N016</title>
+<path fill="none" stroke="black" d="M2315,-226.56C2542.22,-235.58 2771.82,-249.25 2789.5,-268 2850.2,-332.38 2814.39,-445.39 2787.28,-507.68"/>
+<polygon fill="black" stroke="black" points="2784.06,-506.3 2783.19,-516.86 2790.46,-509.15 2784.06,-506.3"/>
+<text text-anchor="middle" x="2842" y="-358.8" font-family="Times,serif" font-size="14.00">more</text>
+</g>
+<!-- N027 -->
+<g id="node9" class="node">
+<title>N027</title>
+<polygon fill="none" stroke="black" points="1273,-123 1172,-123 1172,-87 1273,-87 1273,-123"/>
+<text text-anchor="middle" x="1222.5" y="-101.3" font-family="sans-serif" font-size="14.00">N027 · check</text>
+</g>
+<!-- N022&#45;&gt;N027 -->
+<g id="edge22" class="edge">
+<title>N022&#45;&gt;N027</title>
+<path fill="none" stroke="black" d="M1683.89,-182.65C1551.04,-160.58 1374.36,-131.23 1282.98,-116.05"/>
+<polygon fill="black" stroke="black" points="1283.51,-112.59 1273.07,-114.4 1282.36,-119.49 1283.51,-112.59"/>
+<text text-anchor="middle" x="1541" y="-144.8" font-family="Times,serif" font-size="14.00">check</text>
+</g>
+<!-- N023 -->
+<g id="node10" class="node">
+<title>N023</title>
+<polygon fill="none" stroke="black" points="1917,-123 1792,-123 1792,-87 1917,-87 1917,-123"/>
+<text text-anchor="middle" x="1854.5" y="-101.3" font-family="sans-serif" font-size="14.00">N023 · complete</text>
+</g>
+<!-- N022&#45;&gt;N023 -->
+<g id="edge19" class="edge">
+<title>N022&#45;&gt;N023</title>
+<path fill="none" stroke="black" d="M1854.5,-173.98C1854.5,-160.56 1854.5,-145.65 1854.5,-133.22"/>
+<polygon fill="black" stroke="black" points="1858,-133.04 1854.5,-123.04 1851,-133.04 1858,-133.04"/>
+<text text-anchor="middle" x="1871" y="-144.8" font-family="Times,serif" font-size="14.00">pass</text>
+</g>
+<!-- N022&#45;&gt;N025 -->
+<g id="edge21" class="edge">
+<title>N022&#45;&gt;N025</title>
+<path fill="none" stroke="black" d="M2093.69,-186.18C2304.71,-164.29 2602.44,-133.4 2759.64,-117.09"/>
+<polygon fill="black" stroke="black" points="2760.2,-120.55 2769.79,-116.03 2759.48,-113.59 2760.2,-120.55"/>
+<text text-anchor="middle" x="2538" y="-144.8" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N027&#45;&gt;N021 -->
+<g id="edge23" class="edge">
+<title>N027&#45;&gt;N021</title>
+<path fill="none" stroke="black" d="M1171.75,-110.69C1130.33,-117.44 1074,-133.89 1044.5,-174 1019.54,-207.93 1023.49,-259.43 1029.14,-290.76"/>
+<polygon fill="black" stroke="black" points="1025.78,-291.82 1031.16,-300.95 1032.65,-290.46 1025.78,-291.82"/>
+<text text-anchor="middle" x="1072" y="-208.3" font-family="Times,serif" font-size="14.00">success</text>
+</g>
+<!-- N027&#45;&gt;N026 -->
+<g id="edge24" class="edge">
+<title>N027&#45;&gt;N026</title>
+<path fill="none" stroke="black" d="M1222.5,-86.8C1222.5,-75.16 1222.5,-59.55 1222.5,-46.24"/>
+<polygon fill="black" stroke="black" points="1226,-46.18 1222.5,-36.18 1219,-46.18 1226,-46.18"/>
+<text text-anchor="middle" x="1246" y="-57.8" font-family="Times,serif" font-size="14.00">failure</text>
+</g>
+<!-- N024 -->
+<g id="node11" class="node">
+<title>N024</title>
+<ellipse fill="none" stroke="black" cx="3782.5" cy="-18" rx="96.38" ry="18"/>
+<text text-anchor="middle" x="3782.5" y="-14.3" font-family="sans-serif" font-size="14.00">N024 · done · DONE</text>
+</g>
+<!-- N023&#45;&gt;N024 -->
+<g id="edge25" class="edge">
+<title>N023&#45;&gt;N024</title>
+<path fill="none" stroke="black" d="M1917.01,-101.24C2196.24,-88.93 3331.04,-38.9 3679.94,-23.52"/>
+<polygon fill="black" stroke="black" points="3680.2,-27.01 3690.03,-23.08 3679.89,-20.02 3680.2,-27.01"/>
+<text text-anchor="middle" x="2961" y="-57.8" font-family="Times,serif" font-size="14.00">success</text>
+</g>
+<!-- N023&#45;&gt;N026 -->
+<g id="edge26" class="edge">
+<title>N023&#45;&gt;N026</title>
+<path fill="none" stroke="black" d="M1791.88,-95.58C1682.78,-80.9 1456.9,-50.52 1324.79,-32.76"/>
+<polygon fill="black" stroke="black" points="1325.04,-29.26 1314.66,-31.39 1324.1,-36.2 1325.04,-29.26"/>
+<text text-anchor="middle" x="1600" y="-57.8" font-family="Times,serif" font-size="14.00">failure</text>
+</g>
+<!-- N028&#45;&gt;N021 -->
+<g id="edge28" class="edge">
+<title>N028&#45;&gt;N021</title>
+<path fill="none" stroke="black" d="M1730.31,-399.21C1520.51,-375.29 1222.25,-341.29 1095.84,-326.88"/>
+<polygon fill="black" stroke="black" points="1095.92,-323.37 1085.59,-325.71 1095.13,-330.32 1095.92,-323.37"/>
+<text text-anchor="middle" x="1489" y="-358.8" font-family="Times,serif" font-size="14.00">ready</text>
+</g>
+<!-- N028&#45;&gt;N025 -->
+<g id="edge29" class="edge">
+<title>N028&#45;&gt;N025</title>
+<path fill="none" stroke="black" d="M2335.69,-406.82C2478,-397.66 2612.76,-385.24 2642.5,-370 2748.22,-315.82 2824.21,-187.95 2853.36,-132.46"/>
+<polygon fill="black" stroke="black" points="2856.63,-133.77 2858.11,-123.28 2850.41,-130.56 2856.63,-133.77"/>
+<text text-anchor="middle" x="2791" y="-271.8" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N028&#45;&gt;N028 -->
+<g id="edge27" class="edge">
+<title>N028&#45;&gt;N028</title>
+<path fill="none" stroke="black" d="M2488.76,-437.53C2630.77,-436.89 2738.5,-433.05 2738.5,-426 2738.5,-419.13 2635.96,-415.3 2499.1,-414.52"/>
+<polygon fill="black" stroke="black" points="2498.78,-411.02 2488.76,-414.47 2498.74,-418.02 2498.78,-411.02"/>
+<text text-anchor="middle" x="2757" y="-422.3" font-family="Times,serif" font-size="14.00">more</text>
+</g>
+<!-- N034&#45;&gt;N016 -->
+<g id="edge30" class="edge">
+<title>N034&#45;&gt;N016</title>
+<path fill="none" stroke="black" d="M3514.57,-656.11C3342.8,-632.69 3078.47,-596.66 2914.08,-574.25"/>
+<polygon fill="black" stroke="black" points="2914.27,-570.75 2903.89,-572.86 2913.32,-577.68 2914.27,-570.75"/>
+<text text-anchor="middle" x="3296.5" y="-612.8" font-family="Times,serif" font-size="14.00">clear</text>
+</g>
+<!-- N034&#45;&gt;N025 -->
+<g id="edge31" class="edge">
+<title>N034&#45;&gt;N025</title>
+<path fill="none" stroke="black" d="M3682.5,-641.81C3682.5,-616.95 3682.5,-583.51 3682.5,-554 3682.5,-554 3682.5,-554 3682.5,-211 3682.5,-142.61 3225.76,-117.78 2995.7,-109.61"/>
+<polygon fill="black" stroke="black" points="2995.71,-106.11 2985.59,-109.26 2995.46,-113.11 2995.71,-106.11"/>
+<text text-anchor="middle" x="3708.5" y="-358.8" font-family="Times,serif" font-size="14.00">paused</text>
+</g>
+<!-- N034&#45;&gt;N026 -->
+<g id="edge32" class="edge">
+<title>N034&#45;&gt;N026</title>
+<path fill="none" stroke="black" d="M3712.86,-644.43C3730.59,-620.67 3749.5,-587.49 3749.5,-554 3749.5,-554 3749.5,-554 3749.5,-104 3749.5,-44.08 1910,-24.53 1369.9,-20.08"/>
+<polygon fill="black" stroke="black" points="1369.74,-16.58 1359.71,-20 1369.68,-23.58 1369.74,-16.58"/>
+<text text-anchor="middle" x="3782" y="-315.3" font-family="Times,serif" font-size="14.00">unknown</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;
+  },
+  &quot;result&quot;: &quot;FlowResult&quot;,
+  &quot;description&quot;: &quot;依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。 Task 共通流程先讀取目的、規則與 Check；PENDING 依 F019／C013 啟動，ACTIVE 接續。依 Type 執行主任務，核對交付與 Check 後才依 F020 完成。結果未知先重新讀取，仍未知則停止。Section 按需產生，核對所屬 Task 目的與適用規則、執行、核對並保存結果；不限時序因果，獨立且符合准入的工作可並行。S001 預設直接處理完整目標，僅有分節價值時新增 Section。Temp 是無正式 Task 編號的臨時任務，仍須有目的、完成條件並遵守適用 Type 與 Section 規則；必要時保存接續位置。 Section 結束核對並追加本節結果，同一 Section 不重複追加；結尾依 L1 guidance 推薦，預告不建立 Section。暫停 Task 保留原因、目前 Section 與接續條件，未獲接續指示不得執行。 執行前核對暫停原因、Section 與接續條件；Temp 完成後依使用者指示及原任務准入決定返回。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;flow&quot;: {
+        &quot;entry&quot;: &quot;N015&quot;,
+        &quot;steps&quot;: {
+          &quot;N015&quot;: {
+            &quot;sources&quot;: [
+              &quot;Plan.Task&quot;,
+              &quot;Plan.Check&quot;,
+              &quot;Plan.checks&quot;,
+              &quot;Plan.dependencies&quot;
+            ],
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;next&quot;: &quot;N034&quot;,
+            &quot;name&quot;: &quot;read&quot;,
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N016&quot;: {
+            &quot;branches&quot;: {
+              &quot;RESEARCH&quot;: &quot;N017&quot;,
+              &quot;IMPLEMENTATION&quot;: &quot;N018&quot;,
+              &quot;RECONCILIATION&quot;: &quot;N019&quot;,
+              &quot;REPLAN&quot;: &quot;N020&quot;,
+              &quot;blocked&quot;: &quot;N025&quot;,
+              &quot;REVIEW&quot;: &quot;N028&quot;
+            },
+            &quot;name&quot;: &quot;type&quot;,
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;依 ACTIVE Task 的主要 Type 選擇工作方法。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N017&quot;: {
+            &quot;branches&quot;: {
+              &quot;more&quot;: &quot;N017&quot;,
+              &quot;ready&quot;: &quot;N021&quot;,
+              &quot;blocked&quot;: &quot;N025&quot;
+            },
+            &quot;name&quot;: &quot;research&quot;,
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N018&quot;: {
+            &quot;branches&quot;: {
+              &quot;more&quot;: &quot;N018&quot;,
+              &quot;ready&quot;: &quot;N021&quot;,
+              &quot;blocked&quot;: &quot;N025&quot;
+            },
+            &quot;name&quot;: &quot;implementation&quot;,
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;依 task_types.IMPLEMENTATION 執行合法修改及驗證。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N019&quot;: {
+            &quot;allowed&quot;: [
+              &quot;Feedback.integrate&quot;
+            ],
+            &quot;success&quot;: &quot;N021&quot;,
+            &quot;failure&quot;: &quot;N026&quot;,
+            &quot;name&quot;: &quot;reconcile&quot;,
+            &quot;kind&quot;: &quot;call&quot;
+          },
+          &quot;N020&quot;: {
+            &quot;allowed&quot;: [
+              &quot;Plan.planning&quot;
+            ],
+            &quot;success&quot;: &quot;N021&quot;,
+            &quot;failure&quot;: &quot;N026&quot;,
+            &quot;name&quot;: &quot;replan&quot;,
+            &quot;kind&quot;: &quot;call&quot;
+          },
+          &quot;N021&quot;: {
+            &quot;sources&quot;: [
+              &quot;Plan.Task&quot;,
+              &quot;Plan.Check&quot;,
+              &quot;Plan.checks&quot;,
+              &quot;Plan.dependencies&quot;
+            ],
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;next&quot;: &quot;N022&quot;,
+            &quot;name&quot;: &quot;verify&quot;,
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N022&quot;: {
+            &quot;branches&quot;: {
+              &quot;pass&quot;: &quot;N023&quot;,
+              &quot;more&quot;: &quot;N016&quot;,
+              &quot;blocked&quot;: &quot;N025&quot;,
+              &quot;check&quot;: &quot;N027&quot;
+            },
+            &quot;name&quot;: &quot;assess&quot;,
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N027&quot;: {
+            &quot;name&quot;: &quot;check&quot;,
+            &quot;allowed&quot;: [
+              &quot;Plan.complete_check&quot;
+            ],
+            &quot;success&quot;: &quot;N021&quot;,
+            &quot;failure&quot;: &quot;N026&quot;,
+            &quot;kind&quot;: &quot;call&quot;,
+            &quot;description&quot;: &quot;呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。&quot;,
+            &quot;conditions&quot;: {
+              &quot;Plan.complete_check&quot;: &quot;(all(&#x27;Plan.checks&#x27;, t, &#x27;(item != input.c)&#x27;) == false)&quot;
+            }
+          },
+          &quot;N023&quot;: {
+            &quot;allowed&quot;: [
+              &quot;Plan.complete_task&quot;
+            ],
+            &quot;success&quot;: &quot;N024&quot;,
+            &quot;failure&quot;: &quot;N026&quot;,
+            &quot;name&quot;: &quot;complete&quot;,
+            &quot;kind&quot;: &quot;call&quot;,
+            &quot;conditions&quot;: {
+              &quot;Plan.complete_task&quot;: &quot;(input.t == t)&quot;
+            }
+          },
+          &quot;N024&quot;: {
+            &quot;result&quot;: &quot;DONE&quot;,
+            &quot;name&quot;: &quot;done&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N025&quot;: {
+            &quot;result&quot;: &quot;BLOCKED&quot;,
+            &quot;name&quot;: &quot;blocked&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N026&quot;: {
+            &quot;result&quot;: &quot;UNKNOWN&quot;,
+            &quot;name&quot;: &quot;unknown&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N028&quot;: {
+            &quot;name&quot;: &quot;review&quot;,
+            &quot;branches&quot;: {
+              &quot;more&quot;: &quot;N028&quot;,
+              &quot;ready&quot;: &quot;N021&quot;,
+              &quot;blocked&quot;: &quot;N025&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;核對原始目標與近期脈絡，整理已做、在做與待做工作，提交發現與建議。使用建議更新脈絡或規劃前須取得使用者核可。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N034&quot;: {
+            &quot;name&quot;: &quot;suspension&quot;,
+            &quot;branches&quot;: {
+              &quot;clear&quot;: &quot;N016&quot;,
+              &quot;paused&quot;: &quot;N025&quot;,
+              &quot;unknown&quot;: &quot;N026&quot;
+            },
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;核對暫停紀錄；解除暫停須有使用者接續指示並符合保存的接續條件。&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          }
+        }
+      }
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(t.state == &#x27;ACTIVE&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Feedback.remove_feedback</summary><p>僅在確認資訊已由 Issue 承接後清除。</p><svg width="75pt" height="44pt"
+ viewBox="0.00 0.00 75.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 71,-40 71,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="67,-36 0,-36 0,0 67,0 67,-36"/>
+<text text-anchor="middle" x="33.5" y="-14.3" font-family="sans-serif" font-size="14.00">delete f</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;f&quot;: &quot;Ref&lt;Feedback.Feedback&gt;&quot;,
+    &quot;confirmed&quot;: &quot;Bool&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;僅在確認資訊已由 Issue 承接後清除。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;delete&quot;: &quot;f&quot;
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(input.confirmed == true)&quot;
+  ],
+  &quot;visibility&quot;: &quot;flow&quot;
+}</pre></details><details><summary>Feedback.add_feedback</summary><p>快速記錄，允許重複。</p><svg width="224pt" height="44pt"
+ viewBox="0.00 0.00 224.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 220,-40 220,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="216,-36 0,-36 0,0 216,0 216,-36"/>
+<text text-anchor="middle" x="108" y="-14.3" font-family="sans-serif" font-size="14.00">create Feedback.Feedback as f</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;id&quot;: &quot;ID&quot;,
+    &quot;content&quot;: &quot;Text&quot;,
+    &quot;context&quot;: &quot;Text?&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;快速記錄，允許重複。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;create&quot;: {
+        &quot;type&quot;: &quot;Feedback.Feedback&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;input.id&quot;,
+          &quot;content&quot;: &quot;input.content&quot;,
+          &quot;context&quot;: &quot;input.context&quot;
+        },
+        &quot;bind&quot;: &quot;f&quot;
+      }
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;nonblank(input.content)&quot;
+  ]
+}</pre></details><details><summary>Outcome.reopen_target</summary><p>重開 Target；Check 狀態獨立，Check 重開不自動變更 Target。</p><svg width="126pt" height="44pt"
+ viewBox="0.00 0.00 126.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 122,-40 122,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="118,-36 0,-36 0,0 118,0 118,-36"/>
+<text text-anchor="middle" x="59" y="-14.3" font-family="sans-serif" font-size="14.00">t.state = &#39;OPEN&#39;</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Outcome.Target&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;重開 Target；Check 狀態獨立，Check 重開不自動變更 Target。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;t.state&quot;,
+        &quot;&#x27;OPEN&#x27;&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(t.state == &#x27;DONE&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Plan.clear_tasks</summary><p>僅清除唯一已關閉專案中，經確認從未執行、無紀錄及外部引用的指定 Task。呼叫者須核對從未執行的證據；刪除時保留 Check。 confirmed 表示呼叫者已核對從未執行的證據。</p><svg width="76pt" height="44pt"
+ viewBox="0.00 0.00 76.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 72,-40 72,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="68,-36 0,-36 0,0 68,0 68,-36"/>
+<text text-anchor="middle" x="34" y="-14.3" font-family="sans-serif" font-size="14.00">delete t</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;p&quot;: &quot;Ref&lt;Project.Project&gt;&quot;,
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;confirmed&quot;: &quot;Bool&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;僅清除唯一已關閉專案中，經確認從未執行、無紀錄及外部引用的指定 Task。呼叫者須核對從未執行的證據；刪除時保留 Check。 confirmed 表示呼叫者已核對從未執行的證據。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;delete&quot;: &quot;t&quot;
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;((p.state == &#x27;CLOSED&#x27;) and (size(&#x27;Project.Project&#x27;) == 1) and (t.state == &#x27;PENDING&#x27;) and (t.note == null) and (incoming_count(&#x27;Plan.dependencies&#x27;, t) == 0) and (input.confirmed == true))&quot;
+  ]
+}</pre></details><details><summary>Outcome.unregister_check</summary><p>解除 Target 與指定 Check 的連結。</p><svg width="286pt" height="44pt"
+ viewBox="0.00 0.00 286.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 282,-40 282,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="278,-36 0,-36 0,0 278,0 278,-36"/>
+<text text-anchor="middle" x="139" y="-14.3" font-family="sans-serif" font-size="14.00">unlink [&#39;Outcome.evidence&#39;, &#39;t&#39;, &#39;input.c&#39;]</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Outcome.Target&gt;&quot;,
+    &quot;c&quot;: &quot;Ref&lt;Plan.Check&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;解除 Target 與指定 Check 的連結。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;unlink&quot;: [
+        &quot;Outcome.evidence&quot;,
+        &quot;t&quot;,
+        &quot;input.c&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(t.state == &#x27;OPEN&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Feedback.revise_issue</summary><p>補充既有主題，保留有意義的差異。</p><svg width="190pt" height="116pt"
+ viewBox="0.00 0.00 190.00 116.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-112 186,-112 186,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="156.5,-108 25.5,-108 25.5,-72 156.5,-72 156.5,-108"/>
+<text text-anchor="middle" x="91" y="-86.3" font-family="sans-serif" font-size="14.00">i.title = input.title</text>
+</g>
+<!-- 1 -->
+<g id="node2" class="node">
+<title>1</title>
+<polygon fill="none" stroke="black" points="182,-36 0,-36 0,0 182,0 182,-36"/>
+<text text-anchor="middle" x="91" y="-14.3" font-family="sans-serif" font-size="14.00">i.content = input.content</text>
+</g>
+<!-- 0&#45;&gt;1 -->
+<g id="edge1" class="edge">
+<title>0&#45;&gt;1</title>
+<path fill="none" stroke="black" d="M91,-71.7C91,-63.98 91,-54.71 91,-46.11"/>
+<polygon fill="black" stroke="black" points="94.5,-46.1 91,-36.1 87.5,-46.1 94.5,-46.1"/>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;i&quot;: &quot;Ref&lt;Feedback.Issue&gt;&quot;,
+    &quot;title&quot;: &quot;Text&quot;,
+    &quot;content&quot;: &quot;Text&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;補充既有主題，保留有意義的差異。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;i.title&quot;,
+        &quot;input.title&quot;
+      ]
+    },
+    {
+      &quot;set&quot;: [
+        &quot;i.content&quot;,
+        &quot;input.content&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(nonblank(input.title) and nonblank(input.content))&quot;
+  ],
+  &quot;visibility&quot;: &quot;flow&quot;
+}</pre></details><details><summary>Plan.link_dep</summary><p>將指定前置任務加入任務依賴。</p><svg width="285pt" height="44pt"
+ viewBox="0.00 0.00 285.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 281,-40 281,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="277,-36 0,-36 0,0 277,0 277,-36"/>
+<text text-anchor="middle" x="138.5" y="-14.3" font-family="sans-serif" font-size="14.00">link [&#39;Plan.dependencies&#39;, &#39;t&#39;, &#39;input.pre&#39;]</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;pre&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;將指定前置任務加入任務依賴。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;link&quot;: [
+        &quot;Plan.dependencies&quot;,
+        &quot;t&quot;,
+        &quot;input.pre&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;((t.state == &#x27;PENDING&#x27;) and (t != input.pre))&quot;
+  ]
+}</pre></details><details><summary>Plan.unlink_dep</summary><p>解除指定的任務依賴。</p><svg width="303pt" height="44pt"
+ viewBox="0.00 0.00 303.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 299,-40 299,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="295,-36 0,-36 0,0 295,0 295,-36"/>
+<text text-anchor="middle" x="147.5" y="-14.3" font-family="sans-serif" font-size="14.00">unlink [&#39;Plan.dependencies&#39;, &#39;t&#39;, &#39;input.pre&#39;]</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;pre&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;解除指定的任務依賴。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;unlink&quot;: [
+        &quot;Plan.dependencies&quot;,
+        &quot;t&quot;,
+        &quot;input.pre&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(t.state == &#x27;PENDING&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Plan.add_task</summary><p>建立 PENDING 任務，記錄目的與 Type。</p><svg width="157pt" height="44pt"
+ viewBox="0.00 0.00 157.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 153,-40 153,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="149,-36 0,-36 0,0 149,0 149,-36"/>
+<text text-anchor="middle" x="74.5" y="-14.3" font-family="sans-serif" font-size="14.00">create Plan.Task as t</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;id&quot;: &quot;ID&quot;,
+    &quot;purpose&quot;: &quot;Text&quot;,
+    &quot;type&quot;: &quot;Plan.Task_type&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;建立 PENDING 任務，記錄目的與 Type。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;create&quot;: {
+        &quot;type&quot;: &quot;Plan.Task&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;input.id&quot;,
+          &quot;purpose&quot;: &quot;input.purpose&quot;,
+          &quot;state&quot;: &quot;&#x27;PENDING&#x27;&quot;,
+          &quot;note&quot;: &quot;null&quot;,
+          &quot;type&quot;: &quot;input.type&quot;
+        },
+        &quot;bind&quot;: &quot;t&quot;
+      }
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;nonblank(input.purpose)&quot;
+  ]
+}</pre></details><details><summary>Project.close_project</summary><p>將指定專案標記為 CLOSED。</p><svg width="144pt" height="44pt"
+ viewBox="0.00 0.00 144.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 140,-40 140,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="136,-36 0,-36 0,0 136,0 136,-36"/>
+<text text-anchor="middle" x="68" y="-14.3" font-family="sans-serif" font-size="14.00">p.state = &#39;CLOSED&#39;</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;p&quot;: &quot;Ref&lt;Project.Project&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;將指定專案標記為 CLOSED。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;set&quot;: [
+        &quot;p.state&quot;,
+        &quot;&#x27;CLOSED&#x27;&quot;
+      ]
+    }
+  ],
+  &quot;requires&quot;: [
+    &quot;(p.state == &#x27;ACTIVE&#x27;)&quot;
+  ]
+}</pre></details><details><summary>Feedback.integrate</summary><p>由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。</p><svg width="664pt" height="432pt"
+ viewBox="0.00 0.00 664.19 432.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 428)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-428 660.19,-428 660.19,4 -4,4"/>
+<!-- N001 -->
+<g id="node1" class="node">
+<title>N001</title>
+<polygon fill="none" stroke="black" points="550.19,-424 458.19,-424 458.19,-388 550.19,-388 550.19,-424"/>
+<text text-anchor="middle" x="504.19" y="-402.3" font-family="sans-serif" font-size="14.00">N001 · read</text>
+</g>
+<!-- N002 -->
+<g id="node2" class="node">
+<title>N002</title>
+<polygon fill="none" stroke="black" points="405.19,-337 242.19,-299 405.19,-261 568.19,-299 405.19,-337"/>
+<text text-anchor="middle" x="405.19" y="-302.8" font-family="sans-serif" font-size="14.00">N002 · decide</text>
+<text text-anchor="middle" x="405.19" y="-287.8" font-family="sans-serif" font-size="14.00">依目前資料判定 decide</text>
+</g>
+<!-- N001&#45;&gt;N002 -->
+<g id="edge1" class="edge">
+<title>N001&#45;&gt;N002</title>
+<path fill="none" stroke="black" d="M487.84,-387.66C475.18,-374.23 457.15,-355.1 441.16,-338.14"/>
+<polygon fill="black" stroke="black" points="443.39,-335.41 433.98,-330.53 438.29,-340.21 443.39,-335.41"/>
+<text text-anchor="middle" x="486.19" y="-358.8" font-family="Times,serif" font-size="14.00">next</text>
+</g>
+<!-- N003 -->
+<g id="node3" class="node">
+<title>N003</title>
+<polygon fill="none" stroke="black" points="653.19,-210 555.19,-210 555.19,-174 653.19,-174 653.19,-210"/>
+<text text-anchor="middle" x="604.19" y="-188.3" font-family="sans-serif" font-size="14.00">N003 · apply</text>
+</g>
+<!-- N002&#45;&gt;N003 -->
+<g id="edge2" class="edge">
+<title>N002&#45;&gt;N003</title>
+<path fill="none" stroke="black" d="M453.87,-272.31C487.28,-254.69 531.14,-231.55 562.85,-214.81"/>
+<polygon fill="black" stroke="black" points="564.65,-217.82 571.86,-210.06 561.39,-211.63 564.65,-217.82"/>
+<text text-anchor="middle" x="560.19" y="-231.8" font-family="Times,serif" font-size="14.00">change</text>
+</g>
+<!-- N005 -->
+<g id="node5" class="node">
+<title>N005</title>
+<ellipse fill="none" stroke="black" cx="96.19" cy="-192" rx="96.38" ry="18"/>
+<text text-anchor="middle" x="96.19" y="-188.3" font-family="sans-serif" font-size="14.00">N005 · done · DONE</text>
+</g>
+<!-- N002&#45;&gt;N005 -->
+<g id="edge3" class="edge">
+<title>N002&#45;&gt;N005</title>
+<path fill="none" stroke="black" d="M340.41,-275.99C283.94,-256.8 202.98,-229.29 150,-211.29"/>
+<polygon fill="black" stroke="black" points="151.04,-207.94 140.45,-208.04 148.79,-214.57 151.04,-207.94"/>
+<text text-anchor="middle" x="259.69" y="-231.8" font-family="Times,serif" font-size="14.00">done</text>
+</g>
+<!-- N006 -->
+<g id="node6" class="node">
+<title>N006</title>
+<ellipse fill="none" stroke="black" cx="332.19" cy="-192" rx="122.38" ry="18"/>
+<text text-anchor="middle" x="332.19" y="-188.3" font-family="sans-serif" font-size="14.00">N006 · blocked · BLOCKED</text>
+</g>
+<!-- N002&#45;&gt;N006 -->
+<g id="edge4" class="edge">
+<title>N002&#45;&gt;N006</title>
+<path fill="none" stroke="black" d="M382.89,-265.93C372.27,-250.64 359.74,-232.62 349.8,-218.32"/>
+<polygon fill="black" stroke="black" points="352.56,-216.17 343.98,-209.95 346.81,-220.16 352.56,-216.17"/>
+<text text-anchor="middle" x="394.69" y="-231.8" font-family="Times,serif" font-size="14.00">blocked</text>
+</g>
+<!-- N003&#45;&gt;N001 -->
+<g id="edge5" class="edge">
+<title>N003&#45;&gt;N001</title>
+<path fill="none" stroke="black" d="M604.36,-210.11C603.92,-238.32 600,-295.55 577.19,-337 567.7,-354.25 552.24,-369.59 537.99,-381.31"/>
+<polygon fill="black" stroke="black" points="535.47,-378.84 529.79,-387.79 539.81,-384.34 535.47,-378.84"/>
+<text text-anchor="middle" x="628.69" y="-295.3" font-family="Times,serif" font-size="14.00">success</text>
+</g>
+<!-- N004 -->
+<g id="node4" class="node">
+<title>N004</title>
+<polygon fill="none" stroke="black" points="561.19,-123 451.19,-123 451.19,-87 561.19,-87 561.19,-123"/>
+<text text-anchor="middle" x="506.19" y="-101.3" font-family="sans-serif" font-size="14.00">N004 · refresh</text>
+</g>
+<!-- N003&#45;&gt;N004 -->
+<g id="edge6" class="edge">
+<title>N003&#45;&gt;N004</title>
+<path fill="none" stroke="black" d="M584.36,-173.8C569.75,-161.13 549.7,-143.73 533.56,-129.74"/>
+<polygon fill="black" stroke="black" points="535.84,-127.08 525.99,-123.18 531.25,-132.37 535.84,-127.08"/>
+<text text-anchor="middle" x="584.69" y="-144.8" font-family="Times,serif" font-size="14.00">failure</text>
+</g>
+<!-- N004&#45;&gt;N002 -->
+<g id="edge7" class="edge">
+<title>N004&#45;&gt;N002</title>
+<path fill="none" stroke="black" d="M500.29,-123.02C492.77,-143.99 478.84,-180.48 463.19,-210 454.6,-226.22 443.83,-243.24 433.92,-257.94"/>
+<polygon fill="black" stroke="black" points="430.95,-256.08 428.2,-266.31 436.73,-260.02 430.95,-256.08"/>
+<text text-anchor="middle" x="503.69" y="-188.3" font-family="Times,serif" font-size="14.00">known</text>
+</g>
+<!-- N007 -->
+<g id="node7" class="node">
+<title>N007</title>
+<ellipse fill="none" stroke="black" cx="506.19" cy="-18" rx="137.58" ry="18"/>
+<text text-anchor="middle" x="506.19" y="-14.3" font-family="sans-serif" font-size="14.00">N007 · unknown · UNKNOWN</text>
+</g>
+<!-- N004&#45;&gt;N007 -->
+<g id="edge8" class="edge">
+<title>N004&#45;&gt;N007</title>
+<path fill="none" stroke="black" d="M506.19,-86.8C506.19,-75.16 506.19,-59.55 506.19,-46.24"/>
+<polygon fill="black" stroke="black" points="509.69,-46.18 506.19,-36.18 502.69,-46.18 509.69,-46.18"/>
+<text text-anchor="middle" x="538.69" y="-57.8" font-family="Times,serif" font-size="14.00">unknown</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {},
+  &quot;result&quot;: &quot;FlowResult&quot;,
+  &quot;description&quot;: &quot;由執行者依內容判斷同題與差異，逐次確認寫入成功後才清除對應原始紀錄。失敗或未知時保留並重新讀取核對。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;flow&quot;: {
+        &quot;entry&quot;: &quot;N001&quot;,
+        &quot;steps&quot;: {
+          &quot;N001&quot;: {
+            &quot;sources&quot;: [
+              &quot;Feedback.Feedback&quot;,
+              &quot;Feedback.Issue&quot;
+            ],
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;next&quot;: &quot;N002&quot;,
+            &quot;name&quot;: &quot;read&quot;,
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N002&quot;: {
+            &quot;branches&quot;: {
+              &quot;change&quot;: &quot;N003&quot;,
+              &quot;done&quot;: &quot;N005&quot;,
+              &quot;blocked&quot;: &quot;N006&quot;
+            },
+            &quot;name&quot;: &quot;decide&quot;,
+            &quot;perform&quot;: {
+              &quot;bind&quot;: &quot;decision&quot;,
+              &quot;capability&quot;: &quot;flow.decide&quot;,
+              &quot;instruction&quot;: &quot;依目前資料判定 decide&quot;,
+              &quot;result&quot;: &quot;Text&quot;
+            },
+            &quot;kind&quot;: &quot;perform&quot;
+          },
+          &quot;N003&quot;: {
+            &quot;allowed&quot;: [
+              &quot;Feedback.add_issue&quot;,
+              &quot;Feedback.revise_issue&quot;,
+              &quot;Feedback.remove_feedback&quot;
+            ],
+            &quot;success&quot;: &quot;N001&quot;,
+            &quot;failure&quot;: &quot;N004&quot;,
+            &quot;name&quot;: &quot;apply&quot;,
+            &quot;kind&quot;: &quot;call&quot;,
+            &quot;conditions&quot;: {
+              &quot;Feedback.remove_feedback&quot;: &quot;(input.confirmed == true)&quot;
+            }
+          },
+          &quot;N004&quot;: {
+            &quot;sources&quot;: [
+              &quot;Feedback.Feedback&quot;,
+              &quot;Feedback.Issue&quot;
+            ],
+            &quot;scope&quot;: &quot;effective&quot;,
+            &quot;branches&quot;: {
+              &quot;known&quot;: &quot;N002&quot;,
+              &quot;unknown&quot;: &quot;N007&quot;
+            },
+            &quot;name&quot;: &quot;refresh&quot;,
+            &quot;kind&quot;: &quot;read&quot;
+          },
+          &quot;N005&quot;: {
+            &quot;result&quot;: &quot;DONE&quot;,
+            &quot;name&quot;: &quot;done&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N006&quot;: {
+            &quot;result&quot;: &quot;BLOCKED&quot;,
+            &quot;name&quot;: &quot;blocked&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          },
+          &quot;N007&quot;: {
+            &quot;result&quot;: &quot;UNKNOWN&quot;,
+            &quot;name&quot;: &quot;unknown&quot;,
+            &quot;kind&quot;: &quot;end&quot;
+          }
+        }
+      }
+    }
+  ],
+  &quot;visibility&quot;: &quot;flow&quot;
+}</pre></details><details><summary>Plan.unlink_check</summary><p>解除待執行任務與檢核項目的連結。</p><svg width="241pt" height="44pt"
+ viewBox="0.00 0.00 241.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 237,-40 237,4 -4,4"/>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<polygon fill="none" stroke="black" points="233,-36 0,-36 0,0 233,0 233,-36"/>
+<text text-anchor="middle" x="116.5" y="-14.3" font-family="sans-serif" font-size="14.00">unlink [&#39;Plan.checks&#39;, &#39;t&#39;, &#39;input.c&#39;]</text>
+</g>
+</g>
+</svg>
+<pre>{
+  &quot;inputs&quot;: {
+    &quot;t&quot;: &quot;Ref&lt;Plan.Task&gt;&quot;,
+    &quot;c&quot;: &quot;Ref&lt;Plan.Check&gt;&quot;
+  },
+  &quot;result&quot;: &quot;Null&quot;,
+  &quot;description&quot;: &quot;解除待執行任務與檢核項目的連結。&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;unlink&quot;: [
+        &quot;Plan.checks&quot;,
+        &quot;t&quot;,
+        &quot;input.c&quot;
+      ]
+    }
+  ]
+}</pre></details></html>

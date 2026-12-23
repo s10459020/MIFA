@@ -1,0 +1,40 @@
+components:
+  Project:
+    types:
+      Project_state:
+        kind: enum
+        values:
+        - ACTIVE
+        - CLOSED
+        open: false
+      Project:
+        kind: record
+        fields:
+          id: ID
+          state: Project.Project_state
+    functions:
+      init_project:
+        inputs:
+          id: ID
+        result: 'Null'
+        description: 建立 ACTIVE 專案，記錄專案 ID。
+        body:
+        - create:
+            type: Project.Project
+            attrs:
+              id: input.id
+              state: '''ACTIVE'''
+            bind: p
+        requires:
+        - (size('Project.Project') == 0)
+      close_project:
+        inputs:
+          p: Ref<Project.Project>
+        result: 'Null'
+        description: 將指定專案標記為 CLOSED。
+        body:
+        - set:
+          - p.state
+          - '''CLOSED'''
+        requires:
+        - (p.state == 'ACTIVE')

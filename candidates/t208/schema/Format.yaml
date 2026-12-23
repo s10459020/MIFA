@@ -1,0 +1,184 @@
+components:
+  Meta:
+    types:
+      Module:
+        kind: record
+        fields:
+          extends: List<Text>
+          components: Map<Meta.Component>
+      Component:
+        kind: record
+        fields:
+          types: Map<Meta.TypeDefinition>
+          functions: Map<Meta.Function>
+          relations: Map<Meta.Relation>
+          invariants: Map<Text>
+          guidance: Map<Any>
+      TypeDefinition:
+        kind: union
+        variants:
+        - Meta.Record
+        - Meta.Enum
+        - Meta.Union
+        - Meta.EnumExtension
+      Record:
+        kind: record
+        fields:
+          kind: Text
+          fields: Map<Text>
+      Enum:
+        kind: record
+        fields:
+          kind: Text
+          values: List<Text>
+          open: Bool
+      Union:
+        kind: record
+        fields:
+          kind: Text
+          variants: List<Text>
+      Relation:
+        kind: record
+        fields:
+          from: Text
+          to: Text
+          from_card: Text
+          to_card: Text
+      Function:
+        kind: record
+        fields:
+          inputs: Map<Text>
+          result: Text
+          body: List<Meta.Statement>
+          requires: List<Text>
+          description: Text
+          visibility: Text
+          ensures: List<Text>
+          redefines: List<Text>
+      Statement:
+        kind: union
+        variants:
+        - Meta.Create
+        - Meta.Set
+        - Meta.Link
+        - Meta.Unlink
+        - Meta.Delete
+        - Meta.Return
+        - Meta.Perform
+        - Meta.Verify
+        - Meta.Flow
+        - Meta.Let
+        - Meta.If
+      Create:
+        kind: record
+        fields:
+          create: Meta.CreateSpec
+      CreateSpec:
+        kind: record
+        fields:
+          type: Text
+          attrs: Map<Text>
+          bind: Text
+      Set:
+        kind: record
+        fields:
+          set: List<Text>
+      Link:
+        kind: record
+        fields:
+          link: List<Text>
+      Unlink:
+        kind: record
+        fields:
+          unlink: List<Text>
+      Delete:
+        kind: record
+        fields:
+          delete: Text
+      Return:
+        kind: record
+        fields:
+          return: Text
+      Perform:
+        kind: record
+        fields:
+          perform: Meta.PerformSpec
+      PerformSpec:
+        kind: record
+        fields:
+          bind: Text
+          capability: Text
+          instruction: Text
+          args: Map<Text>
+          result: Text
+      Verify:
+        kind: record
+        fields:
+          verify: Meta.VerifySpec
+      VerifySpec:
+        kind: record
+        fields:
+          bind: Text
+          capability: Text
+          criteria: List<Text>
+          target: Text
+          context: Map<Text>
+          result: Text
+      Flow:
+        kind: record
+        fields:
+          flow: Meta.FlowSpec
+      FlowSpec:
+        kind: record
+        fields:
+          entry: Text
+          steps: Map<Meta.FlowStep>
+      FlowStep:
+        kind: record
+        fields:
+          kind: Text
+          name: Text
+          next: Text?
+          success: Text?
+          failure: Text?
+          result: Text?
+          scope: Text?
+          description: Text?
+          sources: List<Text>?
+          allowed: List<Text>?
+          branches: Map<Text>?
+          conditions: Map<Text>?
+          perform: Meta.FlowPerform?
+          verify: Meta.FlowVerify?
+      FlowPerform:
+        kind: record
+        fields:
+          bind: Text
+          capability: Text
+          instruction: Text
+          result: Text
+      FlowVerify:
+        kind: record
+        fields:
+          capability: Text
+          target: Text
+          criteria: List<Text>
+      EnumExtension:
+        kind: record
+        fields:
+          kind: Text
+          values: List<Text>
+      Let:
+        kind: record
+        fields:
+          let: Map<Text>
+      If:
+        kind: record
+        fields:
+          if: Meta.IfSpec
+      IfSpec:
+        kind: record
+        fields:
+          condition: Text
+          then: List<Meta.Statement>
+          else: List<Meta.Statement>?

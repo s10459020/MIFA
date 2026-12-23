@@ -1,0 +1,209 @@
+extends:
+- Plan
+components:
+  Outcome:
+    types:
+      Aspect:
+        kind: record
+        fields:
+          id: ID
+          title: Text
+      Target_state:
+        kind: enum
+        values:
+        - OPEN
+        - DONE
+        open: false
+      Target:
+        kind: record
+        fields:
+          id: ID
+          criteria: Text
+          weight: PositiveInt
+          state: Outcome.Target_state
+    relations:
+      targets:
+        from: Outcome.Aspect
+        to: Outcome.Target
+        from_card: 1..1
+        to_card: 0..*
+      evidence:
+        from: Outcome.Target
+        to: Plan.Check
+        from_card: 0..*
+        to_card: 0..*
+    functions:
+      add_aspect:
+        inputs:
+          id: ID
+          title: Text
+        result: 'Null'
+        description: 建立 Aspect，記錄其 ID 與標題。
+        body:
+        - create:
+            type: Outcome.Aspect
+            attrs:
+              id: input.id
+              title: input.title
+            bind: a
+      add_target:
+        inputs:
+          a: Ref<Outcome.Aspect>
+          id: ID
+          criteria: Text
+          weight: PositiveInt
+        result: 'Null'
+        description: 建立 OPEN Target，記錄判定條件與權重，並連結所屬 Aspect。
+        body:
+        - create:
+            type: Outcome.Target
+            attrs:
+              id: input.id
+              criteria: input.criteria
+              weight: input.weight
+              state: '''OPEN'''
+            bind: t
+        - link:
+          - Outcome.targets
+          - input.a
+          - t
+      register_check:
+        inputs:
+          t: Ref<Outcome.Target>
+          c: Ref<Plan.Check>
+        result: 'Null'
+        description: 將 Check 連結至 Target，供成果判定使用。
+        body:
+        - link:
+          - Outcome.evidence
+          - t
+          - input.c
+        requires:
+        - (t.state == 'OPEN')
+      unregister_check:
+        inputs:
+          t: Ref<Outcome.Target>
+          c: Ref<Plan.Check>
+        result: 'Null'
+        description: 解除 Target 與指定 Check 的連結。
+        body:
+        - unlink:
+          - Outcome.evidence
+          - t
+          - input.c
+        requires:
+        - (t.state == 'OPEN')
+      complete_target:
+        inputs:
+          t: Ref<Outcome.Target>
+        result: 'Null'
+        description: 認列 OPEN Target。成果成立由呼叫者依目標判定。
+        body:
+        - set:
+          - t.state
+          - '''DONE'''
+        requires:
+        - (t.state == 'OPEN')
+      reopen_target:
+        inputs:
+          t: Ref<Outcome.Target>
+        result: 'Null'
+        description: 重開 Target；Check 狀態獨立，Check 重開不自動變更 Target。
+        body:
+        - set:
+          - t.state
+          - '''OPEN'''
+        requires:
+        - (t.state == 'DONE')
+      calculate_progress:
+        inputs:
+          a: Ref<Outcome.Aspect>
+        result: Number?
+        description: 進度為 DONE Target 權重總和除以全部 Target 權重總和；無 Target 時回傳 null。查詢不寫入 Target。
+        body:
+        - return: percent(sum('Outcome.targets', input.a, 'weight', "(item.state == 'DONE')"), sum('Outcome.targets', input.a,
+            'weight'))
+      outcome_planning:
+        inputs:
+          purpose: Text
+        result: FlowResult
+        description: 成果導向規劃。依成果證據判斷計畫缺口，必要時組合 Plan 的 F023，再核對承接。無 Target 或證據不足時停止並保留未知。計畫覆蓋不代表成果完成，不自動認列 Target 或清除 Issue。
+        body:
+        - flow:
+            entry: N001
+            steps:
+              N001:
+                name: read_outcomes
+                scope: effective
+                sources:
+                - Outcome.Aspect
+                - Outcome.Target
+                - Plan.Check
+                - Outcome.targets
+                - Outcome.evidence
+                - Plan.Task
+                - Plan.dependencies
+                - Plan.checks
+                next: N002
+                kind: read
+              N002:
+                name: assess_coverage
+                branches:
+                  change: N003
+                  covered: N006
+                  unknown: N007
+                  blocked: N008
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 依 Aspect、Target 判定條件、相關 Check 證據與現行 Task 承接，判斷成果缺口。無 Target 或證據不足時保留未知。只檢視，不認列成果。
+                  result: Text
+                kind: perform
+              N003:
+                name: plan_work
+                allowed:
+                - Plan.planning
+                success: N004
+                failure: N007
+                kind: call
+                description: 以本次目的呼叫 F023，交由 Plan 依其准入、核可與限制規劃 Task、Check 及依賴。
+              N004:
+                name: read_outcomes
+                scope: effective
+                sources:
+                - Outcome.Aspect
+                - Outcome.Target
+                - Plan.Check
+                - Outcome.targets
+                - Outcome.evidence
+                - Plan.Task
+                - Plan.dependencies
+                - Plan.checks
+                next: N005
+                kind: read
+              N005:
+                name: verify_coverage
+                branches:
+                  covered: N006
+                  remaining: N008
+                  unknown: N007
+                kind: verify
+                verify:
+                  capability: flow.verify
+                  target: effective_state
+                  criteria:
+                  - 核對新計畫是否承接成果缺口；尚有缺口時停止並保留未承接事項，避免無進展重複規劃。
+              N006:
+                name: done
+                result: DONE
+                kind: end
+              N007:
+                name: unknown
+                result: UNKNOWN
+                kind: end
+              N008:
+                name: blocked
+                result: BLOCKED
+                kind: end
+        requires:
+        - nonblank(input.purpose)

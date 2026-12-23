@@ -1,0 +1,565 @@
+extends:
+- Project
+- Feedback
+components:
+  Plan:
+    types:
+      Task_state:
+        kind: enum
+        values:
+        - PENDING
+        - ACTIVE
+        - DONE
+        - TERMINATED
+        open: false
+      Task_type:
+        kind: enum
+        values:
+        - RESEARCH
+        - IMPLEMENTATION
+        - RECONCILIATION
+        - REPLAN
+        - REVIEW
+        open: false
+      Task:
+        kind: record
+        fields:
+          id: ID
+          purpose: Text
+          state: Plan.Task_state
+          note: Text?
+          type: Plan.Task_type
+      Check_state:
+        kind: enum
+        values:
+        - OPEN
+        - DONE
+        open: false
+      Check:
+        kind: record
+        fields:
+          id: ID
+          title: Text
+          state: Plan.Check_state
+    relations:
+      dependencies:
+        from: Plan.Task
+        to: Plan.Task
+        from_card: 0..*
+        to_card: 0..*
+      checks:
+        from: Plan.Task
+        to: Plan.Check
+        from_card: 0..*
+        to_card: 0..*
+    functions:
+      add_task:
+        inputs:
+          id: ID
+          purpose: Text
+          type: Plan.Task_type
+        result: 'Null'
+        description: 建立 PENDING 任務，記錄目的與 Type。
+        body:
+        - create:
+            type: Plan.Task
+            attrs:
+              id: input.id
+              purpose: input.purpose
+              state: '''PENDING'''
+              note: 'null'
+              type: input.type
+            bind: t
+        requires:
+        - nonblank(input.purpose)
+      revise_task:
+        inputs:
+          t: Ref<Plan.Task>
+          purpose: Text
+          type: Plan.Task_type
+        result: 'Null'
+        description: 修訂待執行任務的目的與 Type。
+        body:
+        - set:
+          - t.purpose
+          - input.purpose
+        - set:
+          - t.type
+          - input.type
+        requires:
+        - ((t.state == 'PENDING') and nonblank(input.purpose))
+      link_dep:
+        inputs:
+          t: Ref<Plan.Task>
+          pre: Ref<Plan.Task>
+        result: 'Null'
+        description: 將指定前置任務加入任務依賴。
+        body:
+        - link:
+          - Plan.dependencies
+          - t
+          - input.pre
+        requires:
+        - ((t.state == 'PENDING') and (t != input.pre))
+      unlink_dep:
+        inputs:
+          t: Ref<Plan.Task>
+          pre: Ref<Plan.Task>
+        result: 'Null'
+        description: 解除指定的任務依賴。
+        body:
+        - unlink:
+          - Plan.dependencies
+          - t
+          - input.pre
+        requires:
+        - (t.state == 'PENDING')
+      add_check:
+        inputs:
+          id: ID
+          title: Text
+        result: 'Null'
+        description: 建立 OPEN 檢核項目。
+        body:
+        - create:
+            type: Plan.Check
+            attrs:
+              id: input.id
+              title: input.title
+              state: '''OPEN'''
+            bind: c
+      link_check:
+        inputs:
+          t: Ref<Plan.Task>
+          c: Ref<Plan.Check>
+        result: 'Null'
+        description: 將檢核項目連結至待執行任務。
+        body:
+        - link:
+          - Plan.checks
+          - t
+          - input.c
+      unlink_check:
+        inputs:
+          t: Ref<Plan.Task>
+          c: Ref<Plan.Check>
+        result: 'Null'
+        description: 解除待執行任務與檢核項目的連結。
+        body:
+        - unlink:
+          - Plan.checks
+          - t
+          - input.c
+      complete_check:
+        inputs:
+          c: Ref<Plan.Check>
+        result: 'Null'
+        description: 依確認的 Check 判定更新其狀態；Task 執行流程須透過 F024 的檢核入口。
+        body:
+        - set:
+          - c.state
+          - '''DONE'''
+        requires:
+        - (c.state == 'OPEN')
+      reopen_check:
+        inputs:
+          c: Ref<Plan.Check>
+        result: 'Null'
+        description: 將 DONE 檢核項目重新設為 OPEN。
+        body:
+        - set:
+          - c.state
+          - '''OPEN'''
+        requires:
+        - (c.state == 'DONE')
+      start_task:
+        inputs:
+          t: Ref<Plan.Task>
+        result: 'Null'
+        description: 在前置任務完成後將 PENDING 任務設為 ACTIVE。
+        body:
+        - set:
+          - t.state
+          - '''ACTIVE'''
+        requires:
+        - ((t.state == 'PENDING') and all('Plan.dependencies', t, "(item.state == 'DONE')"))
+      complete_task:
+        inputs:
+          t: Ref<Plan.Task>
+          note: Text?
+        result: 'Null'
+        description: 完成前核對交付及關聯 Check。未提供 note 時保留原值；提供時須保留既有 Section 歷史與已執行事實。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note
+          為 JSON 物件文字；終止原因記於 reason。
+        body:
+        - set:
+          - t.state
+          - '''DONE'''
+        - set:
+          - t.note
+          - merge(t.note, input.note)
+        requires:
+        - ((t.state == 'ACTIVE') and all('Plan.checks', t, "(item.state == 'DONE')"))
+        visibility: flow
+      terminate_task:
+        inputs:
+          t: Ref<Plan.Task>
+          note: Text
+        result: 'Null'
+        description: 終止時保留既有 Section 歷史與已執行事實，並記錄終止原因。 同一 Section 的相同紀錄合併，衝突回報；無法保留歷史時拒絕寫入。 note 為 JSON 物件文字；終止原因記於 reason。
+        body:
+        - set:
+          - t.state
+          - '''TERMINATED'''
+        - set:
+          - t.note
+          - merge(t.note, input.note)
+        requires:
+        - (((t.state == 'PENDING') or (t.state == 'ACTIVE')) and nonblank(input.note))
+      clear_tasks:
+        inputs:
+          p: Ref<Project.Project>
+          t: Ref<Plan.Task>
+          confirmed: Bool
+        result: 'Null'
+        description: 僅清除唯一已關閉專案中，經確認從未執行、無紀錄及外部引用的指定 Task。呼叫者須核對從未執行的證據；刪除時保留 Check。 confirmed 表示呼叫者已核對從未執行的證據。
+        body:
+        - delete: t
+        requires:
+        - ((p.state == 'CLOSED') and (size('Project.Project') == 1) and (t.state == 'PENDING') and (t.note == null) and (incoming_count('Plan.dependencies',
+          t) == 0) and (input.confirmed == true))
+      planning:
+        inputs:
+          purpose: Text
+        result: FlowResult
+        description: REPLAN 專用規劃流程。讀取 Issue、現行工作及 Check，依需要調整 Task，維持原計畫亦可完成。 先核對近期脈絡；需更新時提出原因與內容，取得使用者核可後保存前版及原因，未核可不得進入重新編排。無須更新則保留原脈絡。核對未完成工作與依賴，保留已執行事實；無須變更可完成規劃。
+        body:
+        - flow:
+            entry: N008
+            steps:
+              N008:
+                next: N029
+                sources:
+                - Project.Project
+                - Plan.Task
+                - Plan.Check
+                - Plan.dependencies
+                - Plan.checks
+                - Feedback.Issue
+                scope: effective
+                name: read
+                allowed:
+                - Feedback.get_issues
+                kind: read
+              N009:
+                branches:
+                  change: N010
+                  done: N012
+                  blocked: N013
+                name: decide
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 依目前資料判定 decide
+                  result: Text
+                kind: perform
+              N010:
+                allowed:
+                - Plan.add_task
+                - Plan.revise_task
+                - Plan.terminate_task
+                - Plan.link_dep
+                - Plan.unlink_dep
+                - Plan.add_check
+                - Plan.link_check
+                - Plan.unlink_check
+                success: N008
+                failure: N011
+                name: apply
+                kind: call
+                conditions:
+                  Plan.link_check: (t.state == 'PENDING')
+                  Plan.unlink_check: (t.state == 'PENDING')
+              N011:
+                branches:
+                  known: N009
+                  unknown: N014
+                sources:
+                - Project.Project
+                - Plan.Task
+                - Plan.Check
+                - Plan.dependencies
+                - Plan.checks
+                - Feedback.Issue
+                scope: effective
+                name: refresh
+                kind: read
+              N012:
+                result: DONE
+                name: done
+                kind: end
+              N013:
+                result: BLOCKED
+                name: blocked
+                kind: end
+              N014:
+                result: UNKNOWN
+                name: unknown
+                kind: end
+              N029:
+                name: direction
+                branches:
+                  clear: N030
+                  discuss: N031
+                  blocked: N013
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 方向有衝突或疑慮時先與使用者討論。
+                  result: Text
+                kind: perform
+              N031:
+                name: discussion
+                branches:
+                  confirmed: N029
+                  pending: N013
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 討論收束後重新核對方向。
+                  result: Text
+                kind: perform
+              N030:
+                name: context_need
+                branches:
+                  keep: N009
+                  update: N032
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 核對近期脈絡是否需要更新。
+                  result: Text
+                kind: perform
+              N032:
+                name: approval
+                branches:
+                  confirmed: N033
+                  pending: N013
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 核對使用者對具體更新內容與原因的核可證據。
+                  result: Text
+                kind: perform
+              N033:
+                name: context_saved
+                branches:
+                  known: N009
+                  unknown: N014
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 核對新脈絡、前版與原因已保存；未知時停止並重新讀取。
+                  result: Text
+                kind: perform
+        requires:
+        - nonblank(input.purpose)
+        visibility: flow
+      execute_task:
+        inputs:
+          t: Ref<Plan.Task>
+        result: FlowResult
+        description: 依 Task ID 及其 Type 執行；PENDING 由入口合法啟動，ACTIVE 由本流程讀取入口接續。阻塞保留現況，未知先核對效果。 Task 共通流程先讀取目的、規則與 Check；PENDING
+          依 F019／C013 啟動，ACTIVE 接續。依 Type 執行主任務，核對交付與 Check 後才依 F020 完成。結果未知先重新讀取，仍未知則停止。Section 按需產生，核對所屬 Task 目的與適用規則、執行、核對並保存結果；不限時序因果，獨立且符合准入的工作可並行。S001
+          預設直接處理完整目標，僅有分節價值時新增 Section。Temp 是無正式 Task 編號的臨時任務，仍須有目的、完成條件並遵守適用 Type 與 Section 規則；必要時保存接續位置。 Section 結束核對並追加本節結果，同一
+          Section 不重複追加；結尾依 L1 guidance 推薦，預告不建立 Section。暫停 Task 保留原因、目前 Section 與接續條件，未獲接續指示不得執行。 執行前核對暫停原因、Section 與接續條件；Temp
+          完成後依使用者指示及原任務准入決定返回。
+        body:
+        - flow:
+            entry: N015
+            steps:
+              N015:
+                sources:
+                - Plan.Task
+                - Plan.Check
+                - Plan.checks
+                - Plan.dependencies
+                scope: effective
+                next: N034
+                name: read
+                kind: read
+              N016:
+                branches:
+                  RESEARCH: N017
+                  IMPLEMENTATION: N018
+                  RECONCILIATION: N019
+                  REPLAN: N020
+                  blocked: N025
+                  REVIEW: N028
+                name: type
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 依 ACTIVE Task 的主要 Type 選擇工作方法。
+                  result: Text
+                kind: perform
+              N017:
+                branches:
+                  more: N017
+                  ready: N021
+                  blocked: N025
+                name: research
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 依 task_types.RESEARCH 執行研究；由執行者判定交付是否充分。
+                  result: Text
+                kind: perform
+              N018:
+                branches:
+                  more: N018
+                  ready: N021
+                  blocked: N025
+                name: implementation
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 依 task_types.IMPLEMENTATION 執行合法修改及驗證。
+                  result: Text
+                kind: perform
+              N019:
+                allowed:
+                - Feedback.integrate
+                success: N021
+                failure: N026
+                name: reconcile
+                kind: call
+              N020:
+                allowed:
+                - Plan.planning
+                success: N021
+                failure: N026
+                name: replan
+                kind: call
+              N021:
+                sources:
+                - Plan.Task
+                - Plan.Check
+                - Plan.checks
+                - Plan.dependencies
+                scope: effective
+                next: N022
+                name: verify
+                kind: read
+              N022:
+                branches:
+                  pass: N023
+                  more: N016
+                  blocked: N025
+                  check: N027
+                name: assess
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 核對原 Task 交付與 Check。僅在證據支持該 OPEN Check 時選擇 check；全部 Check DONE 且交付充分時選擇 pass。
+                  result: Text
+                kind: perform
+              N027:
+                name: check
+                allowed:
+                - Plan.complete_check
+                success: N021
+                failure: N026
+                kind: call
+                description: 呼叫 F017 完成目前 Task 已驗證且關聯的 Check；逐筆確認效果後重新讀取。
+                conditions:
+                  Plan.complete_check: (all('Plan.checks', t, '(item != input.c)') == false)
+              N023:
+                allowed:
+                - Plan.complete_task
+                success: N024
+                failure: N026
+                name: complete
+                kind: call
+                conditions:
+                  Plan.complete_task: (input.t == t)
+              N024:
+                result: DONE
+                name: done
+                kind: end
+              N025:
+                result: BLOCKED
+                name: blocked
+                kind: end
+              N026:
+                result: UNKNOWN
+                name: unknown
+                kind: end
+              N028:
+                name: review
+                branches:
+                  more: N028
+                  ready: N021
+                  blocked: N025
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 核對原始目標與近期脈絡，整理已做、在做與待做工作，提交發現與建議。使用建議更新脈絡或規劃前須取得使用者核可。
+                  result: Text
+                kind: perform
+              N034:
+                name: suspension
+                branches:
+                  clear: N016
+                  paused: N025
+                  unknown: N026
+                perform:
+                  bind: decision
+                  capability: flow.decide
+                  instruction: 核對暫停紀錄；解除暫停須有使用者接續指示並符合保存的接續條件。
+                  result: Text
+                kind: perform
+        requires:
+        - (t.state == 'ACTIVE')
+    invariants:
+      C008: acyclic('Plan.dependencies')
+    guidance:
+      RESEARCH:
+        purpose: 分析、研究、設計
+        steps:
+        - 取得目的與既有資訊
+        - 辨識未知及必要證據
+        - 分析、比較或實驗
+        - 形成有據結論；證據不足時繼續取得，無法取得則記錄限制
+        - 依原 Check 核對交付；不足且無法繼續時受阻
+      IMPLEMENTATION:
+        purpose: 執行已確定變更
+        steps:
+        - 核對已確定要求與現況
+        - 確認影響範圍
+        - 執行合法修改
+        - 驗證結果；不符時在授權範圍內修正再驗證，受阻則保留現況
+        - 核對 Check 與交付
+      RECONCILIATION:
+        purpose: 蒐集意見與清點 Issue
+        steps:
+        - 讀取 Feedback 與 Issue
+        - 統整同題及差異
+        - 建立或補充 Issue
+        - 確認承接後清除對應 Feedback
+        - 交付清點結果
+      REPLAN:
+        purpose: 視需要重新規劃
+        steps:
+        - 讀取計畫、成果、Check 與 Issue
+        - 比對現況
+        - 判斷維持或調整
+        - 依需要修訂 Task 與依賴
+        - 核對規劃結果
+      REVIEW:
+        purpose: 審查現況與提出建議
+        steps:
+        - 核對原始目標與近期脈絡
+        - 整理已做、在做及待做工作
+        - 依需要核對證據與提出發現
+        - 提交報告與建議
+        - 等待使用者確認後才依核可內容更新脈絡或規劃
