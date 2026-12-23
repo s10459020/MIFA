@@ -1,0 +1,49 @@
+title: MIFA L1 系統構建研究候選
+purpose: 提供可組合的系統構件與確定的形成及執行規則，讓使用者選擇系統規模與行為。
+authority:
+  schema: schema.yaml
+  semantics: rules.yaml
+  implementation: engine.py
+  evidence: test_engine.py
+  note: 本文件為研究說明。規範形狀由 schema.yaml 定義，語意由 rules.yaml 定義。
+reading:
+  - 先讀 rules.yaml 的 semantics，理解形成、型別、契約與執行。
+  - 讀 examples/base.yaml、a.yaml、b.yaml、c.yaml，核對多來源與構件解析。
+  - 讀 examples/counter.yaml，觀察狀態如何作為值傳入並回傳。
+  - 以 cli.py 檢查形成並執行，再以 test_engine.py 核對反例。
+design:
+  system: 選定模組與其來源形成有效型別及函式集合。函式以選定系統解析名稱。
+  module: 宣告新增型別、函式與來源。來源可以有多個，共同祖先只計一次。
+  extension: 以新增構件、開放列舉擴充或顯式函式重定義擴大系統能力。
+  contracts: 精確比對重定義宣告，並於執行時檢查適用來源的條件。
+  execution: 使用具型別的值、分支、區域名稱與函式呼叫表達流程。
+  state: 狀態以呼叫輸入及輸出值表示，保存由外部執行環境負責。
+  minimality: 來源、型別、函式與本體提供形成和執行所需資料。有效集合與流程由宣告推導。
+  alternatives:
+    ordered_sources: 來源順序隱含覆蓋會使調換順序改變行為，因此採衝突拒絕與顯式重定義。
+    unrestricted_override: 任意改變簽章會破壞既有呼叫，因此採相同契約宣告。
+    saved_effective_model: 保存有效集合會造成來源與結果重複，因此僅在記憶體形成。
+legacy_comparison:
+  source: TWINMOD v4.9.0 definitions/CAPABILITY-MODEL.json 與 CUSTOM-MODULE-CONTRACT.json
+  retained: 以模組責任及明確能力來源控制擴充，按實際需要選用構成元素。
+  changed: 以單一 YAML 形狀與明確參照取代分散的格式與能力對照；系統形成由來源宣告推導。
+validation:
+  commands:
+    - python cli.py check
+    - "python cli.py run C calc.run --inputs '{x: 4, y: 8}'"
+    - "python cli.py run Counter counter.step --inputs '{state: {count: 3}, delta: 4}'"
+    - python -m unittest discover -s . -p 'test_*.py' -v
+  dependencies:
+    python: '3.12 tested'
+    PyYAML: '6.0.3 tested'
+    jsonschema: '4.26.0 tested'
+  observed:
+    formation: 四個來源模組的 24 種輸入排列均形成相同結果。
+    execution: calc.run 接受 4 與 8 時回傳 25。counter.step 接受 3 與 4 時回傳 count 7。
+    rejection: 測試缺失來源、循環、衝突、錯誤契約、型別、範圍與資源限制。
+limits:
+  - 契約採宣告相等與執行期檢查。任意程式的語意等價及終止性尚未證明。
+  - 開放型別擴充目前支援列舉值；記錄與聯集定義保持固定。
+  - 模型以純值運作。外部 I/O、排程與持久化由宿主處理，尚無標準介面。
+  - 參考執行器使用步數、呼叫深度與值深度限制。大型資料的記憶體與時間上限尚未完整建模。
+  - 此候選尚未遷移現行專案資料，亦未取得正式採用核可。

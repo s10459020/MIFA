@@ -1,0 +1,469 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: urn:mifa:system:candidate:schema
+oneOf:
+- $ref: '#/$defs/module'
+- $ref: '#/$defs/rules'
+$defs:
+  module:
+    type: object
+    properties:
+      kind:
+        enum:
+        - module
+      name:
+        type: string
+        minLength: 1
+      extends:
+        type: array
+        items:
+          type: string
+          minLength: 1
+        uniqueItems: true
+      types:
+        type: object
+        additionalProperties:
+          $ref: '#/$defs/type'
+      functions:
+        type: object
+        additionalProperties:
+          $ref: '#/$defs/function'
+    required:
+    - kind
+    - name
+    - extends
+    - types
+    - functions
+    additionalProperties: false
+  rules:
+    type: object
+    properties:
+      kind:
+        enum:
+        - rules
+      formation:
+        type: object
+        properties:
+          sources:
+            enum:
+            - acyclic_unique
+          identity:
+            enum:
+            - origin_category_name
+          order:
+            enum:
+            - independent
+          conflict:
+            enum:
+            - reject_unless_explicit
+          redefinition:
+            enum:
+            - all_maximal_origins_exact_contract
+        required:
+        - sources
+        - identity
+        - order
+        - conflict
+        - redefinition
+        additionalProperties: false
+      execution:
+        type: object
+        properties:
+          binding:
+            enum:
+            - selected_system
+          contracts:
+            enum:
+            - declaration_system
+          failure:
+            enum:
+            - propagate
+          values:
+            enum:
+            - immutable
+        required:
+        - binding
+        - contracts
+        - failure
+        - values
+        additionalProperties: false
+      semantics:
+        type: object
+        properties:
+          serialization:
+            type: string
+            minLength: 1
+          formation:
+            type: string
+            minLength: 1
+          types:
+            type: string
+            minLength: 1
+          functions:
+            type: string
+            minLength: 1
+          contracts:
+            type: string
+            minLength: 1
+          execution:
+            type: string
+            minLength: 1
+          failure:
+            type: string
+            minLength: 1
+          operators:
+            type: string
+            minLength: 1
+        required:
+        - serialization
+        - formation
+        - types
+        - functions
+        - contracts
+        - execution
+        - failure
+        - operators
+        additionalProperties: false
+    required:
+    - kind
+    - formation
+    - execution
+    - semantics
+    additionalProperties: false
+  type:
+    oneOf:
+    - type: object
+      properties:
+        kind:
+          enum:
+          - record
+        fields:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+      required:
+      - kind
+      - fields
+      additionalProperties: false
+    - type: object
+      properties:
+        kind:
+          enum:
+          - enum
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          uniqueItems: true
+        open:
+          type: boolean
+      required:
+      - kind
+      - values
+      - open
+      additionalProperties: false
+    - type: object
+      properties:
+        kind:
+          enum:
+          - enum_extension
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          minItems: 1
+          uniqueItems: true
+      required:
+      - kind
+      - values
+      additionalProperties: false
+    - type: object
+      properties:
+        kind:
+          enum:
+          - union
+        variants:
+          type: object
+          additionalProperties:
+            type: string
+            minLength: 1
+      required:
+      - kind
+      - variants
+      additionalProperties: false
+  function:
+    type: object
+    properties:
+      inputs:
+        type: object
+        additionalProperties:
+          type: string
+          minLength: 1
+      result:
+        type: string
+        minLength: 1
+      requires:
+        type: array
+        items:
+          $ref: '#/$defs/expression'
+      ensures:
+        type: array
+        items:
+          $ref: '#/$defs/expression'
+      redefines:
+        type: array
+        items:
+          type: string
+          minLength: 1
+        uniqueItems: true
+      body:
+        type: array
+        items:
+          $ref: '#/$defs/statement'
+        minItems: 1
+    required:
+    - inputs
+    - result
+    - requires
+    - ensures
+    - redefines
+    - body
+    additionalProperties: false
+  expression:
+    oneOf:
+    - type: object
+      properties:
+        literal:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+      required:
+      - literal
+      additionalProperties: false
+    - type: object
+      properties:
+        var:
+          type: string
+          minLength: 1
+      required:
+      - var
+      additionalProperties: false
+    - type: object
+      properties:
+        field:
+          type: array
+          prefixItems:
+          - $ref: '#/$defs/expression'
+          - type: string
+            minLength: 1
+          items: false
+          minItems: 2
+          maxItems: 2
+      required:
+      - field
+      additionalProperties: false
+    - type: object
+      properties:
+        call:
+          type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+            args:
+              type: object
+              additionalProperties:
+                $ref: '#/$defs/expression'
+          required:
+          - name
+          - args
+          additionalProperties: false
+      required:
+      - call
+      additionalProperties: false
+    - type: object
+      properties:
+        op:
+          type: array
+          prefixItems:
+          - type: string
+            minLength: 1
+          items:
+            $ref: '#/$defs/expression'
+          minItems: 2
+      required:
+      - op
+      additionalProperties: false
+    - type: object
+      properties:
+        record:
+          type: object
+          properties:
+            type:
+              type: string
+              minLength: 1
+            fields:
+              type: object
+              additionalProperties:
+                $ref: '#/$defs/expression'
+          required:
+          - type
+          - fields
+          additionalProperties: false
+      required:
+      - record
+      additionalProperties: false
+    - type: object
+      properties:
+        list:
+          type: object
+          properties:
+            type:
+              type: string
+              minLength: 1
+            items:
+              type: array
+              items:
+                $ref: '#/$defs/expression'
+          required:
+          - type
+          - items
+          additionalProperties: false
+      required:
+      - list
+      additionalProperties: false
+    - type: object
+      properties:
+        map:
+          type: object
+          properties:
+            type:
+              type: string
+              minLength: 1
+            items:
+              type: object
+              additionalProperties:
+                $ref: '#/$defs/expression'
+          required:
+          - type
+          - items
+          additionalProperties: false
+      required:
+      - map
+      additionalProperties: false
+    - type: object
+      properties:
+        enum:
+          type: array
+          prefixItems:
+          - type: string
+            minLength: 1
+          - type: string
+            minLength: 1
+          items: false
+          minItems: 2
+          maxItems: 2
+      required:
+      - enum
+      additionalProperties: false
+    - type: object
+      properties:
+        variant:
+          type: object
+          properties:
+            type:
+              type: string
+              minLength: 1
+            tag:
+              type: string
+              minLength: 1
+            value:
+              $ref: '#/$defs/expression'
+          required:
+          - type
+          - tag
+          - value
+          additionalProperties: false
+      required:
+      - variant
+      additionalProperties: false
+    - type: object
+      properties:
+        is:
+          type: array
+          prefixItems:
+          - $ref: '#/$defs/expression'
+          - type: string
+            minLength: 1
+          items: false
+          minItems: 2
+          maxItems: 2
+      required:
+      - is
+      additionalProperties: false
+    - type: object
+      properties:
+        unwrap:
+          type: array
+          prefixItems:
+          - $ref: '#/$defs/expression'
+          - type: string
+            minLength: 1
+          items: false
+          minItems: 2
+          maxItems: 2
+      required:
+      - unwrap
+      additionalProperties: false
+  statement:
+    oneOf:
+    - type: object
+      properties:
+        let:
+          type: array
+          prefixItems:
+          - type: string
+            minLength: 1
+          - $ref: '#/$defs/expression'
+          items: false
+          minItems: 2
+          maxItems: 2
+      required:
+      - let
+      additionalProperties: false
+    - type: object
+      properties:
+        return:
+          $ref: '#/$defs/expression'
+      required:
+      - return
+      additionalProperties: false
+    - type: object
+      properties:
+        if:
+          type: object
+          properties:
+            condition:
+              $ref: '#/$defs/expression'
+            then:
+              type: array
+              items:
+                $ref: '#/$defs/statement'
+              minItems: 1
+            else:
+              type: array
+              items:
+                $ref: '#/$defs/statement'
+              minItems: 1
+          required:
+          - condition
+          - then
+          - else
+          additionalProperties: false
+      required:
+      - if
+      additionalProperties: false

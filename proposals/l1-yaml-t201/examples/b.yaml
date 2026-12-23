@@ -1,0 +1,16 @@
+kind: module
+name: B
+extends: [Base]
+types:
+  math.Kind:
+    kind: enum_extension
+    values: [Z]
+functions:
+  math.offset:
+    inputs: {x: Int}
+    result: Int
+    requires: []
+    ensures: []
+    redefines: []
+    body:
+      - return: {op: [add, {var: x}, {literal: 1}]}
